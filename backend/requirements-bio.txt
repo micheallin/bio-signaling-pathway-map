@@ -1,0 +1,6 @@
+# Optional heavy bioinformatics & single-cell dependencies (recommended for Google Colab T4 GPU or lab workstation)
+anndata>=0.10.8
+scanpy>=1.10.2
+decoupler>=1.8.0
+omnipath>=1.0.8
+scarches>=0.6.1

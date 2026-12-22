@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "source_pipeline": "archmap_scArches_colab",
+  "dataset_name": "HLCA Query — Stimulated Alveolar Macrophages (scArches)",
+  "reference_atlas": "Human Lung Cell Atlas (HLCA Core v1.1)",
+  "mapped_cell_type": "Alveolar macrophage",
+  "target_pathway_id": "lung_ifn_jak_stat",
+  "n_cells_mapped": 1482,
+  "mean_mapping_uncertainty": 0.14,
+  "pathway_activity_decoupler": {
+    "JAK-STAT": 2.84,
+    "NFkB": 1.62,
+    "MAPK": 0.41,
+    "PI3K": -0.22
+  },
+  "genes": [
+    { "gene": "IFNG", "log2FC": 1.42, "padj": 0.001, "pct_expressed": 0.34 },
+    { "gene": "IFNGR1", "log2FC": 0.68, "padj": 0.012, "pct_expressed": 0.78 },
+    { "gene": "JAK1", "log2FC": 0.91, "padj": 0.004, "pct_expressed": 0.81 },
+    { "gene": "JAK2", "log2FC": 1.24, "padj": 0.0006, "pct_expressed": 0.74 },
+    { "gene": "STAT1", "log2FC": 1.96, "padj": 0.00001, "pct_expressed": 0.94 },
+    { "gene": "SOCS1", "log2FC": 1.55, "padj": 0.00008, "pct_expressed": 0.69 },
+    { "gene": "PTPN2", "log2FC": -0.42, "padj": 0.045, "pct_expressed": 0.52 },
+    { "gene": "IRF1", "log2FC": 2.08, "padj": 0.00001, "pct_expressed": 0.91 },
+    { "gene": "CXCL10", "log2FC": 2.52, "padj": 0.000001, "pct_expressed": 0.86 },
+    { "gene": "GBP1", "log2FC": 2.21, "padj": 0.000004, "pct_expressed": 0.89 },
+    { "gene": "NOS2", "log2FC": 1.74, "padj": 0.00003, "pct_expressed": 0.61 },
+    { "gene": "CIITA", "log2FC": 1.48, "padj": 0.0002, "pct_expressed": 0.83 }
+  ]
+}

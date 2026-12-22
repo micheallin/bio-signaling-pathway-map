@@ -1,0 +1,408 @@
+{
+  "id": "liver_insulin_pi3k_akt",
+  "organ": {
+    "id": "liver",
+    "nameZh": "肝臟",
+    "nameEn": "Liver",
+    "cellTypeZh": "肝細胞",
+    "cellTypeEn": "Hepatocyte"
+  },
+  "nameZh": "胰島素 / PI3K-AKT 代謝訊息傳遞路徑",
+  "nameEn": "Insulin / PI3K-AKT Signaling Pathway",
+  "shortName": "Insulin / PI3K-AKT",
+  "summaryZh": "調節血糖恆定的核心路徑。胰島素結合受體後，透過 PI3K-AKT 激酶級聯，以「負負得正」的方式開啟肝醣合成、促進蛋白質合成，同時關閉糖質新生。",
+  "summaryEn": "Central metabolic pathway governing glucose homeostasis. Insulin binding activates PI3K-AKT to promote glycogen synthesis and anabolic growth while suppressing gluconeogenesis.",
+  "source": "Curated from OmniPath & KEGG (hsa04910 / hsa04151)",
+  "nodes": [
+    {
+      "id": "INS",
+      "symbol": "INS",
+      "nameZh": "胰島素",
+      "nameEn": "Insulin",
+      "category": "ligand",
+      "compartment": "extracellular",
+      "position": {
+        "x": 380,
+        "y": 40
+      },
+      "roleZh": "由胰臟 β 細胞分泌的荷爾蒙訊號，負責通知肝臟「現在血糖充足，開始儲存能量」。",
+      "roleEn": "Peptide hormone secreted by pancreatic beta cells signaling fed-state glucose abundance.",
+      "mechanismZh": "與細胞膜上的胰島素受體 (INSR) 結合，引發受體自體磷酸化。",
+      "upEffectZh": "強烈啟動下游 PI3K-AKT 路徑，促進肝醣儲存並抑制肝臟釋放葡萄糖。",
+      "downEffectZh": "缺乏胰島素訊號（如第一型糖尿病），導致肝臟持續進行糖質新生、血糖升高。"
+    },
+    {
+      "id": "INSR",
+      "symbol": "INSR",
+      "nameZh": "胰島素受體",
+      "nameEn": "Insulin Receptor",
+      "category": "receptor",
+      "compartment": "membrane",
+      "position": {
+        "x": 380,
+        "y": 230
+      },
+      "roleZh": "橫跨細胞膜的酪胺酸激酶受體（RTK），是細胞接收胰島素訊號的第一道大門。",
+      "roleEn": "Receptor tyrosine kinase that transduces extracellular insulin binding into intracellular phosphorylation.",
+      "mechanismZh": "結合胰島素後發生構形改變並自體酪胺酸磷酸化，進而招募並磷酸化 IRS1。",
+      "upEffectZh": "放大細胞對胰島素的敏感度。",
+      "downEffectZh": "產生嚴重胰島素阻抗（Insulin Resistance），即使胰島素存在也無法把訊號傳入細胞內。"
+    },
+    {
+      "id": "IRS1",
+      "symbol": "IRS1",
+      "nameZh": "胰島素受體受質-1",
+      "nameEn": "Insulin Receptor Substrate 1",
+      "category": "adaptor",
+      "compartment": "membrane",
+      "position": {
+        "x": 380,
+        "y": 400
+      },
+      "roleZh": "訊號轉接平台蛋白，將受體的訊號分派給下游 PI3K 等多個路徑，也是負回饋調控的關鍵節點。",
+      "roleEn": "Docking adaptor protein phosphorylated by INSR to recruit PI3K; subject to mTOR/S6K1 negative feedback.",
+      "mechanismZh": "酪胺酸磷酸化後提供 SH2 結合位點給 PI3K；但若被 mTOR 下游絲胺酸磷酸化則會被抑制。",
+      "upEffectZh": "增強 PI3K 招募與下游代謝反應。",
+      "downEffectZh": "阻斷胰島素訊號下傳，常見於慢性高胰島素或發炎誘發的胰島素阻抗。"
+    },
+    {
+      "id": "PTEN",
+      "symbol": "PTEN",
+      "nameZh": "PTEN 脂質磷酸酶",
+      "nameEn": "Phosphatase and Tensin Homolog",
+      "category": "inhibitor",
+      "compartment": "membrane",
+      "position": {
+        "x": 115,
+        "y": 570
+      },
+      "roleZh": "PI3K 路徑最重要的「煞車蛋白」（也是經典抑癌基因），負責把活化的 PIP3 還原回 PIP2。",
+      "roleEn": "Key lipid phosphatase brake and tumor suppressor that dephosphorylates PIP3 back to PIP2.",
+      "mechanismZh": "直接拮抗 PI3K 產生的 PIP3 第二傳訊者，阻止 PDK1 與 AKT 停靠到細胞膜上。",
+      "upEffectZh": "踩緊煞車，全面壓低 AKT、mTOR 與肝醣合成活性。",
+      "downEffectZh": "煞車失靈！即使沒有胰島素，PI3K-AKT 與 mTOR 仍會過度活化（常見於腫瘤與脂肪肝）。"
+    },
+    {
+      "id": "PIK3CA",
+      "symbol": "PIK3CA",
+      "nameZh": "PI3K 催化次單元",
+      "nameEn": "PI3K Catalytic Subunit Alpha",
+      "category": "kinase",
+      "compartment": "membrane",
+      "position": {
+        "x": 380,
+        "y": 570
+      },
+      "roleZh": "脂質激酶，將細胞膜上的 PIP2 磷酸化成 PIP3，替下游激酶搭建啟動平台。",
+      "roleEn": "Class I PI3K catalytic subunit that converts membrane PIP2 into the second messenger PIP3.",
+      "mechanismZh": "被 IRS1 招募活化後產生 PIP3，讓帶有 PH domain 的 PDK1 與 AKT 聚集到細胞膜。",
+      "upEffectZh": "大量產生 PIP3，強力啟動 AKT 生長與代謝路徑。",
+      "downEffectZh": "切斷受體與 AKT 之間的連結，抑制肝醣合成與 mTOR。"
+    },
+    {
+      "id": "PDPK1",
+      "symbol": "PDPK1",
+      "nameZh": "PDK1 激酶",
+      "nameEn": "3-Phosphoinositide Dependent Protein Kinase 1",
+      "category": "kinase",
+      "compartment": "cytoplasm",
+      "position": {
+        "x": 380,
+        "y": 775
+      },
+      "roleZh": "直接負責點燃 AKT1 開關的上游主激酶。",
+      "roleEn": "Master kinase recruited by PIP3 that phosphorylates and activates AKT1 at Thr308.",
+      "mechanismZh": "透過 PH domain 結合 PIP3 後，磷酸化 AKT1 活化環上的 Thr308 位點。",
+      "upEffectZh": "促進 AKT1 磷酸化活化。",
+      "downEffectZh": "AKT1 無法被活化，整個胰島素代謝效應停擺。"
+    },
+    {
+      "id": "AKT1",
+      "symbol": "AKT1",
+      "nameZh": "AKT1 / 蛋白激酶 B",
+      "nameEn": "AKT Serine/Threonine Kinase 1",
+      "category": "kinase",
+      "compartment": "cytoplasm",
+      "position": {
+        "x": 380,
+        "y": 945
+      },
+      "roleZh": "整條路徑的「中央總控樞紐」，同時透過抑制三個下游煞車（GSK3B、TSC2、FOXO1）來協調代謝與生長。",
+      "roleEn": "Central signaling hub that inhibits GSK3B, TSC2, and FOXO1 to drive glycogen storage, growth, and glucose suppression.",
+      "mechanismZh": "藉由絲胺酸／蘇胺酸磷酸化抑制多個下游目標蛋白的活性或改變其細胞內定位。",
+      "upEffectZh": "同時開啟肝醣合成（經由抑制 GSK3B）、啟動 mTOR 生長（經由抑制 TSC2），並關閉糖質新生（抑制 FOXO1）。",
+      "downEffectZh": "肝醣合成停止、mTOR 關閉，且 FOXO1 進入細胞核大量製造葡萄糖。"
+    },
+    {
+      "id": "GSK3B",
+      "symbol": "GSK3B",
+      "nameZh": "肝醣合成酶激酶-3β",
+      "nameEn": "Glycogen Synthase Kinase 3 Beta",
+      "category": "kinase",
+      "compartment": "cytoplasm",
+      "position": {
+        "x": 115,
+        "y": 1115
+      },
+      "roleZh": "平時處於活化狀態並「壓住」肝醣合成酶（GYS2）；AKT 把它抑制掉之後，肝醣才能開始合成（經典負負得正）。",
+      "roleEn": "Constitutively active kinase that inhibits glycogen synthase; AKT phosphorylates and inactivates GSK3B.",
+      "mechanismZh": "磷酸化 GYS2 使其失去活性；當被 AKT 磷酸化 Ser9 後自身失活，解除對 GYS2 的壓制。",
+      "upEffectZh": "強力抑制 GYS2，阻礙肝臟儲存肝醣。",
+      "downEffectZh": "解除對 GYS2 的抑制，讓肝醣合成順利啟動。"
+    },
+    {
+      "id": "TSC2",
+      "symbol": "TSC2",
+      "nameZh": "結節性硬化症複合物-2",
+      "nameEn": "TSC Complex Subunit 2 (Tuberin)",
+      "category": "inhibitor",
+      "compartment": "cytoplasm",
+      "position": {
+        "x": 645,
+        "y": 1115
+      },
+      "roleZh": "mTORC1 的專屬煞車蛋白；AKT 抑制 TSC2 後，mTORC1 才會啟動合成代謝。",
+      "roleEn": "GTPase-activating protein complex that inhibits Rheb and suppresses mTORC1 until inhibited by AKT.",
+      "mechanismZh": "促進小 G 蛋白 Rheb 水解 GTP 而關閉 mTORC1；被 AKT 磷酸化後失去抑制力。",
+      "upEffectZh": "關閉 mTORC1，抑制蛋白質合成與細胞生長。",
+      "downEffectZh": "解除煞車，導致 mTORC1 過度活化（亦會反過來透過負回饋抑制 IRS1）。"
+    },
+    {
+      "id": "GYS2",
+      "symbol": "GYS2",
+      "nameZh": "肝臟肝醣合成酶",
+      "nameEn": "Liver Glycogen Synthase 2",
+      "category": "effector",
+      "compartment": "cytoplasm",
+      "position": {
+        "x": 115,
+        "y": 1285
+      },
+      "roleZh": "執行肝醣合成的關鍵酵素，把多餘葡萄糖串聯成肝醣儲存起來。",
+      "roleEn": "Rate-limiting enzyme in hepatocytes that polymerizes glucose into glycogen.",
+      "mechanismZh": "催化 UDP-葡萄糖聚合成 α-1,4 肝醣鏈；被 GSK3B 磷酸化時會失活。",
+      "upEffectZh": "加速將血糖轉存為肝醣，降低餐後血糖。",
+      "downEffectZh": "肝臟無法有效儲存肝醣，降低血糖緩衝能力。"
+    },
+    {
+      "id": "MTOR",
+      "symbol": "MTOR",
+      "nameZh": "mTORC1 生長調控激酶",
+      "nameEn": "Mechanistic Target of Rapamycin",
+      "category": "kinase",
+      "compartment": "cytoplasm",
+      "position": {
+        "x": 645,
+        "y": 1285
+      },
+      "roleZh": "營養與生長總開關，促進蛋白質與脂質合成；同時會經由 S6K1 回頭抑制 IRS1，形成經典負回饋迴路。",
+      "roleEn": "Master anabolic kinase driving protein/lipid synthesis while triggering S6K1-mediated negative feedback onto IRS1.",
+      "mechanismZh": "磷酸化 S6K1 與 4E-BP1 啟動轉譯；過度活化時透過 S6K1 抑制 IRS1 造成回饋性降敏。",
+      "upEffectZh": "促進蛋白質與脂質合成，但過度活化會透過負回饋弱化 IRS1。",
+      "downEffectZh": "模擬 Rapamycin 藥物效果：抑制合成代謝，並解除對 IRS1 的負回饋。"
+    },
+    {
+      "id": "FOXO1",
+      "symbol": "FOXO1",
+      "nameZh": "FOXO1 轉錄因子",
+      "nameEn": "Forkhead Box O1",
+      "category": "tf",
+      "compartment": "nucleus",
+      "position": {
+        "x": 380,
+        "y": 1495
+      },
+      "roleZh": "飢餓狀態下留在細胞核中啟動「糖質新生」基因的轉錄因子；被 AKT 磷酸化後會被趕出細胞核。",
+      "roleEn": "Transcription factor that drives gluconeogenic gene expression in the nucleus until excluded by AKT phosphorylation.",
+      "mechanismZh": "結合 PCK1/G6PC 啟動子；AKT 磷酸化後促使 14-3-3 結合並將其滯留於細胞質。",
+      "upEffectZh": "大幅促進糖質新生酵素表現，使肝臟持續產糖。",
+      "downEffectZh": "關閉肝臟糖質新生基因，降低空腹血糖。"
+    },
+    {
+      "id": "PCK1",
+      "symbol": "PCK1",
+      "nameZh": "PEPCK 糖質新生限速酶",
+      "nameEn": "Phosphoenolpyruvate Carboxykinase 1",
+      "category": "effector",
+      "compartment": "nucleus",
+      "position": {
+        "x": 380,
+        "y": 1665
+      },
+      "roleZh": "糖質新生（Gluconeogenesis）的經典指標基因，負責把非醣類物質轉回葡萄糖。",
+      "roleEn": "Canonical rate-limiting gluconeogenesis gene transcriptionally activated by FOXO1.",
+      "mechanismZh": "催化草醯乙酸轉化為磷酸烯醇丙酮酸（PEP），決定肝臟產糖速率。",
+      "upEffectZh": "肝臟葡萄糖輸出增加，常見於空腹或胰島素阻抗狀態。",
+      "downEffectZh": "肝臟停止產糖，符合正常餐後胰島素生理反應。"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_ins_insr",
+      "source": "INS",
+      "target": "INSR",
+      "sign": 1,
+      "weight": 1.0,
+      "mechanism": "配體結合活化"
+    },
+    {
+      "id": "e_insr_irs1",
+      "source": "INSR",
+      "target": "IRS1",
+      "sign": 1,
+      "weight": 1.0,
+      "mechanism": "酪胺酸磷酸化"
+    },
+    {
+      "id": "e_irs1_pik3ca",
+      "source": "IRS1",
+      "target": "PIK3CA",
+      "sign": 1,
+      "weight": 1.0,
+      "mechanism": "SH2 招募活化"
+    },
+    {
+      "id": "e_pten_pik3ca",
+      "source": "PTEN",
+      "target": "PIK3CA",
+      "sign": -1,
+      "weight": 0.9,
+      "mechanism": "PIP3 去磷酸化拮抗"
+    },
+    {
+      "id": "e_pik3ca_pdpk1",
+      "source": "PIK3CA",
+      "target": "PDPK1",
+      "sign": 1,
+      "weight": 1.0,
+      "mechanism": "PIP3 膜招募"
+    },
+    {
+      "id": "e_pdpk1_akt1",
+      "source": "PDPK1",
+      "target": "AKT1",
+      "sign": 1,
+      "weight": 1.0,
+      "mechanism": "Thr308 磷酸化"
+    },
+    {
+      "id": "e_akt1_gsk3b",
+      "source": "AKT1",
+      "target": "GSK3B",
+      "sign": -1,
+      "weight": 1.0,
+      "mechanism": "Ser9 抑制性磷酸化"
+    },
+    {
+      "id": "e_gsk3b_gys2",
+      "source": "GSK3B",
+      "target": "GYS2",
+      "sign": -1,
+      "weight": 1.0,
+      "mechanism": "磷酸化抑制酵素"
+    },
+    {
+      "id": "e_akt1_tsc2",
+      "source": "AKT1",
+      "target": "TSC2",
+      "sign": -1,
+      "weight": 1.0,
+      "mechanism": "磷酸化抑制複合物"
+    },
+    {
+      "id": "e_tsc2_mtor",
+      "source": "TSC2",
+      "target": "MTOR",
+      "sign": -1,
+      "weight": 1.0,
+      "mechanism": "抑制 Rheb/mTORC1"
+    },
+    {
+      "id": "e_akt1_foxo1",
+      "source": "AKT1",
+      "target": "FOXO1",
+      "sign": -1,
+      "weight": 1.0,
+      "mechanism": "核輸出抑制"
+    },
+    {
+      "id": "e_foxo1_pck1",
+      "source": "FOXO1",
+      "target": "PCK1",
+      "sign": 1,
+      "weight": 1.0,
+      "mechanism": "轉錄活化"
+    },
+    {
+      "id": "e_mtor_irs1",
+      "source": "MTOR",
+      "target": "IRS1",
+      "sign": -1,
+      "weight": 0.35,
+      "mechanism": "S6K1 負回饋抑制",
+      "isFeedback": true
+    }
+  ],
+  "readouts": [
+    {
+      "id": "glycogen",
+      "labelZh": "肝醣合成儲存",
+      "labelEn": "Glycogen Synthesis",
+      "genes": [
+        "GYS2"
+      ]
+    },
+    {
+      "id": "gluconeogenesis",
+      "labelZh": "肝臟糖質新生",
+      "labelEn": "Gluconeogenesis",
+      "genes": [
+        "PCK1"
+      ]
+    },
+    {
+      "id": "anabolism",
+      "labelZh": "合成代謝與生長",
+      "labelEn": "Anabolic Growth",
+      "genes": [
+        "MTOR"
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "id": "fed_insulin",
+      "nameZh": "餐後胰島素刺激",
+      "descriptionZh": "觀察雙重負調控：AKT 同時抑制 GSK3B、TSC2 與 FOXO1。",
+      "perturbations": {
+        "INS": 1.8
+      }
+    },
+    {
+      "id": "insulin_resistance",
+      "nameZh": "胰島素阻抗 (INSR 受阻)",
+      "descriptionZh": "即使高胰島素，受體失靈仍導致糖質新生無法關閉。",
+      "perturbations": {
+        "INS": 1.5,
+        "INSR": -1.6
+      }
+    },
+    {
+      "id": "pten_ko",
+      "nameZh": "PTEN 基因剔除 (KO)",
+      "descriptionZh": "移除脂質磷酸酶煞車，下游 AKT 與 mTOR 自發活化。",
+      "perturbations": {
+        "PTEN": -2.0
+      }
+    },
+    {
+      "id": "rapamycin",
+      "nameZh": "mTOR 抑制劑 (Rapamycin)",
+      "descriptionZh": "抑制 mTOR 同時觀察 S6K1 對 IRS1 負回饋被解除的效果。",
+      "perturbations": {
+        "INS": 1.5,
+        "MTOR": -2.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+"use client";
+
+import React, { useEffect, useMemo } from "react";
+import {
+  Controls,
+  Edge,
+  MarkerType,
+  Node,
+  ReactFlow,
+  ReactFlowProvider,
+  useReactFlow,
+} from "@xyflow/react";
+import "@xyflow/react/dist/style.css";
+
+import {
+  CanvasViewMode,
+  Compartment,
+  ComparisonSummary,
+  PathwayDefinition,
+  SimulationResult,
+} from "@/lib/types";
+import { BioPathwayNode, CompartmentZoneNode } from "./PathwayNode";
+
+interface PathwayCanvasProps {
+  pathway: PathwayDefinition;
+  simulation: SimulationResult;
+  comparison: ComparisonSummary | null;
+  selectedNodeId: string | null;
+  viewMode: CanvasViewMode;
+  onChangeViewMode: (mode: CanvasViewMode) => void;
+  onSelectNode: (nodeId: string) => void;
+}
+
+const COMPARTMENT_META: Record<
+  Compartment,
+  { labelZh: string; labelEn: string }
+> = {
+  extracellular: { labelZh: "細胞外液", labelEn: "Extracellular" },
+  membrane: { labelZh: "細胞膜", labelEn: "Plasma Membrane" },
+  cytoplasm: { labelZh: "細胞質", labelEn: "Cytoplasm" },
+  nucleus: { labelZh: "細胞核", labelEn: "Nucleus" },
+};
+
+const COMPARTMENT_ORDER: Compartment[] = [
+  "extracellular",
+  "membrane",
+  "cytoplasm",
+  "nucleus",
+];
+
+const nodeTypes = {
+  bioNode: BioPathwayNode,
+  compartmentZone: CompartmentZoneNode,
+};
+
+function CanvasInner({
+  pathway,
+  simulation,
+  comparison,
+  selectedNodeId,
+  viewMode,
+  onChangeViewMode,
+  onSelectNode,
+}: PathwayCanvasProps) {
+  const { fitView } = useReactFlow();
+
+  // Fit viewport smoothly whenever pathway or viewMode changes
+  useEffect(() => {
+    const t = setTimeout(() => {
+      fitView({ padding: 0.08, duration: 280 });
+    }, 45);
+    return () => clearTimeout(t);
+  }, [pathway.id, viewMode, fitView]);
+
+  const nodes: Node[] = useMemo(() => {
+    const xs = pathway.nodes.map((n) => n.position.x);
+    const minX = Math.min(...xs) - 55;
+    const maxX = Math.max(...xs) + 250;
+    const zoneWidth = Math.max(760, maxX - minX);
+    const nodeCardHeight = viewMode === "comparison" ? 148 : 112;
+
+    const compZones: Node[] = [];
+    let prevBottom = -Infinity;
+
+    for (const comp of COMPARTMENT_ORDER) {
+      const members = pathway.nodes.filter((n) => n.compartment === comp);
+      if (members.length === 0) continue;
+      const ys = members.map((n) => n.position.y);
+      const rawTop = Math.min(...ys) - 34;
+      const topY = Math.max(rawTop, prevBottom + 12);
+      const bottomY = Math.max(...ys) + nodeCardHeight + 18;
+      prevBottom = bottomY;
+
+      compZones.push({
+        id: `zone_${comp}`,
+        type: "compartmentZone",
+        position: { x: minX, y: topY },
+        selectable: false,
+        draggable: false,
+        focusable: false,
+        zIndex: -10,
+        style: {
+          width: zoneWidth,
+          height: Math.max(120, bottomY - topY),
+          pointerEvents: "none",
+        },
+        data: {
+          compartment: comp,
+          ...COMPARTMENT_META[comp],
+        },
+      });
+    }
+
+    const obsByGene = new Map(
+      (comparison?.rows ?? []).map((r) => [r.gene.toUpperCase(), r])
+    );
+
+    const bioNodes: Node[] = pathway.nodes.map((n) => {
+      const simNode = simulation.nodes[n.id];
+      const compRow = obsByGene.get(n.symbol.toUpperCase());
+      return {
+        id: n.id,
+        type: "bioNode",
+        position: n.position,
+        draggable: true,
+        zIndex: 5,
+        data: {
+          symbol: n.symbol,
+          nameZh: n.nameZh,
+          category: n.category,
+          perturbation: simNode?.perturbation ?? 0,
+          predicted: simNode?.predicted_activity ?? 0,
+          direction: simNode?.direction ?? "neutral",
+          observedLog2FC: compRow?.observed_log2fc ?? null,
+          comparisonStatus: compRow?.status ?? null,
+          viewMode,
+          isSelected: selectedNodeId === n.id,
+        },
+      };
+    });
+
+    return [...compZones, ...bioNodes];
+  }, [pathway, simulation, comparison, selectedNodeId, viewMode]);
+
+  const edges: Edge[] = useMemo(() => {
+    return pathway.edges.map((e) => {
+      const flux = simulation.edge_flux[e.id] ?? 0;
+      const absFlux = Math.abs(flux);
+      const isActive = absFlux >= 0.14;
+      const isInhibition = e.sign === -1;
+
+      const strokeColor = isInhibition
+        ? isActive
+          ? "#c2410c"
+          : "#c79a86"
+        : isActive
+          ? "#0f766e"
+          : "#8da39e";
+
+      const strokeWidth = isActive
+        ? Math.min(3.4, 1.8 + absFlux * 0.9)
+        : 1.5;
+
+      return {
+        id: e.id,
+        source: e.source,
+        target: e.target,
+        type: e.isFeedback ? "smoothstep" : "default",
+        animated: isActive,
+        label: isInhibition
+          ? e.isFeedback
+            ? "⊣ 負回饋"
+            : "⊣ 抑制"
+          : undefined,
+        labelStyle: {
+          fontSize: 10,
+          fontWeight: 600,
+          fill: isInhibition ? "#9a3412" : "#0f766e",
+        },
+        labelBgStyle: {
+          fill: "rgba(255, 255, 255, 0.92)",
+          fillOpacity: 0.92,
+        },
+        labelBgPadding: [4, 2] as [number, number],
+        labelBgBorderRadius: 4,
+        style: {
+          stroke: strokeColor,
+          strokeWidth,
+          strokeDasharray: isInhibition ? "6 4" : undefined,
+        },
+        markerEnd: {
+          type: isInhibition ? MarkerType.Arrow : MarkerType.ArrowClosed,
+          color: strokeColor,
+          width: 18,
+          height: 18,
+        },
+      };
+    });
+  }, [pathway.edges, simulation.edge_flux]);
+
+  const hasComparison = Boolean(comparison);
+
+  return (
+    <main className="canvas-stage" aria-label="互動式訊息傳遞畫布">
+      <div className="canvas-hud-top">
+        <div className="hud-pill-group" role="tablist" aria-label="畫布檢視模式">
+          <button
+            id="mode-simulation"
+            type="button"
+            className={`mode-btn ${viewMode === "simulation" ? "active" : ""}`}
+            onClick={() => onChangeViewMode("simulation")}
+          >
+            模擬預測
+          </button>
+          <button
+            id="mode-comparison"
+            type="button"
+            className={`mode-btn ${viewMode === "comparison" ? "active" : ""}`}
+            onClick={() => onChangeViewMode("comparison")}
+            disabled={!hasComparison}
+            title={
+              hasComparison
+                ? "在節點上並排比較模擬預測與真實實驗表現量"
+                : "請先在右側「數據比對」分頁載入實驗資料"
+            }
+          >
+            預測 vs. 實測疊圖
+          </button>
+          <button
+            id="mode-experiment"
+            type="button"
+            className={`mode-btn ${viewMode === "experiment" ? "active" : ""}`}
+            onClick={() => onChangeViewMode("experiment")}
+            disabled={!hasComparison}
+          >
+            僅看實測 log2FC
+          </button>
+        </div>
+
+        <div className="legend-bar">
+          <span className="legend-item">
+            <span className="legend-swatch up" />
+            <span>活化 / 上調</span>
+          </span>
+          <span className="legend-item">
+            <span className="legend-swatch down" />
+            <span>抑制 / 下調</span>
+          </span>
+          <span className="legend-item">
+            <span className="legend-line act" />
+            <span>活化箭頭</span>
+          </span>
+          <span className="legend-item">
+            <span className="legend-line inh" />
+            <span>抑制 / 負回饋</span>
+          </span>
+        </div>
+      </div>
+
+      <div className="canvas-flow-wrap">
+        <ReactFlow
+          nodes={nodes}
+          edges={edges}
+          nodeTypes={nodeTypes}
+          onNodeClick={(_, node) => {
+            if (node.type === "bioNode") {
+              onSelectNode(node.id);
+            }
+          }}
+          fitView
+          fitViewOptions={{ padding: 0.08 }}
+          minZoom={0.3}
+          maxZoom={1.7}
+          proOptions={{ hideAttribution: false }}
+        >
+          <Controls position="bottom-left" showInteractive={false} />
+        </ReactFlow>
+      </div>
+    </main>
+  );
+}
+
+export function PathwayCanvas(props: PathwayCanvasProps) {
+  return (
+    <ReactFlowProvider>
+      <CanvasInner {...props} />
+    </ReactFlowProvider>
+  );
+}

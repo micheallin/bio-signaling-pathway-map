@@ -1,0 +1,1011 @@
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import {
+  AlertTriangle,
+  Bookmark,
+  BookOpen,
+  CheckCircle2,
+  Database,
+  ExternalLink,
+  FileSpreadsheet,
+  FlaskConical,
+  Loader2,
+  Server,
+  Trash2,
+  Upload,
+} from "lucide-react";
+
+import {
+  BackendHealth,
+  ComparisonSummary,
+  ExperimentOverlayPayload,
+  MyGeneRecord,
+  PathwayDefinition,
+  PathwayNodeDef,
+  SavedScenario,
+  SimulationResult,
+} from "@/lib/types";
+import { fetchMyGeneAnnotation } from "@/lib/mygene";
+import { parseDegCsvClient } from "@/lib/comparator";
+import {
+  BuiltInSampleExperiment,
+  SAMPLE_EXPERIMENTS,
+} from "@/data/sampleExperiments";
+import { isFirebaseSparkConfigured } from "@/lib/storage";
+
+export type InspectorTab = "gene" | "experiment" | "engine";
+
+interface InspectorPanelProps {
+  activeTab: InspectorTab;
+  onChangeTab: (tab: InspectorTab) => void;
+  pathway: PathwayDefinition;
+  selectedNode: PathwayNodeDef | null;
+  simulation: SimulationResult;
+  perturbations: Record<string, number>;
+  onChangePerturbation: (geneId: string, value: number) => void;
+  onSelectNode: (nodeId: string) => void;
+  comparison: ComparisonSummary | null;
+  onLoadExperimentOverlay: (
+    overlay: ExperimentOverlayPayload,
+    recommendedPerts?: Record<string, number>
+  ) => void;
+  onUploadH5ad: (file: File) => Promise<void>;
+  onClearExperiment: () => void;
+  isUploadingH5ad: boolean;
+  uploadError: string | null;
+  engineUrl: string;
+  onSaveEngineUrl: (url: string) => Promise<void>;
+  backendHealth: BackendHealth | null;
+  engineStatusMessage: string | null;
+  isCheckingEngine: boolean;
+  savedScenarios: SavedScenario[];
+  onSaveCurrentScenario: (title: string, notes: string) => void;
+  onLoadScenario: (scenario: SavedScenario) => void;
+  onDeleteScenario: (id: string) => void;
+}
+
+const QUICK_PERTS = [
+  { label: "KO (-2)", value: -2.0, kind: "down" as const },
+  { label: "KD (-1)", value: -1.0, kind: "down" as const },
+  { label: "正常 (0)", value: 0.0, kind: "neutral" as const },
+  { label: "OE (+1.5)", value: 1.5, kind: "up" as const },
+  { label: "CA (+2)", value: 2.0, kind: "up" as const },
+];
+
+const COMPARTMENT_ZH: Record<string, string> = {
+  extracellular: "細胞外液 (Extracellular)",
+  membrane: "細胞膜 (Plasma Membrane)",
+  cytoplasm: "細胞質 (Cytoplasm)",
+  nucleus: "細胞核 (Nucleus)",
+};
+
+function fmt(val: number | null): string {
+  if (val === null || Number.isNaN(val)) return "—";
+  if (Math.abs(val) < 0.01) return "0.00";
+  return `${val > 0 ? "+" : ""}${val.toFixed(2)}`;
+}
+
+export function InspectorPanel({
+  activeTab,
+  onChangeTab,
+  pathway,
+  selectedNode,
+  simulation,
+  perturbations,
+  onChangePerturbation,
+  onSelectNode,
+  comparison,
+  onLoadExperimentOverlay,
+  onUploadH5ad,
+  onClearExperiment,
+  isUploadingH5ad,
+  uploadError,
+  engineUrl,
+  onSaveEngineUrl,
+  backendHealth,
+  engineStatusMessage,
+  isCheckingEngine,
+  savedScenarios,
+  onSaveCurrentScenario,
+  onLoadScenario,
+  onDeleteScenario,
+}: InspectorPanelProps) {
+  const [myGeneState, setMyGeneState] = useState<{
+    symbol: string | null;
+    record: MyGeneRecord | null;
+    error: string | null;
+  }>({ symbol: null, record: null, error: null });
+
+  const [localUploadErr, setLocalUploadErr] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const [urlDraftOverride, setUrlDraftOverride] = useState<string | null>(null);
+  const urlDraft = urlDraftOverride ?? engineUrl;
+  const [scenarioTitle, setScenarioTitle] = useState("");
+  const [scenarioNotes, setScenarioNotes] = useState("");
+
+  // Fetch live MyGene.info annotation whenever selected node changes
+  useEffect(() => {
+    if (!selectedNode) return;
+    let cancelled = false;
+    const symbol = selectedNode.symbol;
+    fetchMyGeneAnnotation(symbol, backendHealth ? engineUrl : "")
+      .then((rec) => {
+        if (!cancelled) {
+          setMyGeneState({ symbol, record: rec, error: null });
+        }
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setMyGeneState({
+            symbol,
+            record: null,
+            error: err instanceof Error ? err.message : "查詢失敗",
+          });
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedNode, backendHealth, engineUrl]);
+
+  const myGeneLoading = Boolean(
+    selectedNode && myGeneState.symbol !== selectedNode.symbol
+  );
+  const myGene =
+    selectedNode && myGeneState.symbol === selectedNode.symbol
+      ? myGeneState.record
+      : null;
+  const myGeneError =
+    selectedNode && myGeneState.symbol === selectedNode.symbol
+      ? myGeneState.error
+      : null;
+
+  const handleFileChange = async (file: File | undefined) => {
+    if (!file) return;
+    setLocalUploadErr(null);
+    const lower = file.name.toLowerCase();
+
+    try {
+      if (lower.endsWith(".h5ad")) {
+        await onUploadH5ad(file);
+        return;
+      }
+
+      const text = await file.text();
+      if (lower.endsWith(".json")) {
+        const parsed = JSON.parse(text) as ExperimentOverlayPayload;
+        if (!parsed || !Array.isArray(parsed.genes)) {
+          throw new Error(
+            "JSON 格式不符：需要包含 genes 陣列（例如由 Colab Notebook 匯出的 archmap_pathway_overlay.json）。"
+          );
+        }
+        onLoadExperimentOverlay({
+          ...parsed,
+          dataset_name: parsed.dataset_name || file.name,
+          source_pipeline: parsed.source_pipeline || "archmap_json_upload",
+        });
+        return;
+      }
+
+      // Default: parse DEG CSV / TSV
+      const genes = parseDegCsvClient(text);
+      if (genes.length === 0) {
+        throw new Error("未解析到任何有效基因資料，請檢查 CSV 欄位與數值格式。");
+      }
+      onLoadExperimentOverlay({
+        dataset_name: file.name,
+        source_pipeline: "deg_csv_upload",
+        genes,
+      });
+    } catch (err) {
+      setLocalUploadErr(
+        err instanceof Error ? err.message : "檔案解析失敗，請確認格式。"
+      );
+    }
+  };
+
+  const pathwaySamples: BuiltInSampleExperiment[] = SAMPLE_EXPERIMENTS.filter(
+    (s) => s.pathwayId === pathway.id
+  );
+
+  const selectedSim = selectedNode ? simulation.nodes[selectedNode.id] : null;
+  const selectedPert = selectedNode ? perturbations[selectedNode.id] ?? 0 : 0;
+
+  const upstreamEdges = selectedNode
+    ? pathway.edges.filter((e) => e.target === selectedNode.id)
+    : [];
+  const downstreamEdges = selectedNode
+    ? pathway.edges.filter((e) => e.source === selectedNode.id)
+    : [];
+
+  const discordantRows =
+    comparison?.rows.filter((r) => r.status === "discordant") ?? [];
+
+  return (
+    <aside className="right-panel" aria-label="基因註解、實驗比對與引擎設定面板">
+      <div className="inspector-tabs" role="tablist">
+        <button
+          id="tab-gene"
+          type="button"
+          className={`inspector-tab ${activeTab === "gene" ? "active" : ""}`}
+          onClick={() => onChangeTab("gene")}
+        >
+          <BookOpen size={14} />
+          <span>基因詳解</span>
+        </button>
+        <button
+          id="tab-experiment"
+          type="button"
+          className={`inspector-tab ${activeTab === "experiment" ? "active" : ""}`}
+          onClick={() => onChangeTab("experiment")}
+        >
+          <FlaskConical size={14} />
+          <span>數據比對</span>
+        </button>
+        <button
+          id="tab-engine"
+          type="button"
+          className={`inspector-tab ${activeTab === "engine" ? "active" : ""}`}
+          onClick={() => onChangeTab("engine")}
+        >
+          <Server size={14} />
+          <span>Colab / 專案</span>
+        </button>
+      </div>
+
+      <div className="inspector-body">
+        {/* ================= TAB 1: GENE INSPECTOR ================= */}
+        {activeTab === "gene" && selectedNode && selectedSim && (
+          <>
+            <div className="inspector-card">
+              <div className="gene-header-top">
+                <div>
+                  <div className="gene-title-symbol">{selectedNode.symbol}</div>
+                  <div className="gene-title-zh">{selectedNode.nameZh}</div>
+                  <div className="gene-title-en">
+                    {selectedNode.nameEn} · {COMPARTMENT_ZH[selectedNode.compartment]}
+                  </div>
+                </div>
+                <div className={`activity-pill-lg ${selectedSim.direction}`}>
+                  預測 {fmt(selectedSim.predicted_activity)}
+                </div>
+              </div>
+
+              <div className="section-label" style={{ marginTop: 12 }}>
+                <span>調整基因／蛋白活性（模擬擾動）</span>
+                <span className="mono">{fmt(selectedPert)}</span>
+              </div>
+
+              <div className="quick-pert-row">
+                {QUICK_PERTS.map((qp) => {
+                  const isActive = Math.abs(selectedPert - qp.value) < 0.05;
+                  return (
+                    <button
+                      key={qp.label}
+                      id={`quick-pert-${selectedNode.id}-${qp.value}`}
+                      type="button"
+                      className={`quick-pert-btn ${
+                        isActive ? `active-${qp.kind}` : ""
+                      }`}
+                      onClick={() =>
+                        onChangePerturbation(selectedNode.id, qp.value)
+                      }
+                    >
+                      {qp.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <input
+                id="inspector-pert-slider"
+                type="range"
+                min={-2}
+                max={2}
+                step={0.1}
+                value={selectedPert}
+                onChange={(e) =>
+                  onChangePerturbation(selectedNode.id, Number(e.target.value))
+                }
+                className="pert-slider"
+                aria-label={`調整 ${selectedNode.symbol} 活性`}
+              />
+              <div className="slider-labels">
+                <span>-2.0 剔除 / 抑制</span>
+                <span>0.0 正常基線</span>
+                <span>+2.0 過表現 / 活化</span>
+              </div>
+            </div>
+
+            <div className="inspector-card tinted">
+              <div className="bio-explain-block">
+                <div className="bio-explain-item">
+                  <h4>新手白話定位（它在路徑中做什麼？）</h4>
+                  <p>{selectedNode.roleZh}</p>
+                </div>
+                <div className="bio-explain-item">
+                  <h4>分子作用機制</h4>
+                  <p>{selectedNode.mechanismZh}</p>
+                </div>
+                <div className="effect-grid">
+                  <div className="effect-box up">
+                    <strong>↑ 活性增加 (OE / 活化)</strong>
+                    {selectedNode.upEffectZh}
+                  </div>
+                  <div className="effect-box down">
+                    <strong>↓ 活性降低 (KO / 抑制)</strong>
+                    {selectedNode.downEffectZh}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="inspector-card">
+              <div className="section-label" style={{ marginBottom: 6 }}>
+                <span>上下游連結關係</span>
+              </div>
+              <div style={{ marginBottom: 10 }}>
+                <div className="field-label">上游調控者 (Upstream)</div>
+                {upstreamEdges.length === 0 ? (
+                  <div style={{ fontSize: 12, color: "var(--ink-muted)" }}>
+                    此節點為路徑起始訊號或獨立煞車蛋白
+                  </div>
+                ) : (
+                  <div className="neighbor-chips">
+                    {upstreamEdges.map((e) => (
+                      <button
+                        key={e.id}
+                        type="button"
+                        className="neighbor-chip"
+                        onClick={() => onSelectNode(e.source)}
+                      >
+                        <span>{e.source}</span>
+                        <span
+                          style={{
+                            color:
+                              e.sign === 1 ? "var(--brand)" : "var(--up-ink)",
+                          }}
+                        >
+                          {e.sign === 1 ? "→" : "⊣"}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div>
+                <div className="field-label">下游目標 (Downstream)</div>
+                {downstreamEdges.length === 0 ? (
+                  <div style={{ fontSize: 12, color: "var(--ink-muted)" }}>
+                    此節點為路徑終端效應基因 (Effector)
+                  </div>
+                ) : (
+                  <div className="neighbor-chips">
+                    {downstreamEdges.map((e) => (
+                      <button
+                        key={e.id}
+                        type="button"
+                        className="neighbor-chip"
+                        onClick={() => onSelectNode(e.target)}
+                      >
+                        <span
+                          style={{
+                            color:
+                              e.sign === 1 ? "var(--brand)" : "var(--up-ink)",
+                          }}
+                        >
+                          {e.sign === 1 ? "→" : "⊣"}
+                        </span>
+                        <span>{e.target}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="inspector-card">
+              <div className="section-label" style={{ marginBottom: 6 }}>
+                <span>MyGene.info 即時資料庫註解</span>
+                {myGeneLoading && <Loader2 size={13} className="spin" />}
+              </div>
+
+              {myGeneLoading && !myGene ? (
+                <p style={{ fontSize: 12, color: "var(--ink-muted)" }}>
+                  正在向 MyGene.info 查詢人類基因 {selectedNode.symbol} 官方資料…
+                </p>
+              ) : myGene ? (
+                <>
+                  <div style={{ fontSize: 12.5, fontWeight: 600 }}>
+                    {myGene.name}
+                  </div>
+                  <div className="mygene-meta-grid">
+                    <div className="mygene-kv">
+                      <div className="mygene-k">Entrez Gene</div>
+                      <div className="mygene-v">{myGene.entrezgene ?? "—"}</div>
+                    </div>
+                    <div className="mygene-kv">
+                      <div className="mygene-k">Ensembl</div>
+                      <div className="mygene-v">{myGene.ensembl ?? "—"}</div>
+                    </div>
+                    <div className="mygene-kv">
+                      <div className="mygene-k">UniProt</div>
+                      <div className="mygene-v">{myGene.uniprot ?? "—"}</div>
+                    </div>
+                    <div className="mygene-kv">
+                      <div className="mygene-k">染色體位置</div>
+                      <div className="mygene-v">
+                        {myGene.map_location ?? "—"}
+                      </div>
+                    </div>
+                  </div>
+                  {myGene.summary && (
+                    <p className="mygene-summary">
+                      {myGene.summary.length > 320
+                        ? `${myGene.summary.slice(0, 320)}…`
+                        : myGene.summary}
+                    </p>
+                  )}
+                  <div className="ext-links">
+                    {myGene.entrezgene && (
+                      <a
+                        className="ext-link"
+                        href={`https://www.ncbi.nlm.nih.gov/gene/${myGene.entrezgene}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        NCBI Gene <ExternalLink size={11} />
+                      </a>
+                    )}
+                    {myGene.uniprot && (
+                      <a
+                        className="ext-link"
+                        href={`https://www.uniprot.org/uniprotkb/${myGene.uniprot}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        UniProt <ExternalLink size={11} />
+                      </a>
+                    )}
+                    <a
+                      className="ext-link"
+                      href={`https://www.genecards.org/cgi-bin/carddisp.pl?gene=${selectedNode.symbol}`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      GeneCards <ExternalLink size={11} />
+                    </a>
+                  </div>
+                </>
+              ) : (
+                <p style={{ fontSize: 12, color: "var(--ink-muted)" }}>
+                  {myGeneError || selectedNode.roleEn}
+                </p>
+              )}
+            </div>
+          </>
+        )}
+
+        {/* ================= TAB 2: EXPERIMENT OVERLAY ================= */}
+        {activeTab === "experiment" && (
+          <>
+            <div className="inspector-card">
+              <div className="section-label" style={{ marginBottom: 8 }}>
+                <span>匯入真實實驗 / 單細胞數據</span>
+                <FileSpreadsheet size={13} />
+              </div>
+
+              <div
+                id="experiment-dropzone"
+                className="dropzone"
+                onClick={() => fileInputRef.current?.click()}
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  void handleFileChange(e.dataTransfer.files?.[0]);
+                }}
+              >
+                <Upload size={20} color="var(--brand)" />
+                <div className="dropzone-title">
+                  {isUploadingH5ad
+                    ? "正在傳送至 FastAPI / Colab 處理 .h5ad…"
+                    : "點擊或拖曳檔案至此比對"}
+                </div>
+                <div className="dropzone-sub">
+                  支援 DEG CSV（gene, log2FC, padj）、Colab 匯出的 ArchMap JSON，或
+                  .h5ad（需連線 Colab/本機引擎）
+                </div>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept=".csv,.tsv,.json,.h5ad"
+                  style={{ display: "none" }}
+                  onChange={(e) => {
+                    void handleFileChange(e.target.files?.[0]);
+                    e.target.value = "";
+                  }}
+                />
+              </div>
+
+              {(localUploadErr || uploadError) && (
+                <div className="alert-box error" style={{ marginTop: 10 }}>
+                  {localUploadErr || uploadError}
+                </div>
+              )}
+            </div>
+
+            <div className="inspector-card tinted">
+              <div className="section-label" style={{ marginBottom: 8 }}>
+                <span>一鍵載入內建真實感範例數據</span>
+              </div>
+              <div className="sample-list">
+                {pathwaySamples.map((sample) => (
+                  <button
+                    key={sample.id}
+                    id={`sample-${sample.id}`}
+                    type="button"
+                    className="sample-card"
+                    onClick={() =>
+                      onLoadExperimentOverlay(
+                        sample.payload,
+                        sample.recommendedPerturbations
+                      )
+                    }
+                  >
+                    <div className="sample-card-top">
+                      <span style={{ fontWeight: 600, fontSize: 12.5 }}>
+                        {sample.labelZh}
+                      </span>
+                      <span className="sample-badge">{sample.badge}</span>
+                    </div>
+                    <div
+                      style={{
+                        fontSize: 11.5,
+                        color: "var(--ink-secondary)",
+                        lineHeight: 1.45,
+                      }}
+                    >
+                      {sample.descriptionZh}
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {comparison && (
+              <>
+                <div className="inspector-card">
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      gap: 8,
+                      marginBottom: 10,
+                    }}
+                  >
+                    <div>
+                      <div style={{ fontSize: 13, fontWeight: 700 }}>
+                        {comparison.dataset_name}
+                      </div>
+                      <div style={{ fontSize: 11, color: "var(--ink-muted)" }}>
+                        來源管線：{comparison.source_pipeline}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      onClick={onClearExperiment}
+                    >
+                      移除疊圖
+                    </button>
+                  </div>
+
+                  {comparison.reference_atlas && (
+                    <div className="atlas-banner" style={{ marginBottom: 10 }}>
+                      <div>
+                        <strong>ArchMap 參考圖譜：</strong>
+                        {comparison.reference_atlas}
+                      </div>
+                      <div>
+                        映射細胞型別：<strong>{comparison.mapped_cell_type}</strong>
+                        {comparison.n_cells_mapped
+                          ? `（${comparison.n_cells_mapped.toLocaleString()} cells）`
+                          : ""}
+                        {comparison.mean_mapping_uncertainty !== null &&
+                        comparison.mean_mapping_uncertainty !== undefined
+                          ? ` · 不確定度 ${comparison.mean_mapping_uncertainty}`
+                          : ""}
+                      </div>
+                      {comparison.pathway_activity_decoupler && (
+                        <div className="mono" style={{ fontSize: 11 }}>
+                          decoupleR 活性：
+                          {Object.entries(comparison.pathway_activity_decoupler)
+                            .map(([k, v]) => `${k} ${fmt(v)}`)
+                            .join(" | ")}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  <div className="kpi-grid">
+                    <div className="kpi-box">
+                      <div
+                        className={`kpi-value ${
+                          (comparison.concordance_rate ?? 0) >= 75
+                            ? "good"
+                            : "warn"
+                        }`}
+                      >
+                        {comparison.concordance_rate !== null
+                          ? `${comparison.concordance_rate}%`
+                          : "—"}
+                      </div>
+                      <div className="kpi-label">方向一致率</div>
+                    </div>
+                    <div className="kpi-box">
+                      <div className="kpi-value">
+                        {comparison.pearson_r !== null
+                          ? comparison.pearson_r.toFixed(2)
+                          : "—"}
+                      </div>
+                      <div className="kpi-label">Pearson r</div>
+                    </div>
+                    <div className="kpi-box">
+                      <div className="kpi-value">
+                        {comparison.matched_genes}/{comparison.total_pathway_genes}
+                      </div>
+                      <div className="kpi-label">命中路徑基因</div>
+                    </div>
+                  </div>
+
+                  {discordantRows.length > 0 && (
+                    <div className="alert-box warn" style={{ marginTop: 10 }}>
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: 6,
+                          fontWeight: 700,
+                          marginBottom: 3,
+                        }}
+                      >
+                        <AlertTriangle size={14} />
+                        <span>
+                          偵測到 {discordantRows.length} 個與教科書模型方向相反的基因！
+                        </span>
+                      </div>
+                      <div>
+                        <strong className="mono">
+                          {discordantRows.map((r) => r.gene).join(", ")}
+                        </strong>{" "}
+                        的實測趨勢與線性預測相反，這往往代表存在
+                        <strong>旁路補償、營養輸入或回饋調控</strong>
+                        ，點選下方列即可聚焦查看。
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                <div className="inspector-card" style={{ padding: "10px 8px" }}>
+                  <div
+                    className="section-label"
+                    style={{ padding: "0 6px 8px" }}
+                  >
+                    <span>逐基因預測 vs. 實測對照表</span>
+                    <span>點擊跳至節點</span>
+                  </div>
+                  <table className="compare-table">
+                    <thead>
+                      <tr>
+                        <th>基因</th>
+                        <th>模擬預測</th>
+                        <th>實測 log2FC</th>
+                        <th>判定</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {comparison.rows.map((row) => (
+                        <tr
+                          key={row.gene}
+                          className={`compare-row ${
+                            row.status === "discordant" ? "discordant-row" : ""
+                          }`}
+                          onClick={() => onSelectNode(row.gene)}
+                        >
+                          <td>
+                            <div className="mono" style={{ fontWeight: 700 }}>
+                              {row.gene}
+                            </div>
+                            <div
+                              style={{ fontSize: 10.5, color: "var(--ink-muted)" }}
+                            >
+                              {row.nameZh}
+                            </div>
+                          </td>
+                          <td className="mono">{fmt(row.predicted)}</td>
+                          <td className="mono">
+                            {fmt(row.observed_log2fc)}
+                          </td>
+                          <td>
+                            <span className={`concordance-pill ${row.status}`}>
+                              {row.status === "concordant"
+                                ? "✓ 一致"
+                                : row.status === "discordant"
+                                  ? "✕ 相反"
+                                  : row.status === "missing"
+                                    ? "缺值"
+                                    : "中性"}
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
+            )}
+          </>
+        )}
+
+        {/* ================= TAB 3: ENGINE / COLAB & SCENARIOS ================= */}
+        {activeTab === "engine" && (
+          <>
+            <div className="inspector-card">
+              <div className="section-label" style={{ marginBottom: 8 }}>
+                <span>FastAPI / Google Colab 運算引擎</span>
+                <Server size={13} />
+              </div>
+
+              <div className="field-group">
+                <label className="field-label" htmlFor="engine-url-input">
+                  本機或 Colab Cloudflare Tunnel 網址（留空則純使用瀏覽器內建引擎）
+                </label>
+                <input
+                  id="engine-url-input"
+                  type="text"
+                  className="text-input mono"
+                  placeholder="/local-engine 或 https://xxxx.trycloudflare.com"
+                  value={urlDraft}
+                  onChange={(e) => setUrlDraftOverride(e.target.value)}
+                />
+              </div>
+
+              <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                <button
+                  id="btn-connect-engine"
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => {
+                    setUrlDraftOverride(null);
+                    void onSaveEngineUrl(urlDraft);
+                  }}
+                  disabled={isCheckingEngine}
+                >
+                  {isCheckingEngine ? "測試連線中…" : "測試並儲存連線"}
+                </button>
+                <button
+                  id="btn-connect-local"
+                  type="button"
+                  className="btn"
+                  onClick={() => {
+                    setUrlDraftOverride(null);
+                    void onSaveEngineUrl("/local-engine");
+                  }}
+                  disabled={isCheckingEngine}
+                >
+                  連本機 FastAPI
+                </button>
+                {engineUrl && (
+                  <button
+                    type="button"
+                    className="btn"
+                    onClick={() => {
+                      setUrlDraftOverride(null);
+                      void onSaveEngineUrl("");
+                    }}
+                  >
+                    切回內建引擎
+                  </button>
+                )}
+              </div>
+
+              {engineStatusMessage && (
+                <div
+                  className={`alert-box ${backendHealth ? "info" : "warn"}`}
+                  style={{ marginTop: 10 }}
+                >
+                  <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                    {backendHealth ? (
+                      <CheckCircle2 size={14} />
+                    ) : (
+                      <AlertTriangle size={14} />
+                    )}
+                    <span>{engineStatusMessage}</span>
+                  </div>
+                  {backendHealth && (
+                    <div className="cap-tags">
+                      {Object.entries(backendHealth.capabilities).map(
+                        ([pkg, ok]) => (
+                          <span
+                            key={pkg}
+                            className={`cap-tag ${ok ? "ok" : ""}`}
+                          >
+                            {pkg}: {ok ? "✓" : "未安裝"}
+                          </span>
+                        )
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <div className="inspector-card tinted">
+              <div className="section-label" style={{ marginBottom: 6 }}>
+                <span>Google Colab 免費 GPU 單細胞工作流</span>
+              </div>
+              <p
+                style={{
+                  fontSize: 12,
+                  color: "var(--ink-secondary)",
+                  lineHeight: 1.55,
+                  marginBottom: 8,
+                }}
+              >
+                免綁信用卡、零費用處理大型 <code className="mono">.h5ad</code>{" "}
+                單細胞檔與 <code className="mono">scArches / decoupleR</code>：
+              </p>
+              <ol
+                style={{
+                  paddingLeft: 18,
+                  fontSize: 12,
+                  color: "var(--ink-primary)",
+                  lineHeight: 1.65,
+                  marginBottom: 10,
+                }}
+              >
+                <li>
+                  在 Google Colab 開啟專案內的{" "}
+                  <code className="mono">
+                    notebooks/archmap_colab_worker.ipynb
+                  </code>
+                </li>
+                <li>
+                  <strong>模式 A（最穩）</strong>：跑完第 1–4 格下載{" "}
+                  <code className="mono">archmap_pathway_overlay.json</code>{" "}
+                  拖回「數據比對」分頁。
+                </li>
+                <li>
+                  <strong>模式 B（即時）</strong>：執行第 5 格取得{" "}
+                  <code className="mono">trycloudflare.com</code>{" "}
+                  網址並貼到上方連線框。
+                </li>
+              </ol>
+              <a
+                className="btn btn-sm"
+                href="https://colab.research.google.com/github/micheallin/bio-signaling-pathway-map/blob/main/notebooks/archmap_colab_worker.ipynb"
+                target="_blank"
+                rel="noreferrer"
+                style={{ textDecoration: "none" }}
+              >
+                <span>在 Google Colab 開啟單細胞筆記本</span>
+                <ExternalLink size={12} />
+              </a>
+            </div>
+
+            <div className="inspector-card">
+              <div className="section-label" style={{ marginBottom: 8 }}>
+                <span>儲存與讀取模擬紀錄</span>
+                <Bookmark size={13} />
+              </div>
+
+              <div className="field-group">
+                <input
+                  type="text"
+                  className="text-input"
+                  placeholder="情境名稱（例：肝細胞 PTEN KO + 實測對照）"
+                  value={scenarioTitle}
+                  onChange={(e) => setScenarioTitle(e.target.value)}
+                />
+              </div>
+              <div className="field-group">
+                <input
+                  type="text"
+                  className="text-input"
+                  placeholder="實驗筆記（選填）"
+                  value={scenarioNotes}
+                  onChange={(e) => setScenarioNotes(e.target.value)}
+                />
+              </div>
+              <button
+                id="btn-save-scenario"
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={() => {
+                  const title =
+                    scenarioTitle.trim() ||
+                    `${pathway.organ.nameZh} ${pathway.shortName} 模擬`;
+                  onSaveCurrentScenario(title, scenarioNotes.trim());
+                  setScenarioTitle("");
+                  setScenarioNotes("");
+                }}
+              >
+                儲存目前擾動設定
+              </button>
+
+              <div
+                style={{
+                  marginTop: 12,
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 6,
+                }}
+              >
+                {savedScenarios.length === 0 ? (
+                  <div className="empty-hint">
+                    尚無儲存紀錄。所有紀錄預設儲存在本機瀏覽器（0
+                    雲端費用）。
+                  </div>
+                ) : (
+                  savedScenarios.map((scn) => (
+                    <div key={scn.id} className="scenario-item">
+                      <div className="scenario-meta">
+                        <div className="scenario-title">{scn.title}</div>
+                        <div className="scenario-sub">
+                          {Object.keys(scn.perturbations).length} 項擾動 ·{" "}
+                          {new Date(scn.createdAt).toLocaleDateString("zh-TW")}
+                        </div>
+                      </div>
+                      <div style={{ display: "flex", gap: 4 }}>
+                        <button
+                          type="button"
+                          className="btn btn-sm"
+                          onClick={() => onLoadScenario(scn)}
+                        >
+                          載入
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-ghost btn-sm"
+                          onClick={() => onDeleteScenario(scn.id)}
+                          aria-label="刪除紀錄"
+                        >
+                          <Trash2 size={13} />
+                        </button>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+
+              <div
+                style={{
+                  marginTop: 12,
+                  paddingTop: 10,
+                  borderTop: "1px solid var(--border-subtle)",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 6,
+                  fontSize: 11.5,
+                  color: "var(--ink-muted)",
+                }}
+              >
+                <Database size={13} />
+                <span>
+                  儲存層：
+                  {isFirebaseSparkConfigured()
+                    ? "Firebase Spark 已設定"
+                    : "本機 LocalStorage（可隨時免綁卡接上 Firebase Spark Auth + Firestore）"}
+                </span>
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+    </aside>
+  );
+}

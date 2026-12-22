@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env*.local
+
+# OS & Editors
+.DS_Store
+.vscode/
+.idea/
+
+# Local uploaded bio data
+*.h5ad
+*.h5
+backend/uploads/

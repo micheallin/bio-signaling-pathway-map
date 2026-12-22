@@ -1,0 +1,403 @@
+{
+  "id": "lung_ifn_jak_stat",
+  "organ": {
+    "id": "lung",
+    "nameZh": "肺臟",
+    "nameEn": "Lung",
+    "cellTypeZh": "肺泡巨噬細胞",
+    "cellTypeEn": "Alveolar Macrophage"
+  },
+  "nameZh": "干擾素-γ / JAK-STAT 免疫活化路徑",
+  "nameEn": "IFN-γ / JAK-STAT Signaling Pathway",
+  "shortName": "IFN-γ / JAK-STAT",
+  "summaryZh": "呼吸道先天免疫與巨噬細胞 M1 極化的核心路徑。IFN-γ 透過 JAK1/JAK2 磷酸化 STAT1 進入細胞核啟動抗病原體基因，同時誘導 SOCS1 煞車防止細胞激素風暴。",
+  "summaryEn": "Core innate immunity pathway driving alveolar macrophage antimicrobial activation, chemokine recruitment, MHC-II expression, and SOCS1 negative feedback.",
+  "source": "Curated from OmniPath & KEGG (hsa04630)",
+  "nodes": [
+    {
+      "id": "IFNG",
+      "symbol": "IFNG",
+      "nameZh": "γ-干擾素",
+      "nameEn": "Interferon Gamma",
+      "category": "ligand",
+      "compartment": "extracellular",
+      "position": {
+        "x": 380,
+        "y": 40
+      },
+      "roleZh": "由活化 T 細胞與 NK 細胞分泌的關鍵促發炎細胞激素，負責喚醒巨噬細胞的殺菌與抗原呈現功能。",
+      "roleEn": "Type II interferon secreted by T and NK cells to activate classical macrophage antimicrobial programs.",
+      "mechanismZh": "以同源二聚體結合細胞膜上的 IFNGR1/IFNGR2 受體複合物。",
+      "upEffectZh": "全面啟動巨噬細胞抗病毒／抗菌防禦與趨化因子釋放。",
+      "downEffectZh": "巨噬細胞維持靜息狀態，易受胞內病原體感染。"
+    },
+    {
+      "id": "IFNGR1",
+      "symbol": "IFNGR1",
+      "nameZh": "IFN-γ 受體-1",
+      "nameEn": "Interferon Gamma Receptor 1",
+      "category": "receptor",
+      "compartment": "membrane",
+      "position": {
+        "x": 380,
+        "y": 230
+      },
+      "roleZh": "負責結合 IFN-γ 的高親和力受體次單元，與胞內的 JAK 激酶緊密相連。",
+      "roleEn": "Ligand-binding subunit of the IFN-γ receptor complex paired with intracellular JAK kinases.",
+      "mechanismZh": "結合配體後促使相鄰的 JAK1 與 JAK2 互相反式磷酸化而活化。",
+      "upEffectZh": "提高巨噬細胞對干擾素的反應靈敏度。",
+      "downEffectZh": "阻斷干擾素訊號傳入（先天缺陷會造成嚴重分枝桿菌感染）。"
+    },
+    {
+      "id": "JAK1",
+      "symbol": "JAK1",
+      "nameZh": "JAK1 非受體酪胺酸激酶",
+      "nameEn": "Janus Kinase 1",
+      "category": "kinase",
+      "compartment": "membrane",
+      "position": {
+        "x": 230,
+        "y": 405
+      },
+      "roleZh": "緊貼受體胞內側的激酶，與 JAK2 協同磷酸化受體並活化 STAT1，也是多種自體免疫藥物（JAKi）的標靶。",
+      "roleEn": "Receptor-associated tyrosine kinase partnering with JAK2 to phosphorylate STAT1; major clinical drug target.",
+      "mechanismZh": "磷酸化 IFNGR1 創造 STAT1 結合位點，並磷酸化 STAT1 的 Tyr701。",
+      "upEffectZh": "增強 STAT1 活化與下游發炎反應。",
+      "downEffectZh": "模擬 JAK 抑制劑（如 Baricitinib / Upadacitinib）效果，大幅降低發炎與干擾素反應。"
+    },
+    {
+      "id": "JAK2",
+      "symbol": "JAK2",
+      "nameZh": "JAK2 非受體酪胺酸激酶",
+      "nameEn": "Janus Kinase 2",
+      "category": "kinase",
+      "compartment": "membrane",
+      "position": {
+        "x": 530,
+        "y": 405
+      },
+      "roleZh": "與 JAK1 配對運作的激酶，共同驅動 STAT1 磷酸化與二聚化。",
+      "roleEn": "Receptor-associated kinase acting alongside JAK1 to trigger STAT1 dimerization.",
+      "mechanismZh": "與 JAK1 互為磷酸化受質，共同催化 STAT1 酪胺酸磷酸化。",
+      "upEffectZh": "放大 STAT1 訊息（臨床上 JAK2 功能增益突變也與骨髓增生性疾病相關）。",
+      "downEffectZh": "顯著削弱 IFN-γ 訊號傳遞。"
+    },
+    {
+      "id": "SOCS1",
+      "symbol": "SOCS1",
+      "nameZh": "細胞激素訊號抑制因子-1",
+      "nameEn": "Suppressor of Cytokine Signaling 1",
+      "category": "inhibitor",
+      "compartment": "cytoplasm",
+      "position": {
+        "x": 665,
+        "y": 610
+      },
+      "roleZh": "干擾素路徑內建的「自動安全煞車」：由 STAT1 自己誘導表現，再回頭關掉 JAK1/JAK2。",
+      "roleEn": "Canonical negative feedback regulator transcriptionally induced by STAT1 to inhibit JAK1/JAK2 catalytic activity.",
+      "mechanismZh": "透過 KIR 結構域直接結合並抑制 JAK 激酶活性，並促進其泛素化降解。",
+      "upEffectZh": "迅速終止干擾素發炎訊號，保護肺組織免於過度損傷。",
+      "downEffectZh": "失去負回饋控制，造成過度發炎與細胞激素風暴。"
+    },
+    {
+      "id": "PTPN2",
+      "symbol": "PTPN2",
+      "nameZh": "TC-PTP 磷酸酶",
+      "nameEn": "Protein Tyrosine Phosphatase Non-Receptor Type 2",
+      "category": "inhibitor",
+      "compartment": "cytoplasm",
+      "position": {
+        "x": 95,
+        "y": 610
+      },
+      "roleZh": "直接移除 STAT1 上磷酸基團的磷酸酶，是腫瘤免疫逃逸研究中的熱門標靶。",
+      "roleEn": "Tyrosine phosphatase that directly dephosphorylates STAT1 to attenuate interferon signaling.",
+      "mechanismZh": "去除 STAT1 的 Tyr701 磷酸基團，促使其解離 DNA 並回到細胞質。",
+      "upEffectZh": "壓低 STAT1 訊號，削弱巨噬細胞活化與抗原呈現。",
+      "downEffectZh": "解除對 STAT1 的去磷酸化抑制，顯著放大 IFN-γ 反應與抗原呈現（提升免疫治療敏感度）。"
+    },
+    {
+      "id": "STAT1",
+      "symbol": "STAT1",
+      "nameZh": "STAT1 轉錄活化因子",
+      "nameEn": "Signal Transducer and Activator of Transcription 1",
+      "category": "tf",
+      "compartment": "cytoplasm",
+      "position": {
+        "x": 380,
+        "y": 610
+      },
+      "roleZh": "整條路徑的「傳令兵兼總指揮」：在細胞質被磷酸化成二聚體後直接衝進細胞核開啟目標基因。",
+      "roleEn": "Key signal transducer that homodimerizes upon Tyr701 phosphorylation and translocates to the nucleus.",
+      "mechanismZh": "形成 GAF 同源二聚體結合 DNA 上的 GAS 序列，啟動 IRF1、CXCL10 與 SOCS1 轉錄。",
+      "upEffectZh": "強力開啟免疫防禦、趨化因子與 MHC-II 表現。",
+      "downEffectZh": "完全喪失 IFN-γ 下游轉錄反應。"
+    },
+    {
+      "id": "IRF1",
+      "symbol": "IRF1",
+      "nameZh": "干擾素調控因子-1",
+      "nameEn": "Interferon Regulatory Factor 1",
+      "category": "tf",
+      "compartment": "nucleus",
+      "position": {
+        "x": 470,
+        "y": 825
+      },
+      "roleZh": "STAT1 啟動的第二波核心轉錄因子，負責把短暫的干擾素訊號放大成持久的抗菌與抗原呈現程式。",
+      "roleEn": "Secondary master transcription factor induced by STAT1 to amplify antimicrobial and antigen-presentation genes.",
+      "mechanismZh": "結合 ISRE 調控元件，轉錄活化 GBP1、NOS2 與 CIITA。",
+      "upEffectZh": "強化巨噬細胞殺菌酵素與抗原呈現能力。",
+      "downEffectZh": "雖仍保有部分直接由 STAT1 驅動的趨化因子，但抗菌與 MHC-II 誘導大幅減弱。"
+    },
+    {
+      "id": "CXCL10",
+      "symbol": "CXCL10",
+      "nameZh": "趨化因子 CXCL10 (IP-10)",
+      "nameEn": "C-X-C Motif Chemokine Ligand 10",
+      "category": "effector",
+      "compartment": "nucleus",
+      "position": {
+        "x": 80,
+        "y": 1005
+      },
+      "roleZh": "發送求救與集結訊號的趨化因子，專門吸引活化的 T 細胞與 NK 細胞趕往發炎肺部。",
+      "roleEn": "Chemokine recruiting CXCR3+ effector T cells and NK cells to sites of lung inflammation.",
+      "mechanismZh": "由 STAT1 直接轉錄活化並分泌至胞外。",
+      "upEffectZh": "大量招募效應免疫細胞浸潤肺部。",
+      "downEffectZh": "減少免疫細胞向病灶處聚集。"
+    },
+    {
+      "id": "GBP1",
+      "symbol": "GBP1",
+      "nameZh": "鳥苷酸結合蛋白-1",
+      "nameEn": "Guanylate Binding Protein 1",
+      "category": "effector",
+      "compartment": "nucleus",
+      "position": {
+        "x": 295,
+        "y": 1005
+      },
+      "roleZh": "干擾素誘導的 GTPase，能直接包覆並破壞胞內細菌與病毒囊泡。",
+      "roleEn": "Interferon-inducible GTPase that targets intracellular pathogens and supports inflammasome defense.",
+      "mechanismZh": "由 IRF1 強效轉錄誘導，在細胞內組裝抗菌蛋白外衣。",
+      "upEffectZh": "提升巨噬細胞清除胞內病原體的能力。",
+      "downEffectZh": "降低胞內自主防禦能力。"
+    },
+    {
+      "id": "NOS2",
+      "symbol": "NOS2",
+      "nameZh": "誘導型一氧化氮合酶 (iNOS)",
+      "nameEn": "Nitric Oxide Synthase 2",
+      "category": "effector",
+      "compartment": "nucleus",
+      "position": {
+        "x": 510,
+        "y": 1005
+      },
+      "roleZh": "M1 巨噬細胞經典標記基因，產生一氧化氮（NO）自由基直接毒殺病原體。",
+      "roleEn": "Canonical M1 macrophage effector enzyme generating antimicrobial nitric oxide (NO).",
+      "mechanismZh": "由 IRF1 與 STAT1 協同轉錄活化，將精胺酸轉化為 NO。",
+      "upEffectZh": "增強殺菌活性，但過高可能造成肺部氧化壓力損傷。",
+      "downEffectZh": "巨噬細胞偏向抗發炎／修復表型，殺菌火力下降。"
+    },
+    {
+      "id": "CIITA",
+      "symbol": "CIITA",
+      "nameZh": "MHC-II 轉錄總開關",
+      "nameEn": "Class II Major Histocompatibility Complex Transactivator",
+      "category": "effector",
+      "compartment": "nucleus",
+      "position": {
+        "x": 725,
+        "y": 1005
+      },
+      "roleZh": "開啟 MHC Class II 分子表現的主控開關，讓巨噬細胞能把病原體碎片呈報給輔助型 T 細胞。",
+      "roleEn": "Master transcriptional coactivator required for MHC Class II antigen presentation to CD4+ T cells.",
+      "mechanismZh": "由 IRF1 誘導表現，招募轉錄機器開啟 HLA-DRA/DRB 等基因。",
+      "upEffectZh": "大幅提升抗原呈現與後天免疫啟動效率。",
+      "downEffectZh": "抗原呈現能力受損，削弱 T 細胞辨識。"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_ifng_ifngr1",
+      "source": "IFNG",
+      "target": "IFNGR1",
+      "sign": 1,
+      "weight": 1.0,
+      "mechanism": "受體二聚化活化"
+    },
+    {
+      "id": "e_ifngr1_jak1",
+      "source": "IFNGR1",
+      "target": "JAK1",
+      "sign": 1,
+      "weight": 1.0,
+      "mechanism": "反式磷酸化"
+    },
+    {
+      "id": "e_ifngr1_jak2",
+      "source": "IFNGR1",
+      "target": "JAK2",
+      "sign": 1,
+      "weight": 1.0,
+      "mechanism": "反式磷酸化"
+    },
+    {
+      "id": "e_jak1_stat1",
+      "source": "JAK1",
+      "target": "STAT1",
+      "sign": 1,
+      "weight": 0.65,
+      "mechanism": "Tyr701 磷酸化"
+    },
+    {
+      "id": "e_jak2_stat1",
+      "source": "JAK2",
+      "target": "STAT1",
+      "sign": 1,
+      "weight": 0.65,
+      "mechanism": "Tyr701 磷酸化"
+    },
+    {
+      "id": "e_ptpn2_stat1",
+      "source": "PTPN2",
+      "target": "STAT1",
+      "sign": -1,
+      "weight": 0.85,
+      "mechanism": "酪胺酸去磷酸化"
+    },
+    {
+      "id": "e_socs1_jak1",
+      "source": "SOCS1",
+      "target": "JAK1",
+      "sign": -1,
+      "weight": 0.38,
+      "mechanism": "KIR 區負回饋抑制",
+      "isFeedback": true
+    },
+    {
+      "id": "e_socs1_jak2",
+      "source": "SOCS1",
+      "target": "JAK2",
+      "sign": -1,
+      "weight": 0.38,
+      "mechanism": "KIR 區負回饋抑制",
+      "isFeedback": true
+    },
+    {
+      "id": "e_stat1_socs1",
+      "source": "STAT1",
+      "target": "SOCS1",
+      "sign": 1,
+      "weight": 0.9,
+      "mechanism": "回饋基因轉錄"
+    },
+    {
+      "id": "e_stat1_irf1",
+      "source": "STAT1",
+      "target": "IRF1",
+      "sign": 1,
+      "weight": 1.0,
+      "mechanism": "GAS 轉錄活化"
+    },
+    {
+      "id": "e_stat1_cxcl10",
+      "source": "STAT1",
+      "target": "CXCL10",
+      "sign": 1,
+      "weight": 1.0,
+      "mechanism": "直接轉錄活化"
+    },
+    {
+      "id": "e_irf1_gbp1",
+      "source": "IRF1",
+      "target": "GBP1",
+      "sign": 1,
+      "weight": 1.0,
+      "mechanism": "ISRE 轉錄活化"
+    },
+    {
+      "id": "e_irf1_nos2",
+      "source": "IRF1",
+      "target": "NOS2",
+      "sign": 1,
+      "weight": 1.0,
+      "mechanism": "ISRE 轉錄活化"
+    },
+    {
+      "id": "e_irf1_ciita",
+      "source": "IRF1",
+      "target": "CIITA",
+      "sign": 1,
+      "weight": 1.0,
+      "mechanism": "啟動子活化"
+    }
+  ],
+  "readouts": [
+    {
+      "id": "chemokine",
+      "labelZh": "免疫趨化招募",
+      "labelEn": "Chemokine Recruitment",
+      "genes": [
+        "CXCL10"
+      ]
+    },
+    {
+      "id": "antimicrobial",
+      "labelZh": "抗菌／抗病毒防禦",
+      "labelEn": "Antimicrobial Defense",
+      "genes": [
+        "GBP1",
+        "NOS2"
+      ]
+    },
+    {
+      "id": "antigen_pres",
+      "labelZh": "MHC-II 抗原呈現",
+      "labelEn": "MHC-II Presentation",
+      "genes": [
+        "CIITA"
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "id": "ifng_activation",
+      "nameZh": "IFN-γ 感染刺激",
+      "descriptionZh": "巨噬細胞感測干擾素，開啟完整 M1 抗菌與抗原呈現反應。",
+      "perturbations": {
+        "IFNG": 1.8
+      }
+    },
+    {
+      "id": "jak_inhibitor",
+      "nameZh": "JAK1/2 抑制劑 (Baricitinib)",
+      "descriptionZh": "在發炎刺激下投藥阻斷 JAK1 與 JAK2，觀察下游發炎基因迅速降溫。",
+      "perturbations": {
+        "IFNG": 1.8,
+        "JAK1": -1.8,
+        "JAK2": -1.8
+      }
+    },
+    {
+      "id": "socs1_ko",
+      "nameZh": "SOCS1 負回饋缺失 (KO)",
+      "descriptionZh": "移除 JAK 煞車蛋白，體會干擾素訊號失控放大的效果。",
+      "perturbations": {
+        "IFNG": 1.5,
+        "SOCS1": -2.0
+      }
+    },
+    {
+      "id": "ptpn2_ko",
+      "nameZh": "PTPN2 剔除增強免疫",
+      "descriptionZh": "去除 STAT1 磷酸酶抑制，提升 CXCL10 與抗原呈現反應。",
+      "perturbations": {
+        "IFNG": 1.2,
+        "PTPN2": -2.0
+      }
+    }
+  ]
+}

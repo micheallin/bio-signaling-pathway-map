@@ -1,0 +1,417 @@
+{
+  "id": "epithelium_egfr_mapk",
+  "organ": {
+    "id": "epithelium",
+    "nameZh": "上皮組織",
+    "nameEn": "Epithelium",
+    "cellTypeZh": "上皮細胞",
+    "cellTypeEn": "Epithelial Cell"
+  },
+  "nameZh": "EGFR / RAS-RAF-MEK-ERK (MAPK) 增生路徑",
+  "nameEn": "EGFR / RAS-RAF-MEK-ERK (MAPK) Pathway",
+  "shortName": "EGFR / MAPK",
+  "summaryZh": "控制上皮細胞增殖、修復與癌化的經典三層激酶級聯（MAPKKK → MAPKK → MAPK）。從受體 EGFR 經由 KRAS 啟動 RAF1-MEK1-ERK2，驅動細胞進入分裂週期，並由 NF1 與 DUSP6 負責煞車。",
+  "summaryEn": "Classic mitogenic three-tier kinase cascade driving epithelial proliferation and repair, tightly buffered by NF1 GAP activity and DUSP6 negative feedback.",
+  "source": "Curated from OmniPath & KEGG (hsa04010)",
+  "nodes": [
+    {
+      "id": "EGF",
+      "symbol": "EGF",
+      "nameZh": "表皮生長因子",
+      "nameEn": "Epidermal Growth Factor",
+      "category": "ligand",
+      "compartment": "extracellular",
+      "position": {
+        "x": 380,
+        "y": 40
+      },
+      "roleZh": "促進上皮組織修復與細胞分裂的胞外生長因子配體。",
+      "roleEn": "Extracellular mitogenic ligand that stimulates epithelial cell proliferation and wound healing.",
+      "mechanismZh": "結合 EGFR 胞外區誘導受體二聚化。",
+      "upEffectZh": "啟動整個 MAPK 級聯反應，推動細胞進入 S 期分裂。",
+      "downEffectZh": "缺乏外界生長訊號，正常上皮細胞維持靜止。"
+    },
+    {
+      "id": "EGFR",
+      "symbol": "EGFR",
+      "nameZh": "表皮生長因子受體",
+      "nameEn": "Epidermal Growth Factor Receptor",
+      "category": "receptor",
+      "compartment": "membrane",
+      "position": {
+        "x": 380,
+        "y": 230
+      },
+      "roleZh": "經典受體酪胺酸激酶（RTK），是肺癌與大腸癌標靶藥物（如 Osimertinib）的重要靶點。",
+      "roleEn": "Prototypical receptor tyrosine kinase (ERBB1); frequently mutated or amplified in epithelial cancers.",
+      "mechanismZh": "二聚化後交互磷酸化胞內酪胺酸殘基，形成 GRB2 停靠位點。",
+      "upEffectZh": "模擬 EGFR 活化突變，即使沒有 EGF 也會強烈推動 RAS-MAPK 增生。",
+      "downEffectZh": "模擬 EGFR-TKI 標靶抑制效果，從源頭阻斷生長訊號。"
+    },
+    {
+      "id": "GRB2",
+      "symbol": "GRB2",
+      "nameZh": "GRB2 轉接蛋白",
+      "nameEn": "Growth Factor Receptor Bound Protein 2",
+      "category": "adaptor",
+      "compartment": "membrane",
+      "position": {
+        "x": 380,
+        "y": 400
+      },
+      "roleZh": "負責把磷酸化的受體與 SOS1 串接起來的分子橋樑（SH2-SH3 結構域）。",
+      "roleEn": "SH2/SH3 adaptor protein bridging phosphorylated EGFR to the RAS exchange factor SOS1.",
+      "mechanismZh": "以 SH2 抓緊磷酸化 EGFR，再以 SH3 帶著 SOS1 靠近細胞膜。",
+      "upEffectZh": "提升受體到 KRAS 的訊號傳遞效率。",
+      "downEffectZh": "切斷 EGFR 與 SOS1/KRAS 的物理連結。"
+    },
+    {
+      "id": "SOS1",
+      "symbol": "SOS1",
+      "nameZh": "SOS1 核苷酸交換因子",
+      "nameEn": "SOS Ras/Rac Guanine Nucleotide Exchange Factor 1",
+      "category": "adaptor",
+      "compartment": "membrane",
+      "position": {
+        "x": 380,
+        "y": 570
+      },
+      "roleZh": "負責把 KRAS 身上的 GDP 換成 GTP，也就是幫小 G 蛋白「按下開機鍵」的 GEF。",
+      "roleEn": "Guanine nucleotide exchange factor (GEF) that loads GTP onto KRAS to switch it ON.",
+      "mechanismZh": "催化 KRAS 釋放 GDP 並結合細胞內高濃度的 GTP。",
+      "upEffectZh": "加速 KRAS 進入活化狀態。",
+      "downEffectZh": "KRAS 停留在非活化的 GDP 結合狀態。"
+    },
+    {
+      "id": "NF1",
+      "symbol": "NF1",
+      "nameZh": "神經纖維瘤蛋白-1 (RAS GAP)",
+      "nameEn": "Neurofibromin 1",
+      "category": "inhibitor",
+      "compartment": "membrane",
+      "position": {
+        "x": 115,
+        "y": 740
+      },
+      "roleZh": "KRAS 的「自動關機計時器」（GAP 抑癌蛋白），幫忙把活化的 KRAS-GTP 水解回關閉狀態。",
+      "roleEn": "RAS GTPase-activating protein (GAP) and tumor suppressor that turns KRAS OFF by accelerating GTP hydrolysis.",
+      "mechanismZh": "將精胺酸指插入 KRAS 活性位點，加速 GTP 水解成 GDP。",
+      "upEffectZh": "迅速關閉 KRAS 活性，抑制過度增生。",
+      "downEffectZh": "KRAS 關不掉，導致下游 RAF-MEK-ERK 持續活化。"
+    },
+    {
+      "id": "KRAS",
+      "symbol": "KRAS",
+      "nameZh": "KRAS 小 G 蛋白開關",
+      "nameEn": "KRAS Proto-Oncogene, GTPase",
+      "category": "gtpase",
+      "compartment": "membrane",
+      "position": {
+        "x": 380,
+        "y": 740
+      },
+      "roleZh": "細胞內最著名的分子開關（結合 GTP=開、GDP=關）。一旦發生致癌點突變（如 G12C/G12D），就會卡在永遠開啟的狀態。",
+      "roleEn": "Molecular GTPase switch cycling between GDP (OFF) and GTP (ON); canonical oncogene when locked ON.",
+      "mechanismZh": "活化態 KRAS-GTP 將 RAF1 招募至細胞膜並解除其自體抑制。",
+      "upEffectZh": "即使上游 EGFR 被藥物抑制，KRAS 仍可獨立驅動下游 RAF-MEK-ERK（解釋臨床抗藥性！）。",
+      "downEffectZh": "模擬 KRAS 抑制劑（如 Sotorasib），有效壓制下游增生級聯。"
+    },
+    {
+      "id": "RAF1",
+      "symbol": "RAF1",
+      "nameZh": "C-RAF 激酶 (MAPKKK)",
+      "nameEn": "Raf-1 Proto-Oncogene, Serine/Threonine Kinase",
+      "category": "kinase",
+      "compartment": "cytoplasm",
+      "position": {
+        "x": 380,
+        "y": 950
+      },
+      "roleZh": "三層激酶接力賽的第一棒（MAPKKK），被 KRAS 啟動後負責磷酸化 MEK1。",
+      "roleEn": "First tier (MAPKKK) of the three-kinase cascade activated at the membrane by KRAS-GTP.",
+      "mechanismZh": "形成二聚體並磷酸化 MEK1 的活化環絲胺酸位點。",
+      "upEffectZh": "強力點燃 MEK-ERK 訊號軸。",
+      "downEffectZh": "阻斷 KRAS 往 MEK1 的訊息傳遞。"
+    },
+    {
+      "id": "MAP2K1",
+      "symbol": "MAP2K1",
+      "nameZh": "MEK1 雙特異性激酶 (MAPKK)",
+      "nameEn": "Mitogen-Activated Protein Kinase Kinase 1",
+      "category": "kinase",
+      "compartment": "cytoplasm",
+      "position": {
+        "x": 380,
+        "y": 1120
+      },
+      "roleZh": "接力賽的第二棒（MAPKK），對 ERK 具有極高專一性，是臨床 MEK 抑制劑（如 Trametinib）的作用標靶。",
+      "roleEn": "Dual-specificity kinase (MAPKK) that uniquely phosphorylates ERK1/2; clinical target of Trametinib.",
+      "mechanismZh": "同時磷酸化 ERK2 (MAPK1) 的 Thr185 與 Tyr187。",
+      "upEffectZh": "高度放大 ERK2 訊號輸出。",
+      "downEffectZh": "模擬 Trametinib 藥物，即使上游 KRAS 突變也能在下游成功截斷增生訊號。"
+    },
+    {
+      "id": "MAPK1",
+      "symbol": "MAPK1",
+      "nameZh": "ERK2 激酶 (MAPK)",
+      "nameEn": "Mitogen-Activated Protein Kinase 1 (ERK2)",
+      "category": "kinase",
+      "compartment": "cytoplasm",
+      "position": {
+        "x": 380,
+        "y": 1290
+      },
+      "roleZh": "接力賽的終點執行長（MAPK），活化後進入細胞核啟動 c-FOS、c-MYC 等增生轉錄因子，同時誘發 DUSP6 負回饋。",
+      "roleEn": "Terminal effector kinase (ERK2) that enters the nucleus to activate FOS/MYC and induce DUSP6 negative feedback.",
+      "mechanismZh": "磷酸化細胞核內轉錄因子並穩定其蛋白壽命，加速細胞週期推進。",
+      "upEffectZh": "強烈刺激細胞分裂、存活與 DUSP6 負回饋表現。",
+      "downEffectZh": "細胞停滯在 G1 期，停止增殖。"
+    },
+    {
+      "id": "DUSP6",
+      "symbol": "DUSP6",
+      "nameZh": "DUSP6 / MKP3 磷酸酶",
+      "nameEn": "Dual Specificity Phosphatase 6",
+      "category": "inhibitor",
+      "compartment": "cytoplasm",
+      "position": {
+        "x": 665,
+        "y": 1290
+      },
+      "roleZh": "ERK 專屬的負回饋磷酸酶，由 ERK 自己轉錄誘導，確保增生訊號不會無限期狂飆。",
+      "roleEn": "ERK-specific dual-specificity phosphatase transcriptionally induced by ERK to buffer MAPK output.",
+      "mechanismZh": "同時移除 ERK2 上的蘇胺酸與酪胺酸磷酸基團，使其恢復靜息。",
+      "upEffectZh": "抑制 ERK2 活性並壓低細胞週期推進。",
+      "downEffectZh": "失去負回饋煞車，ERK2 與下游增生基因訊號明顯放大。"
+    },
+    {
+      "id": "FOS",
+      "symbol": "FOS",
+      "nameZh": "c-FOS 轉錄因子",
+      "nameEn": "Fos Proto-Oncogene, AP-1 Subunit",
+      "category": "tf",
+      "compartment": "nucleus",
+      "position": {
+        "x": 225,
+        "y": 1500
+      },
+      "roleZh": "即刻早期反應基因（Immediate-Early Gene），與 JUN 組成 AP-1 轉錄因子推動細胞進入分裂。",
+      "roleEn": "Immediate-early transcription factor stabilized by ERK to form AP-1 and drive Cyclin D1 expression.",
+      "mechanismZh": "受 ERK 轉錄誘導與磷酸化穩定，活化 CCND1 啟動子。",
+      "upEffectZh": "推動 CCND1 表現與 G1/S 細胞週期轉換。",
+      "downEffectZh": "減弱 AP-1 驅動的細胞增生反應。"
+    },
+    {
+      "id": "MYC",
+      "symbol": "MYC",
+      "nameZh": "c-MYC 主轉錄因子",
+      "nameEn": "MYC Proto-Oncogene, bHLH Transcription Factor",
+      "category": "tf",
+      "compartment": "nucleus",
+      "position": {
+        "x": 535,
+        "y": 1500
+      },
+      "roleZh": "細胞增生與代謝重編程的超級總開關，受 ERK 磷酸化穩定後大量推動細胞週期基因。",
+      "roleEn": "Master bHLH transcription factor stabilized by ERK phosphorylation to coordinate cell growth and division.",
+      "mechanismZh": "ERK 磷酸化 Ser62 延長 MYC 半衰期，促進 CCND1 與核糖體生合成基因轉錄。",
+      "upEffectZh": "強效推動細胞增生與代謝加速。",
+      "downEffectZh": "顯著抑制細胞週期推進與腫瘤生長。"
+    },
+    {
+      "id": "CCND1",
+      "symbol": "CCND1",
+      "nameZh": "細胞週期蛋白 D1",
+      "nameEn": "Cyclin D1",
+      "category": "effector",
+      "compartment": "nucleus",
+      "position": {
+        "x": 380,
+        "y": 1670
+      },
+      "roleZh": "細胞決定「要不要開始複製 DNA 分裂」的最終閘門（G1/S 檢查點核心蛋白）。",
+      "roleEn": "Core G1/S cell cycle regulator that binds CDK4/6 to commit epithelial cells to DNA replication.",
+      "mechanismZh": "結合並活化 CDK4/6，磷酸化 RB 蛋白釋放 E2F 進入 S 期。",
+      "upEffectZh": "加速細胞分裂與組織增生。",
+      "downEffectZh": "細胞週期停滯於 G1 期（G1 arrest）。"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_egf_egfr",
+      "source": "EGF",
+      "target": "EGFR",
+      "sign": 1,
+      "weight": 1.0,
+      "mechanism": "配體誘導二聚化"
+    },
+    {
+      "id": "e_egfr_grb2",
+      "source": "EGFR",
+      "target": "GRB2",
+      "sign": 1,
+      "weight": 1.0,
+      "mechanism": "SH2 結合位點招募"
+    },
+    {
+      "id": "e_grb2_sos1",
+      "source": "GRB2",
+      "target": "SOS1",
+      "sign": 1,
+      "weight": 1.0,
+      "mechanism": "膜定位招募"
+    },
+    {
+      "id": "e_sos1_kras",
+      "source": "SOS1",
+      "target": "KRAS",
+      "sign": 1,
+      "weight": 1.0,
+      "mechanism": "GDP→GTP 交換活化"
+    },
+    {
+      "id": "e_nf1_kras",
+      "source": "NF1",
+      "target": "KRAS",
+      "sign": -1,
+      "weight": 0.9,
+      "mechanism": "GAP 促進 GTP 水解"
+    },
+    {
+      "id": "e_kras_raf1",
+      "source": "KRAS",
+      "target": "RAF1",
+      "sign": 1,
+      "weight": 1.0,
+      "mechanism": "膜招募與二聚化"
+    },
+    {
+      "id": "e_raf1_map2k1",
+      "source": "RAF1",
+      "target": "MAP2K1",
+      "sign": 1,
+      "weight": 1.0,
+      "mechanism": "激酶磷酸化 (MAPKKK→MAPKK)"
+    },
+    {
+      "id": "e_map2k1_mapk1",
+      "source": "MAP2K1",
+      "target": "MAPK1",
+      "sign": 1,
+      "weight": 1.0,
+      "mechanism": "雙位點磷酸化 (MAPKK→MAPK)"
+    },
+    {
+      "id": "e_mapk1_dusp6",
+      "source": "MAPK1",
+      "target": "DUSP6",
+      "sign": 1,
+      "weight": 0.9,
+      "mechanism": "負回饋基因誘導"
+    },
+    {
+      "id": "e_dusp6_mapk1",
+      "source": "DUSP6",
+      "target": "MAPK1",
+      "sign": -1,
+      "weight": 0.35,
+      "mechanism": "雙特異性去磷酸化",
+      "isFeedback": true
+    },
+    {
+      "id": "e_mapk1_fos",
+      "source": "MAPK1",
+      "target": "FOS",
+      "sign": 1,
+      "weight": 1.0,
+      "mechanism": "轉錄誘導與蛋白穩定"
+    },
+    {
+      "id": "e_mapk1_myc",
+      "source": "MAPK1",
+      "target": "MYC",
+      "sign": 1,
+      "weight": 1.0,
+      "mechanism": "Ser62 磷酸化穩定"
+    },
+    {
+      "id": "e_fos_ccnd1",
+      "source": "FOS",
+      "target": "CCND1",
+      "sign": 1,
+      "weight": 0.65,
+      "mechanism": "AP-1 啟動子活化"
+    },
+    {
+      "id": "e_myc_ccnd1",
+      "source": "MYC",
+      "target": "CCND1",
+      "sign": 1,
+      "weight": 0.65,
+      "mechanism": "轉錄協同活化"
+    }
+  ],
+  "readouts": [
+    {
+      "id": "cell_cycle",
+      "labelZh": "細胞週期推進 (G1→S)",
+      "labelEn": "Cell Cycle Entry",
+      "genes": [
+        "CCND1"
+      ]
+    },
+    {
+      "id": "prolif_tf",
+      "labelZh": "增生轉錄核心",
+      "labelEn": "Proliferative TFs",
+      "genes": [
+        "FOS",
+        "MYC"
+      ]
+    },
+    {
+      "id": "feedback",
+      "labelZh": "負回饋煞車強度",
+      "labelEn": "Negative Feedback",
+      "genes": [
+        "DUSP6"
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "id": "egf_growth",
+      "nameZh": "EGF 正常修復刺激",
+      "descriptionZh": "生理性表皮生長因子激活三層激酶級聯，推動 Cyclin D1 表現。",
+      "perturbations": {
+        "EGF": 1.8
+      }
+    },
+    {
+      "id": "kras_g12d_egfr_res",
+      "nameZh": "KRAS 突變繞過 EGFR 藥物",
+      "descriptionZh": "臨床經典抗藥機制：阻斷 EGFR 但下游 KRAS 持續活化，增生依然失控！",
+      "perturbations": {
+        "EGFR": -2.0,
+        "KRAS": 2.0
+      }
+    },
+    {
+      "id": "mek_inhibitor",
+      "nameZh": "MEK1 抑制劑 (Trametinib)",
+      "descriptionZh": "針對 KRAS 突變在下游 MEK1 設下防線，成功壓制 ERK 與 Cyclin D1。",
+      "perturbations": {
+        "KRAS": 2.0,
+        "MAP2K1": -2.0
+      }
+    },
+    {
+      "id": "nf1_ko",
+      "nameZh": "NF1 抑癌基因缺失 (KO)",
+      "descriptionZh": "失去 RAS GAP 煞車，導致 KRAS-MAPK 自發活化。",
+      "perturbations": {
+        "NF1": -2.0
+      }
+    }
+  ]
+}
