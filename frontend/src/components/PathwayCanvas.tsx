@@ -161,27 +161,29 @@ function CanvasInner({
         ? Math.min(3.4, 1.8 + absFlux * 0.9)
         : 1.5;
 
+      const edgeLabel =
+        e.edgeTag ??
+        (isInhibition ? (e.isFeedback ? "⊣ 負回饋" : "⊣ 抑制") : undefined);
+
       return {
         id: e.id,
         source: e.source,
         target: e.target,
         type: e.isFeedback ? "smoothstep" : "default",
         animated: isActive,
-        label: isInhibition
-          ? e.isFeedback
-            ? "⊣ 負回饋"
-            : "⊣ 抑制"
-          : undefined,
+        label: edgeLabel,
         labelStyle: {
           fontSize: 10,
           fontWeight: 600,
           fill: isInhibition ? "#9a3412" : "#0f766e",
         },
         labelBgStyle: {
-          fill: "rgba(255, 255, 255, 0.92)",
-          fillOpacity: 0.92,
+          fill: isInhibition
+            ? "rgba(255, 245, 240, 0.94)"
+            : "rgba(255, 255, 255, 0.94)",
+          fillOpacity: 0.94,
         },
-        labelBgPadding: [4, 2] as [number, number],
+        labelBgPadding: [5, 2] as [number, number],
         labelBgBorderRadius: 4,
         style: {
           stroke: strokeColor,

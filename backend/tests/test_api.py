@@ -11,16 +11,44 @@ def test_health_and_pathways():
     assert resp.status_code == 200
     body = resp.json()
     assert body["status"] == "ok"
-    assert body["pathways_loaded"] == 3
+    assert body["pathways_loaded"] == 6
 
     p_resp = client.get("/api/pathways")
     assert p_resp.status_code == 200
     ids = {p["id"] for p in p_resp.json()["pathways"]}
     assert ids == {
+        "canonical_tgfb_smad",
+        "canonical_tnf_nfkb",
+        "canonical_wnt_betacatenin",
         "liver_insulin_pi3k_akt",
         "lung_ifn_jak_stat",
         "epithelium_egfr_mapk",
     }
+
+
+def test_tgfb_smad_cascade_and_smad4_loss():
+    r1 = client.post(
+        "/api/simulate",
+        json={"pathway_id": "canonical_tgfb_smad", "perturbations": {"TGFB1": 1.8}},
+    )
+    assert r1.status_code == 200
+    n1 = r1.json()["nodes"]
+    assert n1["SMAD3"]["predicted_activity"] > 0.6
+    assert n1["SERPINE1"]["predicted_activity"] > 0.5
+    assert n1["SMAD7"]["predicted_activity"] > 0.4
+
+    # SMAD4 knockout blocks transcriptional output despite upstream SMAD3 phosphorylation
+    r2 = client.post(
+        "/api/simulate",
+        json={
+            "pathway_id": "canonical_tgfb_smad",
+            "perturbations": {"TGFB1": 1.8, "SMAD4": -2.0},
+        },
+    )
+    assert r2.status_code == 200
+    n2 = r2.json()["nodes"]
+    assert n2["SMAD3"]["predicted_activity"] > 0.6
+    assert n2["SERPINE1"]["predicted_activity"] < -0.8
 
 
 def test_liver_double_negative_signaling():

@@ -38,6 +38,7 @@ export interface PathwayEdgeDef {
   sign: 1 | -1;
   weight: number;
   mechanism: string;
+  edgeTag?: string;
   isFeedback?: boolean;
 }
 
@@ -58,12 +59,13 @@ export interface PathwayPresetDef {
 export interface PathwayDefinition {
   id: string;
   organ: {
-    id: "liver" | "lung" | "epithelium";
+    id: "canonical" | "liver" | "lung" | "epithelium";
     nameZh: string;
     nameEn: string;
     cellTypeZh: string;
     cellTypeEn: string;
   };
+  themeColor?: string;
   nameZh: string;
   nameEn: string;
   shortName: string;

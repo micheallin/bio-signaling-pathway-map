@@ -243,7 +243,8 @@
       "target": "INSR",
       "sign": 1,
       "weight": 1.0,
-      "mechanism": "配體結合活化"
+      "mechanism": "配體結合活化",
+      "edgeTag": "配體結合"
     },
     {
       "id": "e_insr_irs1",
@@ -251,7 +252,8 @@
       "target": "IRS1",
       "sign": 1,
       "weight": 1.0,
-      "mechanism": "酪胺酸磷酸化"
+      "mechanism": "酪胺酸磷酸化",
+      "edgeTag": "+P 酪胺酸磷酸化"
     },
     {
       "id": "e_irs1_pik3ca",
@@ -259,7 +261,8 @@
       "target": "PIK3CA",
       "sign": 1,
       "weight": 1.0,
-      "mechanism": "SH2 招募活化"
+      "mechanism": "SH2 招募活化",
+      "edgeTag": "SH2 招募"
     },
     {
       "id": "e_pten_pik3ca",
@@ -267,7 +270,8 @@
       "target": "PIK3CA",
       "sign": -1,
       "weight": 0.9,
-      "mechanism": "PIP3 去磷酸化拮抗"
+      "mechanism": "PIP3 去磷酸化拮抗",
+      "edgeTag": "⊣ PIP3 去磷酸化"
     },
     {
       "id": "e_pik3ca_pdpk1",
@@ -275,7 +279,8 @@
       "target": "PDPK1",
       "sign": 1,
       "weight": 1.0,
-      "mechanism": "PIP3 膜招募"
+      "mechanism": "PIP3 膜招募",
+      "edgeTag": "PIP3 膜招募"
     },
     {
       "id": "e_pdpk1_akt1",
@@ -283,7 +288,8 @@
       "target": "AKT1",
       "sign": 1,
       "weight": 1.0,
-      "mechanism": "Thr308 磷酸化"
+      "mechanism": "Thr308 磷酸化",
+      "edgeTag": "+P Thr308 磷酸化"
     },
     {
       "id": "e_akt1_gsk3b",
@@ -291,7 +297,8 @@
       "target": "GSK3B",
       "sign": -1,
       "weight": 1.0,
-      "mechanism": "Ser9 抑制性磷酸化"
+      "mechanism": "Ser9 抑制性磷酸化",
+      "edgeTag": "⊣ +P 抑制磷酸化"
     },
     {
       "id": "e_gsk3b_gys2",
@@ -299,7 +306,8 @@
       "target": "GYS2",
       "sign": -1,
       "weight": 1.0,
-      "mechanism": "磷酸化抑制酵素"
+      "mechanism": "磷酸化抑制酵素",
+      "edgeTag": "⊣ +P 抑制酵素"
     },
     {
       "id": "e_akt1_tsc2",
@@ -307,7 +315,8 @@
       "target": "TSC2",
       "sign": -1,
       "weight": 1.0,
-      "mechanism": "磷酸化抑制複合物"
+      "mechanism": "磷酸化抑制複合物",
+      "edgeTag": "⊣ +P 抑制"
     },
     {
       "id": "e_tsc2_mtor",
@@ -315,7 +324,8 @@
       "target": "MTOR",
       "sign": -1,
       "weight": 1.0,
-      "mechanism": "抑制 Rheb/mTORC1"
+      "mechanism": "抑制 Rheb/mTORC1",
+      "edgeTag": "⊣ GAP 抑制"
     },
     {
       "id": "e_akt1_foxo1",
@@ -323,7 +333,8 @@
       "target": "FOXO1",
       "sign": -1,
       "weight": 1.0,
-      "mechanism": "核輸出抑制"
+      "mechanism": "核輸出抑制",
+      "edgeTag": "⊣ +P 逐出細胞核"
     },
     {
       "id": "e_foxo1_pck1",
@@ -331,7 +342,8 @@
       "target": "PCK1",
       "sign": 1,
       "weight": 1.0,
-      "mechanism": "轉錄活化"
+      "mechanism": "轉錄活化",
+      "edgeTag": "入核轉錄"
     },
     {
       "id": "e_mtor_irs1",
@@ -340,7 +352,8 @@
       "sign": -1,
       "weight": 0.35,
       "mechanism": "S6K1 負回饋抑制",
-      "isFeedback": true
+      "isFeedback": true,
+      "edgeTag": "⊣ S6K1 負回饋"
     }
   ],
   "readouts": [
@@ -404,5 +417,6 @@
         "MTOR": -2.0
       }
     }
-  ]
+  ],
+  "themeColor": "#0f766e"
 }

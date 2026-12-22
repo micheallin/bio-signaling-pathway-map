@@ -1,0 +1,202 @@
+{
+  "id": "canonical_tnf_nfkb",
+  "organ": {
+    "id": "canonical",
+    "nameZh": "通用細胞",
+    "nameEn": "Canonical Cell",
+    "cellTypeZh": "免疫／發炎通用",
+    "cellTypeEn": "Universal Canonical Pathway"
+  },
+  "themeColor": "#d97706",
+  "nameZh": "TNF-α / NF-κB 經典發炎與存活路徑",
+  "nameEn": "Canonical TNF-α / NF-κB Signaling Pathway",
+  "shortName": "TNF / NF-κB",
+  "summaryZh": "細胞面對發炎與壓力時最快速的防禦開關。平時 NF-κB (RELA) 被 IκBα (NFKBIA) 鎖在細胞質；TNF-α 經由 IKKβ 磷酸化 IκBα 促使它泛素降解，釋放 NF-κB 衝進細胞核啟動 IL-6、抗凋亡蛋白 BCL2 與新一批 IκBα 煞車。",
+  "summaryEn": "Rapid inflammatory and survival pathway driven by IKKβ phosphorylation-triggered degradation of IκBα, releasing NF-κB (RELA) into the nucleus.",
+  "source": "Curated from OmniPath & KEGG (hsa04064)",
+  "nodes": [
+    {
+      "id": "TNF",
+      "symbol": "TNF",
+      "nameZh": "腫瘤壞死因子-α",
+      "nameEn": "Tumor Necrosis Factor Alpha",
+      "category": "ligand",
+      "compartment": "extracellular",
+      "position": { "x": 380, "y": 40 },
+      "roleZh": "最強效的促發炎細胞激素之一，負責在感染或組織損傷時瞬間拉響細胞警報。",
+      "roleEn": "Key pro-inflammatory cytokine ligand triggering canonical NF-κB activation.",
+      "mechanismZh": "以三聚體形式結合細胞膜上的 TNFR1 (TNFRSF1A)。",
+      "upEffectZh": "迅速釋放 NF-κB 入核，開啟發炎激素與細胞存活基因。",
+      "downEffectZh": "發炎警報解除，NF-κB 維持被 IκBα 鎖住的靜息態。"
+    },
+    {
+      "id": "TNFRSF1A",
+      "symbol": "TNFRSF1A",
+      "nameZh": "TNF 第一型受體 (TNFR1)",
+      "nameEn": "TNF Receptor Superfamily Member 1A",
+      "category": "receptor",
+      "compartment": "membrane",
+      "position": { "x": 380, "y": 230 },
+      "roleZh": "廣泛分佈於多數人體細胞表面的 TNF 受體，負責組裝胞內訊號支架複合物 I。",
+      "roleEn": "Ubiquitous death-domain receptor assembling Complex I upon TNF binding.",
+      "mechanismZh": "三聚化後透過死亡結構域招募 TRADD 與 TRAF2。",
+      "upEffectZh": "強力啟動 TRAF2 與 IKK 激酶複合物。",
+      "downEffectZh": "阻斷細胞對 TNF-α 的反應。"
+    },
+    {
+      "id": "TRAF2",
+      "symbol": "TRAF2",
+      "nameZh": "TRAF2 訊號支架蛋白",
+      "nameEn": "TNF Receptor Associated Factor 2",
+      "category": "adaptor",
+      "compartment": "membrane",
+      "position": { "x": 380, "y": 400 },
+      "roleZh": "透過非降解型 K63 泛素鏈搭出鷹架，把 IKK 激酶複合物拉到受體附近活化。",
+      "roleEn": "Adaptor/E3 scaffold generating K63-linked ubiquitin chains to recruit and activate IKK.",
+      "mechanismZh": "建立 K63 泛素支架促使 TAK1 磷酸化活化 IKKβ。",
+      "upEffectZh": "放大受體往 IKKβ 的傳遞訊號。",
+      "downEffectZh": "切斷受體與 IKK 激酶的連結。"
+    },
+    {
+      "id": "TNFAIP3",
+      "symbol": "TNFAIP3",
+      "nameZh": "A20 去泛素化煞車",
+      "nameEn": "TNF Alpha Induced Protein 3 (A20)",
+      "category": "inhibitor",
+      "compartment": "cytoplasm",
+      "position": { "x": 110, "y": 585 },
+      "roleZh": "著名的抗發炎守門員（A20），專門剪斷 TRAF2 搭好的 K63 泛素鷹架，防止發炎失控。",
+      "roleEn": "Ubiquitin-editing negative feedback enzyme (A20) that disassembles K63 ubiquitin scaffolds.",
+      "mechanismZh": "去泛素化並終止 IKK 複合物的持續活化。",
+      "upEffectZh": "快速關掉 NF-κB 過度發炎反應。",
+      "downEffectZh": "失去 A20 煞車導致嚴重慢性發炎與自體免疫。"
+    },
+    {
+      "id": "IKBKB",
+      "symbol": "IKBKB",
+      "nameZh": "IKKβ 核心激酶",
+      "nameEn": "Inhibitor of Nuclear Factor Kappa B Kinase Subunit Beta",
+      "category": "kinase",
+      "compartment": "cytoplasm",
+      "position": { "x": 380, "y": 585 },
+      "roleZh": "這條路徑最關鍵的磷酸化激酶！專門把 IκBα 貼上「磷酸化銷毀標記」，讓 NF-κB 重獲自由。",
+      "roleEn": "Catalytic kinase subunit (IKKβ) that phosphorylates IκBα at Ser32/36 to trigger its proteasomal degradation.",
+      "mechanismZh": "磷酸化 NFKBIA (IκBα) 的 Ser32/Ser36，引發 β-TrCP 泛素化降解。",
+      "upEffectZh": "迅速拆掉 IκBα 鎖頭，強力釋放 RELA 入核。",
+      "downEffectZh": "模擬 IKKβ 抑制劑：保住 IκBα，讓 NF-κB 乖乖留在細胞質。"
+    },
+    {
+      "id": "NFKBIA",
+      "symbol": "NFKBIA",
+      "nameZh": "IκBα 胞質鎖頭蛋白",
+      "nameEn": "NFKB Inhibitor Alpha (IκBα)",
+      "category": "inhibitor",
+      "compartment": "cytoplasm",
+      "position": { "x": 380, "y": 765 },
+      "roleZh": "緊緊抱住 NF-κB 遮住其入核訊號（NLS）的鎖頭；被 IKKβ 磷酸化後會被銷毀（經典「負負得正」：IKKβ ⊣ IκBα ⊣ RELA）。",
+      "roleEn": "Cytoplasmic inhibitor sequestering RELA until degraded by IKKβ phosphorylation; resynthesized as negative feedback.",
+      "mechanismZh": "結合並遮蔽 RELA 核定位訊號；被磷酸化降解後才釋放 RELA。",
+      "upEffectZh": "牢牢鎖住 RELA，全面壓低發炎基因。",
+      "downEffectZh": "鎖頭被拆掉，RELA 立刻衝進細胞核啟動轉錄！"
+    },
+    {
+      "id": "RELA",
+      "symbol": "RELA",
+      "nameZh": "NF-κB p65 (RELA)",
+      "nameEn": "RELA Proto-Oncogene, NF-kB Subunit (p65)",
+      "category": "tf",
+      "compartment": "nucleus",
+      "position": { "x": 380, "y": 975 },
+      "roleZh": "NF-κB 家族最核心的轉錄活化亞基，一旦掙脫 IκBα 立刻入核開啟上百個發炎與抗凋亡基因。",
+      "roleEn": "Canonical p65 transcription factor subunit that translocates to the nucleus upon IκBα degradation.",
+      "mechanismZh": "結合 κB DNA 序列活化 IL6、BCL2、TNFAIP3 與新一批 NFKBIA。",
+      "upEffectZh": "大量分泌發炎激素並保護細胞免於凋亡。",
+      "downEffectZh": "關閉經典 NF-κB 發炎與存活轉錄程式。"
+    },
+    {
+      "id": "IL6",
+      "symbol": "IL6",
+      "nameZh": "介白素-6 (促發炎指標)",
+      "nameEn": "Interleukin 6",
+      "category": "effector",
+      "compartment": "nucleus",
+      "position": { "x": 150, "y": 1150 },
+      "roleZh": "NF-κB 最具代表性的促發炎細胞激素產物，放大全身與局部免疫反應。",
+      "roleEn": "Canonical pro-inflammatory cytokine directly transcribed by nuclear RELA.",
+      "mechanismZh": "由核內 RELA 直接轉錄並分泌至胞外。",
+      "upEffectZh": "推動發燒、急性期蛋白與發炎免疫活化。",
+      "downEffectZh": "有效降溫發炎激素風暴。"
+    },
+    {
+      "id": "BCL2",
+      "symbol": "BCL2",
+      "nameZh": "BCL-2 抗凋亡存活蛋白",
+      "nameEn": "BCL2 Apoptosis Regulator",
+      "category": "effector",
+      "compartment": "nucleus",
+      "position": { "x": 380, "y": 1150 },
+      "roleZh": "守住粒線體防止細胞走向程式性死亡的關鍵存活蛋白，解釋為何發炎訊號常讓腫瘤細胞更抗死。",
+      "roleEn": "Anti-apoptotic survival gene induced by NF-κB to protect cells from TNF-induced apoptosis.",
+      "mechanismZh": "阻斷 BAX/BAK 造成粒線體外膜通透化。",
+      "upEffectZh": "大幅提升細胞存活率與抗藥性。",
+      "downEffectZh": "細胞對凋亡壓力變得敏感。"
+    },
+    {
+      "id": "CXCL8",
+      "symbol": "CXCL8",
+      "nameZh": "IL-8 嗜中性球趨化因子",
+      "nameEn": "C-X-C Motif Chemokine Ligand 8 (IL-8)",
+      "category": "effector",
+      "compartment": "nucleus",
+      "position": { "x": 610, "y": 1150 },
+      "roleZh": "負責把嗜中性球快速呼叫到發炎與傷口現場的趨化因子。",
+      "roleEn": "Chemokine recruiting neutrophils to sites of acute inflammation.",
+      "mechanismZh": "由 RELA 強效轉錄誘導分泌。",
+      "upEffectZh": "迅速招募大量嗜中性球浸潤。",
+      "downEffectZh": "減少急性嗜中性球發炎浸潤。"
+    }
+  ],
+  "edges": [
+    { "id": "n_tnf_r1", "source": "TNF", "target": "TNFRSF1A", "sign": 1, "weight": 1.0, "mechanism": "配體三聚化活化", "edgeTag": "配體結合" },
+    { "id": "n_r1_traf2", "source": "TNFRSF1A", "target": "TRAF2", "sign": 1, "weight": 1.0, "mechanism": "死亡結構域招募", "edgeTag": "複合物組裝" },
+    { "id": "n_traf2_ikk", "source": "TRAF2", "target": "IKBKB", "sign": 1, "weight": 1.0, "mechanism": "K63 泛素支架活化", "edgeTag": "K63-Ub/+P" },
+    { "id": "n_a20_ikk", "source": "TNFAIP3", "target": "IKBKB", "sign": -1, "weight": 0.45, "mechanism": "去泛素化負回饋", "edgeTag": "⊣ 去泛素化", "isFeedback": true },
+    { "id": "n_ikk_ikba", "source": "IKBKB", "target": "NFKBIA", "sign": -1, "weight": 1.0, "mechanism": "Ser32/36 磷酸化引發降解", "edgeTag": "⊣ +P→Ub降解" },
+    { "id": "n_ikba_rela", "source": "NFKBIA", "target": "RELA", "sign": -1, "weight": 1.0, "mechanism": "胞質扣留遮蔽入核", "edgeTag": "⊣ 扣留胞質" },
+    { "id": "n_rela_a20", "source": "RELA", "target": "TNFAIP3", "sign": 1, "weight": 0.8, "mechanism": "轉錄誘導 A20 煞車", "edgeTag": "誘導煞車" },
+    { "id": "n_rela_il6", "source": "RELA", "target": "IL6", "sign": 1, "weight": 1.0, "mechanism": "κB 啟動子轉錄", "edgeTag": "入核轉錄" },
+    { "id": "n_rela_bcl2", "source": "RELA", "target": "BCL2", "sign": 1, "weight": 1.0, "mechanism": "抗凋亡基因轉錄", "edgeTag": "入核轉錄" },
+    { "id": "n_rela_il8", "source": "RELA", "target": "CXCL8", "sign": 1, "weight": 1.0, "mechanism": "趨化因子轉錄", "edgeTag": "入核轉錄" }
+  ],
+  "readouts": [
+    { "id": "inflam", "labelZh": "發炎激素輸出 (IL-6, IL-8)", "labelEn": "Inflammatory Cytokines", "genes": ["IL6", "CXCL8"] },
+    { "id": "survival", "labelZh": "抗凋亡存活能力 (BCL2)", "labelEn": "Cell Survival", "genes": ["BCL2"] },
+    { "id": "brake_a20", "labelZh": "A20 負回饋煞車", "labelEn": "A20 Negative Feedback", "genes": ["TNFAIP3"] }
+  ],
+  "presets": [
+    {
+      "id": "tnf_stim",
+      "nameZh": "TNF-α 急性發炎刺激",
+      "descriptionZh": "觀察經典「負負得正」：IKKβ 磷酸化摧毀 IκBα，釋放 RELA 入核。",
+      "perturbations": { "TNF": 1.8 }
+    },
+    {
+      "id": "ikk_inh",
+      "nameZh": "IKKβ 激酶抑制劑",
+      "descriptionZh": "阻斷 IKKβ 保住 IκBα 鎖頭，即使有 TNF 也能壓制 IL-6 與 IL-8。",
+      "perturbations": { "TNF": 1.8, "IKBKB": -2.0 }
+    },
+    {
+      "id": "a20_ko",
+      "nameZh": "A20 (TNFAIP3) 煞車缺失",
+      "descriptionZh": "去泛素化負回饋失靈，IKKβ 與發炎反應明顯放大。",
+      "perturbations": { "TNF": 1.5, "TNFAIP3": -2.0 }
+    },
+    {
+      "id": "ikba_sr",
+      "nameZh": "IκBα 超級抑制體 (不可降解突變)",
+      "descriptionZh": "實驗室經典工具：讓 IκBα 持續高表現鎖死 RELA。",
+      "perturbations": { "TNF": 1.8, "NFKBIA": 2.0 }
+    }
+  ]
+}

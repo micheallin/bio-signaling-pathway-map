@@ -1,11 +1,12 @@
 "use client";
 
 import React from "react";
-import { Activity, RotateCcw, Server } from "lucide-react";
+import { Activity, LayoutGrid, RotateCcw, Server } from "lucide-react";
 import { BackendHealth, PathwayDefinition } from "@/lib/types";
-import { OrganIcon } from "./OrganIcons";
 
 interface HeaderProps {
+  screen: "overview" | "detail";
+  onGoOverview: () => void;
   pathways: PathwayDefinition[];
   activePathwayId: string;
   onSelectPathway: (id: string) => void;
@@ -17,6 +18,8 @@ interface HeaderProps {
 }
 
 export function Header({
+  screen,
+  onGoOverview,
   pathways,
   activePathwayId,
   onSelectPathway,
@@ -31,39 +34,60 @@ export function Header({
   return (
     <header className="topbar">
       <div className="brand-group">
-        <div className="brand-mark" aria-hidden="true">
-          <Activity size={19} strokeWidth={2.2} />
-        </div>
-        <div className="brand-titles">
-          <h1 className="brand-title">SignalingMap</h1>
-          <span className="brand-subtitle">
-            細胞訊息傳遞擾動模擬 × 單細胞圖譜比對平台
-          </span>
-        </div>
+        <button
+          id="btn-brand-home"
+          type="button"
+          className="brand-home-btn"
+          onClick={onGoOverview}
+          title="返回通用細胞總覽"
+        >
+          <div className="brand-mark" aria-hidden="true">
+            <Activity size={19} strokeWidth={2.2} />
+          </div>
+          <div className="brand-titles">
+            <h1 className="brand-title">SignalingMap</h1>
+            <span className="brand-subtitle">
+              通用細胞訊息傳遞總覽 × 擾動模擬與圖譜比對
+            </span>
+          </div>
+        </button>
       </div>
 
-      <nav className="topbar-center" aria-label="選擇器官與細胞路徑">
+      <nav className="topbar-center" aria-label="切換細胞總覽或個別路徑">
+        <button
+          id="nav-cell-overview"
+          type="button"
+          className={`organ-tab ${screen === "overview" ? "active" : ""}`}
+          onClick={onGoOverview}
+        >
+          <LayoutGrid size={14} />
+          <span>細胞總覽</span>
+        </button>
+
+        <span className="topbar-divider" aria-hidden="true" />
+
         {pathways.map((p) => {
-          const active = p.id === activePathwayId;
+          const active = screen === "detail" && p.id === activePathwayId;
           return (
             <button
               key={p.id}
-              id={`organ-tab-${p.organ.id}`}
+              id={`pathway-tab-${p.id}`}
               type="button"
               className={`organ-tab ${active ? "active" : ""}`}
               onClick={() => onSelectPathway(p.id)}
             >
-              <OrganIcon organId={p.organ.id} size={15} />
-              <span>
-                {p.organ.nameZh} · {p.shortName}
-              </span>
+              <span
+                className="pathway-tab-dot"
+                style={{ backgroundColor: p.themeColor || "var(--brand)" }}
+              />
+              <span>{p.shortName}</span>
             </button>
           );
         })}
       </nav>
 
       <div className="topbar-actions">
-        {activePerturbationCount > 0 && (
+        {screen === "detail" && activePerturbationCount > 0 && (
           <button
             id="btn-reset-all"
             type="button"
@@ -72,7 +96,7 @@ export function Header({
             title="將所有基因擾動歸零"
           >
             <RotateCcw size={13} />
-            <span>重設擾動 ({activePerturbationCount})</span>
+            <span>重設 ({activePerturbationCount})</span>
           </button>
         )}
 
@@ -90,7 +114,7 @@ export function Header({
               ? backendHealth?.ready_for_h5ad
                 ? "Colab / FastAPI (單細胞就緒)"
                 : "FastAPI 已連線"
-              : "內建即時引擎 · 0 元本機模式"}
+              : "內建即時引擎"}
           </span>
         </button>
       </div>

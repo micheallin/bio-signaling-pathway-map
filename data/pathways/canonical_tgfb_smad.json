@@ -1,0 +1,219 @@
+{
+  "id": "canonical_tgfb_smad",
+  "organ": {
+    "id": "canonical",
+    "nameZh": "通用細胞",
+    "nameEn": "Canonical Cell",
+    "cellTypeZh": "上皮／間質／免疫通用",
+    "cellTypeEn": "Universal Canonical Pathway"
+  },
+  "themeColor": "#0d9488",
+  "nameZh": "TGF-β / SMAD 訊息傳遞路徑",
+  "nameEn": "TGF-β / SMAD Signaling Pathway",
+  "shortName": "TGF-β / SMAD",
+  "summaryZh": "調控細胞分化、生長抑制（p21）、組織纖維化與上皮間質轉化（EMT）的核心路徑。TGF-β 促使 Type II 受體磷酸化 Type I 受體，再依序磷酸化 SMAD2/3 並與 SMAD4 結合入核；SMAD7 與 SMURF2 則負責負回饋煞車。",
+  "summaryEn": "Canonical pathway regulating differentiation, cytostasis, fibrosis, and EMT via sequential receptor and R-SMAD phosphorylation, balanced by SMAD7/SMURF2 negative feedback.",
+  "source": "Curated from OmniPath & KEGG (hsa04350)",
+  "nodes": [
+    {
+      "id": "TGFB1",
+      "symbol": "TGFB1",
+      "nameZh": "轉化生長因子-β1",
+      "nameEn": "Transforming Growth Factor Beta 1",
+      "category": "ligand",
+      "compartment": "extracellular",
+      "position": { "x": 380, "y": 40 },
+      "roleZh": "胞外多效性細胞激素，在正常上皮可抑制過度分裂，但在慢性發炎或晚期腫瘤則推動纖維化與轉移（EMT）。",
+      "roleEn": "Extracellular cytokine ligand triggering TGF-β receptor complex assembly.",
+      "mechanismZh": "以活化態二聚體先結合細胞膜上的第二型受體 TGFBR2。",
+      "upEffectZh": "啟動 SMAD2/3 磷酸化級聯，誘導組織纖維化、細胞週期煞車（CDKN1A）與 EMT 基因。",
+      "downEffectZh": "缺乏胞外 TGF-β 刺激，SMAD2/3 維持未磷酸化靜息態。"
+    },
+    {
+      "id": "TGFBR2",
+      "symbol": "TGFBR2",
+      "nameZh": "TGF-β 第二型受體",
+      "nameEn": "TGF-Beta Receptor Type 2",
+      "category": "receptor",
+      "compartment": "membrane",
+      "position": { "x": 380, "y": 230 },
+      "roleZh": "本身永遠處於活化態的絲胺酸／蘇胺酸激酶受體，抓住 TGFB1 後負責去招募並磷酸化第一型受體。",
+      "roleEn": "Constitutively active Ser/Thr kinase receptor that binds TGFB1 and trans-phosphorylates TGFBR1.",
+      "mechanismZh": "結合配體後將 TGFBR1 拉近，並磷酸化其 GS domain（Gly-Ser 區）。",
+      "upEffectZh": "增強細胞接收 TGF-β 並啟動 TGFBR1 的能力。",
+      "downEffectZh": "無法組裝受體複合物，完全阻斷下游 SMAD 訊號（常見於大腸癌 MSI-H 突變）。"
+    },
+    {
+      "id": "TGFBR1",
+      "symbol": "TGFBR1",
+      "nameZh": "TGF-β 第一型受體 (ALK5)",
+      "nameEn": "TGF-Beta Receptor Type 1 (ALK5)",
+      "category": "receptor",
+      "compartment": "membrane",
+      "position": { "x": 380, "y": 400 },
+      "roleZh": "真正動手磷酸化 SMAD2/3 的關鍵受體激酶，也是常見實驗室小分子抑制劑（SB431542）的作用標靶。",
+      "roleEn": "Type I Ser/Thr kinase receptor (ALK5) activated by TGFBR2 to phosphorylate R-SMADs; target of SB431542.",
+      "mechanismZh": "GS domain 被磷酸化後脫離抑制蛋白 FKBP12，轉而磷酸化 SMAD2/3 的 C 端 SSXS 序列。",
+      "upEffectZh": "強力磷酸化 SMAD2 與 SMAD3。",
+      "downEffectZh": "模擬 SB431542 抑制劑效果，精準切斷整個 SMAD 路徑（常用於阻斷纖維化與 EMT）。"
+    },
+    {
+      "id": "SMURF2",
+      "symbol": "SMURF2",
+      "nameZh": "SMURF2 泛素連接酶",
+      "nameEn": "SMAD Specific E3 Ubiquitin Protein Ligase 2",
+      "category": "inhibitor",
+      "compartment": "membrane",
+      "position": { "x": 665, "y": 400 },
+      "roleZh": "被 SMAD7 帶到受體旁的「拆解工」（E3 泛素連接酶），負責替 TGFBR1 貼上泛素標籤送進蛋白酶體降解。",
+      "roleEn": "E3 ubiquitin ligase recruited by SMAD7 to ubiquitinate and degrade TGFBR1.",
+      "mechanismZh": "將泛素鏈接上 TGFBR1，促使受體內吞與蛋白酶體分解。",
+      "upEffectZh": "加速拆除 TGFBR1，迅速降低細胞對 TGF-β 的反應。",
+      "downEffectZh": "受體無法被即時清除，使 TGF-β 訊號持續延長。"
+    },
+    {
+      "id": "SMAD2",
+      "symbol": "SMAD2",
+      "nameZh": "SMAD2 (R-SMAD)",
+      "nameEn": "SMAD Family Member 2",
+      "category": "tf",
+      "compartment": "cytoplasm",
+      "position": { "x": 230, "y": 610 },
+      "roleZh": "受體調控型 SMAD（R-SMAD），在細胞質被 TGFBR1 磷酸化後與 SMAD3/SMAD4 組隊進核。",
+      "roleEn": "Receptor-regulated SMAD phosphorylated at its C-terminal SSXS motif by TGFBR1.",
+      "mechanismZh": "C 端雙絲胺酸磷酸化（+P）解除自體折疊，暴露與 SMAD4 結合的介面。",
+      "upEffectZh": "與 SMAD4 結合進入細胞核，活化纖維化與生長調控基因。",
+      "downEffectZh": "削弱 SMAD 複合物組裝與下游轉錄。"
+    },
+    {
+      "id": "SMAD3",
+      "symbol": "SMAD3",
+      "nameZh": "SMAD3 (R-SMAD)",
+      "nameEn": "SMAD Family Member 3",
+      "category": "tf",
+      "compartment": "cytoplasm",
+      "position": { "x": 530, "y": 610 },
+      "roleZh": "可直接結合 DNA 的核心 R-SMAD，是推動纖維化（SERPINE1）與 EMT（SNAI1）最關鍵的訊號傳遞者。",
+      "roleEn": "DNA-binding R-SMAD phosphorylated by TGFBR1; primary driver of fibrotic and EMT transcription.",
+      "mechanismZh": "被 TGFBR1 磷酸化（+P）後與 SMAD4 組成三聚體並直接辨識 DNA 的 SBE 序列。",
+      "upEffectZh": "強烈誘導 SERPINE1、SNAI1 與 CDKN1A 表現。",
+      "downEffectZh": "顯著抑制纖維化與 EMT 相關基因啟動。"
+    },
+    {
+      "id": "SMAD7",
+      "symbol": "SMAD7",
+      "nameZh": "SMAD7 抑制型負回饋",
+      "nameEn": "SMAD Family Member 7 (I-SMAD)",
+      "category": "inhibitor",
+      "compartment": "cytoplasm",
+      "position": { "x": 765, "y": 610 },
+      "roleZh": "經典抑制型 SMAD（I-SMAD）：由 SMAD 複合物自己轉錄出來，再衝回細胞膜搶佔 TGFBR1 並找來 SMURF2 拆掉受體！",
+      "roleEn": "Inhibitory SMAD transcriptionally induced by TGF-β to block TGFBR1 and recruit SMURF2 for degradation.",
+      "mechanismZh": "競爭性佔據 TGFBR1 阻止 SMAD2/3 靠近，並招募 SMURF2 進行泛素化降解。",
+      "upEffectZh": "強力踩下煞車，關閉整條 TGF-β 路徑。",
+      "downEffectZh": "失去負回饋煞車，導致持續性纖維化與過度 TGF-β 活化。"
+    },
+    {
+      "id": "SMAD4",
+      "symbol": "SMAD4",
+      "nameZh": "SMAD4 共同伴侶 (Co-SMAD)",
+      "nameEn": "SMAD Family Member 4 (Co-SMAD)",
+      "category": "adaptor",
+      "compartment": "cytoplasm",
+      "position": { "x": 380, "y": 785 },
+      "roleZh": "所有 R-SMAD 進核前必搭的「共通載具蛋白」（也是胰臟癌著名的抑癌基因 DPC4）。沒有 SMAD4，訊號就難以穩定轉錄。",
+      "roleEn": "Common-mediator SMAD (Co-SMAD) that complexes with p-SMAD2/3 for nuclear accumulation and transcription.",
+      "mechanismZh": "與磷酸化的 SMAD2/3 組成異源三聚體並攜帶至細胞核。",
+      "upEffectZh": "確保磷酸化 SMAD2/3 順利入核並開啟目標基因。",
+      "downEffectZh": "模擬胰臟癌常見 SMAD4 缺失：即使上游 SMAD2/3 有磷酸化，下游轉錄仍大幅受阻！"
+    },
+    {
+      "id": "CDKN1A",
+      "symbol": "CDKN1A",
+      "nameZh": "p21 細胞週期煞車",
+      "nameEn": "Cyclin Dependent Kinase Inhibitor 1A (p21)",
+      "category": "effector",
+      "compartment": "nucleus",
+      "position": { "x": 140, "y": 1000 },
+      "roleZh": "正常上皮細胞對 TGF-β 的經典反應：啟動 p21 暫停細胞分裂（抑癌保護機制）。",
+      "roleEn": "CDK inhibitor (p21/WAF1) induced by SMAD complexes to enforce G1 cytostatic arrest.",
+      "mechanismZh": "由核內 SMAD3/4 複合物直接轉錄活化，抑制 CDK2/4。",
+      "upEffectZh": "細胞停在 G1 期，防止上皮細胞過度增生。",
+      "downEffectZh": "喪失 TGF-β 的生長抑制煞車。"
+    },
+    {
+      "id": "SERPINE1",
+      "symbol": "SERPINE1",
+      "nameZh": "PAI-1 纖維化指標基因",
+      "nameEn": "Serpin Family E Member 1 (PAI-1)",
+      "category": "effector",
+      "compartment": "nucleus",
+      "position": { "x": 380, "y": 1000 },
+      "roleZh": "實驗室檢測「TGF-β 路徑到底有沒有開起來」最常用的黃金標準 Readout 基因，也推動細胞外基質堆積（纖維化）。",
+      "roleEn": "Canonical direct SMAD3/4 transcriptional readout gene driving extracellular matrix accumulation and fibrosis.",
+      "mechanismZh": "啟動子含多個 SMAD 結合位點（SBE），對 TGF-β 刺激反應極為靈敏。",
+      "upEffectZh": "促進細胞外基質沉積與組織纖維化。",
+      "downEffectZh": "降低纖維化基質堆積。"
+    },
+    {
+      "id": "SNAI1",
+      "symbol": "SNAI1",
+      "nameZh": "SNAIL (EMT 主轉錄因子)",
+      "nameEn": "Snail Family Transcriptional Repressor 1",
+      "category": "effector",
+      "compartment": "nucleus",
+      "position": { "x": 620, "y": 1000 },
+      "roleZh": "驅動上皮細胞轉變成具移動力間質細胞（EMT）的主開關，會關掉 E-cadherin 讓細胞鬆脫移動。",
+      "roleEn": "Master EMT transcription factor induced by SMAD3/4 to repress E-cadherin and enable migration.",
+      "mechanismZh": "由 SMAD3/4 活化轉錄，進而抑制上皮連結蛋白表現。",
+      "upEffectZh": "啟動 EMT 程式，增加傷口修復或腫瘤侵襲能力。",
+      "downEffectZh": "維持穩定上皮細胞型態，抑制 EMT。"
+    }
+  ],
+  "edges": [
+    { "id": "t_tgfb_r2", "source": "TGFB1", "target": "TGFBR2", "sign": 1, "weight": 1.0, "mechanism": "配體結合", "edgeTag": "配體結合" },
+    { "id": "t_r2_r1", "source": "TGFBR2", "target": "TGFBR1", "sign": 1, "weight": 1.0, "mechanism": "GS 區交互磷酸化", "edgeTag": "+P 磷酸化" },
+    { "id": "t_r1_smad2", "source": "TGFBR1", "target": "SMAD2", "sign": 1, "weight": 1.0, "mechanism": "C 端 SSXS 磷酸化", "edgeTag": "+P 磷酸化" },
+    { "id": "t_r1_smad3", "source": "TGFBR1", "target": "SMAD3", "sign": 1, "weight": 1.0, "mechanism": "C 端 SSXS 磷酸化", "edgeTag": "+P 磷酸化" },
+    { "id": "t_smad7_smurf2", "source": "SMAD7", "target": "SMURF2", "sign": 1, "weight": 0.9, "mechanism": "招募 E3 泛素連接酶", "edgeTag": "招募 E3" },
+    { "id": "t_smurf2_r1", "source": "SMURF2", "target": "TGFBR1", "sign": -1, "weight": 0.45, "mechanism": "泛素化送蛋白酶體降解", "edgeTag": "⊣ Ub 降解", "isFeedback": true },
+    { "id": "t_smad7_r1", "source": "SMAD7", "target": "TGFBR1", "sign": -1, "weight": 0.35, "mechanism": "競爭性阻斷受體", "edgeTag": "⊣ 負回饋", "isFeedback": true },
+    { "id": "t_smad2_smad4", "source": "SMAD2", "target": "SMAD4", "sign": 1, "weight": 0.65, "mechanism": "組裝異源三聚體", "edgeTag": "複合物組裝" },
+    { "id": "t_smad3_smad4", "source": "SMAD3", "target": "SMAD4", "sign": 1, "weight": 0.65, "mechanism": "組裝異源三聚體", "edgeTag": "複合物組裝" },
+    { "id": "t_smad4_smad7", "source": "SMAD4", "target": "SMAD7", "sign": 1, "weight": 0.85, "mechanism": "轉錄誘導負回饋", "edgeTag": "誘導煞車" },
+    { "id": "t_smad4_p21", "source": "SMAD4", "target": "CDKN1A", "sign": 1, "weight": 1.0, "mechanism": "入核轉錄活化", "edgeTag": "入核轉錄" },
+    { "id": "t_smad4_pai1", "source": "SMAD4", "target": "SERPINE1", "sign": 1, "weight": 1.0, "mechanism": "入核轉錄活化 (SBE)", "edgeTag": "入核轉錄" },
+    { "id": "t_smad4_snai1", "source": "SMAD4", "target": "SNAI1", "sign": 1, "weight": 1.0, "mechanism": "入核啟動 EMT", "edgeTag": "入核轉錄" }
+  ],
+  "readouts": [
+    { "id": "fibrosis", "labelZh": "纖維化指標 (PAI-1 / SERPINE1)", "labelEn": "Fibrosis Readout", "genes": ["SERPINE1"] },
+    { "id": "emt", "labelZh": "上皮間質轉化 (EMT / SNAI1)", "labelEn": "EMT Program", "genes": ["SNAI1"] },
+    { "id": "cytostasis", "labelZh": "細胞週期抑制 (p21)", "labelEn": "Growth Arrest", "genes": ["CDKN1A"] }
+  ],
+  "presets": [
+    {
+      "id": "tgfb_stim",
+      "nameZh": "TGF-β 經典刺激活化",
+      "descriptionZh": "觀察受體連續磷酸化 SMAD2/3 → 與 SMAD4 入核 → 同步誘導 SMAD7 負回饋。",
+      "perturbations": { "TGFB1": 1.8 }
+    },
+    {
+      "id": "sb431542",
+      "nameZh": "TGFBR1 抑制劑 (SB431542)",
+      "descriptionZh": "實驗室常用小分子藥物：阻斷 ALK5 激酶，完全關閉 SMAD2/3 磷酸化與纖維化。",
+      "perturbations": { "TGFB1": 1.8, "TGFBR1": -2.0 }
+    },
+    {
+      "id": "smad7_ko",
+      "nameZh": "SMAD7 負回饋煞車缺失 (KO)",
+      "descriptionZh": "拿掉 SMAD7 後 SMURF2 無法拆除受體，TGF-β 與纖維化訊號明顯放大。",
+      "perturbations": { "TGFB1": 1.5, "SMAD7": -2.0 }
+    },
+    {
+      "id": "smad4_loss",
+      "nameZh": "SMAD4 缺失（胰臟癌常見）",
+      "descriptionZh": "上游受體與 SMAD2/3 仍被磷酸化，但缺少入核載具 SMAD4 使下游 p21/PAI-1 停擺。",
+      "perturbations": { "TGFB1": 1.8, "SMAD4": -2.0 }
+    }
+  ]
+}

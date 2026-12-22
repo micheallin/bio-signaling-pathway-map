@@ -8,12 +8,15 @@
 
 ## 核心功能
 
-1. **選器官／細胞類型檢視 Pathway（模組 A）**
-   - 內建 3 條跨器官經典教學路徑（對齊 OmniPath 有向正負調控結構）：
-     - **肝臟 · 肝細胞（Liver / Hepatocyte）**：`Insulin / PI3K-AKT`（含雙重負調控 `AKT1 ⊣ GSK3B ⊣ GYS2`、`AKT1 ⊣ TSC2 ⊣ MTOR` 與 `MTOR ⊣ IRS1` 負回饋）
-     - **肺臟 · 肺泡巨噬細胞（Lung / Alveolar Macrophage）**：`IFN-γ / JAK-STAT`（含 `STAT1 → SOCS1 ⊣ JAK1/2` 負回饋與 `PTPN2` 磷酸酶調控）
-     - **上皮組織 · 上皮細胞（Epithelium / Epithelial Cell）**：`EGFR / RAS-RAF-MEK-ERK (MAPK)`（含三層激酶級聯、`NF1` GAP 煞車與 `DUSP6` 負回饋）
-   - React Flow 畫布自動標示 **細胞外液 → 細胞膜 → 細胞質 → 細胞核** 空間分區。
+1. **通用細胞總覽（Canonical Cell Overview）→ 點選路徑展開（模組 A）**
+   - 進站先呈現一顆完整的互動細胞剖面（細胞外液 → 細胞膜磷脂雙層 → 細胞質 → 細胞核），直接點選細胞膜上的經典通用路徑即可展開詳細圖譜（後續可再細分特定器官與單細胞型別差異）。
+   - 內建 6 條經典通用訊息傳遞路徑（皆標示 `+P 磷酸化`、`-P 去磷酸化`、`Ub 降解`、`⊣ 抑制` 與負回饋）：
+     - **TGF-β / SMAD**：`TGFBR2/1` 連續磷酸化 `SMAD2/3` + `SMAD4` 入核，搭配 `SMAD7` / `SMURF2` 泛素降解負回饋
+     - **EGFR / RAS-RAF-MEK-ERK (MAPK)**：三層激酶級聯、`KRAS` 開關與 `NF1` / `DUSP6` 雙重煞車
+     - **Insulin / PI3K-AKT-mTOR**：經典雙重負調控（`AKT1 ⊣ GSK3B ⊣ GYS2`、`AKT1 ⊣ TSC2 ⊣ MTOR`、`AKT1 ⊣ FOXO1`）與 `PTEN` 煞車
+     - **IFN-γ / JAK-STAT**：受體旁 `JAK1/2` 磷酸化 `STAT1` 直達細胞核，搭配 `SOCS1` / `PTPN2` 負回饋
+     - **TNF-α / NF-κB**：`IKKβ` 磷酸化摧毀 `IκBα` 鎖頭釋放 `RELA` 入核，搭配 `A20 (TNFAIP3)` 去泛素煞車
+     - **Wnt / β-Catenin**：`DVL1` 瓦解 `APC/GSK3β` 破壞複合物使 `β-Catenin` 累積入核啟動 `LGR5 / MYC / CCND1`
 
 2. **即時基因擾動模擬與雙語註解（模組 B）**
    - 點擊任一節點即可透過快速按鈕（`KO -2` / `KD -1` / `正常 0` / `OE +1.5` / `CA +2`）或連續滑桿模擬基因／藥物擾動，即時預覽下游訊號傳播與生理效應指標。

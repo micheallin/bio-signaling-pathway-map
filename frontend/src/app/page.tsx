@@ -10,10 +10,7 @@ import {
 } from "@/lib/types";
 import { simulatePathwayClient } from "@/lib/simulator";
 import { compareExperimentClient } from "@/lib/comparator";
-import {
-  checkBackendHealth,
-  uploadH5adToBackend,
-} from "@/lib/apiClient";
+import { checkBackendHealth, uploadH5adToBackend } from "@/lib/apiClient";
 import {
   deleteScenario,
   loadEngineUrl,
@@ -23,25 +20,29 @@ import {
 } from "@/lib/storage";
 
 import { Header } from "@/components/Header";
+import { CellOverview } from "@/components/CellOverview";
 import { OrganRail } from "@/components/OrganRail";
 import { PathwayCanvas } from "@/components/PathwayCanvas";
 import { InspectorPanel, InspectorTab } from "@/components/InspectorPanel";
 
 export default function HomePage() {
+  // Start in Canonical Cell Overview so newcomers first see the whole cell and click a pathway to drill in
+  const [screen, setScreen] = useState<"overview" | "detail">("overview");
   const [activePathwayId, setActivePathwayId] = useState<string>(PATHWAYS[0].id);
   const pathway = useMemo(
     () => getPathwayById(activePathwayId),
     [activePathwayId]
   );
 
-  // Initialize with the first teaching preset so newcomers immediately see live signal flow
   const [perturbations, setPerturbations] = useState<Record<string, number>>(
     () => ({ ...PATHWAYS[0].presets[0].perturbations })
   );
   const [activePresetId, setActivePresetId] = useState<string | null>(
     PATHWAYS[0].presets[0].id
   );
-  const [selectedNodeId, setSelectedNodeId] = useState<string | null>("AKT1");
+  const [selectedNodeId, setSelectedNodeId] = useState<string | null>(
+    PATHWAYS[0].nodes[Math.min(5, PATHWAYS[0].nodes.length - 1)]?.id ?? null
+  );
   const [activeTab, setActiveTab] = useState<InspectorTab>("gene");
   const [viewMode, setViewMode] = useState<CanvasViewMode>("simulation");
 
@@ -51,7 +52,9 @@ export default function HomePage() {
   const [uploadError, setUploadError] = useState<string | null>(null);
 
   const [engineUrl, setEngineUrl] = useState<string>("");
-  const [backendHealth, setBackendHealth] = useState<BackendHealth | null>(null);
+  const [backendHealth, setBackendHealth] = useState<BackendHealth | null>(
+    null
+  );
   const [engineStatusMessage, setEngineStatusMessage] = useState<string | null>(
     null
   );
@@ -111,6 +114,7 @@ export default function HomePage() {
   const handleSelectPathway = (nextId: string) => {
     const nextPathway = getPathwayById(nextId);
     setActivePathwayId(nextId);
+    setScreen("detail");
     const defaultPreset = nextPathway.presets[0];
     setPerturbations(defaultPreset ? { ...defaultPreset.perturbations } : {});
     setActivePresetId(defaultPreset?.id ?? null);
@@ -122,6 +126,7 @@ export default function HomePage() {
     setExperimentOverlay(null);
     setUploadError(null);
     setViewMode("simulation");
+    setActiveTab("gene");
   };
 
   const handleApplyPreset = (
@@ -257,6 +262,7 @@ export default function HomePage() {
 
   const handleLoadScenario = (scenario: SavedScenario) => {
     setActivePathwayId(scenario.pathwayId);
+    setScreen("detail");
     setPerturbations({ ...scenario.perturbations });
     setActivePresetId(null);
     setActiveTab("gene");
@@ -269,76 +275,88 @@ export default function HomePage() {
   return (
     <div className="app-shell">
       <Header
+        screen={screen}
+        onGoOverview={() => setScreen("overview")}
         pathways={PATHWAYS}
         activePathwayId={pathway.id}
         onSelectPathway={handleSelectPathway}
         backendHealth={backendHealth}
         engineUrl={engineUrl}
-        onOpenEngineTab={() => setActiveTab("engine")}
+        onOpenEngineTab={() => {
+          setScreen("detail");
+          setActiveTab("engine");
+        }}
         activePerturbationCount={Object.keys(perturbations).length}
         onResetPerturbations={handleResetPerturbations}
       />
 
-      <div className="workbench">
-        <OrganRail
-          pathway={pathway}
-          perturbations={perturbations}
-          simulation={simulation}
-          activePresetId={activePresetId}
-          onApplyPreset={handleApplyPreset}
-          onChangePerturbation={handleChangePerturbation}
-          onResetPerturbations={handleResetPerturbations}
-          onSelectNode={(nid) => {
-            setSelectedNodeId(nid);
-            setActiveTab("gene");
-          }}
+      {screen === "overview" ? (
+        <CellOverview
+          pathways={PATHWAYS}
+          onSelectPathway={handleSelectPathway}
         />
+      ) : (
+        <div className="workbench">
+          <OrganRail
+            pathway={pathway}
+            perturbations={perturbations}
+            simulation={simulation}
+            activePresetId={activePresetId}
+            onApplyPreset={handleApplyPreset}
+            onChangePerturbation={handleChangePerturbation}
+            onResetPerturbations={handleResetPerturbations}
+            onSelectNode={(nid) => {
+              setSelectedNodeId(nid);
+              setActiveTab("gene");
+            }}
+          />
 
-        <PathwayCanvas
-          pathway={pathway}
-          simulation={simulation}
-          comparison={comparison}
-          selectedNodeId={selectedNode?.id ?? null}
-          viewMode={viewMode}
-          onChangeViewMode={setViewMode}
-          onSelectNode={(nid) => {
-            setSelectedNodeId(nid);
-            setActiveTab("gene");
-          }}
-        />
+          <PathwayCanvas
+            pathway={pathway}
+            simulation={simulation}
+            comparison={comparison}
+            selectedNodeId={selectedNode?.id ?? null}
+            viewMode={viewMode}
+            onChangeViewMode={setViewMode}
+            onSelectNode={(nid) => {
+              setSelectedNodeId(nid);
+              setActiveTab("gene");
+            }}
+          />
 
-        <InspectorPanel
-          activeTab={activeTab}
-          onChangeTab={setActiveTab}
-          pathway={pathway}
-          selectedNode={selectedNode}
-          simulation={simulation}
-          perturbations={perturbations}
-          onChangePerturbation={handleChangePerturbation}
-          onSelectNode={(nid) => {
-            setSelectedNodeId(nid);
-            setActiveTab("gene");
-          }}
-          comparison={comparison}
-          onLoadExperimentOverlay={handleLoadExperimentOverlay}
-          onUploadH5ad={handleUploadH5ad}
-          onClearExperiment={() => {
-            setExperimentOverlay(null);
-            setViewMode("simulation");
-          }}
-          isUploadingH5ad={isUploadingH5ad}
-          uploadError={uploadError}
-          engineUrl={engineUrl}
-          onSaveEngineUrl={handleSaveEngineUrl}
-          backendHealth={backendHealth}
-          engineStatusMessage={engineStatusMessage}
-          isCheckingEngine={isCheckingEngine}
-          savedScenarios={savedScenarios}
-          onSaveCurrentScenario={handleSaveCurrentScenario}
-          onLoadScenario={handleLoadScenario}
-          onDeleteScenario={handleDeleteScenario}
-        />
-      </div>
+          <InspectorPanel
+            activeTab={activeTab}
+            onChangeTab={setActiveTab}
+            pathway={pathway}
+            selectedNode={selectedNode}
+            simulation={simulation}
+            perturbations={perturbations}
+            onChangePerturbation={handleChangePerturbation}
+            onSelectNode={(nid) => {
+              setSelectedNodeId(nid);
+              setActiveTab("gene");
+            }}
+            comparison={comparison}
+            onLoadExperimentOverlay={handleLoadExperimentOverlay}
+            onUploadH5ad={handleUploadH5ad}
+            onClearExperiment={() => {
+              setExperimentOverlay(null);
+              setViewMode("simulation");
+            }}
+            isUploadingH5ad={isUploadingH5ad}
+            uploadError={uploadError}
+            engineUrl={engineUrl}
+            onSaveEngineUrl={handleSaveEngineUrl}
+            backendHealth={backendHealth}
+            engineStatusMessage={engineStatusMessage}
+            isCheckingEngine={isCheckingEngine}
+            savedScenarios={savedScenarios}
+            onSaveCurrentScenario={handleSaveCurrentScenario}
+            onLoadScenario={handleLoadScenario}
+            onDeleteScenario={handleDeleteScenario}
+          />
+        </div>
+      )}
     </div>
   );
 }

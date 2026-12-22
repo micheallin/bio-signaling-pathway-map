@@ -243,7 +243,8 @@
       "target": "EGFR",
       "sign": 1,
       "weight": 1.0,
-      "mechanism": "配體誘導二聚化"
+      "mechanism": "配體誘導二聚化",
+      "edgeTag": "配體二聚化"
     },
     {
       "id": "e_egfr_grb2",
@@ -251,7 +252,8 @@
       "target": "GRB2",
       "sign": 1,
       "weight": 1.0,
-      "mechanism": "SH2 結合位點招募"
+      "mechanism": "SH2 結合位點招募",
+      "edgeTag": "+P 招募 SH2"
     },
     {
       "id": "e_grb2_sos1",
@@ -259,7 +261,8 @@
       "target": "SOS1",
       "sign": 1,
       "weight": 1.0,
-      "mechanism": "膜定位招募"
+      "mechanism": "膜定位招募",
+      "edgeTag": "膜定位招募"
     },
     {
       "id": "e_sos1_kras",
@@ -267,7 +270,8 @@
       "target": "KRAS",
       "sign": 1,
       "weight": 1.0,
-      "mechanism": "GDP→GTP 交換活化"
+      "mechanism": "GDP→GTP 交換活化",
+      "edgeTag": "GDP→GTP 開機"
     },
     {
       "id": "e_nf1_kras",
@@ -275,7 +279,8 @@
       "target": "KRAS",
       "sign": -1,
       "weight": 0.9,
-      "mechanism": "GAP 促進 GTP 水解"
+      "mechanism": "GAP 促進 GTP 水解",
+      "edgeTag": "⊣ GTP 水解關機"
     },
     {
       "id": "e_kras_raf1",
@@ -283,7 +288,8 @@
       "target": "RAF1",
       "sign": 1,
       "weight": 1.0,
-      "mechanism": "膜招募與二聚化"
+      "mechanism": "膜招募與二聚化",
+      "edgeTag": "膜招募活化"
     },
     {
       "id": "e_raf1_map2k1",
@@ -291,7 +297,8 @@
       "target": "MAP2K1",
       "sign": 1,
       "weight": 1.0,
-      "mechanism": "激酶磷酸化 (MAPKKK→MAPKK)"
+      "mechanism": "激酶磷酸化 (MAPKKK→MAPKK)",
+      "edgeTag": "+P 激酶磷酸化"
     },
     {
       "id": "e_map2k1_mapk1",
@@ -299,7 +306,8 @@
       "target": "MAPK1",
       "sign": 1,
       "weight": 1.0,
-      "mechanism": "雙位點磷酸化 (MAPKK→MAPK)"
+      "mechanism": "雙位點磷酸化 (MAPKK→MAPK)",
+      "edgeTag": "+P 雙位點磷酸化"
     },
     {
       "id": "e_mapk1_dusp6",
@@ -307,7 +315,8 @@
       "target": "DUSP6",
       "sign": 1,
       "weight": 0.9,
-      "mechanism": "負回饋基因誘導"
+      "mechanism": "負回饋基因誘導",
+      "edgeTag": "誘導煞車"
     },
     {
       "id": "e_dusp6_mapk1",
@@ -316,7 +325,8 @@
       "sign": -1,
       "weight": 0.35,
       "mechanism": "雙特異性去磷酸化",
-      "isFeedback": true
+      "isFeedback": true,
+      "edgeTag": "⊣ -P 去磷酸化"
     },
     {
       "id": "e_mapk1_fos",
@@ -324,7 +334,8 @@
       "target": "FOS",
       "sign": 1,
       "weight": 1.0,
-      "mechanism": "轉錄誘導與蛋白穩定"
+      "mechanism": "轉錄誘導與蛋白穩定",
+      "edgeTag": "+P 入核活化"
     },
     {
       "id": "e_mapk1_myc",
@@ -332,7 +343,8 @@
       "target": "MYC",
       "sign": 1,
       "weight": 1.0,
-      "mechanism": "Ser62 磷酸化穩定"
+      "mechanism": "Ser62 磷酸化穩定",
+      "edgeTag": "+P 穩定蛋白"
     },
     {
       "id": "e_fos_ccnd1",
@@ -340,7 +352,8 @@
       "target": "CCND1",
       "sign": 1,
       "weight": 0.65,
-      "mechanism": "AP-1 啟動子活化"
+      "mechanism": "AP-1 啟動子活化",
+      "edgeTag": "轉錄活化"
     },
     {
       "id": "e_myc_ccnd1",
@@ -348,7 +361,8 @@
       "target": "CCND1",
       "sign": 1,
       "weight": 0.65,
-      "mechanism": "轉錄協同活化"
+      "mechanism": "轉錄協同活化",
+      "edgeTag": "轉錄活化"
     }
   ],
   "readouts": [
@@ -413,5 +427,6 @@
         "NF1": -2.0
       }
     }
-  ]
+  ],
+  "themeColor": "#c2410c"
 }

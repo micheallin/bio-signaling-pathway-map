@@ -1,0 +1,233 @@
+{
+  "id": "canonical_wnt_betacatenin",
+  "organ": {
+    "id": "canonical",
+    "nameZh": "通用細胞",
+    "nameEn": "Canonical Cell",
+    "cellTypeZh": "幹細胞／發育／腫瘤通用",
+    "cellTypeEn": "Universal Canonical Pathway"
+  },
+  "themeColor": "#0284c7",
+  "nameZh": "Wnt / β-Catenin 幹細胞與發育路徑",
+  "nameEn": "Canonical Wnt / β-Catenin Signaling Pathway",
+  "shortName": "Wnt / β-Catenin",
+  "summaryZh": "決定幹細胞自我更新、胚胎發育與大腸癌發生的核心路徑。沒有 Wnt 時，「破壞複合物（APC/AXIN1/GSK3β）」會不斷磷酸化並銷毀 β-Catenin；Wnt 到來後透過 DVL1 關掉破壞複合物，讓 β-Catenin 累積入核啟動 MYC 與 Cyclin D1。",
+  "summaryEn": "Developmental and stem-cell pathway where Wnt inhibits the APC/AXIN1/GSK3β destruction complex to stabilize β-Catenin (CTNNB1) for nuclear TCF/LEF transcription.",
+  "source": "Curated from OmniPath & KEGG (hsa04310)",
+  "nodes": [
+    {
+      "id": "WNT3A",
+      "symbol": "WNT3A",
+      "nameZh": "Wnt-3a 分泌配體",
+      "nameEn": "Wnt Family Member 3A",
+      "category": "ligand",
+      "compartment": "extracellular",
+      "position": { "x": 380, "y": 40 },
+      "roleZh": "幹細胞微環境（Niche）分泌的脂化蛋白訊號，告訴細胞維持幹性與分裂能力。",
+      "roleEn": "Canonical secreted Wnt ligand engaging Frizzled and LRP6 co-receptors.",
+      "mechanismZh": "同時橋接細胞膜上的 Frizzled (FZD1) 與共受體 LRP6。",
+      "upEffectZh": "關閉胞質破壞複合物，穩定 β-Catenin 入核。",
+      "downEffectZh": "破壞複合物保持運作，β-Catenin 被持續磷酸化銷毀。"
+    },
+    {
+      "id": "FZD1",
+      "symbol": "FZD1",
+      "nameZh": "Frizzled-1 受體",
+      "nameEn": "Frizzled Class Receptor 1",
+      "category": "receptor",
+      "compartment": "membrane",
+      "position": { "x": 250, "y": 230 },
+      "roleZh": "七次穿膜受體，負責結合 Wnt 配體並把胞內的 DVL1 招募到細胞膜。",
+      "roleEn": "Seven-pass transmembrane receptor binding Wnt to recruit Dishevelled (DVL1).",
+      "mechanismZh": "結合 WNT3A 並與 LRP6 靠近組成訊號複合物。",
+      "upEffectZh": "強化 DVL1 招募與 Wnt 訊號傳遞。",
+      "downEffectZh": "阻斷 Wnt 配體辨識。"
+    },
+    {
+      "id": "LRP6",
+      "symbol": "LRP6",
+      "nameZh": "LRP6 共受體",
+      "nameEn": "LDL Receptor Related Protein 6",
+      "category": "receptor",
+      "compartment": "membrane",
+      "position": { "x": 510, "y": 230 },
+      "roleZh": "Wnt 必要共受體，胞內尾端被磷酸化後會把 AXIN1 吸到細胞膜上，瓦解破壞複合物。",
+      "roleEn": "Essential Wnt co-receptor phosphorylated at PPPSP motifs to sequester AXIN1.",
+      "mechanismZh": "胞內段磷酸化後成為 AXIN1 停靠陷阱，拆散破壞複合物。",
+      "upEffectZh": "有效瓦解破壞複合物，放大 β-Catenin 累積。",
+      "downEffectZh": "破壞複合物持續活躍，無法啟動 Wnt 訊號。"
+    },
+    {
+      "id": "DVL1",
+      "symbol": "DVL1",
+      "nameZh": "Dishevelled-1 轉接蛋白",
+      "nameEn": "Dishevelled Segment Polarity Protein 1",
+      "category": "adaptor",
+      "compartment": "cytoplasm",
+      "position": { "x": 380, "y": 425 },
+      "roleZh": "受體與破壞複合物之間的關鍵傳話者，負責把 GSK3β/APC 複合物拉離 β-Catenin。",
+      "roleEn": "Cytoplasmic scaffold recruited to FZD/LRP6 to inhibit the destruction complex.",
+      "mechanismZh": "聚合化並將 AXIN1/GSK3B 牽引至細胞膜失去破壞能力。",
+      "upEffectZh": "強力抑制 GSK3β 破壞複合物，穩定 β-Catenin。",
+      "downEffectZh": "無法解除破壞複合物對 β-Catenin 的追殺。"
+    },
+    {
+      "id": "APC",
+      "symbol": "APC",
+      "nameZh": "APC 抑癌支架蛋白",
+      "nameEn": "APC Regulator of WNT Signaling Pathway",
+      "category": "inhibitor",
+      "compartment": "cytoplasm",
+      "position": { "x": 110, "y": 605 },
+      "roleZh": "大腸癌超過 80% 發生突變的關鍵抑癌基因！是組裝破壞複合物抓住 β-Catenin 的主支架。",
+      "roleEn": "Tumor suppressor scaffold essential for the β-Catenin destruction complex; mutated in >80% of colorectal cancers.",
+      "mechanismZh": "與 AXIN1 共同固定 β-Catenin，方便 GSK3β 進行磷酸化標記。",
+      "upEffectZh": "強化 β-Catenin 降解，壓低異常增生。",
+      "downEffectZh": "模擬大腸癌 APC 缺失突變：即使沒有 Wnt，β-Catenin 也無法降解而失控累積！"
+    },
+    {
+      "id": "GSK3B",
+      "symbol": "GSK3B",
+      "nameZh": "GSK3β 破壞複合物激酶",
+      "nameEn": "Glycogen Synthase Kinase 3 Beta",
+      "category": "kinase",
+      "compartment": "cytoplasm",
+      "position": { "x": 380, "y": 605 },
+      "roleZh": "負責在 β-Catenin N 端加上磷酸基團，貼上「送去泛素降解」標籤的執行激酶（可用 CHIR99021 藥物抑制）。",
+      "roleEn": "Core destruction-complex kinase that phosphorylates β-Catenin at Ser33/37/Thr41 for degradation; target of CHIR99021.",
+      "mechanismZh": "磷酸化 β-Catenin 引發 β-TrCP 泛素化降解（雙重負調控：DVL1 ⊣ GSK3β ⊣ β-Catenin）。",
+      "upEffectZh": "加速銷毀 β-Catenin，關閉幹性基因。",
+      "downEffectZh": "模擬類器官培養常用藥 CHIR99021：關掉 GSK3β 瞬間穩定 β-Catenin！"
+    },
+    {
+      "id": "AXIN2",
+      "symbol": "AXIN2",
+      "nameZh": "AXIN2 負回饋支架",
+      "nameEn": "Axin 2 (Conductin)",
+      "category": "inhibitor",
+      "compartment": "cytoplasm",
+      "position": { "x": 655, "y": 605 },
+      "roleZh": "Wnt 路徑最經典的直接轉錄指標與負回饋蛋白：β-Catenin 自己誘導 AXIN2 來幫忙重組破壞複合物。",
+      "roleEn": "Direct Wnt target gene and feedback scaffold that helps reassemble the destruction complex.",
+      "mechanismZh": "與 APC/GSK3B 協作促進 β-Catenin 降解以限制過度活化。",
+      "upEffectZh": "增強破壞複合物效能，抑制 β-Catenin。",
+      "downEffectZh": "負回饋減弱，延長 Wnt 訊號。"
+    },
+    {
+      "id": "CTNNB1",
+      "symbol": "CTNNB1",
+      "nameZh": "β-Catenin 核心轉錄共活化因子",
+      "nameEn": "Catenin Beta 1 (β-Catenin)",
+      "category": "tf",
+      "compartment": "cytoplasm",
+      "position": { "x": 380, "y": 785 },
+      "roleZh": "整條路徑的靈魂主角！逃過破壞複合物追殺後會在胞質累積並進入細胞核，把 TCF/LEF 從抑制者變成活化者。",
+      "roleEn": "Central effector stabilized upon destruction-complex inhibition to enter the nucleus and activate TCF/LEF.",
+      "mechanismZh": "穩定累積並轉位至細胞核，結合 LEF1/TCF7L2 啟動基因轉錄。",
+      "upEffectZh": "強力啟動幹細胞更新（LGR5）與增生（MYC、CCND1）。",
+      "downEffectZh": "關閉幹性維持與細胞增生程式。"
+    },
+    {
+      "id": "TCF7L2",
+      "symbol": "TCF7L2",
+      "nameZh": "TCF4 核內 DNA 結合因子",
+      "nameEn": "Transcription Factor 7 Like 2 (TCF4)",
+      "category": "tf",
+      "compartment": "nucleus",
+      "position": { "x": 380, "y": 985 },
+      "roleZh": "原本坐在 DNA 上把基因關著的轉錄因子；等到 β-Catenin 進核與它合體，就立刻把開關翻成 ON！",
+      "roleEn": "Nuclear HMG-box DNA-binding partner converted from repressor to activator by β-Catenin.",
+      "mechanismZh": "結合 WRE DNA 元件，與 β-Catenin 共組轉錄活化複合物。",
+      "upEffectZh": "開啟 LGR5、MYC、CCND1 與 AXIN2 表現。",
+      "downEffectZh": "阻斷 β-Catenin 在核內的轉錄輸出。"
+    },
+    {
+      "id": "LGR5",
+      "symbol": "LGR5",
+      "nameZh": "LGR5 幹細胞標記受體",
+      "nameEn": "Leucine Rich Repeat Containing G Protein-Coupled Receptor 5",
+      "category": "effector",
+      "compartment": "nucleus",
+      "position": { "x": 150, "y": 1160 },
+      "roleZh": "腸道與多種成體幹細胞的經典金標準標記基因，同時能結合 R-spondin 進一步放大 Wnt 訊號。",
+      "roleEn": "Canonical adult stem cell marker gene directly activated by β-Catenin/TCF.",
+      "mechanismZh": "由核內 β-Catenin/TCF7L2 直接活化轉錄。",
+      "upEffectZh": "維持高度幹細胞自我更新能力（類器官培養核心指標）。",
+      "downEffectZh": "幹細胞走向分化。"
+    },
+    {
+      "id": "MYC",
+      "symbol": "MYC",
+      "nameZh": "c-MYC 增生轉錄因子",
+      "nameEn": "MYC Proto-Oncogene",
+      "category": "effector",
+      "compartment": "nucleus",
+      "position": { "x": 380, "y": 1160 },
+      "roleZh": "Wnt 路徑驅動細胞快速分裂與大腸腫瘤生成最關鍵的下游致癌基因之一。",
+      "roleEn": "Major oncogenic transcriptional target of Wnt/β-Catenin driving proliferation.",
+      "mechanismZh": "由 β-Catenin/TCF4 結合遠端強化子活化轉錄。",
+      "upEffectZh": "大幅加速細胞代謝與增殖。",
+      "downEffectZh": "減緩增生速度。"
+    },
+    {
+      "id": "CCND1",
+      "symbol": "CCND1",
+      "nameZh": "Cyclin D1 細胞週期蛋白",
+      "nameEn": "Cyclin D1",
+      "category": "effector",
+      "compartment": "nucleus",
+      "position": { "x": 610, "y": 1160 },
+      "roleZh": "推動細胞跨過 G1/S 檢查點開始複製 DNA 的最終執行蛋白。",
+      "roleEn": "Core G1/S cell cycle progression target of β-Catenin/TCF.",
+      "mechanismZh": "由核內 β-Catenin/TCF4 轉錄活化。",
+      "upEffectZh": "推動幹細胞與上皮細胞分裂增生。",
+      "downEffectZh": "細胞停滯於 G1 期。"
+    }
+  ],
+  "edges": [
+    { "id": "w_wnt_fzd", "source": "WNT3A", "target": "FZD1", "sign": 1, "weight": 1.0, "mechanism": "配體結合", "edgeTag": "配體結合" },
+    { "id": "w_wnt_lrp", "source": "WNT3A", "target": "LRP6", "sign": 1, "weight": 1.0, "mechanism": "共受體橋接", "edgeTag": "共受體橋接" },
+    { "id": "w_fzd_dvl", "source": "FZD1", "target": "DVL1", "sign": 1, "weight": 0.65, "mechanism": "胞膜招募活化", "edgeTag": "招募活化" },
+    { "id": "w_lrp_dvl", "source": "LRP6", "target": "DVL1", "sign": 1, "weight": 0.65, "mechanism": "磷酸化訊號體組裝", "edgeTag": "+P 訊號體" },
+    { "id": "w_dvl_gsk", "source": "DVL1", "target": "GSK3B", "sign": -1, "weight": 1.0, "mechanism": "瓦解破壞複合物", "edgeTag": "⊣ 瓦解複合物" },
+    { "id": "w_apc_gsk", "source": "APC", "target": "GSK3B", "sign": 1, "weight": 0.85, "mechanism": "支架組裝破壞複合物", "edgeTag": "支架協助" },
+    { "id": "w_axin2_gsk", "source": "AXIN2", "target": "GSK3B", "sign": 1, "weight": 0.35, "mechanism": "負回饋重組複合物", "edgeTag": "負回饋協助", "isFeedback": true },
+    { "id": "w_gsk_ctnnb", "source": "GSK3B", "target": "CTNNB1", "sign": -1, "weight": 1.0, "mechanism": "Ser33/37 磷酸化促泛素降解", "edgeTag": "⊣ +P→Ub降解" },
+    { "id": "w_ctnnb_tcf", "source": "CTNNB1", "target": "TCF7L2", "sign": 1, "weight": 1.0, "mechanism": "累積入核結合 TCF4", "edgeTag": "入核合體" },
+    { "id": "w_tcf_axin2", "source": "TCF7L2", "target": "AXIN2", "sign": 1, "weight": 0.85, "mechanism": "轉錄誘導負回饋", "edgeTag": "誘導煞車" },
+    { "id": "w_tcf_lgr5", "source": "TCF7L2", "target": "LGR5", "sign": 1, "weight": 1.0, "mechanism": "幹細胞基因轉錄", "edgeTag": "入核轉錄" },
+    { "id": "w_tcf_myc", "source": "TCF7L2", "target": "MYC", "sign": 1, "weight": 1.0, "mechanism": "增生基因轉錄", "edgeTag": "入核轉錄" },
+    { "id": "w_tcf_ccnd1", "source": "TCF7L2", "target": "CCND1", "sign": 1, "weight": 1.0, "mechanism": "細胞週期基因轉錄", "edgeTag": "入核轉錄" }
+  ],
+  "readouts": [
+    { "id": "stemness", "labelZh": "幹細胞自我更新 (LGR5)", "labelEn": "Stemness Program", "genes": ["LGR5"] },
+    { "id": "wnt_prolif", "labelZh": "細胞增生推進 (MYC, CCND1)", "labelEn": "Proliferation", "genes": ["MYC", "CCND1"] },
+    { "id": "wnt_fb", "labelZh": "負回饋指標 (AXIN2)", "labelEn": "Wnt Feedback", "genes": ["AXIN2"] }
+  ],
+  "presets": [
+    {
+      "id": "wnt_on",
+      "nameZh": "Wnt3a 幹細胞活化",
+      "descriptionZh": "體驗「負負得正」：DVL1 關掉 GSK3β 破壞複合物，讓 β-Catenin 逃過降解入核。",
+      "perturbations": { "WNT3A": 1.8 }
+    },
+    {
+      "id": "chir99021",
+      "nameZh": "GSK3β 抑制劑 (CHIR99021)",
+      "descriptionZh": "幹細胞／類器官培養最常用小分子：直接抑制 GSK3β 穩定 β-Catenin！",
+      "perturbations": { "GSK3B": -2.0 }
+    },
+    {
+      "id": "apc_ko",
+      "nameZh": "APC 抑癌基因缺失（大腸癌經典）",
+      "descriptionZh": "拆掉破壞複合物支架，無需 Wnt 刺激下游 MYC 與 Cyclin D1 依然暴衝。",
+      "perturbations": { "APC": -2.0 }
+    },
+    {
+      "id": "ctnnb_ko",
+      "nameZh": "β-Catenin (CTNNB1) 剔除",
+      "descriptionZh": "即使有高濃度 Wnt3a，拿掉核心入核蛋白仍完全關閉幹性與增生基因。",
+      "perturbations": { "WNT3A": 1.8, "CTNNB1": -2.0 }
+    }
+  ]
+}
