@@ -1,0 +1,1493 @@
+[
+  {
+    "id": "t_tgfb_r2",
+    "source": "TGFB1",
+    "target": "TGFBR2",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "配體結合",
+    "edgeTag": "配體結合",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "t_r2_r1",
+    "source": "TGFBR2",
+    "target": "TGFBR1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "GS 區交互磷酸化",
+    "edgeTag": "+P 磷酸化",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "t_r1_smad2",
+    "source": "TGFBR1",
+    "target": "SMAD2",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "C 端 SSXS 磷酸化",
+    "edgeTag": "+P 磷酸化",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "t_r1_smad3",
+    "source": "TGFBR1",
+    "target": "SMAD3",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "C 端 SSXS 磷酸化",
+    "edgeTag": "+P 磷酸化",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "t_smad7_smurf2",
+    "source": "SMAD7",
+    "target": "SMURF2",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "招募 E3 泛素連接酶",
+    "edgeTag": "招募 E3",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "t_smurf2_r1",
+    "source": "SMURF2",
+    "target": "TGFBR1",
+    "sign": -1,
+    "weight": 0.45,
+    "mechanism": "泛素化送蛋白酶體降解",
+    "edgeTag": "⊣ Ub 降解",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": true
+  },
+  {
+    "id": "t_smad7_r1",
+    "source": "SMAD7",
+    "target": "TGFBR1",
+    "sign": -1,
+    "weight": 0.35,
+    "mechanism": "競爭性阻斷受體",
+    "edgeTag": "⊣ 負回饋",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": true
+  },
+  {
+    "id": "t_smad2_smad4",
+    "source": "SMAD2",
+    "target": "SMAD4",
+    "sign": 1,
+    "weight": 0.65,
+    "mechanism": "組裝異源三聚體",
+    "edgeTag": "複合物組裝",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "t_smad3_smad4",
+    "source": "SMAD3",
+    "target": "SMAD4",
+    "sign": 1,
+    "weight": 0.65,
+    "mechanism": "組裝異源三聚體",
+    "edgeTag": "複合物組裝",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "t_smad4_smad7",
+    "source": "SMAD4",
+    "target": "SMAD7",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "轉錄誘導負回饋",
+    "edgeTag": "誘導煞車",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "t_smad4_p21",
+    "source": "SMAD4",
+    "target": "CDKN1A",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "入核轉錄活化",
+    "edgeTag": "入核轉錄",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "t_smad4_pai1",
+    "source": "SMAD4",
+    "target": "SERPINE1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "入核轉錄活化 (SBE)",
+    "edgeTag": "入核轉錄",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "t_smad4_snai1",
+    "source": "SMAD4",
+    "target": "SNAI1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "入核啟動 EMT",
+    "edgeTag": "入核轉錄",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "n_tnf_r1",
+    "source": "TNF",
+    "target": "TNFRSF1A",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "配體三聚化活化",
+    "edgeTag": "配體結合",
+    "pathways": [
+      "tnf_nfkb"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "n_r1_traf2",
+    "source": "TNFRSF1A",
+    "target": "TRAF2",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "死亡結構域招募",
+    "edgeTag": "複合物組裝",
+    "pathways": [
+      "tnf_nfkb"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "n_traf2_ikk",
+    "source": "TRAF2",
+    "target": "IKBKB",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "K63 泛素支架活化",
+    "edgeTag": "K63-Ub/+P",
+    "pathways": [
+      "tnf_nfkb"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "n_a20_ikk",
+    "source": "TNFAIP3",
+    "target": "IKBKB",
+    "sign": -1,
+    "weight": 0.45,
+    "mechanism": "去泛素化負回饋",
+    "edgeTag": "⊣ 去泛素化",
+    "pathways": [
+      "tnf_nfkb"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": true
+  },
+  {
+    "id": "n_ikk_ikba",
+    "source": "IKBKB",
+    "target": "NFKBIA",
+    "sign": -1,
+    "weight": 1.0,
+    "mechanism": "Ser32/36 磷酸化引發降解",
+    "edgeTag": "⊣ +P→Ub降解",
+    "pathways": [
+      "tnf_nfkb"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false,
+    "crosstalkPathways": [
+      "tgfb_smad"
+    ]
+  },
+  {
+    "id": "n_ikba_rela",
+    "source": "NFKBIA",
+    "target": "RELA",
+    "sign": -1,
+    "weight": 1.0,
+    "mechanism": "胞質扣留遮蔽入核",
+    "edgeTag": "⊣ 扣留胞質",
+    "pathways": [
+      "tnf_nfkb"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false,
+    "crosstalkPathways": [
+      "tgfb_smad"
+    ]
+  },
+  {
+    "id": "n_rela_a20",
+    "source": "RELA",
+    "target": "TNFAIP3",
+    "sign": 1,
+    "weight": 0.8,
+    "mechanism": "轉錄誘導 A20 煞車",
+    "edgeTag": "誘導煞車",
+    "pathways": [
+      "tnf_nfkb"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "n_rela_il6",
+    "source": "RELA",
+    "target": "IL6",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "κB 啟動子轉錄",
+    "edgeTag": "入核轉錄",
+    "pathways": [
+      "tnf_nfkb"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "n_rela_bcl2",
+    "source": "RELA",
+    "target": "BCL2",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "抗凋亡基因轉錄",
+    "edgeTag": "入核轉錄",
+    "pathways": [
+      "tnf_nfkb"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "n_rela_il8",
+    "source": "RELA",
+    "target": "CXCL8",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "趨化因子轉錄",
+    "edgeTag": "入核轉錄",
+    "pathways": [
+      "tnf_nfkb"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "w_wnt_fzd",
+    "source": "WNT3A",
+    "target": "FZD1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "配體結合",
+    "edgeTag": "配體結合",
+    "pathways": [
+      "wnt_betacatenin"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "w_wnt_lrp",
+    "source": "WNT3A",
+    "target": "LRP6",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "共受體橋接",
+    "edgeTag": "共受體橋接",
+    "pathways": [
+      "wnt_betacatenin"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "w_fzd_dvl",
+    "source": "FZD1",
+    "target": "DVL1",
+    "sign": 1,
+    "weight": 0.65,
+    "mechanism": "胞膜招募活化",
+    "edgeTag": "招募活化",
+    "pathways": [
+      "wnt_betacatenin"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "w_lrp_dvl",
+    "source": "LRP6",
+    "target": "DVL1",
+    "sign": 1,
+    "weight": 0.65,
+    "mechanism": "磷酸化訊號體組裝",
+    "edgeTag": "+P 訊號體",
+    "pathways": [
+      "wnt_betacatenin"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "w_dvl_gsk",
+    "source": "DVL1",
+    "target": "GSK3B",
+    "sign": -1,
+    "weight": 1.0,
+    "mechanism": "瓦解破壞複合物",
+    "edgeTag": "⊣ 瓦解複合物",
+    "pathways": [
+      "wnt_betacatenin"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "w_apc_gsk",
+    "source": "APC",
+    "target": "GSK3B",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "支架組裝破壞複合物",
+    "edgeTag": "支架協助",
+    "pathways": [
+      "wnt_betacatenin"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "w_axin2_gsk",
+    "source": "AXIN2",
+    "target": "GSK3B",
+    "sign": 1,
+    "weight": 0.35,
+    "mechanism": "負回饋重組複合物",
+    "edgeTag": "負回饋協助",
+    "pathways": [
+      "wnt_betacatenin"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": true
+  },
+  {
+    "id": "w_gsk_ctnnb",
+    "source": "GSK3B",
+    "target": "CTNNB1",
+    "sign": -1,
+    "weight": 1.0,
+    "mechanism": "Ser33/37 磷酸化促泛素降解",
+    "edgeTag": "⊣ +P→Ub降解",
+    "pathways": [
+      "wnt_betacatenin"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "w_ctnnb_tcf",
+    "source": "CTNNB1",
+    "target": "TCF7L2",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "累積入核結合 TCF4",
+    "edgeTag": "入核合體",
+    "pathways": [
+      "wnt_betacatenin"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "w_tcf_axin2",
+    "source": "TCF7L2",
+    "target": "AXIN2",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "轉錄誘導負回饋",
+    "edgeTag": "誘導煞車",
+    "pathways": [
+      "wnt_betacatenin"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "w_tcf_lgr5",
+    "source": "TCF7L2",
+    "target": "LGR5",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "幹細胞基因轉錄",
+    "edgeTag": "入核轉錄",
+    "pathways": [
+      "wnt_betacatenin"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "w_tcf_myc",
+    "source": "TCF7L2",
+    "target": "MYC",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "增生基因轉錄",
+    "edgeTag": "入核轉錄",
+    "pathways": [
+      "wnt_betacatenin"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "w_tcf_ccnd1",
+    "source": "TCF7L2",
+    "target": "CCND1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "細胞週期基因轉錄",
+    "edgeTag": "入核轉錄",
+    "pathways": [
+      "wnt_betacatenin"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "e_egf_egfr",
+    "source": "EGF",
+    "target": "EGFR",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "配體誘導二聚化",
+    "edgeTag": "配體二聚化",
+    "pathways": [
+      "egfr_mapk"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "e_egfr_grb2",
+    "source": "EGFR",
+    "target": "GRB2",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "SH2 結合位點招募",
+    "edgeTag": "+P 招募 SH2",
+    "pathways": [
+      "egfr_mapk"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "e_grb2_sos1",
+    "source": "GRB2",
+    "target": "SOS1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "膜定位招募",
+    "edgeTag": "膜定位招募",
+    "pathways": [
+      "egfr_mapk"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false,
+    "crosstalkPathways": [
+      "tgfb_smad"
+    ]
+  },
+  {
+    "id": "e_sos1_kras",
+    "source": "SOS1",
+    "target": "KRAS",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "GDP→GTP 交換活化",
+    "edgeTag": "GDP→GTP 開機",
+    "pathways": [
+      "egfr_mapk"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false,
+    "crosstalkPathways": [
+      "tgfb_smad"
+    ]
+  },
+  {
+    "id": "e_nf1_kras",
+    "source": "NF1",
+    "target": "KRAS",
+    "sign": -1,
+    "weight": 0.9,
+    "mechanism": "GAP 促進 GTP 水解",
+    "edgeTag": "⊣ GTP 水解關機",
+    "pathways": [
+      "egfr_mapk"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "e_kras_raf1",
+    "source": "KRAS",
+    "target": "RAF1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "膜招募與二聚化",
+    "edgeTag": "膜招募活化",
+    "pathways": [
+      "egfr_mapk"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false,
+    "crosstalkPathways": [
+      "tgfb_smad"
+    ]
+  },
+  {
+    "id": "e_raf1_map2k1",
+    "source": "RAF1",
+    "target": "MAP2K1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "激酶磷酸化 (MAPKKK→MAPKK)",
+    "edgeTag": "+P 激酶磷酸化",
+    "pathways": [
+      "egfr_mapk"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false,
+    "crosstalkPathways": [
+      "tgfb_smad"
+    ]
+  },
+  {
+    "id": "e_map2k1_mapk1",
+    "source": "MAP2K1",
+    "target": "MAPK1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "雙位點磷酸化 (MAPKK→MAPK)",
+    "edgeTag": "+P 雙位點磷酸化",
+    "pathways": [
+      "egfr_mapk"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false,
+    "crosstalkPathways": [
+      "tgfb_smad"
+    ]
+  },
+  {
+    "id": "e_mapk1_dusp6",
+    "source": "MAPK1",
+    "target": "DUSP6",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "負回饋基因誘導",
+    "edgeTag": "誘導煞車",
+    "pathways": [
+      "egfr_mapk"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "e_dusp6_mapk1",
+    "source": "DUSP6",
+    "target": "MAPK1",
+    "sign": -1,
+    "weight": 0.35,
+    "mechanism": "雙特異性去磷酸化",
+    "edgeTag": "⊣ -P 去磷酸化",
+    "pathways": [
+      "egfr_mapk"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": true
+  },
+  {
+    "id": "e_mapk1_fos",
+    "source": "MAPK1",
+    "target": "FOS",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "轉錄誘導與蛋白穩定",
+    "edgeTag": "+P 入核活化",
+    "pathways": [
+      "egfr_mapk"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "e_mapk1_myc",
+    "source": "MAPK1",
+    "target": "MYC",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "Ser62 磷酸化穩定",
+    "edgeTag": "+P 穩定蛋白",
+    "pathways": [
+      "egfr_mapk"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "e_fos_ccnd1",
+    "source": "FOS",
+    "target": "CCND1",
+    "sign": 1,
+    "weight": 0.65,
+    "mechanism": "AP-1 啟動子活化",
+    "edgeTag": "轉錄活化",
+    "pathways": [
+      "egfr_mapk"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "e_myc_ccnd1",
+    "source": "MYC",
+    "target": "CCND1",
+    "sign": 1,
+    "weight": 0.65,
+    "mechanism": "轉錄協同活化",
+    "edgeTag": "轉錄活化",
+    "pathways": [
+      "egfr_mapk"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "e_ins_insr",
+    "source": "INS",
+    "target": "INSR",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "配體結合活化",
+    "edgeTag": "配體結合",
+    "pathways": [
+      "pi3k_akt"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "e_insr_irs1",
+    "source": "INSR",
+    "target": "IRS1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "酪胺酸磷酸化",
+    "edgeTag": "+P 酪胺酸磷酸化",
+    "pathways": [
+      "pi3k_akt"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "e_irs1_pik3ca",
+    "source": "IRS1",
+    "target": "PIK3CA",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "SH2 招募活化",
+    "edgeTag": "SH2 招募",
+    "pathways": [
+      "pi3k_akt"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "e_pten_pik3ca",
+    "source": "PTEN",
+    "target": "PIK3CA",
+    "sign": -1,
+    "weight": 0.9,
+    "mechanism": "PIP3 去磷酸化拮抗",
+    "edgeTag": "⊣ PIP3 去磷酸化",
+    "pathways": [
+      "pi3k_akt"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "e_pik3ca_pdpk1",
+    "source": "PIK3CA",
+    "target": "PDPK1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "PIP3 膜招募",
+    "edgeTag": "PIP3 膜招募",
+    "pathways": [
+      "pi3k_akt"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false,
+    "crosstalkPathways": [
+      "tgfb_smad"
+    ]
+  },
+  {
+    "id": "e_pdpk1_akt1",
+    "source": "PDPK1",
+    "target": "AKT1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "Thr308 磷酸化",
+    "edgeTag": "+P Thr308 磷酸化",
+    "pathways": [
+      "pi3k_akt"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false,
+    "crosstalkPathways": [
+      "tgfb_smad"
+    ]
+  },
+  {
+    "id": "e_akt1_gsk3b",
+    "source": "AKT1",
+    "target": "GSK3B",
+    "sign": -1,
+    "weight": 1.0,
+    "mechanism": "Ser9 抑制性磷酸化",
+    "edgeTag": "⊣ +P 抑制磷酸化",
+    "pathways": [
+      "pi3k_akt"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "e_gsk3b_gys2",
+    "source": "GSK3B",
+    "target": "GYS2",
+    "sign": -1,
+    "weight": 1.0,
+    "mechanism": "磷酸化抑制酵素",
+    "edgeTag": "⊣ +P 抑制酵素",
+    "pathways": [
+      "pi3k_akt"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "e_akt1_tsc2",
+    "source": "AKT1",
+    "target": "TSC2",
+    "sign": -1,
+    "weight": 1.0,
+    "mechanism": "磷酸化抑制複合物",
+    "edgeTag": "⊣ +P 抑制",
+    "pathways": [
+      "pi3k_akt"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false,
+    "crosstalkPathways": [
+      "tgfb_smad"
+    ]
+  },
+  {
+    "id": "e_tsc2_mtor",
+    "source": "TSC2",
+    "target": "MTOR",
+    "sign": -1,
+    "weight": 1.0,
+    "mechanism": "抑制 Rheb/mTORC1",
+    "edgeTag": "⊣ GAP 抑制",
+    "pathways": [
+      "pi3k_akt"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false,
+    "crosstalkPathways": [
+      "tgfb_smad"
+    ]
+  },
+  {
+    "id": "e_akt1_foxo1",
+    "source": "AKT1",
+    "target": "FOXO1",
+    "sign": -1,
+    "weight": 1.0,
+    "mechanism": "核輸出抑制",
+    "edgeTag": "⊣ +P 逐出細胞核",
+    "pathways": [
+      "pi3k_akt"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "e_foxo1_pck1",
+    "source": "FOXO1",
+    "target": "PCK1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "轉錄活化",
+    "edgeTag": "入核轉錄",
+    "pathways": [
+      "pi3k_akt"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "e_mtor_irs1",
+    "source": "MTOR",
+    "target": "IRS1",
+    "sign": -1,
+    "weight": 0.35,
+    "mechanism": "S6K1 負回饋抑制",
+    "edgeTag": "⊣ S6K1 負回饋",
+    "pathways": [
+      "pi3k_akt"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": true
+  },
+  {
+    "id": "e_ifng_ifngr1",
+    "source": "IFNG",
+    "target": "IFNGR1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "受體二聚化活化",
+    "edgeTag": "受體二聚化",
+    "pathways": [
+      "jak_stat"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "e_ifngr1_jak1",
+    "source": "IFNGR1",
+    "target": "JAK1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "反式磷酸化",
+    "edgeTag": "+P 反式磷酸化",
+    "pathways": [
+      "jak_stat"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "e_ifngr1_jak2",
+    "source": "IFNGR1",
+    "target": "JAK2",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "反式磷酸化",
+    "edgeTag": "+P 反式磷酸化",
+    "pathways": [
+      "jak_stat"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "e_jak1_stat1",
+    "source": "JAK1",
+    "target": "STAT1",
+    "sign": 1,
+    "weight": 0.65,
+    "mechanism": "Tyr701 磷酸化",
+    "edgeTag": "+P Tyr701 磷酸化",
+    "pathways": [
+      "jak_stat"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "e_jak2_stat1",
+    "source": "JAK2",
+    "target": "STAT1",
+    "sign": 1,
+    "weight": 0.65,
+    "mechanism": "Tyr701 磷酸化",
+    "edgeTag": "+P Tyr701 磷酸化",
+    "pathways": [
+      "jak_stat"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "e_ptpn2_stat1",
+    "source": "PTPN2",
+    "target": "STAT1",
+    "sign": -1,
+    "weight": 0.85,
+    "mechanism": "酪胺酸去磷酸化",
+    "edgeTag": "⊣ -P 去磷酸化",
+    "pathways": [
+      "jak_stat"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "e_socs1_jak1",
+    "source": "SOCS1",
+    "target": "JAK1",
+    "sign": -1,
+    "weight": 0.38,
+    "mechanism": "KIR 區負回饋抑制",
+    "edgeTag": "⊣ 負回饋抑制",
+    "pathways": [
+      "jak_stat"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": true
+  },
+  {
+    "id": "e_socs1_jak2",
+    "source": "SOCS1",
+    "target": "JAK2",
+    "sign": -1,
+    "weight": 0.38,
+    "mechanism": "KIR 區負回饋抑制",
+    "edgeTag": "⊣ 負回饋抑制",
+    "pathways": [
+      "jak_stat"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": true
+  },
+  {
+    "id": "e_stat1_socs1",
+    "source": "STAT1",
+    "target": "SOCS1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "回饋基因轉錄",
+    "edgeTag": "誘導煞車",
+    "pathways": [
+      "jak_stat"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "e_stat1_irf1",
+    "source": "STAT1",
+    "target": "IRF1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "GAS 轉錄活化",
+    "edgeTag": "入核轉錄",
+    "pathways": [
+      "jak_stat"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "e_stat1_cxcl10",
+    "source": "STAT1",
+    "target": "CXCL10",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "直接轉錄活化",
+    "edgeTag": "入核轉錄",
+    "pathways": [
+      "jak_stat"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "e_irf1_gbp1",
+    "source": "IRF1",
+    "target": "GBP1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "ISRE 轉錄活化",
+    "edgeTag": "轉錄活化",
+    "pathways": [
+      "jak_stat"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "e_irf1_nos2",
+    "source": "IRF1",
+    "target": "NOS2",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "ISRE 轉錄活化",
+    "edgeTag": "轉錄活化",
+    "pathways": [
+      "jak_stat"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "e_irf1_ciita",
+    "source": "IRF1",
+    "target": "CIITA",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "啟動子活化",
+    "edgeTag": "轉錄活化",
+    "pathways": [
+      "jak_stat"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "tg_itgav_ltbp",
+    "source": "ITGAV",
+    "target": "LTBP1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "機械拉力打開潛伏複合物",
+    "edgeTag": "機械開鎖",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "tier": "extended",
+    "branch": "Latent Activation",
+    "isFeedback": false
+  },
+  {
+    "id": "tg_ltbp_tgfb1",
+    "source": "LTBP1",
+    "target": "TGFB1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "釋放活化態 TGF-β1 二聚體",
+    "edgeTag": "釋放活化",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "tier": "extended",
+    "branch": "Latent Activation",
+    "isFeedback": false
+  },
+  {
+    "id": "tg_r3_r2",
+    "source": "TGFBR3",
+    "target": "TGFBR2",
+    "sign": 1,
+    "weight": 0.75,
+    "mechanism": "共受體濃縮呈遞配體",
+    "edgeTag": "呈遞配體",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "tier": "extended",
+    "branch": "Co-Receptor",
+    "isFeedback": false
+  },
+  {
+    "id": "tg_bambi_r1",
+    "source": "BAMBI",
+    "target": "TGFBR1",
+    "sign": -1,
+    "weight": 0.85,
+    "mechanism": "假受體卡位干擾複合物",
+    "edgeTag": "⊣ 假受體阻斷",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "tier": "extended",
+    "branch": "Receptor Brake",
+    "isFeedback": false
+  },
+  {
+    "id": "tg_sara_s2",
+    "source": "ZFYVE9",
+    "target": "SMAD2",
+    "sign": 1,
+    "weight": 0.6,
+    "mechanism": "內體膜錨定遞送給受體",
+    "edgeTag": "SARA 遞送",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "tier": "extended",
+    "branch": "Canonical SMAD",
+    "isFeedback": false
+  },
+  {
+    "id": "tg_sara_s3",
+    "source": "ZFYVE9",
+    "target": "SMAD3",
+    "sign": 1,
+    "weight": 0.6,
+    "mechanism": "內體膜錨定遞送給受體",
+    "edgeTag": "SARA 遞送",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "tier": "extended",
+    "branch": "Canonical SMAD",
+    "isFeedback": false
+  },
+  {
+    "id": "tg_ski_s4",
+    "source": "SKI",
+    "target": "SMAD4",
+    "sign": -1,
+    "weight": 0.85,
+    "mechanism": "招募 HDAC 抑制 SMAD 轉錄",
+    "edgeTag": "⊣ HDAC 抑制",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "tier": "extended",
+    "branch": "Nuclear Brake",
+    "isFeedback": false
+  },
+  {
+    "id": "tg_r1_traf6",
+    "source": "TGFBR1",
+    "target": "TRAF6",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "招募並啟動 TRAF6 E3 活性",
+    "edgeTag": "Non-SMAD 招募",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "tier": "extended",
+    "branch": "Non-SMAD TAK1",
+    "isFeedback": false
+  },
+  {
+    "id": "tg_traf6_tak1",
+    "source": "TRAF6",
+    "target": "MAP3K7",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "K63 泛素化活化 TAK1",
+    "edgeTag": "K63-Ub/+P",
+    "pathways": [
+      "tgfb_smad",
+      "tnf_nfkb"
+    ],
+    "tier": "extended",
+    "branch": "Non-SMAD TAK1",
+    "isFeedback": false
+  },
+  {
+    "id": "tg_tak1_p38",
+    "source": "MAP3K7",
+    "target": "MAPK14",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "經 MKK3/6 雙磷酸化 p38",
+    "edgeTag": "+P (MKK3/6)",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "tier": "extended",
+    "branch": "Non-SMAD TAK1",
+    "isFeedback": false
+  },
+  {
+    "id": "tg_tak1_jnk",
+    "source": "MAP3K7",
+    "target": "MAPK8",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "經 MKK4/7 雙磷酸化 JNK",
+    "edgeTag": "+P (MKK4/7)",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "tier": "extended",
+    "branch": "Non-SMAD TAK1",
+    "isFeedback": false
+  },
+  {
+    "id": "tg_tak1_ikk",
+    "source": "MAP3K7",
+    "target": "IKBKB",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "磷酸化活化 IKKβ (NF-κB 交會)",
+    "edgeTag": "+P 交會 NF-κB",
+    "pathways": [
+      "tgfb_smad",
+      "tnf_nfkb"
+    ],
+    "tier": "extended",
+    "branch": "Crosstalk NF-κB",
+    "isFeedback": false
+  },
+  {
+    "id": "tg_p38_snai1",
+    "source": "MAPK14",
+    "target": "SNAI1",
+    "sign": 1,
+    "weight": 0.7,
+    "mechanism": "協同強化 EMT 轉錄",
+    "edgeTag": "協同 EMT",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "tier": "extended",
+    "branch": "Non-SMAD TAK1",
+    "isFeedback": false
+  },
+  {
+    "id": "tg_jnk_pai1",
+    "source": "MAPK8",
+    "target": "SERPINE1",
+    "sign": 1,
+    "weight": 0.7,
+    "mechanism": "透過 AP-1 協同增強纖維化",
+    "edgeTag": "AP-1 協同",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "tier": "extended",
+    "branch": "Non-SMAD TAK1",
+    "isFeedback": false
+  },
+  {
+    "id": "tg_r1_pi3k",
+    "source": "TGFBR1",
+    "target": "PIK3CA",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "招募 p85/p110 活化 PI3K",
+    "edgeTag": "交會 PI3K",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "tier": "extended",
+    "branch": "Crosstalk PI3K-AKT",
+    "isFeedback": false
+  },
+  {
+    "id": "tg_r1_shc1",
+    "source": "TGFBR1",
+    "target": "SHC1",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "酪胺酸磷酸化 ShcA",
+    "edgeTag": "+P 交會 ERK",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "tier": "extended",
+    "branch": "Crosstalk MAPK",
+    "isFeedback": false
+  },
+  {
+    "id": "tg_shc1_grb2",
+    "source": "SHC1",
+    "target": "GRB2",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "SH2 招募 GRB2-SOS1",
+    "edgeTag": "招募 GRB2",
+    "pathways": [
+      "tgfb_smad",
+      "egfr_mapk"
+    ],
+    "tier": "extended",
+    "branch": "Crosstalk MAPK",
+    "isFeedback": false
+  },
+  {
+    "id": "tg_r1_rhoa",
+    "source": "TGFBR1",
+    "target": "RHOA",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "活化 RhoA 小 G 蛋白",
+    "edgeTag": "GDP→GTP",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "tier": "extended",
+    "branch": "Non-SMAD RhoA",
+    "isFeedback": false
+  },
+  {
+    "id": "tg_rhoa_rock1",
+    "source": "RHOA",
+    "target": "ROCK1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "開啟肌動蛋白重組激酶",
+    "edgeTag": "+P 骨架重組",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "tier": "extended",
+    "branch": "Non-SMAD RhoA",
+    "isFeedback": false
+  },
+  {
+    "id": "tg_rock1_snai1",
+    "source": "ROCK1",
+    "target": "SNAI1",
+    "sign": 1,
+    "weight": 0.65,
+    "mechanism": "張力訊號推動間質轉化",
+    "edgeTag": "張力推動 EMT",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "tier": "extended",
+    "branch": "Non-SMAD RhoA",
+    "isFeedback": false
+  }
+]

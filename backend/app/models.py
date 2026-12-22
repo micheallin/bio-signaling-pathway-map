@@ -5,7 +5,9 @@ from pydantic import BaseModel, Field
 
 
 class SimulationRequest(BaseModel):
-    pathway_id: str
+    pathway_id: Optional[str] = None
+    seed_protein: Optional[str] = None
+    detail_level: Literal["core", "full"] = "core"
     perturbations: Dict[str, float] = Field(
         default_factory=dict,
         description="Map of gene symbol -> perturbation magnitude in [-2.0, +2.0].",
@@ -47,6 +49,7 @@ class GeneObservation(BaseModel):
 
 class CompareOverlayRequest(BaseModel):
     pathway_id: str
+    detail_level: Literal["core", "full"] = "core"
     dataset_name: str = "Uploaded Dataset"
     source_pipeline: str = "deg_csv"
     reference_atlas: Optional[str] = None

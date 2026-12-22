@@ -16,6 +16,8 @@ export type ComparisonStatus = "concordant" | "discordant" | "neutral" | "missin
 
 export type CanvasViewMode = "simulation" | "comparison" | "experiment";
 
+export type DetailLevel = "core" | "full";
+
 export interface PathwayNodeDef {
   id: string;
   symbol: string;
@@ -23,6 +25,7 @@ export interface PathwayNodeDef {
   nameEn: string;
   category: NodeCategory;
   compartment: Compartment;
+  pathways?: string[];
   position: { x: number; y: number };
   roleZh: string;
   roleEn: string;
@@ -39,6 +42,10 @@ export interface PathwayEdgeDef {
   weight: number;
   mechanism: string;
   edgeTag?: string;
+  pathways?: string[];
+  crosstalkPathways?: string[];
+  tier?: "core" | "extended";
+  branch?: string;
   isFeedback?: boolean;
 }
 
@@ -54,10 +61,44 @@ export interface PathwayPresetDef {
   nameZh: string;
   descriptionZh: string;
   perturbations: Record<string, number>;
+  recommendedDetail?: DetailLevel;
+}
+
+export interface PoolEntryDef {
+  id: string;
+  legacyId?: string;
+  shortName: string;
+  nameZh: string;
+  nameEn: string;
+  themeColor: string;
+  summaryZh: string;
+  summaryEn: string;
+  source: string;
+  organ: {
+    id: "canonical" | "liver" | "lung" | "epithelium";
+    nameZh: string;
+    nameEn: string;
+    cellTypeZh: string;
+    cellTypeEn: string;
+  };
+  seedNodes: string[];
+  ligand: string;
+  receptor: string;
+  cascadeLine1: string;
+  cascadeLine2: string;
+  brakeSummary: string;
+  outcomeSummary: string;
+  tagline: string;
+  hasExtended?: boolean;
+  referenceUrl?: string;
+  referenceLabel?: string;
+  readouts: PathwayReadoutDef[];
+  presets: PathwayPresetDef[];
 }
 
 export interface PathwayDefinition {
   id: string;
+  legacyId?: string;
   organ: {
     id: "canonical" | "liver" | "lung" | "epithelium";
     nameZh: string;
@@ -72,6 +113,11 @@ export interface PathwayDefinition {
   summaryZh: string;
   summaryEn: string;
   source: string;
+  detailLevel?: DetailLevel;
+  hasExtended?: boolean;
+  seedNodes?: string[];
+  referenceUrl?: string;
+  referenceLabel?: string;
   nodes: PathwayNodeDef[];
   edges: PathwayEdgeDef[];
   readouts: PathwayReadoutDef[];

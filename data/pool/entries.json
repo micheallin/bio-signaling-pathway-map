@@ -1,0 +1,575 @@
+[
+  {
+    "id": "tgfb_smad",
+    "legacyId": "canonical_tgfb_smad",
+    "shortName": "TGF-β / SMAD",
+    "nameZh": "TGF-β / SMAD 訊息傳遞路徑",
+    "nameEn": "TGF-β / SMAD Signaling Pathway",
+    "themeColor": "#0d9488",
+    "summaryZh": "調控細胞分化、生長抑制（p21）、組織纖維化與上皮間質轉化（EMT）的核心路徑。TGF-β 促使 Type II 受體磷酸化 Type I 受體，再依序磷酸化 SMAD2/3 並與 SMAD4 結合入核；SMAD7 與 SMURF2 則負責負回饋煞車。",
+    "summaryEn": "Canonical pathway regulating differentiation, cytostasis, fibrosis, and EMT via sequential receptor and R-SMAD phosphorylation, balanced by SMAD7/SMURF2 negative feedback.",
+    "source": "Curated from OmniPath & KEGG (hsa04350)",
+    "organ": {
+      "id": "canonical",
+      "nameZh": "通用細胞",
+      "nameEn": "Canonical Cell",
+      "cellTypeZh": "上皮／間質／免疫通用",
+      "cellTypeEn": "Universal Canonical Pathway"
+    },
+    "readouts": [
+      {
+        "id": "fibrosis",
+        "labelZh": "纖維化指標 (PAI-1 / SERPINE1)",
+        "labelEn": "Fibrosis Readout",
+        "genes": [
+          "SERPINE1"
+        ]
+      },
+      {
+        "id": "emt",
+        "labelZh": "上皮間質轉化 (EMT / SNAI1)",
+        "labelEn": "EMT Program",
+        "genes": [
+          "SNAI1"
+        ]
+      },
+      {
+        "id": "cytostasis",
+        "labelZh": "細胞週期抑制 (p21)",
+        "labelEn": "Growth Arrest",
+        "genes": [
+          "CDKN1A"
+        ]
+      },
+      {
+        "id": "non_smad_stress",
+        "labelZh": "Non-SMAD 壓力與骨架 (p38/ROCK1)",
+        "labelEn": "Non-SMAD EMT/Stress",
+        "genes": [
+          "MAPK14",
+          "ROCK1"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "tgfb_stim",
+        "nameZh": "TGF-β 經典刺激活化",
+        "descriptionZh": "觀察受體連續磷酸化 SMAD2/3 → 與 SMAD4 入核 → 同步誘導 SMAD7 負回饋。",
+        "perturbations": {
+          "TGFB1": 1.8
+        }
+      },
+      {
+        "id": "sb431542",
+        "nameZh": "TGFBR1 抑制劑 (SB431542)",
+        "descriptionZh": "實驗室常用小分子藥物：阻斷 ALK5 激酶，完全關閉 SMAD2/3 磷酸化與纖維化。",
+        "perturbations": {
+          "TGFB1": 1.8,
+          "TGFBR1": -2.0
+        }
+      },
+      {
+        "id": "smad7_ko",
+        "nameZh": "SMAD7 負回饋煞車缺失 (KO)",
+        "descriptionZh": "拿掉 SMAD7 後 SMURF2 無法拆除受體，TGF-β 與纖維化訊號明顯放大。",
+        "perturbations": {
+          "TGFB1": 1.5,
+          "SMAD7": -2.0
+        }
+      },
+      {
+        "id": "smad4_loss",
+        "nameZh": "SMAD4 缺失（胰臟癌常見）",
+        "descriptionZh": "上游受體與 SMAD2/3 仍被磷酸化，但缺少入核載具 SMAD4 使下游 p21/PAI-1 停擺。",
+        "perturbations": {
+          "TGFB1": 1.8,
+          "SMAD4": -2.0
+        }
+      },
+      {
+        "id": "latent_integrin",
+        "nameZh": "整合素拉開潛伏 TGF-β（完整模式）",
+        "descriptionZh": "切至「完整含 Non-SMAD」觀察 ITGAV→LTBP1 釋放 TGFB1 並同時啟動 SMAD 與 TAK1/PI3K/RhoA！",
+        "perturbations": {
+          "ITGAV": 1.8
+        },
+        "recommendedDetail": "full"
+      }
+    ],
+    "seedNodes": [
+      "TGFB1"
+    ],
+    "ligand": "TGF-β1",
+    "receptor": "TGFBR2 / 1",
+    "cascadeLine1": "+P SMAD2/3",
+    "cascadeLine2": "+ Non-SMAD 支線",
+    "brakeSummary": "⊣ SMAD7 / SMURF2",
+    "outcomeSummary": "纖維化 · EMT · p21",
+    "tagline": "支援切換「核心 SMAD 主幹」與「完整 Non-SMAD (TAK1/PI3K/ERK/RhoA) 支線」",
+    "hasExtended": true,
+    "referenceUrl": "https://www.nature.com/articles/s41392-024-01764-w",
+    "referenceLabel": "Nature STTT (2024) TGF-β Review"
+  },
+  {
+    "id": "egfr_mapk",
+    "legacyId": "epithelium_egfr_mapk",
+    "shortName": "EGFR / MAPK",
+    "nameZh": "EGFR / RAS-RAF-MEK-ERK (MAPK) 增生路徑",
+    "nameEn": "EGFR / RAS-RAF-MEK-ERK (MAPK) Pathway",
+    "themeColor": "#c2410c",
+    "summaryZh": "控制上皮細胞增殖、修復與癌化的經典三層激酶級聯（MAPKKK → MAPKK → MAPK）。從受體 EGFR 經由 KRAS 啟動 RAF1-MEK1-ERK2，驅動細胞進入分裂週期，並由 NF1 與 DUSP6 負責煞車。",
+    "summaryEn": "Classic mitogenic three-tier kinase cascade driving epithelial proliferation and repair, tightly buffered by NF1 GAP activity and DUSP6 negative feedback.",
+    "source": "Curated from OmniPath & KEGG (hsa04010)",
+    "organ": {
+      "id": "epithelium",
+      "nameZh": "上皮組織",
+      "nameEn": "Epithelium",
+      "cellTypeZh": "上皮細胞",
+      "cellTypeEn": "Epithelial Cell"
+    },
+    "readouts": [
+      {
+        "id": "cell_cycle",
+        "labelZh": "細胞週期推進 (G1→S)",
+        "labelEn": "Cell Cycle Entry",
+        "genes": [
+          "CCND1"
+        ]
+      },
+      {
+        "id": "prolif_tf",
+        "labelZh": "增生轉錄核心",
+        "labelEn": "Proliferative TFs",
+        "genes": [
+          "FOS",
+          "MYC"
+        ]
+      },
+      {
+        "id": "feedback",
+        "labelZh": "負回饋煞車強度",
+        "labelEn": "Negative Feedback",
+        "genes": [
+          "DUSP6"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "egf_growth",
+        "nameZh": "EGF 正常修復刺激",
+        "descriptionZh": "生理性表皮生長因子激活三層激酶級聯，推動 Cyclin D1 表現。",
+        "perturbations": {
+          "EGF": 1.8
+        }
+      },
+      {
+        "id": "kras_g12d_egfr_res",
+        "nameZh": "KRAS 突變繞過 EGFR 藥物",
+        "descriptionZh": "臨床經典抗藥機制：阻斷 EGFR 但下游 KRAS 持續活化，增生依然失控！",
+        "perturbations": {
+          "EGFR": -2.0,
+          "KRAS": 2.0
+        }
+      },
+      {
+        "id": "mek_inhibitor",
+        "nameZh": "MEK1 抑制劑 (Trametinib)",
+        "descriptionZh": "針對 KRAS 突變在下游 MEK1 設下防線，成功壓制 ERK 與 Cyclin D1。",
+        "perturbations": {
+          "KRAS": 2.0,
+          "MAP2K1": -2.0
+        }
+      },
+      {
+        "id": "nf1_ko",
+        "nameZh": "NF1 抑癌基因缺失 (KO)",
+        "descriptionZh": "失去 RAS GAP 煞車，導致 KRAS-MAPK 自發活化。",
+        "perturbations": {
+          "NF1": -2.0
+        }
+      }
+    ],
+    "seedNodes": [
+      "EGF"
+    ],
+    "ligand": "EGF",
+    "receptor": "EGFR (RTK)",
+    "cascadeLine1": "KRAS → +P RAF",
+    "cascadeLine2": "+P MEK → +P ERK",
+    "brakeSummary": "⊣ NF1 / DUSP6",
+    "outcomeSummary": "細胞增生 Cyclin D1",
+    "tagline": "經典三層激酶磷酸化接力賽與 KRAS 分子開關",
+    "hasExtended": true
+  },
+  {
+    "id": "pi3k_akt",
+    "legacyId": "liver_insulin_pi3k_akt",
+    "shortName": "Insulin / PI3K-AKT",
+    "nameZh": "胰島素 / PI3K-AKT 代謝訊息傳遞路徑",
+    "nameEn": "Insulin / PI3K-AKT Signaling Pathway",
+    "themeColor": "#0f766e",
+    "summaryZh": "調節血糖恆定的核心路徑。胰島素結合受體後，透過 PI3K-AKT 激酶級聯，以「負負得正」的方式開啟肝醣合成、促進蛋白質合成，同時關閉糖質新生。",
+    "summaryEn": "Central metabolic pathway governing glucose homeostasis. Insulin binding activates PI3K-AKT to promote glycogen synthesis and anabolic growth while suppressing gluconeogenesis.",
+    "source": "Curated from OmniPath & KEGG (hsa04910 / hsa04151)",
+    "organ": {
+      "id": "liver",
+      "nameZh": "肝臟",
+      "nameEn": "Liver",
+      "cellTypeZh": "肝細胞",
+      "cellTypeEn": "Hepatocyte"
+    },
+    "readouts": [
+      {
+        "id": "glycogen",
+        "labelZh": "肝醣合成儲存",
+        "labelEn": "Glycogen Synthesis",
+        "genes": [
+          "GYS2"
+        ]
+      },
+      {
+        "id": "gluconeogenesis",
+        "labelZh": "肝臟糖質新生",
+        "labelEn": "Gluconeogenesis",
+        "genes": [
+          "PCK1"
+        ]
+      },
+      {
+        "id": "anabolism",
+        "labelZh": "合成代謝與生長",
+        "labelEn": "Anabolic Growth",
+        "genes": [
+          "MTOR"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "fed_insulin",
+        "nameZh": "餐後胰島素刺激",
+        "descriptionZh": "觀察雙重負調控：AKT 同時抑制 GSK3B、TSC2 與 FOXO1。",
+        "perturbations": {
+          "INS": 1.8
+        }
+      },
+      {
+        "id": "insulin_resistance",
+        "nameZh": "胰島素阻抗 (INSR 受阻)",
+        "descriptionZh": "即使高胰島素，受體失靈仍導致糖質新生無法關閉。",
+        "perturbations": {
+          "INS": 1.5,
+          "INSR": -1.6
+        }
+      },
+      {
+        "id": "pten_ko",
+        "nameZh": "PTEN 基因剔除 (KO)",
+        "descriptionZh": "移除脂質磷酸酶煞車，下游 AKT 與 mTOR 自發活化。",
+        "perturbations": {
+          "PTEN": -2.0
+        }
+      },
+      {
+        "id": "rapamycin",
+        "nameZh": "mTOR 抑制劑 (Rapamycin)",
+        "descriptionZh": "抑制 mTOR 同時觀察 S6K1 對 IRS1 負回饋被解除的效果。",
+        "perturbations": {
+          "INS": 1.5,
+          "MTOR": -2.0
+        }
+      }
+    ],
+    "seedNodes": [
+      "INS"
+    ],
+    "ligand": "Insulin / IGF",
+    "receptor": "INSR / PI3K",
+    "cascadeLine1": "PIP3 → +P AKT1",
+    "cascadeLine2": "⊣ GSK3β / TSC2",
+    "brakeSummary": "⊣ PTEN / mTOR 回饋",
+    "outcomeSummary": "肝醣 · mTOR · 降產糖",
+    "tagline": "雙重負調控代謝與合成生長總樞紐",
+    "hasExtended": false
+  },
+  {
+    "id": "jak_stat",
+    "legacyId": "lung_ifn_jak_stat",
+    "shortName": "IFN-γ / JAK-STAT",
+    "nameZh": "干擾素-γ / JAK-STAT 免疫活化路徑",
+    "nameEn": "IFN-γ / JAK-STAT Signaling Pathway",
+    "themeColor": "#2563eb",
+    "summaryZh": "呼吸道先天免疫與巨噬細胞 M1 極化的核心路徑。IFN-γ 透過 JAK1/JAK2 磷酸化 STAT1 進入細胞核啟動抗病原體基因，同時誘導 SOCS1 煞車防止細胞激素風暴。",
+    "summaryEn": "Core innate immunity pathway driving alveolar macrophage antimicrobial activation, chemokine recruitment, MHC-II expression, and SOCS1 negative feedback.",
+    "source": "Curated from OmniPath & KEGG (hsa04630)",
+    "organ": {
+      "id": "lung",
+      "nameZh": "肺臟",
+      "nameEn": "Lung",
+      "cellTypeZh": "肺泡巨噬細胞",
+      "cellTypeEn": "Alveolar Macrophage"
+    },
+    "readouts": [
+      {
+        "id": "chemokine",
+        "labelZh": "免疫趨化招募",
+        "labelEn": "Chemokine Recruitment",
+        "genes": [
+          "CXCL10"
+        ]
+      },
+      {
+        "id": "antimicrobial",
+        "labelZh": "抗菌／抗病毒防禦",
+        "labelEn": "Antimicrobial Defense",
+        "genes": [
+          "GBP1",
+          "NOS2"
+        ]
+      },
+      {
+        "id": "antigen_pres",
+        "labelZh": "MHC-II 抗原呈現",
+        "labelEn": "MHC-II Presentation",
+        "genes": [
+          "CIITA"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "ifng_activation",
+        "nameZh": "IFN-γ 感染刺激",
+        "descriptionZh": "巨噬細胞感測干擾素，開啟完整 M1 抗菌與抗原呈現反應。",
+        "perturbations": {
+          "IFNG": 1.8
+        }
+      },
+      {
+        "id": "jak_inhibitor",
+        "nameZh": "JAK1/2 抑制劑 (Baricitinib)",
+        "descriptionZh": "在發炎刺激下投藥阻斷 JAK1 與 JAK2，觀察下游發炎基因迅速降溫。",
+        "perturbations": {
+          "IFNG": 1.8,
+          "JAK1": -1.8,
+          "JAK2": -1.8
+        }
+      },
+      {
+        "id": "socs1_ko",
+        "nameZh": "SOCS1 負回饋缺失 (KO)",
+        "descriptionZh": "移除 JAK 煞車蛋白，體會干擾素訊號失控放大的效果。",
+        "perturbations": {
+          "IFNG": 1.5,
+          "SOCS1": -2.0
+        }
+      },
+      {
+        "id": "ptpn2_ko",
+        "nameZh": "PTPN2 剔除增強免疫",
+        "descriptionZh": "去除 STAT1 磷酸酶抑制，提升 CXCL10 與抗原呈現反應。",
+        "perturbations": {
+          "IFNG": 1.2,
+          "PTPN2": -2.0
+        }
+      }
+    ],
+    "seedNodes": [
+      "IFNG"
+    ],
+    "ligand": "IFN-γ",
+    "receptor": "IFNGR / JAK1·2",
+    "cascadeLine1": "+P JAK1/JAK2",
+    "cascadeLine2": "+P STAT1 入核",
+    "brakeSummary": "⊣ SOCS1 / PTPN2",
+    "outcomeSummary": "抗菌 · 趨化 · MHC-II",
+    "tagline": "從細胞膜直達細胞核的最短免疫磷酸化通道",
+    "hasExtended": false
+  },
+  {
+    "id": "tnf_nfkb",
+    "legacyId": "canonical_tnf_nfkb",
+    "shortName": "TNF / NF-κB",
+    "nameZh": "TNF-α / NF-κB 經典發炎與存活路徑",
+    "nameEn": "Canonical TNF-α / NF-κB Signaling Pathway",
+    "themeColor": "#d97706",
+    "summaryZh": "細胞面對發炎與壓力時最快速的防禦開關。平時 NF-κB (RELA) 被 IκBα (NFKBIA) 鎖在細胞質；TNF-α 經由 IKKβ 磷酸化 IκBα 促使它泛素降解，釋放 NF-κB 衝進細胞核啟動 IL-6、抗凋亡蛋白 BCL2 與新一批 IκBα 煞車。",
+    "summaryEn": "Rapid inflammatory and survival pathway driven by IKKβ phosphorylation-triggered degradation of IκBα, releasing NF-κB (RELA) into the nucleus.",
+    "source": "Curated from OmniPath & KEGG (hsa04064)",
+    "organ": {
+      "id": "canonical",
+      "nameZh": "通用細胞",
+      "nameEn": "Canonical Cell",
+      "cellTypeZh": "免疫／發炎通用",
+      "cellTypeEn": "Universal Canonical Pathway"
+    },
+    "readouts": [
+      {
+        "id": "inflam",
+        "labelZh": "發炎激素輸出 (IL-6, IL-8)",
+        "labelEn": "Inflammatory Cytokines",
+        "genes": [
+          "IL6",
+          "CXCL8"
+        ]
+      },
+      {
+        "id": "survival",
+        "labelZh": "抗凋亡存活能力 (BCL2)",
+        "labelEn": "Cell Survival",
+        "genes": [
+          "BCL2"
+        ]
+      },
+      {
+        "id": "brake_a20",
+        "labelZh": "A20 負回饋煞車",
+        "labelEn": "A20 Negative Feedback",
+        "genes": [
+          "TNFAIP3"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "tnf_stim",
+        "nameZh": "TNF-α 急性發炎刺激",
+        "descriptionZh": "觀察經典「負負得正」：IKKβ 磷酸化摧毀 IκBα，釋放 RELA 入核。",
+        "perturbations": {
+          "TNF": 1.8
+        }
+      },
+      {
+        "id": "ikk_inh",
+        "nameZh": "IKKβ 激酶抑制劑",
+        "descriptionZh": "阻斷 IKKβ 保住 IκBα 鎖頭，即使有 TNF 也能壓制 IL-6 與 IL-8。",
+        "perturbations": {
+          "TNF": 1.8,
+          "IKBKB": -2.0
+        }
+      },
+      {
+        "id": "a20_ko",
+        "nameZh": "A20 (TNFAIP3) 煞車缺失",
+        "descriptionZh": "去泛素化負回饋失靈，IKKβ 與發炎反應明顯放大。",
+        "perturbations": {
+          "TNF": 1.5,
+          "TNFAIP3": -2.0
+        }
+      },
+      {
+        "id": "ikba_sr",
+        "nameZh": "IκBα 超級抑制體 (不可降解突變)",
+        "descriptionZh": "實驗室經典工具：讓 IκBα 持續高表現鎖死 RELA。",
+        "perturbations": {
+          "TNF": 1.8,
+          "NFKBIA": 2.0
+        }
+      }
+    ],
+    "seedNodes": [
+      "TNF"
+    ],
+    "ligand": "TNF-α",
+    "receptor": "TNFR1 / TRAF2",
+    "cascadeLine1": "IKKβ ⊣ +P IκBα",
+    "cascadeLine2": "Ub降解 → RELA",
+    "brakeSummary": "⊣ IκBα / A20",
+    "outcomeSummary": "IL-6 發炎 · BCL2 存活",
+    "tagline": "IKKβ 磷酸化摧毀胞質鎖頭釋放 NF-κB 入核",
+    "hasExtended": true
+  },
+  {
+    "id": "wnt_betacatenin",
+    "legacyId": "canonical_wnt_betacatenin",
+    "shortName": "Wnt / β-Catenin",
+    "nameZh": "Wnt / β-Catenin 幹細胞與發育路徑",
+    "nameEn": "Canonical Wnt / β-Catenin Signaling Pathway",
+    "themeColor": "#0284c7",
+    "summaryZh": "決定幹細胞自我更新、胚胎發育與大腸癌發生的核心路徑。沒有 Wnt 時，「破壞複合物（APC/AXIN1/GSK3β）」會不斷磷酸化並銷毀 β-Catenin；Wnt 到來後透過 DVL1 關掉破壞複合物，讓 β-Catenin 累積入核啟動 MYC 與 Cyclin D1。",
+    "summaryEn": "Developmental and stem-cell pathway where Wnt inhibits the APC/AXIN1/GSK3β destruction complex to stabilize β-Catenin (CTNNB1) for nuclear TCF/LEF transcription.",
+    "source": "Curated from OmniPath & KEGG (hsa04310)",
+    "organ": {
+      "id": "canonical",
+      "nameZh": "通用細胞",
+      "nameEn": "Canonical Cell",
+      "cellTypeZh": "幹細胞／發育／腫瘤通用",
+      "cellTypeEn": "Universal Canonical Pathway"
+    },
+    "readouts": [
+      {
+        "id": "stemness",
+        "labelZh": "幹細胞自我更新 (LGR5)",
+        "labelEn": "Stemness Program",
+        "genes": [
+          "LGR5"
+        ]
+      },
+      {
+        "id": "wnt_prolif",
+        "labelZh": "細胞增生推進 (MYC, CCND1)",
+        "labelEn": "Proliferation",
+        "genes": [
+          "MYC",
+          "CCND1"
+        ]
+      },
+      {
+        "id": "wnt_fb",
+        "labelZh": "負回饋指標 (AXIN2)",
+        "labelEn": "Wnt Feedback",
+        "genes": [
+          "AXIN2"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "wnt_on",
+        "nameZh": "Wnt3a 幹細胞活化",
+        "descriptionZh": "體驗「負負得正」：DVL1 關掉 GSK3β 破壞複合物，讓 β-Catenin 逃過降解入核。",
+        "perturbations": {
+          "WNT3A": 1.8
+        }
+      },
+      {
+        "id": "chir99021",
+        "nameZh": "GSK3β 抑制劑 (CHIR99021)",
+        "descriptionZh": "幹細胞／類器官培養最常用小分子：直接抑制 GSK3β 穩定 β-Catenin！",
+        "perturbations": {
+          "GSK3B": -2.0
+        }
+      },
+      {
+        "id": "apc_ko",
+        "nameZh": "APC 抑癌基因缺失（大腸癌經典）",
+        "descriptionZh": "拆掉破壞複合物支架，無需 Wnt 刺激下游 MYC 與 Cyclin D1 依然暴衝。",
+        "perturbations": {
+          "APC": -2.0
+        }
+      },
+      {
+        "id": "ctnnb_ko",
+        "nameZh": "β-Catenin (CTNNB1) 剔除",
+        "descriptionZh": "即使有高濃度 Wnt3a，拿掉核心入核蛋白仍完全關閉幹性與增生基因。",
+        "perturbations": {
+          "WNT3A": 1.8,
+          "CTNNB1": -2.0
+        }
+      }
+    ],
+    "seedNodes": [
+      "WNT3A"
+    ],
+    "ligand": "Wnt3a",
+    "receptor": "FZD / LRP6",
+    "cascadeLine1": "DVL1 ⊣ GSK3β",
+    "cascadeLine2": "穩定 β-Catenin",
+    "brakeSummary": "⊣ APC / AXIN2",
+    "outcomeSummary": "幹細胞 LGR5 · MYC",
+    "tagline": "關閉破壞複合物避免 β-Catenin 被磷酸化降解",
+    "hasExtended": false
+  }
+]

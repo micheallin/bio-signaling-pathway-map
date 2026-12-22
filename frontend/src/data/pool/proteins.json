@@ -1,0 +1,1318 @@
+[
+  {
+    "id": "AKT1",
+    "symbol": "AKT1",
+    "nameZh": "AKT1 / 蛋白激酶 B",
+    "nameEn": "AKT Serine/Threonine Kinase 1",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "pi3k_akt",
+      "tgfb_smad"
+    ],
+    "roleZh": "整條路徑的「中央總控樞紐」，同時透過抑制三個下游煞車（GSK3B、TSC2、FOXO1）來協調代謝與生長。",
+    "roleEn": "Central signaling hub that inhibits GSK3B, TSC2, and FOXO1 to drive glycogen storage, growth, and glucose suppression.",
+    "mechanismZh": "藉由絲胺酸／蘇胺酸磷酸化抑制多個下游目標蛋白的活性或改變其細胞內定位。",
+    "upEffectZh": "同時開啟肝醣合成（經由抑制 GSK3B）、啟動 mTOR 生長（經由抑制 TSC2），並關閉糖質新生（抑制 FOXO1）。",
+    "downEffectZh": "肝醣合成停止、mTOR 關閉，且 FOXO1 進入細胞核大量製造葡萄糖。"
+  },
+  {
+    "id": "APC",
+    "symbol": "APC",
+    "nameZh": "APC 抑癌支架蛋白",
+    "nameEn": "APC Regulator of WNT Signaling Pathway",
+    "category": "inhibitor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "wnt_betacatenin"
+    ],
+    "roleZh": "大腸癌超過 80% 發生突變的關鍵抑癌基因！是組裝破壞複合物抓住 β-Catenin 的主支架。",
+    "roleEn": "Tumor suppressor scaffold essential for the β-Catenin destruction complex; mutated in >80% of colorectal cancers.",
+    "mechanismZh": "與 AXIN1 共同固定 β-Catenin，方便 GSK3β 進行磷酸化標記。",
+    "upEffectZh": "強化 β-Catenin 降解，壓低異常增生。",
+    "downEffectZh": "模擬大腸癌 APC 缺失突變：即使沒有 Wnt，β-Catenin 也無法降解而失控累積！"
+  },
+  {
+    "id": "AXIN2",
+    "symbol": "AXIN2",
+    "nameZh": "AXIN2 負回饋支架",
+    "nameEn": "Axin 2 (Conductin)",
+    "category": "inhibitor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "wnt_betacatenin"
+    ],
+    "roleZh": "Wnt 路徑最經典的直接轉錄指標與負回饋蛋白：β-Catenin 自己誘導 AXIN2 來幫忙重組破壞複合物。",
+    "roleEn": "Direct Wnt target gene and feedback scaffold that helps reassemble the destruction complex.",
+    "mechanismZh": "與 APC/GSK3B 協作促進 β-Catenin 降解以限制過度活化。",
+    "upEffectZh": "增強破壞複合物效能，抑制 β-Catenin。",
+    "downEffectZh": "負回饋減弱，延長 Wnt 訊號。"
+  },
+  {
+    "id": "BAMBI",
+    "symbol": "BAMBI",
+    "nameZh": "BAMBI 假受體煞車",
+    "nameEn": "BMP and Activin Membrane Bound Inhibitor",
+    "category": "inhibitor",
+    "compartment": "membrane",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "roleZh": "長得像第一型受體但「少了胞內激酶區」的誘餌假受體（Pseudoreceptor），專門卡位破壞受體複合物。",
+    "roleEn": "Decoy pseudoreceptor lacking an intracellular kinase domain that disrupts active TGFBR1/2 complexes.",
+    "mechanismZh": "與 TGFBR1/2 形成無功能複合物並協助 SMAD7 阻斷訊號。",
+    "upEffectZh": "干擾受體組裝，有效壓低 SMAD 與 Non-SMAD 訊號。",
+    "downEffectZh": "移除膜上誘餌煞車，放大 TGF-β 訊號。"
+  },
+  {
+    "id": "BCL2",
+    "symbol": "BCL2",
+    "nameZh": "BCL-2 抗凋亡存活蛋白",
+    "nameEn": "BCL2 Apoptosis Regulator",
+    "category": "effector",
+    "compartment": "nucleus",
+    "pathways": [
+      "tnf_nfkb"
+    ],
+    "roleZh": "守住粒線體防止細胞走向程式性死亡的關鍵存活蛋白，解釋為何發炎訊號常讓腫瘤細胞更抗死。",
+    "roleEn": "Anti-apoptotic survival gene induced by NF-κB to protect cells from TNF-induced apoptosis.",
+    "mechanismZh": "阻斷 BAX/BAK 造成粒線體外膜通透化。",
+    "upEffectZh": "大幅提升細胞存活率與抗藥性。",
+    "downEffectZh": "細胞對凋亡壓力變得敏感。"
+  },
+  {
+    "id": "CCND1",
+    "symbol": "CCND1",
+    "nameZh": "Cyclin D1 細胞週期蛋白",
+    "nameEn": "Cyclin D1",
+    "category": "effector",
+    "compartment": "nucleus",
+    "pathways": [
+      "wnt_betacatenin",
+      "egfr_mapk"
+    ],
+    "roleZh": "推動細胞跨過 G1/S 檢查點開始複製 DNA 的最終執行蛋白。",
+    "roleEn": "Core G1/S cell cycle progression target of β-Catenin/TCF.",
+    "mechanismZh": "由核內 β-Catenin/TCF4 轉錄活化。",
+    "upEffectZh": "推動幹細胞與上皮細胞分裂增生。",
+    "downEffectZh": "細胞停滯於 G1 期。"
+  },
+  {
+    "id": "CDKN1A",
+    "symbol": "CDKN1A",
+    "nameZh": "p21 細胞週期煞車",
+    "nameEn": "Cyclin Dependent Kinase Inhibitor 1A (p21)",
+    "category": "effector",
+    "compartment": "nucleus",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "roleZh": "正常上皮細胞對 TGF-β 的經典反應：啟動 p21 暫停細胞分裂（抑癌保護機制）。",
+    "roleEn": "CDK inhibitor (p21/WAF1) induced by SMAD complexes to enforce G1 cytostatic arrest.",
+    "mechanismZh": "由核內 SMAD3/4 複合物直接轉錄活化，抑制 CDK2/4。",
+    "upEffectZh": "細胞停在 G1 期，防止上皮細胞過度增生。",
+    "downEffectZh": "喪失 TGF-β 的生長抑制煞車。"
+  },
+  {
+    "id": "CIITA",
+    "symbol": "CIITA",
+    "nameZh": "MHC-II 轉錄總開關",
+    "nameEn": "Class II Major Histocompatibility Complex Transactivator",
+    "category": "effector",
+    "compartment": "nucleus",
+    "pathways": [
+      "jak_stat"
+    ],
+    "roleZh": "開啟 MHC Class II 分子表現的主控開關，讓巨噬細胞能把病原體碎片呈報給輔助型 T 細胞。",
+    "roleEn": "Master transcriptional coactivator required for MHC Class II antigen presentation to CD4+ T cells.",
+    "mechanismZh": "由 IRF1 誘導表現，招募轉錄機器開啟 HLA-DRA/DRB 等基因。",
+    "upEffectZh": "大幅提升抗原呈現與後天免疫啟動效率。",
+    "downEffectZh": "抗原呈現能力受損，削弱 T 細胞辨識。"
+  },
+  {
+    "id": "CTNNB1",
+    "symbol": "CTNNB1",
+    "nameZh": "β-Catenin 核心轉錄共活化因子",
+    "nameEn": "Catenin Beta 1 (β-Catenin)",
+    "category": "tf",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "wnt_betacatenin"
+    ],
+    "roleZh": "整條路徑的靈魂主角！逃過破壞複合物追殺後會在胞質累積並進入細胞核，把 TCF/LEF 從抑制者變成活化者。",
+    "roleEn": "Central effector stabilized upon destruction-complex inhibition to enter the nucleus and activate TCF/LEF.",
+    "mechanismZh": "穩定累積並轉位至細胞核，結合 LEF1/TCF7L2 啟動基因轉錄。",
+    "upEffectZh": "強力啟動幹細胞更新（LGR5）與增生（MYC、CCND1）。",
+    "downEffectZh": "關閉幹性維持與細胞增生程式。"
+  },
+  {
+    "id": "CXCL10",
+    "symbol": "CXCL10",
+    "nameZh": "趨化因子 CXCL10 (IP-10)",
+    "nameEn": "C-X-C Motif Chemokine Ligand 10",
+    "category": "effector",
+    "compartment": "nucleus",
+    "pathways": [
+      "jak_stat"
+    ],
+    "roleZh": "發送求救與集結訊號的趨化因子，專門吸引活化的 T 細胞與 NK 細胞趕往發炎肺部。",
+    "roleEn": "Chemokine recruiting CXCR3+ effector T cells and NK cells to sites of lung inflammation.",
+    "mechanismZh": "由 STAT1 直接轉錄活化並分泌至胞外。",
+    "upEffectZh": "大量招募效應免疫細胞浸潤肺部。",
+    "downEffectZh": "減少免疫細胞向病灶處聚集。"
+  },
+  {
+    "id": "CXCL8",
+    "symbol": "CXCL8",
+    "nameZh": "IL-8 嗜中性球趨化因子",
+    "nameEn": "C-X-C Motif Chemokine Ligand 8 (IL-8)",
+    "category": "effector",
+    "compartment": "nucleus",
+    "pathways": [
+      "tnf_nfkb"
+    ],
+    "roleZh": "負責把嗜中性球快速呼叫到發炎與傷口現場的趨化因子。",
+    "roleEn": "Chemokine recruiting neutrophils to sites of acute inflammation.",
+    "mechanismZh": "由 RELA 強效轉錄誘導分泌。",
+    "upEffectZh": "迅速招募大量嗜中性球浸潤。",
+    "downEffectZh": "減少急性嗜中性球發炎浸潤。"
+  },
+  {
+    "id": "DUSP6",
+    "symbol": "DUSP6",
+    "nameZh": "DUSP6 / MKP3 磷酸酶",
+    "nameEn": "Dual Specificity Phosphatase 6",
+    "category": "inhibitor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "egfr_mapk"
+    ],
+    "roleZh": "ERK 專屬的負回饋磷酸酶，由 ERK 自己轉錄誘導，確保增生訊號不會無限期狂飆。",
+    "roleEn": "ERK-specific dual-specificity phosphatase transcriptionally induced by ERK to buffer MAPK output.",
+    "mechanismZh": "同時移除 ERK2 上的蘇胺酸與酪胺酸磷酸基團，使其恢復靜息。",
+    "upEffectZh": "抑制 ERK2 活性並壓低細胞週期推進。",
+    "downEffectZh": "失去負回饋煞車，ERK2 與下游增生基因訊號明顯放大。"
+  },
+  {
+    "id": "DVL1",
+    "symbol": "DVL1",
+    "nameZh": "Dishevelled-1 轉接蛋白",
+    "nameEn": "Dishevelled Segment Polarity Protein 1",
+    "category": "adaptor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "wnt_betacatenin"
+    ],
+    "roleZh": "受體與破壞複合物之間的關鍵傳話者，負責把 GSK3β/APC 複合物拉離 β-Catenin。",
+    "roleEn": "Cytoplasmic scaffold recruited to FZD/LRP6 to inhibit the destruction complex.",
+    "mechanismZh": "聚合化並將 AXIN1/GSK3B 牽引至細胞膜失去破壞能力。",
+    "upEffectZh": "強力抑制 GSK3β 破壞複合物，穩定 β-Catenin。",
+    "downEffectZh": "無法解除破壞複合物對 β-Catenin 的追殺。"
+  },
+  {
+    "id": "EGF",
+    "symbol": "EGF",
+    "nameZh": "表皮生長因子",
+    "nameEn": "Epidermal Growth Factor",
+    "category": "ligand",
+    "compartment": "extracellular",
+    "pathways": [
+      "egfr_mapk"
+    ],
+    "roleZh": "促進上皮組織修復與細胞分裂的胞外生長因子配體。",
+    "roleEn": "Extracellular mitogenic ligand that stimulates epithelial cell proliferation and wound healing.",
+    "mechanismZh": "結合 EGFR 胞外區誘導受體二聚化。",
+    "upEffectZh": "啟動整個 MAPK 級聯反應，推動細胞進入 S 期分裂。",
+    "downEffectZh": "缺乏外界生長訊號，正常上皮細胞維持靜止。"
+  },
+  {
+    "id": "EGFR",
+    "symbol": "EGFR",
+    "nameZh": "表皮生長因子受體",
+    "nameEn": "Epidermal Growth Factor Receptor",
+    "category": "receptor",
+    "compartment": "membrane",
+    "pathways": [
+      "egfr_mapk"
+    ],
+    "roleZh": "經典受體酪胺酸激酶（RTK），是肺癌與大腸癌標靶藥物（如 Osimertinib）的重要靶點。",
+    "roleEn": "Prototypical receptor tyrosine kinase (ERBB1); frequently mutated or amplified in epithelial cancers.",
+    "mechanismZh": "二聚化後交互磷酸化胞內酪胺酸殘基，形成 GRB2 停靠位點。",
+    "upEffectZh": "模擬 EGFR 活化突變，即使沒有 EGF 也會強烈推動 RAS-MAPK 增生。",
+    "downEffectZh": "模擬 EGFR-TKI 標靶抑制效果，從源頭阻斷生長訊號。"
+  },
+  {
+    "id": "FOS",
+    "symbol": "FOS",
+    "nameZh": "c-FOS 轉錄因子",
+    "nameEn": "Fos Proto-Oncogene, AP-1 Subunit",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "egfr_mapk"
+    ],
+    "roleZh": "即刻早期反應基因（Immediate-Early Gene），與 JUN 組成 AP-1 轉錄因子推動細胞進入分裂。",
+    "roleEn": "Immediate-early transcription factor stabilized by ERK to form AP-1 and drive Cyclin D1 expression.",
+    "mechanismZh": "受 ERK 轉錄誘導與磷酸化穩定，活化 CCND1 啟動子。",
+    "upEffectZh": "推動 CCND1 表現與 G1/S 細胞週期轉換。",
+    "downEffectZh": "減弱 AP-1 驅動的細胞增生反應。"
+  },
+  {
+    "id": "FOXO1",
+    "symbol": "FOXO1",
+    "nameZh": "FOXO1 轉錄因子",
+    "nameEn": "Forkhead Box O1",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "pi3k_akt"
+    ],
+    "roleZh": "飢餓狀態下留在細胞核中啟動「糖質新生」基因的轉錄因子；被 AKT 磷酸化後會被趕出細胞核。",
+    "roleEn": "Transcription factor that drives gluconeogenic gene expression in the nucleus until excluded by AKT phosphorylation.",
+    "mechanismZh": "結合 PCK1/G6PC 啟動子；AKT 磷酸化後促使 14-3-3 結合並將其滯留於細胞質。",
+    "upEffectZh": "大幅促進糖質新生酵素表現，使肝臟持續產糖。",
+    "downEffectZh": "關閉肝臟糖質新生基因，降低空腹血糖。"
+  },
+  {
+    "id": "FZD1",
+    "symbol": "FZD1",
+    "nameZh": "Frizzled-1 受體",
+    "nameEn": "Frizzled Class Receptor 1",
+    "category": "receptor",
+    "compartment": "membrane",
+    "pathways": [
+      "wnt_betacatenin"
+    ],
+    "roleZh": "七次穿膜受體，負責結合 Wnt 配體並把胞內的 DVL1 招募到細胞膜。",
+    "roleEn": "Seven-pass transmembrane receptor binding Wnt to recruit Dishevelled (DVL1).",
+    "mechanismZh": "結合 WNT3A 並與 LRP6 靠近組成訊號複合物。",
+    "upEffectZh": "強化 DVL1 招募與 Wnt 訊號傳遞。",
+    "downEffectZh": "阻斷 Wnt 配體辨識。"
+  },
+  {
+    "id": "GBP1",
+    "symbol": "GBP1",
+    "nameZh": "鳥苷酸結合蛋白-1",
+    "nameEn": "Guanylate Binding Protein 1",
+    "category": "effector",
+    "compartment": "nucleus",
+    "pathways": [
+      "jak_stat"
+    ],
+    "roleZh": "干擾素誘導的 GTPase，能直接包覆並破壞胞內細菌與病毒囊泡。",
+    "roleEn": "Interferon-inducible GTPase that targets intracellular pathogens and supports inflammasome defense.",
+    "mechanismZh": "由 IRF1 強效轉錄誘導，在細胞內組裝抗菌蛋白外衣。",
+    "upEffectZh": "提升巨噬細胞清除胞內病原體的能力。",
+    "downEffectZh": "降低胞內自主防禦能力。"
+  },
+  {
+    "id": "GRB2",
+    "symbol": "GRB2",
+    "nameZh": "GRB2 轉接蛋白",
+    "nameEn": "Growth Factor Receptor Bound Protein 2",
+    "category": "adaptor",
+    "compartment": "membrane",
+    "pathways": [
+      "egfr_mapk",
+      "tgfb_smad"
+    ],
+    "roleZh": "負責把磷酸化的受體與 SOS1 串接起來的分子橋樑（SH2-SH3 結構域）。",
+    "roleEn": "SH2/SH3 adaptor protein bridging phosphorylated EGFR to the RAS exchange factor SOS1.",
+    "mechanismZh": "以 SH2 抓緊磷酸化 EGFR，再以 SH3 帶著 SOS1 靠近細胞膜。",
+    "upEffectZh": "提升受體到 KRAS 的訊號傳遞效率。",
+    "downEffectZh": "切斷 EGFR 與 SOS1/KRAS 的物理連結。"
+  },
+  {
+    "id": "GSK3B",
+    "symbol": "GSK3B",
+    "nameZh": "GSK3β 破壞複合物激酶",
+    "nameEn": "Glycogen Synthase Kinase 3 Beta",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "wnt_betacatenin",
+      "pi3k_akt"
+    ],
+    "roleZh": "負責在 β-Catenin N 端加上磷酸基團，貼上「送去泛素降解」標籤的執行激酶（可用 CHIR99021 藥物抑制）。",
+    "roleEn": "Core destruction-complex kinase that phosphorylates β-Catenin at Ser33/37/Thr41 for degradation; target of CHIR99021.",
+    "mechanismZh": "磷酸化 β-Catenin 引發 β-TrCP 泛素化降解（雙重負調控：DVL1 ⊣ GSK3β ⊣ β-Catenin）。",
+    "upEffectZh": "加速銷毀 β-Catenin，關閉幹性基因。",
+    "downEffectZh": "模擬類器官培養常用藥 CHIR99021：關掉 GSK3β 瞬間穩定 β-Catenin！"
+  },
+  {
+    "id": "GYS2",
+    "symbol": "GYS2",
+    "nameZh": "肝臟肝醣合成酶",
+    "nameEn": "Liver Glycogen Synthase 2",
+    "category": "effector",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "pi3k_akt"
+    ],
+    "roleZh": "執行肝醣合成的關鍵酵素，把多餘葡萄糖串聯成肝醣儲存起來。",
+    "roleEn": "Rate-limiting enzyme in hepatocytes that polymerizes glucose into glycogen.",
+    "mechanismZh": "催化 UDP-葡萄糖聚合成 α-1,4 肝醣鏈；被 GSK3B 磷酸化時會失活。",
+    "upEffectZh": "加速將血糖轉存為肝醣，降低餐後血糖。",
+    "downEffectZh": "肝臟無法有效儲存肝醣，降低血糖緩衝能力。"
+  },
+  {
+    "id": "IFNG",
+    "symbol": "IFNG",
+    "nameZh": "γ-干擾素",
+    "nameEn": "Interferon Gamma",
+    "category": "ligand",
+    "compartment": "extracellular",
+    "pathways": [
+      "jak_stat"
+    ],
+    "roleZh": "由活化 T 細胞與 NK 細胞分泌的關鍵促發炎細胞激素，負責喚醒巨噬細胞的殺菌與抗原呈現功能。",
+    "roleEn": "Type II interferon secreted by T and NK cells to activate classical macrophage antimicrobial programs.",
+    "mechanismZh": "以同源二聚體結合細胞膜上的 IFNGR1/IFNGR2 受體複合物。",
+    "upEffectZh": "全面啟動巨噬細胞抗病毒／抗菌防禦與趨化因子釋放。",
+    "downEffectZh": "巨噬細胞維持靜息狀態，易受胞內病原體感染。"
+  },
+  {
+    "id": "IFNGR1",
+    "symbol": "IFNGR1",
+    "nameZh": "IFN-γ 受體-1",
+    "nameEn": "Interferon Gamma Receptor 1",
+    "category": "receptor",
+    "compartment": "membrane",
+    "pathways": [
+      "jak_stat"
+    ],
+    "roleZh": "負責結合 IFN-γ 的高親和力受體次單元，與胞內的 JAK 激酶緊密相連。",
+    "roleEn": "Ligand-binding subunit of the IFN-γ receptor complex paired with intracellular JAK kinases.",
+    "mechanismZh": "結合配體後促使相鄰的 JAK1 與 JAK2 互相反式磷酸化而活化。",
+    "upEffectZh": "提高巨噬細胞對干擾素的反應靈敏度。",
+    "downEffectZh": "阻斷干擾素訊號傳入（先天缺陷會造成嚴重分枝桿菌感染）。"
+  },
+  {
+    "id": "IKBKB",
+    "symbol": "IKBKB",
+    "nameZh": "IKKβ 核心激酶",
+    "nameEn": "Inhibitor of Nuclear Factor Kappa B Kinase Subunit Beta",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "tnf_nfkb",
+      "tgfb_smad"
+    ],
+    "roleZh": "這條路徑最關鍵的磷酸化激酶！專門把 IκBα 貼上「磷酸化銷毀標記」，讓 NF-κB 重獲自由。",
+    "roleEn": "Catalytic kinase subunit (IKKβ) that phosphorylates IκBα at Ser32/36 to trigger its proteasomal degradation.",
+    "mechanismZh": "磷酸化 NFKBIA (IκBα) 的 Ser32/Ser36，引發 β-TrCP 泛素化降解。",
+    "upEffectZh": "迅速拆掉 IκBα 鎖頭，強力釋放 RELA 入核。",
+    "downEffectZh": "模擬 IKKβ 抑制劑：保住 IκBα，讓 NF-κB 乖乖留在細胞質。"
+  },
+  {
+    "id": "IL6",
+    "symbol": "IL6",
+    "nameZh": "介白素-6 (促發炎指標)",
+    "nameEn": "Interleukin 6",
+    "category": "effector",
+    "compartment": "nucleus",
+    "pathways": [
+      "tnf_nfkb"
+    ],
+    "roleZh": "NF-κB 最具代表性的促發炎細胞激素產物，放大全身與局部免疫反應。",
+    "roleEn": "Canonical pro-inflammatory cytokine directly transcribed by nuclear RELA.",
+    "mechanismZh": "由核內 RELA 直接轉錄並分泌至胞外。",
+    "upEffectZh": "推動發燒、急性期蛋白與發炎免疫活化。",
+    "downEffectZh": "有效降溫發炎激素風暴。"
+  },
+  {
+    "id": "INS",
+    "symbol": "INS",
+    "nameZh": "胰島素",
+    "nameEn": "Insulin",
+    "category": "ligand",
+    "compartment": "extracellular",
+    "pathways": [
+      "pi3k_akt"
+    ],
+    "roleZh": "由胰臟 β 細胞分泌的荷爾蒙訊號，負責通知肝臟「現在血糖充足，開始儲存能量」。",
+    "roleEn": "Peptide hormone secreted by pancreatic beta cells signaling fed-state glucose abundance.",
+    "mechanismZh": "與細胞膜上的胰島素受體 (INSR) 結合，引發受體自體磷酸化。",
+    "upEffectZh": "強烈啟動下游 PI3K-AKT 路徑，促進肝醣儲存並抑制肝臟釋放葡萄糖。",
+    "downEffectZh": "缺乏胰島素訊號（如第一型糖尿病），導致肝臟持續進行糖質新生、血糖升高。"
+  },
+  {
+    "id": "INSR",
+    "symbol": "INSR",
+    "nameZh": "胰島素受體",
+    "nameEn": "Insulin Receptor",
+    "category": "receptor",
+    "compartment": "membrane",
+    "pathways": [
+      "pi3k_akt"
+    ],
+    "roleZh": "橫跨細胞膜的酪胺酸激酶受體（RTK），是細胞接收胰島素訊號的第一道大門。",
+    "roleEn": "Receptor tyrosine kinase that transduces extracellular insulin binding into intracellular phosphorylation.",
+    "mechanismZh": "結合胰島素後發生構形改變並自體酪胺酸磷酸化，進而招募並磷酸化 IRS1。",
+    "upEffectZh": "放大細胞對胰島素的敏感度。",
+    "downEffectZh": "產生嚴重胰島素阻抗（Insulin Resistance），即使胰島素存在也無法把訊號傳入細胞內。"
+  },
+  {
+    "id": "IRF1",
+    "symbol": "IRF1",
+    "nameZh": "干擾素調控因子-1",
+    "nameEn": "Interferon Regulatory Factor 1",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "jak_stat"
+    ],
+    "roleZh": "STAT1 啟動的第二波核心轉錄因子，負責把短暫的干擾素訊號放大成持久的抗菌與抗原呈現程式。",
+    "roleEn": "Secondary master transcription factor induced by STAT1 to amplify antimicrobial and antigen-presentation genes.",
+    "mechanismZh": "結合 ISRE 調控元件，轉錄活化 GBP1、NOS2 與 CIITA。",
+    "upEffectZh": "強化巨噬細胞殺菌酵素與抗原呈現能力。",
+    "downEffectZh": "雖仍保有部分直接由 STAT1 驅動的趨化因子，但抗菌與 MHC-II 誘導大幅減弱。"
+  },
+  {
+    "id": "IRS1",
+    "symbol": "IRS1",
+    "nameZh": "胰島素受體受質-1",
+    "nameEn": "Insulin Receptor Substrate 1",
+    "category": "adaptor",
+    "compartment": "membrane",
+    "pathways": [
+      "pi3k_akt"
+    ],
+    "roleZh": "訊號轉接平台蛋白，將受體的訊號分派給下游 PI3K 等多個路徑，也是負回饋調控的關鍵節點。",
+    "roleEn": "Docking adaptor protein phosphorylated by INSR to recruit PI3K; subject to mTOR/S6K1 negative feedback.",
+    "mechanismZh": "酪胺酸磷酸化後提供 SH2 結合位點給 PI3K；但若被 mTOR 下游絲胺酸磷酸化則會被抑制。",
+    "upEffectZh": "增強 PI3K 招募與下游代謝反應。",
+    "downEffectZh": "阻斷胰島素訊號下傳，常見於慢性高胰島素或發炎誘發的胰島素阻抗。"
+  },
+  {
+    "id": "ITGAV",
+    "symbol": "ITGAV",
+    "nameZh": "整合素 αv (αvβ6/αvβ8)",
+    "nameEn": "Integrin Subunit Alpha V",
+    "category": "receptor",
+    "compartment": "extracellular",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "roleZh": "負責對潛伏態 TGF-β 施加機械拉力或招募蛋白酶，將被包覆住的 TGF-β 釋放成「活化態」。",
+    "roleEn": "Cell-surface integrin that exerts mechanical tension on LAP to release active TGF-β from its latent complex.",
+    "mechanismZh": "結合 LAP 的 RGD 序列並施力打開潛伏態籠子，釋放成熟 TGFB1 二聚體。",
+    "upEffectZh": "大量釋放活化態 TGF-β，常見於組織纖維化與腫瘤微環境。",
+    "downEffectZh": "阻止潛伏態 TGF-β 被活化，是新一代抗纖維化／抗癌藥物靶點。"
+  },
+  {
+    "id": "JAK1",
+    "symbol": "JAK1",
+    "nameZh": "JAK1 非受體酪胺酸激酶",
+    "nameEn": "Janus Kinase 1",
+    "category": "kinase",
+    "compartment": "membrane",
+    "pathways": [
+      "jak_stat"
+    ],
+    "roleZh": "緊貼受體胞內側的激酶，與 JAK2 協同磷酸化受體並活化 STAT1，也是多種自體免疫藥物（JAKi）的標靶。",
+    "roleEn": "Receptor-associated tyrosine kinase partnering with JAK2 to phosphorylate STAT1; major clinical drug target.",
+    "mechanismZh": "磷酸化 IFNGR1 創造 STAT1 結合位點，並磷酸化 STAT1 的 Tyr701。",
+    "upEffectZh": "增強 STAT1 活化與下游發炎反應。",
+    "downEffectZh": "模擬 JAK 抑制劑（如 Baricitinib / Upadacitinib）效果，大幅降低發炎與干擾素反應。"
+  },
+  {
+    "id": "JAK2",
+    "symbol": "JAK2",
+    "nameZh": "JAK2 非受體酪胺酸激酶",
+    "nameEn": "Janus Kinase 2",
+    "category": "kinase",
+    "compartment": "membrane",
+    "pathways": [
+      "jak_stat"
+    ],
+    "roleZh": "與 JAK1 配對運作的激酶，共同驅動 STAT1 磷酸化與二聚化。",
+    "roleEn": "Receptor-associated kinase acting alongside JAK1 to trigger STAT1 dimerization.",
+    "mechanismZh": "與 JAK1 互為磷酸化受質，共同催化 STAT1 酪胺酸磷酸化。",
+    "upEffectZh": "放大 STAT1 訊息（臨床上 JAK2 功能增益突變也與骨髓增生性疾病相關）。",
+    "downEffectZh": "顯著削弱 IFN-γ 訊號傳遞。"
+  },
+  {
+    "id": "KRAS",
+    "symbol": "KRAS",
+    "nameZh": "KRAS 小 G 蛋白開關",
+    "nameEn": "KRAS Proto-Oncogene, GTPase",
+    "category": "gtpase",
+    "compartment": "membrane",
+    "pathways": [
+      "egfr_mapk",
+      "tgfb_smad"
+    ],
+    "roleZh": "細胞內最著名的分子開關（結合 GTP=開、GDP=關）。一旦發生致癌點突變（如 G12C/G12D），就會卡在永遠開啟的狀態。",
+    "roleEn": "Molecular GTPase switch cycling between GDP (OFF) and GTP (ON); canonical oncogene when locked ON.",
+    "mechanismZh": "活化態 KRAS-GTP 將 RAF1 招募至細胞膜並解除其自體抑制。",
+    "upEffectZh": "即使上游 EGFR 被藥物抑制，KRAS 仍可獨立驅動下游 RAF-MEK-ERK（解釋臨床抗藥性！）。",
+    "downEffectZh": "模擬 KRAS 抑制劑（如 Sotorasib），有效壓制下游增生級聯。"
+  },
+  {
+    "id": "LGR5",
+    "symbol": "LGR5",
+    "nameZh": "LGR5 幹細胞標記受體",
+    "nameEn": "Leucine Rich Repeat Containing G Protein-Coupled Receptor 5",
+    "category": "effector",
+    "compartment": "nucleus",
+    "pathways": [
+      "wnt_betacatenin"
+    ],
+    "roleZh": "腸道與多種成體幹細胞的經典金標準標記基因，同時能結合 R-spondin 進一步放大 Wnt 訊號。",
+    "roleEn": "Canonical adult stem cell marker gene directly activated by β-Catenin/TCF.",
+    "mechanismZh": "由核內 β-Catenin/TCF7L2 直接活化轉錄。",
+    "upEffectZh": "維持高度幹細胞自我更新能力（類器官培養核心指標）。",
+    "downEffectZh": "幹細胞走向分化。"
+  },
+  {
+    "id": "LRP6",
+    "symbol": "LRP6",
+    "nameZh": "LRP6 共受體",
+    "nameEn": "LDL Receptor Related Protein 6",
+    "category": "receptor",
+    "compartment": "membrane",
+    "pathways": [
+      "wnt_betacatenin"
+    ],
+    "roleZh": "Wnt 必要共受體，胞內尾端被磷酸化後會把 AXIN1 吸到細胞膜上，瓦解破壞複合物。",
+    "roleEn": "Essential Wnt co-receptor phosphorylated at PPPSP motifs to sequester AXIN1.",
+    "mechanismZh": "胞內段磷酸化後成為 AXIN1 停靠陷阱，拆散破壞複合物。",
+    "upEffectZh": "有效瓦解破壞複合物，放大 β-Catenin 累積。",
+    "downEffectZh": "破壞複合物持續活躍，無法啟動 Wnt 訊號。"
+  },
+  {
+    "id": "LTBP1",
+    "symbol": "LTBP1",
+    "nameZh": "潛伏態 TGF-β 結合蛋白-1",
+    "nameEn": "Latent TGF-Beta Binding Protein 1",
+    "category": "adaptor",
+    "compartment": "extracellular",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "roleZh": "把剛分泌出來的 TGF-β 鎖在細胞外基質（ECM）中當「預備庫存」，等待整合素或蛋白酶開鎖。",
+    "roleEn": "ECM scaffold anchoring the Large Latent Complex (LLC) of TGF-β until activation.",
+    "mechanismZh": "與 LAP 形成大型潛伏複合物並錨定於微纖維，控制胞外 TGF-β 的局部釋放。",
+    "upEffectZh": "提供充足的胞外 TGF-β 潛伏庫存以利活化釋放。",
+    "downEffectZh": "減少基質中可被整合素拉開的潛伏 TGF-β 來源。"
+  },
+  {
+    "id": "MAP2K1",
+    "symbol": "MAP2K1",
+    "nameZh": "MEK1 雙特異性激酶 (MAPKK)",
+    "nameEn": "Mitogen-Activated Protein Kinase Kinase 1",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "egfr_mapk",
+      "tgfb_smad"
+    ],
+    "roleZh": "接力賽的第二棒（MAPKK），對 ERK 具有極高專一性，是臨床 MEK 抑制劑（如 Trametinib）的作用標靶。",
+    "roleEn": "Dual-specificity kinase (MAPKK) that uniquely phosphorylates ERK1/2; clinical target of Trametinib.",
+    "mechanismZh": "同時磷酸化 ERK2 (MAPK1) 的 Thr185 與 Tyr187。",
+    "upEffectZh": "高度放大 ERK2 訊號輸出。",
+    "downEffectZh": "模擬 Trametinib 藥物，即使上游 KRAS 突變也能在下游成功截斷增生訊號。"
+  },
+  {
+    "id": "MAP3K7",
+    "symbol": "MAP3K7",
+    "nameZh": "TAK1 主激酶 (MAP3K7)",
+    "nameEn": "TGF-Beta Activated Kinase 1 (TAK1)",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "tgfb_smad",
+      "tnf_nfkb"
+    ],
+    "roleZh": "名副其實的「TGF-β 活化激酶-1」，是 Non-SMAD 支線的總開關，同時點燃 p38、JNK 與 IKKβ/NF-κB！",
+    "roleEn": "Central Non-SMAD MAPKKK activated by TRAF6 to phosphorylate MKK3/6-p38, MKK4/7-JNK, and IKKβ.",
+    "mechanismZh": "經由 K63 泛素支架自體磷酸化活化，進而磷酸化 p38、JNK 上游與 IKKβ。",
+    "upEffectZh": "同時驅動發炎、壓力反應、凋亡與纖維化基因（與 NF-κB 交會）。",
+    "downEffectZh": "阻斷 Non-SMAD 的 p38/JNK 與發炎交會支線。"
+  },
+  {
+    "id": "MAPK1",
+    "symbol": "MAPK1",
+    "nameZh": "ERK2 激酶 (MAPK)",
+    "nameEn": "Mitogen-Activated Protein Kinase 1 (ERK2)",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "egfr_mapk",
+      "tgfb_smad"
+    ],
+    "roleZh": "接力賽的終點執行長（MAPK），活化後進入細胞核啟動 c-FOS、c-MYC 等增生轉錄因子，同時誘發 DUSP6 負回饋。",
+    "roleEn": "Terminal effector kinase (ERK2) that enters the nucleus to activate FOS/MYC and induce DUSP6 negative feedback.",
+    "mechanismZh": "磷酸化細胞核內轉錄因子並穩定其蛋白壽命，加速細胞週期推進。",
+    "upEffectZh": "強烈刺激細胞分裂、存活與 DUSP6 負回饋表現。",
+    "downEffectZh": "細胞停滯在 G1 期，停止增殖。"
+  },
+  {
+    "id": "MAPK14",
+    "symbol": "MAPK14",
+    "nameZh": "p38α MAPK 壓力激酶",
+    "nameEn": "Mitogen-Activated Protein Kinase 14 (p38α)",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "roleZh": "Non-SMAD 路徑核心壓力激酶，協同 SMAD 推動 EMT、細胞遷移與發炎激素表現。",
+    "roleEn": "Stress-activated MAPK (p38α) downstream of TAK1 driving TGF-β-induced EMT and apoptosis.",
+    "mechanismZh": "被 TAK1/MKK3/6 雙磷酸化活化，調節轉錄因子與細胞骨架。",
+    "upEffectZh": "強化 EMT（SNAI1）與壓力／發炎反應。",
+    "downEffectZh": "減弱 TGF-β 的 Non-SMAD EMT 與壓力效應。"
+  },
+  {
+    "id": "MAPK8",
+    "symbol": "MAPK8",
+    "nameZh": "JNK1 壓力激酶",
+    "nameEn": "Mitogen-Activated Protein Kinase 8 (JNK1)",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "roleZh": "TAK1 下游的 JNK 激酶，活化 AP-1 (c-JUN) 並磷酸化 SMAD 連接區微調纖維化與凋亡。",
+    "roleEn": "c-Jun N-terminal kinase activated via TRAF6-TAK1 to drive AP-1 and modulate SMAD signaling.",
+    "mechanismZh": "磷酸化 c-JUN 促進 AP-1 轉錄並與 SMAD3 協同。",
+    "upEffectZh": "增強纖維化（SERPINE1）與壓力誘導凋亡。",
+    "downEffectZh": "降低 JNK 介導的發炎與凋亡反應。"
+  },
+  {
+    "id": "MTOR",
+    "symbol": "MTOR",
+    "nameZh": "mTORC1 生長調控激酶",
+    "nameEn": "Mechanistic Target of Rapamycin",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "pi3k_akt",
+      "tgfb_smad"
+    ],
+    "roleZh": "營養與生長總開關，促進蛋白質與脂質合成；同時會經由 S6K1 回頭抑制 IRS1，形成經典負回饋迴路。",
+    "roleEn": "Master anabolic kinase driving protein/lipid synthesis while triggering S6K1-mediated negative feedback onto IRS1.",
+    "mechanismZh": "磷酸化 S6K1 與 4E-BP1 啟動轉譯；過度活化時透過 S6K1 抑制 IRS1 造成回饋性降敏。",
+    "upEffectZh": "促進蛋白質與脂質合成，但過度活化會透過負回饋弱化 IRS1。",
+    "downEffectZh": "模擬 Rapamycin 藥物效果：抑制合成代謝，並解除對 IRS1 的負回饋。"
+  },
+  {
+    "id": "MYC",
+    "symbol": "MYC",
+    "nameZh": "c-MYC 增生轉錄因子",
+    "nameEn": "MYC Proto-Oncogene",
+    "category": "effector",
+    "compartment": "nucleus",
+    "pathways": [
+      "wnt_betacatenin",
+      "egfr_mapk"
+    ],
+    "roleZh": "Wnt 路徑驅動細胞快速分裂與大腸腫瘤生成最關鍵的下游致癌基因之一。",
+    "roleEn": "Major oncogenic transcriptional target of Wnt/β-Catenin driving proliferation.",
+    "mechanismZh": "由 β-Catenin/TCF4 結合遠端強化子活化轉錄。",
+    "upEffectZh": "大幅加速細胞代謝與增殖。",
+    "downEffectZh": "減緩增生速度。"
+  },
+  {
+    "id": "NF1",
+    "symbol": "NF1",
+    "nameZh": "神經纖維瘤蛋白-1 (RAS GAP)",
+    "nameEn": "Neurofibromin 1",
+    "category": "inhibitor",
+    "compartment": "membrane",
+    "pathways": [
+      "egfr_mapk"
+    ],
+    "roleZh": "KRAS 的「自動關機計時器」（GAP 抑癌蛋白），幫忙把活化的 KRAS-GTP 水解回關閉狀態。",
+    "roleEn": "RAS GTPase-activating protein (GAP) and tumor suppressor that turns KRAS OFF by accelerating GTP hydrolysis.",
+    "mechanismZh": "將精胺酸指插入 KRAS 活性位點，加速 GTP 水解成 GDP。",
+    "upEffectZh": "迅速關閉 KRAS 活性，抑制過度增生。",
+    "downEffectZh": "KRAS 關不掉，導致下游 RAF-MEK-ERK 持續活化。"
+  },
+  {
+    "id": "NFKBIA",
+    "symbol": "NFKBIA",
+    "nameZh": "IκBα 胞質鎖頭蛋白",
+    "nameEn": "NFKB Inhibitor Alpha (IκBα)",
+    "category": "inhibitor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "tnf_nfkb",
+      "tgfb_smad"
+    ],
+    "roleZh": "緊緊抱住 NF-κB 遮住其入核訊號（NLS）的鎖頭；被 IKKβ 磷酸化後會被銷毀（經典「負負得正」：IKKβ ⊣ IκBα ⊣ RELA）。",
+    "roleEn": "Cytoplasmic inhibitor sequestering RELA until degraded by IKKβ phosphorylation; resynthesized as negative feedback.",
+    "mechanismZh": "結合並遮蔽 RELA 核定位訊號；被磷酸化降解後才釋放 RELA。",
+    "upEffectZh": "牢牢鎖住 RELA，全面壓低發炎基因。",
+    "downEffectZh": "鎖頭被拆掉，RELA 立刻衝進細胞核啟動轉錄！"
+  },
+  {
+    "id": "NOS2",
+    "symbol": "NOS2",
+    "nameZh": "誘導型一氧化氮合酶 (iNOS)",
+    "nameEn": "Nitric Oxide Synthase 2",
+    "category": "effector",
+    "compartment": "nucleus",
+    "pathways": [
+      "jak_stat"
+    ],
+    "roleZh": "M1 巨噬細胞經典標記基因，產生一氧化氮（NO）自由基直接毒殺病原體。",
+    "roleEn": "Canonical M1 macrophage effector enzyme generating antimicrobial nitric oxide (NO).",
+    "mechanismZh": "由 IRF1 與 STAT1 協同轉錄活化，將精胺酸轉化為 NO。",
+    "upEffectZh": "增強殺菌活性，但過高可能造成肺部氧化壓力損傷。",
+    "downEffectZh": "巨噬細胞偏向抗發炎／修復表型，殺菌火力下降。"
+  },
+  {
+    "id": "PCK1",
+    "symbol": "PCK1",
+    "nameZh": "PEPCK 糖質新生限速酶",
+    "nameEn": "Phosphoenolpyruvate Carboxykinase 1",
+    "category": "effector",
+    "compartment": "nucleus",
+    "pathways": [
+      "pi3k_akt"
+    ],
+    "roleZh": "糖質新生（Gluconeogenesis）的經典指標基因，負責把非醣類物質轉回葡萄糖。",
+    "roleEn": "Canonical rate-limiting gluconeogenesis gene transcriptionally activated by FOXO1.",
+    "mechanismZh": "催化草醯乙酸轉化為磷酸烯醇丙酮酸（PEP），決定肝臟產糖速率。",
+    "upEffectZh": "肝臟葡萄糖輸出增加，常見於空腹或胰島素阻抗狀態。",
+    "downEffectZh": "肝臟停止產糖，符合正常餐後胰島素生理反應。"
+  },
+  {
+    "id": "PDPK1",
+    "symbol": "PDPK1",
+    "nameZh": "PDK1 激酶",
+    "nameEn": "3-Phosphoinositide Dependent Protein Kinase 1",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "pi3k_akt",
+      "tgfb_smad"
+    ],
+    "roleZh": "直接負責點燃 AKT1 開關的上游主激酶。",
+    "roleEn": "Master kinase recruited by PIP3 that phosphorylates and activates AKT1 at Thr308.",
+    "mechanismZh": "透過 PH domain 結合 PIP3 後，磷酸化 AKT1 活化環上的 Thr308 位點。",
+    "upEffectZh": "促進 AKT1 磷酸化活化。",
+    "downEffectZh": "AKT1 無法被活化，整個胰島素代謝效應停擺。"
+  },
+  {
+    "id": "PIK3CA",
+    "symbol": "PIK3CA",
+    "nameZh": "PI3K 催化次單元",
+    "nameEn": "PI3K Catalytic Subunit Alpha",
+    "category": "kinase",
+    "compartment": "membrane",
+    "pathways": [
+      "pi3k_akt",
+      "tgfb_smad"
+    ],
+    "roleZh": "脂質激酶，將細胞膜上的 PIP2 磷酸化成 PIP3，替下游激酶搭建啟動平台。",
+    "roleEn": "Class I PI3K catalytic subunit that converts membrane PIP2 into the second messenger PIP3.",
+    "mechanismZh": "被 IRS1 招募活化後產生 PIP3，讓帶有 PH domain 的 PDK1 與 AKT 聚集到細胞膜。",
+    "upEffectZh": "大量產生 PIP3，強力啟動 AKT 生長與代謝路徑。",
+    "downEffectZh": "切斷受體與 AKT 之間的連結，抑制肝醣合成與 mTOR。"
+  },
+  {
+    "id": "PTEN",
+    "symbol": "PTEN",
+    "nameZh": "PTEN 脂質磷酸酶",
+    "nameEn": "Phosphatase and Tensin Homolog",
+    "category": "inhibitor",
+    "compartment": "membrane",
+    "pathways": [
+      "pi3k_akt"
+    ],
+    "roleZh": "PI3K 路徑最重要的「煞車蛋白」（也是經典抑癌基因），負責把活化的 PIP3 還原回 PIP2。",
+    "roleEn": "Key lipid phosphatase brake and tumor suppressor that dephosphorylates PIP3 back to PIP2.",
+    "mechanismZh": "直接拮抗 PI3K 產生的 PIP3 第二傳訊者，阻止 PDK1 與 AKT 停靠到細胞膜上。",
+    "upEffectZh": "踩緊煞車，全面壓低 AKT、mTOR 與肝醣合成活性。",
+    "downEffectZh": "煞車失靈！即使沒有胰島素，PI3K-AKT 與 mTOR 仍會過度活化（常見於腫瘤與脂肪肝）。"
+  },
+  {
+    "id": "PTPN2",
+    "symbol": "PTPN2",
+    "nameZh": "TC-PTP 磷酸酶",
+    "nameEn": "Protein Tyrosine Phosphatase Non-Receptor Type 2",
+    "category": "inhibitor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "jak_stat"
+    ],
+    "roleZh": "直接移除 STAT1 上磷酸基團的磷酸酶，是腫瘤免疫逃逸研究中的熱門標靶。",
+    "roleEn": "Tyrosine phosphatase that directly dephosphorylates STAT1 to attenuate interferon signaling.",
+    "mechanismZh": "去除 STAT1 的 Tyr701 磷酸基團，促使其解離 DNA 並回到細胞質。",
+    "upEffectZh": "壓低 STAT1 訊號，削弱巨噬細胞活化與抗原呈現。",
+    "downEffectZh": "解除對 STAT1 的去磷酸化抑制，顯著放大 IFN-γ 反應與抗原呈現（提升免疫治療敏感度）。"
+  },
+  {
+    "id": "RAF1",
+    "symbol": "RAF1",
+    "nameZh": "C-RAF 激酶 (MAPKKK)",
+    "nameEn": "Raf-1 Proto-Oncogene, Serine/Threonine Kinase",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "egfr_mapk",
+      "tgfb_smad"
+    ],
+    "roleZh": "三層激酶接力賽的第一棒（MAPKKK），被 KRAS 啟動後負責磷酸化 MEK1。",
+    "roleEn": "First tier (MAPKKK) of the three-kinase cascade activated at the membrane by KRAS-GTP.",
+    "mechanismZh": "形成二聚體並磷酸化 MEK1 的活化環絲胺酸位點。",
+    "upEffectZh": "強力點燃 MEK-ERK 訊號軸。",
+    "downEffectZh": "阻斷 KRAS 往 MEK1 的訊息傳遞。"
+  },
+  {
+    "id": "RELA",
+    "symbol": "RELA",
+    "nameZh": "NF-κB p65 (RELA)",
+    "nameEn": "RELA Proto-Oncogene, NF-kB Subunit (p65)",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "tnf_nfkb",
+      "tgfb_smad"
+    ],
+    "roleZh": "NF-κB 家族最核心的轉錄活化亞基，一旦掙脫 IκBα 立刻入核開啟上百個發炎與抗凋亡基因。",
+    "roleEn": "Canonical p65 transcription factor subunit that translocates to the nucleus upon IκBα degradation.",
+    "mechanismZh": "結合 κB DNA 序列活化 IL6、BCL2、TNFAIP3 與新一批 NFKBIA。",
+    "upEffectZh": "大量分泌發炎激素並保護細胞免於凋亡。",
+    "downEffectZh": "關閉經典 NF-κB 發炎與存活轉錄程式。"
+  },
+  {
+    "id": "RHOA",
+    "symbol": "RHOA",
+    "nameZh": "RhoA 小 G 蛋白 (骨架重組)",
+    "nameEn": "Ras Homolog Family Member A",
+    "category": "gtpase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "roleZh": "控制肌動蛋白壓力纖維與細胞收縮的小 G 蛋白，是 TGF-β 讓上皮細胞變形移動（EMT）的機械引擎。",
+    "roleEn": "Small Rho-family GTPase activated by TGF-β receptors to drive actin stress fibers and EMT motility.",
+    "mechanismZh": "受 TGF-β 活化成 RhoA-GTP 後直接結合並開啟 ROCK1 激酶。",
+    "upEffectZh": "重組細胞骨架，大幅提升細胞遷移與收縮力（肌纖維母細胞特徵）。",
+    "downEffectZh": "抑制細胞骨架重塑與 EMT 移動能力。"
+  },
+  {
+    "id": "ROCK1",
+    "symbol": "ROCK1",
+    "nameZh": "ROCK1 骨架激酶",
+    "nameEn": "Rho Associated Coiled-Coil Containing Protein Kinase 1",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "roleZh": "RhoA 下游執行激酶，負責磷酸化肌球蛋白輕鏈產生壓力纖維並拆開細胞間緊密連接。",
+    "roleEn": "Effector kinase downstream of RhoA promoting actomyosin contractility and tight-junction disassembly.",
+    "mechanismZh": "磷酸化 MLC 與 LIMK 推動肌動蛋白聚合與遷移。",
+    "upEffectZh": "加速肌纖維母細胞轉化與腫瘤侵襲遷移。",
+    "downEffectZh": "模擬 ROCK 抑制劑（Y-27632）：穩定細胞骨架並減緩遷移。"
+  },
+  {
+    "id": "SERPINE1",
+    "symbol": "SERPINE1",
+    "nameZh": "PAI-1 纖維化指標基因",
+    "nameEn": "Serpin Family E Member 1 (PAI-1)",
+    "category": "effector",
+    "compartment": "nucleus",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "roleZh": "實驗室檢測「TGF-β 路徑到底有沒有開起來」最常用的黃金標準 Readout 基因，也推動細胞外基質堆積（纖維化）。",
+    "roleEn": "Canonical direct SMAD3/4 transcriptional readout gene driving extracellular matrix accumulation and fibrosis.",
+    "mechanismZh": "啟動子含多個 SMAD 結合位點（SBE），對 TGF-β 刺激反應極為靈敏。",
+    "upEffectZh": "促進細胞外基質沉積與組織纖維化。",
+    "downEffectZh": "降低纖維化基質堆積。"
+  },
+  {
+    "id": "SHC1",
+    "symbol": "SHC1",
+    "nameZh": "ShcA 轉接蛋白 (ERK 交會橋)",
+    "nameEn": "SHC Adaptor Protein 1 (ShcA)",
+    "category": "adaptor",
+    "compartment": "membrane",
+    "pathways": [
+      "tgfb_smad",
+      "egfr_mapk"
+    ],
+    "roleZh": "TGF-β 受體連向 RAS-MAPK 的專屬分子橋樑！被 TGFBR1 酪胺酸磷酸化後招募 GRB2-SOS1。",
+    "roleEn": "Adaptor phosphorylated by TGFBR1 on tyrosine/serine to recruit GRB2/SOS1 and activate RAS-ERK.",
+    "mechanismZh": "被 TGFBR1 磷酸化後以磷酸酪胺酸抓住 GRB2，開啟 RAS-RAF-MEK-ERK 交會。",
+    "upEffectZh": "把 TGF-β 訊號導向 ERK 增生與 EMT 路徑。",
+    "downEffectZh": "切斷 TGF-β 往 ERK/MAPK 的交會路徑。"
+  },
+  {
+    "id": "SKI",
+    "symbol": "SKI",
+    "nameZh": "SKI 核內共抑制蛋白",
+    "nameEn": "SKI Proto-Oncogene (SMAD Corepressor)",
+    "category": "inhibitor",
+    "compartment": "nucleus",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "roleZh": "專門在細胞核內拆散／抑制 SMAD3-SMAD4 複合物的轉錄煞車（會招募 HDAC 關掉基因）。",
+    "roleEn": "Nuclear transcriptional corepressor that binds SMAD2/3/4 complexes and recruits HDACs to silence target genes.",
+    "mechanismZh": "直接結合 SMAD 複合物阻斷 p300/CBP 共活化子並招募組蛋白去乙醯酶。",
+    "upEffectZh": "在細胞核終端直接關閉 TGF-β 誘導的 p21 與纖維化基因（腫瘤常高表現 SKI 以逃避 TGF-β 抑癌）。",
+    "downEffectZh": "解除核內抑制，放大 SMAD4 下游轉錄輸出。"
+  },
+  {
+    "id": "SMAD2",
+    "symbol": "SMAD2",
+    "nameZh": "SMAD2 (R-SMAD)",
+    "nameEn": "SMAD Family Member 2",
+    "category": "tf",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "roleZh": "受體調控型 SMAD（R-SMAD），在細胞質被 TGFBR1 磷酸化後與 SMAD3/SMAD4 組隊進核。",
+    "roleEn": "Receptor-regulated SMAD phosphorylated at its C-terminal SSXS motif by TGFBR1.",
+    "mechanismZh": "C 端雙絲胺酸磷酸化（+P）解除自體折疊，暴露與 SMAD4 結合的介面。",
+    "upEffectZh": "與 SMAD4 結合進入細胞核，活化纖維化與生長調控基因。",
+    "downEffectZh": "削弱 SMAD 複合物組裝與下游轉錄。"
+  },
+  {
+    "id": "SMAD3",
+    "symbol": "SMAD3",
+    "nameZh": "SMAD3 (R-SMAD)",
+    "nameEn": "SMAD Family Member 3",
+    "category": "tf",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "roleZh": "可直接結合 DNA 的核心 R-SMAD，是推動纖維化（SERPINE1）與 EMT（SNAI1）最關鍵的訊號傳遞者。",
+    "roleEn": "DNA-binding R-SMAD phosphorylated by TGFBR1; primary driver of fibrotic and EMT transcription.",
+    "mechanismZh": "被 TGFBR1 磷酸化（+P）後與 SMAD4 組成三聚體並直接辨識 DNA 的 SBE 序列。",
+    "upEffectZh": "強烈誘導 SERPINE1、SNAI1 與 CDKN1A 表現。",
+    "downEffectZh": "顯著抑制纖維化與 EMT 相關基因啟動。"
+  },
+  {
+    "id": "SMAD4",
+    "symbol": "SMAD4",
+    "nameZh": "SMAD4 共同伴侶 (Co-SMAD)",
+    "nameEn": "SMAD Family Member 4 (Co-SMAD)",
+    "category": "adaptor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "roleZh": "所有 R-SMAD 進核前必搭的「共通載具蛋白」（也是胰臟癌著名的抑癌基因 DPC4）。沒有 SMAD4，訊號就難以穩定轉錄。",
+    "roleEn": "Common-mediator SMAD (Co-SMAD) that complexes with p-SMAD2/3 for nuclear accumulation and transcription.",
+    "mechanismZh": "與磷酸化的 SMAD2/3 組成異源三聚體並攜帶至細胞核。",
+    "upEffectZh": "確保磷酸化 SMAD2/3 順利入核並開啟目標基因。",
+    "downEffectZh": "模擬胰臟癌常見 SMAD4 缺失：即使上游 SMAD2/3 有磷酸化，下游轉錄仍大幅受阻！"
+  },
+  {
+    "id": "SMAD7",
+    "symbol": "SMAD7",
+    "nameZh": "SMAD7 抑制型負回饋",
+    "nameEn": "SMAD Family Member 7 (I-SMAD)",
+    "category": "inhibitor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "roleZh": "經典抑制型 SMAD（I-SMAD）：由 SMAD 複合物自己轉錄出來，再衝回細胞膜搶佔 TGFBR1 並找來 SMURF2 拆掉受體！",
+    "roleEn": "Inhibitory SMAD transcriptionally induced by TGF-β to block TGFBR1 and recruit SMURF2 for degradation.",
+    "mechanismZh": "競爭性佔據 TGFBR1 阻止 SMAD2/3 靠近，並招募 SMURF2 進行泛素化降解。",
+    "upEffectZh": "強力踩下煞車，關閉整條 TGF-β 路徑。",
+    "downEffectZh": "失去負回饋煞車，導致持續性纖維化與過度 TGF-β 活化。"
+  },
+  {
+    "id": "SMURF2",
+    "symbol": "SMURF2",
+    "nameZh": "SMURF2 泛素連接酶",
+    "nameEn": "SMAD Specific E3 Ubiquitin Protein Ligase 2",
+    "category": "inhibitor",
+    "compartment": "membrane",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "roleZh": "被 SMAD7 帶到受體旁的「拆解工」（E3 泛素連接酶），負責替 TGFBR1 貼上泛素標籤送進蛋白酶體降解。",
+    "roleEn": "E3 ubiquitin ligase recruited by SMAD7 to ubiquitinate and degrade TGFBR1.",
+    "mechanismZh": "將泛素鏈接上 TGFBR1，促使受體內吞與蛋白酶體分解。",
+    "upEffectZh": "加速拆除 TGFBR1，迅速降低細胞對 TGF-β 的反應。",
+    "downEffectZh": "受體無法被即時清除，使 TGF-β 訊號持續延長。"
+  },
+  {
+    "id": "SNAI1",
+    "symbol": "SNAI1",
+    "nameZh": "SNAIL (EMT 主轉錄因子)",
+    "nameEn": "Snail Family Transcriptional Repressor 1",
+    "category": "effector",
+    "compartment": "nucleus",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "roleZh": "驅動上皮細胞轉變成具移動力間質細胞（EMT）的主開關，會關掉 E-cadherin 讓細胞鬆脫移動。",
+    "roleEn": "Master EMT transcription factor induced by SMAD3/4 to repress E-cadherin and enable migration.",
+    "mechanismZh": "由 SMAD3/4 活化轉錄，進而抑制上皮連結蛋白表現。",
+    "upEffectZh": "啟動 EMT 程式，增加傷口修復或腫瘤侵襲能力。",
+    "downEffectZh": "維持穩定上皮細胞型態，抑制 EMT。"
+  },
+  {
+    "id": "SOCS1",
+    "symbol": "SOCS1",
+    "nameZh": "細胞激素訊號抑制因子-1",
+    "nameEn": "Suppressor of Cytokine Signaling 1",
+    "category": "inhibitor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "jak_stat"
+    ],
+    "roleZh": "干擾素路徑內建的「自動安全煞車」：由 STAT1 自己誘導表現，再回頭關掉 JAK1/JAK2。",
+    "roleEn": "Canonical negative feedback regulator transcriptionally induced by STAT1 to inhibit JAK1/JAK2 catalytic activity.",
+    "mechanismZh": "透過 KIR 結構域直接結合並抑制 JAK 激酶活性，並促進其泛素化降解。",
+    "upEffectZh": "迅速終止干擾素發炎訊號，保護肺組織免於過度損傷。",
+    "downEffectZh": "失去負回饋控制，造成過度發炎與細胞激素風暴。"
+  },
+  {
+    "id": "SOS1",
+    "symbol": "SOS1",
+    "nameZh": "SOS1 核苷酸交換因子",
+    "nameEn": "SOS Ras/Rac Guanine Nucleotide Exchange Factor 1",
+    "category": "adaptor",
+    "compartment": "membrane",
+    "pathways": [
+      "egfr_mapk",
+      "tgfb_smad"
+    ],
+    "roleZh": "負責把 KRAS 身上的 GDP 換成 GTP，也就是幫小 G 蛋白「按下開機鍵」的 GEF。",
+    "roleEn": "Guanine nucleotide exchange factor (GEF) that loads GTP onto KRAS to switch it ON.",
+    "mechanismZh": "催化 KRAS 釋放 GDP 並結合細胞內高濃度的 GTP。",
+    "upEffectZh": "加速 KRAS 進入活化狀態。",
+    "downEffectZh": "KRAS 停留在非活化的 GDP 結合狀態。"
+  },
+  {
+    "id": "STAT1",
+    "symbol": "STAT1",
+    "nameZh": "STAT1 轉錄活化因子",
+    "nameEn": "Signal Transducer and Activator of Transcription 1",
+    "category": "tf",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "jak_stat"
+    ],
+    "roleZh": "整條路徑的「傳令兵兼總指揮」：在細胞質被磷酸化成二聚體後直接衝進細胞核開啟目標基因。",
+    "roleEn": "Key signal transducer that homodimerizes upon Tyr701 phosphorylation and translocates to the nucleus.",
+    "mechanismZh": "形成 GAF 同源二聚體結合 DNA 上的 GAS 序列，啟動 IRF1、CXCL10 與 SOCS1 轉錄。",
+    "upEffectZh": "強力開啟免疫防禦、趨化因子與 MHC-II 表現。",
+    "downEffectZh": "完全喪失 IFN-γ 下游轉錄反應。"
+  },
+  {
+    "id": "TCF7L2",
+    "symbol": "TCF7L2",
+    "nameZh": "TCF4 核內 DNA 結合因子",
+    "nameEn": "Transcription Factor 7 Like 2 (TCF4)",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "wnt_betacatenin"
+    ],
+    "roleZh": "原本坐在 DNA 上把基因關著的轉錄因子；等到 β-Catenin 進核與它合體，就立刻把開關翻成 ON！",
+    "roleEn": "Nuclear HMG-box DNA-binding partner converted from repressor to activator by β-Catenin.",
+    "mechanismZh": "結合 WRE DNA 元件，與 β-Catenin 共組轉錄活化複合物。",
+    "upEffectZh": "開啟 LGR5、MYC、CCND1 與 AXIN2 表現。",
+    "downEffectZh": "阻斷 β-Catenin 在核內的轉錄輸出。"
+  },
+  {
+    "id": "TGFB1",
+    "symbol": "TGFB1",
+    "nameZh": "轉化生長因子-β1",
+    "nameEn": "Transforming Growth Factor Beta 1",
+    "category": "ligand",
+    "compartment": "extracellular",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "roleZh": "胞外多效性細胞激素，在正常上皮可抑制過度分裂，但在慢性發炎或晚期腫瘤則推動纖維化與轉移（EMT）。",
+    "roleEn": "Extracellular cytokine ligand triggering TGF-β receptor complex assembly.",
+    "mechanismZh": "以活化態二聚體先結合細胞膜上的第二型受體 TGFBR2。",
+    "upEffectZh": "啟動 SMAD2/3 磷酸化級聯，誘導組織纖維化、細胞週期煞車（CDKN1A）與 EMT 基因。",
+    "downEffectZh": "缺乏胞外 TGF-β 刺激，SMAD2/3 維持未磷酸化靜息態。"
+  },
+  {
+    "id": "TGFBR1",
+    "symbol": "TGFBR1",
+    "nameZh": "TGF-β 第一型受體 (ALK5)",
+    "nameEn": "TGF-Beta Receptor Type 1 (ALK5)",
+    "category": "receptor",
+    "compartment": "membrane",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "roleZh": "真正動手磷酸化 SMAD2/3 的關鍵受體激酶，也是常見實驗室小分子抑制劑（SB431542）的作用標靶。",
+    "roleEn": "Type I Ser/Thr kinase receptor (ALK5) activated by TGFBR2 to phosphorylate R-SMADs; target of SB431542.",
+    "mechanismZh": "GS domain 被磷酸化後脫離抑制蛋白 FKBP12，轉而磷酸化 SMAD2/3 的 C 端 SSXS 序列。",
+    "upEffectZh": "強力磷酸化 SMAD2 與 SMAD3。",
+    "downEffectZh": "模擬 SB431542 抑制劑效果，精準切斷整個 SMAD 路徑（常用於阻斷纖維化與 EMT）。"
+  },
+  {
+    "id": "TGFBR2",
+    "symbol": "TGFBR2",
+    "nameZh": "TGF-β 第二型受體",
+    "nameEn": "TGF-Beta Receptor Type 2",
+    "category": "receptor",
+    "compartment": "membrane",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "roleZh": "本身永遠處於活化態的絲胺酸／蘇胺酸激酶受體，抓住 TGFB1 後負責去招募並磷酸化第一型受體。",
+    "roleEn": "Constitutively active Ser/Thr kinase receptor that binds TGFB1 and trans-phosphorylates TGFBR1.",
+    "mechanismZh": "結合配體後將 TGFBR1 拉近，並磷酸化其 GS domain（Gly-Ser 區）。",
+    "upEffectZh": "增強細胞接收 TGF-β 並啟動 TGFBR1 的能力。",
+    "downEffectZh": "無法組裝受體複合物，完全阻斷下游 SMAD 訊號（常見於大腸癌 MSI-H 突變）。"
+  },
+  {
+    "id": "TGFBR3",
+    "symbol": "TGFBR3",
+    "nameZh": "第三型共受體 (Betaglycan)",
+    "nameEn": "TGF-Beta Receptor Type 3 (Betaglycan)",
+    "category": "receptor",
+    "compartment": "membrane",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "roleZh": "本身沒有激酶活性，但扮演「配體濃縮與呈遞助手」，把 TGF-β 精準遞給 TGFBR2。",
+    "roleEn": "Accessory co-receptor (betaglycan) that binds TGF-β ligands and presents them to TGFBR2.",
+    "mechanismZh": "高親和力捕捉胞外 TGF-β 並協助組裝 TGFBR2/TGFBR1 複合物。",
+    "upEffectZh": "提升細胞對低濃度 TGF-β 的靈敏度。",
+    "downEffectZh": "降低配體呈遞效率，弱化 TGF-β 受體活化。"
+  },
+  {
+    "id": "TNF",
+    "symbol": "TNF",
+    "nameZh": "腫瘤壞死因子-α",
+    "nameEn": "Tumor Necrosis Factor Alpha",
+    "category": "ligand",
+    "compartment": "extracellular",
+    "pathways": [
+      "tnf_nfkb"
+    ],
+    "roleZh": "最強效的促發炎細胞激素之一，負責在感染或組織損傷時瞬間拉響細胞警報。",
+    "roleEn": "Key pro-inflammatory cytokine ligand triggering canonical NF-κB activation.",
+    "mechanismZh": "以三聚體形式結合細胞膜上的 TNFR1 (TNFRSF1A)。",
+    "upEffectZh": "迅速釋放 NF-κB 入核，開啟發炎激素與細胞存活基因。",
+    "downEffectZh": "發炎警報解除，NF-κB 維持被 IκBα 鎖住的靜息態。"
+  },
+  {
+    "id": "TNFAIP3",
+    "symbol": "TNFAIP3",
+    "nameZh": "A20 去泛素化煞車",
+    "nameEn": "TNF Alpha Induced Protein 3 (A20)",
+    "category": "inhibitor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "tnf_nfkb"
+    ],
+    "roleZh": "著名的抗發炎守門員（A20），專門剪斷 TRAF2 搭好的 K63 泛素鷹架，防止發炎失控。",
+    "roleEn": "Ubiquitin-editing negative feedback enzyme (A20) that disassembles K63 ubiquitin scaffolds.",
+    "mechanismZh": "去泛素化並終止 IKK 複合物的持續活化。",
+    "upEffectZh": "快速關掉 NF-κB 過度發炎反應。",
+    "downEffectZh": "失去 A20 煞車導致嚴重慢性發炎與自體免疫。"
+  },
+  {
+    "id": "TNFRSF1A",
+    "symbol": "TNFRSF1A",
+    "nameZh": "TNF 第一型受體 (TNFR1)",
+    "nameEn": "TNF Receptor Superfamily Member 1A",
+    "category": "receptor",
+    "compartment": "membrane",
+    "pathways": [
+      "tnf_nfkb"
+    ],
+    "roleZh": "廣泛分佈於多數人體細胞表面的 TNF 受體，負責組裝胞內訊號支架複合物 I。",
+    "roleEn": "Ubiquitous death-domain receptor assembling Complex I upon TNF binding.",
+    "mechanismZh": "三聚化後透過死亡結構域招募 TRADD 與 TRAF2。",
+    "upEffectZh": "強力啟動 TRAF2 與 IKK 激酶複合物。",
+    "downEffectZh": "阻斷細胞對 TNF-α 的反應。"
+  },
+  {
+    "id": "TRAF2",
+    "symbol": "TRAF2",
+    "nameZh": "TRAF2 訊號支架蛋白",
+    "nameEn": "TNF Receptor Associated Factor 2",
+    "category": "adaptor",
+    "compartment": "membrane",
+    "pathways": [
+      "tnf_nfkb"
+    ],
+    "roleZh": "透過非降解型 K63 泛素鏈搭出鷹架，把 IKK 激酶複合物拉到受體附近活化。",
+    "roleEn": "Adaptor/E3 scaffold generating K63-linked ubiquitin chains to recruit and activate IKK.",
+    "mechanismZh": "建立 K63 泛素支架促使 TAK1 磷酸化活化 IKKβ。",
+    "upEffectZh": "放大受體往 IKKβ 的傳遞訊號。",
+    "downEffectZh": "切斷受體與 IKK 激酶的連結。"
+  },
+  {
+    "id": "TRAF6",
+    "symbol": "TRAF6",
+    "nameZh": "TRAF6 (Non-SMAD 轉接 E3)",
+    "nameEn": "TNF Receptor Associated Factor 6",
+    "category": "adaptor",
+    "compartment": "membrane",
+    "pathways": [
+      "tgfb_smad",
+      "tnf_nfkb"
+    ],
+    "roleZh": "TGF-β 啟動 Non-SMAD 路徑的關鍵岔路口！結合 TGFBR1 後透過 K63 泛素化直接點燃 TAK1。",
+    "roleEn": "E3 ubiquitin ligase bridging TGFBR1 to TAK1 via K63-linked polyubiquitination in Non-SMAD signaling.",
+    "mechanismZh": "結合 TGFBR1 共識基序並催化 K63 泛素鏈活化 MAP3K7 (TAK1)。",
+    "upEffectZh": "開啟 TGF-β 的 Non-SMAD 支線（p38、JNK 與 NF-κB 交會）。",
+    "downEffectZh": "專一性切斷 TAK1/p38/JNK 支線而不直接破壞經典 SMAD 路徑。"
+  },
+  {
+    "id": "TSC2",
+    "symbol": "TSC2",
+    "nameZh": "結節性硬化症複合物-2",
+    "nameEn": "TSC Complex Subunit 2 (Tuberin)",
+    "category": "inhibitor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "pi3k_akt",
+      "tgfb_smad"
+    ],
+    "roleZh": "mTORC1 的專屬煞車蛋白；AKT 抑制 TSC2 後，mTORC1 才會啟動合成代謝。",
+    "roleEn": "GTPase-activating protein complex that inhibits Rheb and suppresses mTORC1 until inhibited by AKT.",
+    "mechanismZh": "促進小 G 蛋白 Rheb 水解 GTP 而關閉 mTORC1；被 AKT 磷酸化後失去抑制力。",
+    "upEffectZh": "關閉 mTORC1，抑制蛋白質合成與細胞生長。",
+    "downEffectZh": "解除煞車，導致 mTORC1 過度活化（亦會反過來透過負回饋抑制 IRS1）。"
+  },
+  {
+    "id": "WNT3A",
+    "symbol": "WNT3A",
+    "nameZh": "Wnt-3a 分泌配體",
+    "nameEn": "Wnt Family Member 3A",
+    "category": "ligand",
+    "compartment": "extracellular",
+    "pathways": [
+      "wnt_betacatenin"
+    ],
+    "roleZh": "幹細胞微環境（Niche）分泌的脂化蛋白訊號，告訴細胞維持幹性與分裂能力。",
+    "roleEn": "Canonical secreted Wnt ligand engaging Frizzled and LRP6 co-receptors.",
+    "mechanismZh": "同時橋接細胞膜上的 Frizzled (FZD1) 與共受體 LRP6。",
+    "upEffectZh": "關閉胞質破壞複合物，穩定 β-Catenin 入核。",
+    "downEffectZh": "破壞複合物保持運作，β-Catenin 被持續磷酸化銷毀。"
+  },
+  {
+    "id": "ZFYVE9",
+    "symbol": "ZFYVE9",
+    "nameZh": "SARA 胞膜錨定蛋白",
+    "nameEn": "SMAD Anchor for Receptor Activation (SARA)",
+    "category": "adaptor",
+    "compartment": "membrane",
+    "pathways": [
+      "tgfb_smad"
+    ],
+    "roleZh": "早內體膜上的「遞送平台」，負責把未磷酸化的 SMAD2/3 帶到 TGFBR1 激酶面前接受磷酸化。",
+    "roleEn": "FYVE-domain endosomal anchor recruiting unphosphorylated SMAD2/3 to TGFBR1 for phosphorylation.",
+    "mechanismZh": "以 FYVE 結構域結合 PI3P 膜並抓住 SMAD2/3 呈現給 TGFBR1。",
+    "upEffectZh": "提高 SMAD2/3 接受 TGFBR1 磷酸化的效率。",
+    "downEffectZh": "降低 SMAD2/3 在內體上的磷酸化速率。"
+  }
+]

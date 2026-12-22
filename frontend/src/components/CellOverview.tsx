@@ -1,129 +1,62 @@
 "use client";
 
-import React, { useState } from "react";
-import { ArrowRight, Sparkles } from "lucide-react";
-import { PathwayDefinition } from "@/lib/types";
+import React, { useMemo, useState } from "react";
+import { ArrowRight, Database, Sparkles } from "lucide-react";
+import { getPoolStats } from "@/lib/graphPool";
+import { DetailLevel, PoolEntryDef } from "@/lib/types";
 
 interface CellOverviewProps {
-  pathways: PathwayDefinition[];
-  onSelectPathway: (pathwayId: string) => void;
+  entries: PoolEntryDef[];
+  onSelectPathway: (pathwayId: string, detail?: DetailLevel) => void;
+  onOpenPool: () => void;
 }
 
-interface LaneVisual {
-  id: string;
-  x: number;
-  color: string;
-  ligand: string;
-  receptor: string;
-  cascade: string;
-  brake: string;
-  outcome: string;
-  tagline: string;
-}
-
-const CELL_LANES: LaneVisual[] = [
-  {
-    id: "canonical_tgfb_smad",
-    x: 115,
-    color: "#0d9488",
-    ligand: "TGF-β1",
-    receptor: "TGFBR2 / 1",
-    cascade: "+P SMAD2/3 + SMAD4",
-    brake: "⊣ SMAD7 / SMURF2",
-    outcome: "纖維化 · EMT · p21",
-    tagline: "受體絲胺酸磷酸化級聯與泛素降解煞車",
-  },
-  {
-    id: "epithelium_egfr_mapk",
-    x: 270,
-    color: "#c2410c",
-    ligand: "EGF",
-    receptor: "EGFR (RTK)",
-    cascade: "KRAS → +P RAF-MEK-ERK",
-    brake: "⊣ NF1 / DUSP6",
-    outcome: "細胞增生 Cyclin D1",
-    tagline: "經典三層激酶接力賽與 KRAS 分子開關",
-  },
-  {
-    id: "liver_insulin_pi3k_akt",
-    x: 425,
-    color: "#0f766e",
-    ligand: "Insulin / IGF",
-    receptor: "INSR / PI3K",
-    cascade: "PIP3 → +P AKT1 ⊣ GSK3β",
-    brake: "⊣ PTEN / mTOR 回饋",
-    outcome: "肝醣 · mTOR · 降產糖",
-    tagline: "雙重負調控代謝與合成生長總樞紐",
-  },
-  {
-    id: "lung_ifn_jak_stat",
-    x: 580,
-    color: "#2563eb",
-    ligand: "IFN-γ",
-    receptor: "IFNGR / JAK1·2",
-    cascade: "+P STAT1 二聚體入核",
-    brake: "⊣ SOCS1 / PTPN2",
-    outcome: "抗菌 · 趨化 · MHC-II",
-    tagline: "細胞激素快速直達細胞核的免疫通道",
-  },
-  {
-    id: "canonical_tnf_nfkb",
-    x: 735,
-    color: "#d97706",
-    ligand: "TNF-α",
-    receptor: "TNFR1 / TRAF2",
-    cascade: "IKKβ ⊣ +P IκBα → RELA",
-    brake: "⊣ IκBα / A20",
-    outcome: "IL-6 發炎 · BCL2 存活",
-    tagline: "磷酸化摧毀胞質鎖頭釋放 NF-κB 入核",
-  },
-  {
-    id: "canonical_wnt_betacatenin",
-    x: 890,
-    color: "#0284c7",
-    ligand: "Wnt3a",
-    receptor: "FZD / LRP6",
-    cascade: "DVL1 ⊣ GSK3β/APC → β-Cat",
-    brake: "⊣ APC / AXIN2",
-    outcome: "幹細胞 LGR5 · MYC",
-    tagline: "關閉破壞複合物讓 β-Catenin 累積入核",
-  },
-];
+const LANE_XS = [115, 270, 425, 580, 735, 890];
 
 export function CellOverview({
-  pathways,
+  entries,
   onSelectPathway,
+  onOpenPool,
 }: CellOverviewProps) {
-  const [hoveredId, setHoveredId] = useState<string | null>(
-    "canonical_tgfb_smad"
-  );
+  const [hoveredId, setHoveredId] = useState<string>(entries[0]?.id ?? "tgfb_smad");
+  const stats = useMemo(() => getPoolStats(), []);
 
-  const pathwayMap = new Map(pathways.map((p) => [p.id, p]));
-  const activeLane =
-    CELL_LANES.find((l) => l.id === hoveredId) ?? CELL_LANES[0];
-  const activePathway = pathwayMap.get(activeLane.id) ?? pathways[0];
+  const activeEntry =
+    entries.find((e) => e.id === hoveredId) ?? entries[0];
 
   return (
     <main className="cell-overview-page" aria-label="通用細胞訊息傳遞總覽">
       <div className="cell-overview-inner">
-        {/* Compact Scientific Header */}
         <section className="overview-intro">
           <div>
             <div className="overview-kicker">
               <Sparkles size={13} />
-              <span>新手導覽模式 · 通用細胞模型（Canonical Cell）</span>
+              <span>
+                統一蛋白池知識圖譜 · {stats.totalProteins} 個不重複蛋白 ·{" "}
+                {stats.sharedHubCount} 個跨路徑樞紐 · {stats.totalInteractions}{" "}
+                條有向調控
+              </span>
             </div>
             <h2 className="overview-heading">
-              從一顆細胞看懂六大經典訊息傳遞路徑
+              從一顆通用細胞點開任意訊息傳遞路徑
             </h2>
             <p className="overview-lead">
-              直接點擊細胞膜上的任一條路徑（例如 <strong>TGF-β / SMAD</strong>
-              ），即可展開詳細的磷酸化（+P）、去磷酸化（-P）、抑制（⊣）與負回饋調控網路，並自由拉動基因 KO／OE 滑桿模擬變化。
-              <span className="overview-note">
-                （目前為各細胞共通的經典模型，後續再依不同器官與單細胞圖譜區分細胞型別差異）
-              </span>
+              所有蛋白都存放在同一個知識圖譜池裡，系統自動依分類抓取整條路徑並排版。點擊細胞膜上的{" "}
+              <strong>TGF-β / SMAD</strong>{" "}
+              即可先看新手核心主幹，還能一鍵展開完整{" "}
+              <strong>Non-SMAD 支線（TAK1/p38/JNK、PI3K/AKT、ERK、RhoA）</strong>
+              ！
             </p>
           </div>
+          <button
+            id="btn-overview-open-pool"
+            type="button"
+            className="btn"
+            onClick={onOpenPool}
+          >
+            <Database size={14} />
+            <span>瀏覽全部 {stats.totalProteins} 個蛋白池</span>
+          </button>
         </section>
 
         {/* Interactive Illustrated Canonical Cell Cross-Section */}
@@ -133,7 +66,7 @@ export function CellOverview({
               viewBox="0 0 1005 570"
               className="cell-overview-svg"
               role="img"
-              aria-label="互動式細胞剖面圖，包含六條經典訊息傳遞路徑"
+              aria-label="互動式細胞剖面圖，包含六條由蛋白池動態抓取的經典路徑"
             >
               <defs>
                 <linearGradient id="extraBg" x1="0" y1="0" x2="0" y2="1">
@@ -150,7 +83,6 @@ export function CellOverview({
                 </linearGradient>
               </defs>
 
-              {/* Extracellular Space */}
               <rect
                 x="14"
                 y="12"
@@ -172,7 +104,6 @@ export function CellOverview({
                 細胞外液 · EXTRACELLULAR SPACE（胞外配體 / 生長因子 / 細胞激素）
               </text>
 
-              {/* Cell Body (Cytoplasm) */}
               <path
                 d="M 24 140 Q 502 104 981 140 L 981 536 Q 981 556 961 556 L 44 556 Q 24 556 24 536 Z"
                 fill="url(#cytoBg)"
@@ -180,7 +111,6 @@ export function CellOverview({
                 strokeWidth="1.5"
               />
 
-              {/* Lipid Bilayer Plasma Membrane Double Arc */}
               <path
                 d="M 24 134 Q 502 98 981 134"
                 fill="none"
@@ -217,10 +147,9 @@ export function CellOverview({
                 fontWeight="700"
                 fill="#64748b"
               >
-                細胞質 · CYTOPLASM（激酶磷酸化 +P 與抑制煞車 ⊣）
+                細胞質 · CYTOPLASM（激酶磷酸化 +P、Non-SMAD 支線與煞車 ⊣）
               </text>
 
-              {/* Nucleus Dome */}
               <path
                 d="M 54 432 Q 502 384 951 432 L 951 530 Q 951 544 937 544 L 68 544 Q 54 544 54 530 Z"
                 fill="url(#nucBg)"
@@ -238,156 +167,148 @@ export function CellOverview({
                 細胞核 · NUCLEUS（轉錄因子入核開啟目標基因程式）
               </text>
 
-              {/* 6 Interactive Signaling Lanes */}
-              {CELL_LANES.map((lane) => {
-                const isActive = hoveredId === lane.id;
-                const dimOthers = hoveredId !== null && !isActive;
-                // Follow subtle membrane curve height
-                const normDist = Math.abs(lane.x - 502) / 480;
+              {entries.slice(0, 6).map((entry, idx) => {
+                const x = LANE_XS[idx] ?? 115 + idx * 155;
+                const isActive = hoveredId === entry.id;
+                const dimOthers = Boolean(hoveredId) && !isActive;
+                const normDist = Math.abs(x - 502) / 480;
                 const memY = 114 + normDist * normDist * 20;
 
                 return (
                   <g
-                    key={lane.id}
-                    id={`cell-lane-${lane.id}`}
+                    key={entry.id}
+                    id={`cell-lane-${entry.id}`}
                     className="cell-lane-group"
                     style={{ opacity: dimOthers ? 0.56 : 1 }}
-                    onMouseEnter={() => setHoveredId(lane.id)}
-                    onClick={() => onSelectPathway(lane.id)}
+                    onMouseEnter={() => setHoveredId(entry.id)}
+                    onClick={() => onSelectPathway(entry.id, "core")}
                     role="button"
                     tabIndex={0}
                     onKeyDown={(e) => {
                       if (e.key === "Enter" || e.key === " ") {
                         e.preventDefault();
-                        onSelectPathway(lane.id);
+                        onSelectPathway(entry.id, "core");
                       }
                     }}
                   >
-                    {/* Subtle hover lane backdrop */}
                     <rect
-                      x={lane.x - 72}
+                      x={x - 72}
                       y="44"
                       width="144"
                       height="492"
                       rx="14"
-                      fill={isActive ? lane.color : "transparent"}
+                      fill={isActive ? entry.themeColor : "transparent"}
                       fillOpacity={isActive ? 0.08 : 0}
-                      stroke={isActive ? lane.color : "transparent"}
+                      stroke={isActive ? entry.themeColor : "transparent"}
                       strokeOpacity={isActive ? 0.45 : 0}
                       strokeWidth="1.5"
                     />
 
-                    {/* Extracellular Ligand Pill */}
                     <rect
-                      x={lane.x - 56}
+                      x={x - 56}
                       y="54"
                       width="112"
                       height="30"
                       rx="15"
                       fill="#ffffff"
-                      stroke={lane.color}
+                      stroke={entry.themeColor}
                       strokeWidth={isActive ? 2.2 : 1.5}
                     />
                     <text
-                      x={lane.x}
+                      x={x}
                       y="73"
                       textAnchor="middle"
                       fontSize="12.5"
                       fontWeight="700"
-                      fill={lane.color}
+                      fill={entry.themeColor}
                     >
-                      {lane.ligand}
+                      {entry.ligand}
                     </text>
 
-                    {/* Ligand -> Receptor connector */}
                     <line
-                      x1={lane.x}
+                      x1={x}
                       y1="84"
-                      x2={lane.x}
+                      x2={x}
                       y2={memY - 8}
-                      stroke={lane.color}
+                      stroke={entry.themeColor}
                       strokeWidth="2"
                       strokeDasharray="3 3"
                     />
 
-                    {/* Transmembrane Receptor Box */}
                     <rect
-                      x={lane.x - 60}
+                      x={x - 60}
                       y={memY - 6}
                       width="120"
                       height="44"
                       rx="10"
-                      fill={lane.color}
+                      fill={entry.themeColor}
                     />
                     <text
-                      x={lane.x}
+                      x={x}
                       y={memY + 14}
                       textAnchor="middle"
                       fontSize="12"
                       fontWeight="700"
                       fill="#ffffff"
                     >
-                      {lane.receptor}
+                      {entry.receptor}
                     </text>
                     <text
-                      x={lane.x}
+                      x={x}
                       y={memY + 30}
                       textAnchor="middle"
                       fontSize="11"
-                      fill="rgba(255,255,255,0.9)"
+                      fill="rgba(255,255,255,0.92)"
                     >
-                      點擊展開路徑 →
+                      從池子抓取展開 →
                     </text>
 
-                    {/* Downward Signaling Arrow through Cytoplasm */}
                     <line
-                      x1={lane.x}
+                      x1={x}
                       y1={memY + 38}
-                      x2={lane.x}
+                      x2={x}
                       y2="462"
-                      stroke={lane.color}
+                      stroke={entry.themeColor}
                       strokeWidth={isActive ? 3 : 2}
                       strokeDasharray={isActive ? "6 4" : undefined}
                     />
                     <polygon
-                      points={`${lane.x - 6},458 ${lane.x + 6},458 ${lane.x},468`}
-                      fill={lane.color}
+                      points={`${x - 6},458 ${x + 6},458 ${x},468`}
+                      fill={entry.themeColor}
                     />
 
-                    {/* Cytoplasmic Kinase / Cascade Card */}
                     <rect
-                      x={lane.x - 66}
+                      x={x - 66}
                       y="264"
                       width="132"
                       height="52"
                       rx="9"
                       fill="#ffffff"
-                      stroke={lane.color}
+                      stroke={entry.themeColor}
                       strokeWidth={isActive ? 2 : 1.2}
                     />
                     <text
-                      x={lane.x}
+                      x={x}
                       y="286"
                       textAnchor="middle"
                       fontSize="11.5"
                       fontWeight="700"
                       fill="#14202b"
                     >
-                      {lane.cascade.split(" ").slice(0, 2).join(" ")}
+                      {entry.cascadeLine1}
                     </text>
                     <text
-                      x={lane.x}
+                      x={x}
                       y="304"
                       textAnchor="middle"
                       fontSize="11"
                       fill="#475868"
                     >
-                      {lane.cascade.split(" ").slice(2).join(" ")}
+                      {entry.cascadeLine2}
                     </text>
 
-                    {/* Brake / Inhibitor Badge */}
                     <rect
-                      x={lane.x - 62}
+                      x={x - 62}
                       y="334"
                       width="124"
                       height="26"
@@ -397,19 +318,18 @@ export function CellOverview({
                       strokeWidth="1"
                     />
                     <text
-                      x={lane.x}
+                      x={x}
                       y="351"
                       textAnchor="middle"
                       fontSize="11"
                       fontWeight="600"
                       fill="#b83b12"
                     >
-                      {lane.brake}
+                      {entry.brakeSummary}
                     </text>
 
-                    {/* Nuclear Outcome Card */}
                     <rect
-                      x={lane.x - 66}
+                      x={x - 66}
                       y="472"
                       width="132"
                       height="48"
@@ -419,7 +339,7 @@ export function CellOverview({
                       strokeWidth={isActive ? 2 : 1.2}
                     />
                     <text
-                      x={lane.x}
+                      x={x}
                       y="492"
                       textAnchor="middle"
                       fontSize="11"
@@ -429,14 +349,14 @@ export function CellOverview({
                       基因轉錄效應
                     </text>
                     <text
-                      x={lane.x}
+                      x={x}
                       y="509"
                       textAnchor="middle"
                       fontSize="11.5"
                       fontWeight="700"
                       fill="#14202b"
                     >
-                      {lane.outcome}
+                      {entry.outcomeSummary}
                     </text>
                   </g>
                 );
@@ -444,73 +364,80 @@ export function CellOverview({
             </svg>
           </div>
 
-          {/* Focused Preview Strip for the Hovered Pathway */}
           <div className="overview-focus-strip">
             <div className="overview-focus-text">
               <div className="overview-focus-title-row">
                 <span
                   className="overview-color-dot"
-                  style={{ backgroundColor: activeLane.color }}
+                  style={{ backgroundColor: activeEntry.themeColor }}
                 />
-                <strong>{activePathway.nameZh}</strong>
-                <span className="overview-focus-tag">
-                  {activePathway.nodes.length} 個關鍵蛋白 ·{" "}
-                  {activePathway.edges.length} 條調控關係
-                </span>
+                <strong>{activeEntry.nameZh}</strong>
+                {activeEntry.hasExtended && (
+                  <span className="overview-focus-tag">
+                    支援 Core / Full Non-SMAD 支線切換
+                  </span>
+                )}
               </div>
-              <p>{activePathway.summaryZh}</p>
+              <p>{activeEntry.summaryZh}</p>
             </div>
-            <button
-              id="btn-open-focused-pathway"
-              type="button"
-              className="btn btn-primary"
-              onClick={() => onSelectPathway(activePathway.id)}
-            >
-              <span>開啟 {activePathway.shortName} 詳細路徑圖</span>
-              <ArrowRight size={14} />
-            </button>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              <button
+                id="btn-open-focused-pathway"
+                type="button"
+                className="btn btn-primary"
+                onClick={() => onSelectPathway(activeEntry.id, "core")}
+              >
+                <span>開啟 {activeEntry.shortName} 核心主幹</span>
+                <ArrowRight size={14} />
+              </button>
+              {activeEntry.hasExtended && (
+                <button
+                  id="btn-open-focused-full"
+                  type="button"
+                  className="btn"
+                  onClick={() => onSelectPathway(activeEntry.id, "full")}
+                >
+                  <span>展開完整 Non-SMAD / 交會</span>
+                </button>
+              )}
+            </div>
           </div>
         </section>
 
-        {/* Quick Pathway Directory Cards */}
         <section className="overview-cards-grid" aria-label="常見已知訊息傳遞路徑清單">
-          {CELL_LANES.map((lane) => {
-            const p = pathwayMap.get(lane.id);
-            if (!p) return null;
-            return (
-              <button
-                key={lane.id}
-                id={`overview-card-${lane.id}`}
-                type="button"
-                className={`overview-pathway-card ${
-                  hoveredId === lane.id ? "highlighted" : ""
-                }`}
-                onMouseEnter={() => setHoveredId(lane.id)}
-                onClick={() => onSelectPathway(lane.id)}
-              >
-                <div className="overview-card-top">
-                  <span
-                    className="overview-card-badge"
-                    style={{
-                      backgroundColor: `${lane.color}18`,
-                      color: lane.color,
-                    }}
-                  >
-                    {p.shortName}
-                  </span>
-                  <span className="overview-card-count">
-                    {p.nodes.length} 基因
-                  </span>
-                </div>
-                <div className="overview-card-title">{p.nameZh}</div>
-                <div className="overview-card-sub">{lane.tagline}</div>
-                <div className="overview-card-meta">
-                  <span>{lane.brake}</span>
-                  <span className="overview-card-cta">進入模擬 →</span>
-                </div>
-              </button>
-            );
-          })}
+          {entries.map((entry) => (
+            <button
+              key={entry.id}
+              id={`overview-card-${entry.id}`}
+              type="button"
+              className={`overview-pathway-card ${
+                hoveredId === entry.id ? "highlighted" : ""
+              }`}
+              onMouseEnter={() => setHoveredId(entry.id)}
+              onClick={() => onSelectPathway(entry.id, "core")}
+            >
+              <div className="overview-card-top">
+                <span
+                  className="overview-card-badge"
+                  style={{
+                    backgroundColor: `${entry.themeColor}18`,
+                    color: entry.themeColor,
+                  }}
+                >
+                  {entry.shortName}
+                </span>
+                <span className="overview-card-count">
+                  {entry.hasExtended ? "含 Non-SMAD 支線" : "經典核心"}
+                </span>
+              </div>
+              <div className="overview-card-title">{entry.nameZh}</div>
+              <div className="overview-card-sub">{entry.tagline}</div>
+              <div className="overview-card-meta">
+                <span>{entry.brakeSummary}</span>
+                <span className="overview-card-cta">從蛋白池展開 →</span>
+              </div>
+            </button>
+          ))}
         </section>
       </div>
     </main>

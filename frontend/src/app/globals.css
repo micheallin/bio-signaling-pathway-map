@@ -1749,3 +1749,190 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==================== Unified Protein Pool Explorer ==================== */
+
+.hub-chip-mini {
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--discordant-soft);
+  color: var(--discordant-ink);
+  border: 1px solid var(--discordant-border);
+}
+
+.inline-seed-btn {
+  border: 1px solid var(--brand-border);
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-family: var(--font-mono-stack);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 5px;
+  margin: 0 2px;
+}
+
+.inline-seed-btn:hover {
+  background: var(--brand);
+  color: #ffffff;
+}
+
+.pool-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 10px 12px;
+  box-shadow: var(--shadow-xs);
+}
+
+.pool-search-wrap {
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+.pool-search-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 13px;
+}
+
+.pool-select {
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-inset);
+  font-size: 12.5px;
+  color: var(--ink-primary);
+}
+
+.pool-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pool-protein-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  box-shadow: var(--shadow-xs);
+}
+
+.pool-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pool-card-symbol {
+  font-family: var(--font-mono-stack);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-right: 7px;
+}
+
+.pool-card-comp {
+  font-size: 11px;
+  color: var(--ink-muted);
+  background: var(--bg-subtle);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.hub-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--discordant-ink);
+  background: var(--discordant-soft);
+  border: 1px solid var(--discordant-border);
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.pool-card-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.pool-card-role {
+  font-size: 12px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pool-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.pool-pw-tag {
+  border: 1px solid var(--brand-border);
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+
+.pool-pw-tag:hover {
+  background: var(--brand);
+  color: #ffffff;
+}
+
+.pool-extract-btn {
+  margin-top: auto;
+  width: 100%;
+  justify-content: space-between;
+}
+
+@media (max-width: 980px) {
+  .pool-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .pool-grid {
+    grid-template-columns: 1fr;
+  }
+}

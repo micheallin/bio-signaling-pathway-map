@@ -2,25 +2,25 @@ from __future__ import annotations
 
 import json
 import os
-from typing import Any, Dict, Optional
+from typing import Any, Dict, Literal, Optional
 
 import httpx
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
 from .comparator import compare_pathway_overlay, parse_deg_csv
+from .graph_pool import graph_pool
 from .models import CompareOverlayRequest, SimulationRequest
-from .pathway_store import pathway_store
 from .singlecell import detect_bio_capabilities, extract_h5ad_pathway_observations
 from .simulator import simulate_pathway
 
 app = FastAPI(
     title="Bio Signaling Pathway Map API",
     description=(
-        "Interactive cell signaling perturbation simulation and single-cell atlas "
-        "comparison engine (runs locally or on Google Colab T4 GPU)."
+        "Unified Protein & Interaction Knowledge Graph engine for dynamic pathway "
+        "extraction, perturbation simulation, and single-cell atlas comparison."
     ),
-    version="1.0.0",
+    version="2.0.0",
 )
 
 cors_origins = os.getenv("CORS_ORIGINS", "*").split(",")
@@ -39,31 +39,88 @@ async def add_private_network_header(request, call_next):
     response.headers["Access-Control-Allow-Private-Network"] = "true"
     return response
 
+
 _mygene_cache: Dict[str, Dict[str, Any]] = {}
 
 
 @app.get("/api/health")
 def health() -> Dict[str, Any]:
     caps = detect_bio_capabilities()
+    pool_stats = graph_pool.stats()
     return {
         "status": "ok",
         "service": "bio-signaling-pathway-map-api",
-        "pathways_loaded": len(pathway_store.list_pathways()),
+        "architecture": "unified_knowledge_graph_pool_v2",
+        "pathways_loaded": pool_stats["pathway_entries"],
+        "pool": pool_stats,
         "capabilities": caps,
         "ready_for_h5ad": caps["anndata"] and caps["scanpy"],
         "ready_for_scarches": caps["scarches"],
     }
 
 
+# ==================== Unified Protein Pool Endpoints ====================
+
+
+@app.get("/api/pool/stats")
+def pool_stats() -> Dict[str, Any]:
+    return graph_pool.stats()
+
+
+@app.get("/api/pool/proteins")
+def list_pool_proteins(
+    q: Optional[str] = Query(None),
+    pathway: Optional[str] = Query(None),
+    compartment: Optional[str] = Query(None),
+) -> Dict[str, Any]:
+    items = graph_pool.query_proteins(q=q, pathway=pathway, compartment=compartment)
+    return {"count": len(items), "proteins": items}
+
+
+@app.get("/api/pool/subgraph/pathway/{pathway_id}")
+def get_pathway_subgraph(
+    pathway_id: str,
+    detail: Literal["core", "full"] = Query("core"),
+) -> Dict[str, Any]:
+    try:
+        return graph_pool.extract_pathway_subgraph(pathway_id, detail=detail)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@app.get("/api/pool/subgraph/protein/{symbol}")
+def get_protein_subgraph(
+    symbol: str,
+    downstream: int = Query(5, ge=1, le=10),
+    upstream: int = Query(2, ge=0, le=5),
+    include_extended: bool = Query(True),
+) -> Dict[str, Any]:
+    try:
+        return graph_pool.extract_protein_subgraph(
+            symbol,
+            max_downstream=downstream,
+            max_upstream=upstream,
+            include_extended=include_extended,
+        )
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+# ==================== Backward-Compatible Pathway Endpoints ====================
+
+
 @app.get("/api/pathways")
 def list_pathways() -> Dict[str, Any]:
-    return {"pathways": pathway_store.list_pathways()}
+    return {"pathways": graph_pool.list_core_pathways()}
 
 
 @app.get("/api/pathways/{pathway_id}")
-def get_pathway(pathway_id: str) -> Dict[str, Any]:
+def get_pathway(
+    pathway_id: str,
+    detail: Literal["core", "full"] = Query("core"),
+) -> Dict[str, Any]:
     try:
-        return pathway_store.get_pathway(pathway_id)
+        return graph_pool.extract_pathway_subgraph(pathway_id, detail=detail)
     except KeyError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
 
@@ -71,17 +128,32 @@ def get_pathway(pathway_id: str) -> Dict[str, Any]:
 @app.post("/api/simulate")
 def simulate(req: SimulationRequest) -> Dict[str, Any]:
     try:
-        pathway = pathway_store.get_pathway(req.pathway_id)
+        if req.seed_protein:
+            subgraph = graph_pool.extract_protein_subgraph(
+                req.seed_protein,
+                include_extended=(req.detail_level == "full"),
+            )
+        elif req.pathway_id:
+            subgraph = graph_pool.extract_pathway_subgraph(
+                req.pathway_id, detail=req.detail_level
+            )
+        else:
+            raise HTTPException(
+                status_code=400, detail="必須提供 pathway_id 或 seed_protein"
+            )
     except KeyError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
-    result = simulate_pathway(pathway, req.perturbations, iterations=req.iterations)
+
+    result = simulate_pathway(subgraph, req.perturbations, iterations=req.iterations)
     return result.model_dump()
 
 
 @app.post("/api/compare/overlay")
 def compare_overlay(req: CompareOverlayRequest) -> Dict[str, Any]:
     try:
-        pathway = pathway_store.get_pathway(req.pathway_id)
+        pathway = graph_pool.extract_pathway_subgraph(
+            req.pathway_id, detail=req.detail_level
+        )
     except KeyError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     summary = compare_pathway_overlay(pathway, req)
@@ -91,12 +163,13 @@ def compare_overlay(req: CompareOverlayRequest) -> Dict[str, Any]:
 @app.post("/api/compare/deg")
 async def compare_deg_csv(
     pathway_id: str = Form(...),
+    detail_level: Literal["core", "full"] = Form("core"),
     perturbations_json: str = Form("{}"),
     dataset_name: str = Form("Uploaded DEG CSV"),
     file: UploadFile = File(...),
 ) -> Dict[str, Any]:
     try:
-        pathway = pathway_store.get_pathway(pathway_id)
+        pathway = graph_pool.extract_pathway_subgraph(pathway_id, detail=detail_level)
     except KeyError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
 
@@ -112,7 +185,8 @@ async def compare_deg_csv(
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     req = CompareOverlayRequest(
-        pathway_id=pathway_id,
+        pathway_id=pathway["id"],
+        detail_level=detail_level,
         dataset_name=dataset_name or (file.filename or "Uploaded DEG CSV"),
         source_pipeline="deg_csv_fastapi",
         perturbations=perturbations,
@@ -125,6 +199,7 @@ async def compare_deg_csv(
 @app.post("/api/compare/h5ad")
 async def compare_h5ad(
     pathway_id: str = Form(...),
+    detail_level: Literal["core", "full"] = Form("core"),
     perturbations_json: str = Form("{}"),
     dataset_name: str = Form("Uploaded Single-Cell .h5ad"),
     groupby: Optional[str] = Form(None),
@@ -133,7 +208,7 @@ async def compare_h5ad(
     file: UploadFile = File(...),
 ) -> Dict[str, Any]:
     try:
-        pathway = pathway_store.get_pathway(pathway_id)
+        pathway = graph_pool.extract_pathway_subgraph(pathway_id, detail=detail_level)
     except KeyError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
 
@@ -158,7 +233,8 @@ async def compare_h5ad(
         raise HTTPException(status_code=400, detail=f".h5ad 解析失敗：{exc}") from exc
 
     req = CompareOverlayRequest(
-        pathway_id=pathway_id,
+        pathway_id=pathway["id"],
+        detail_level=detail_level,
         dataset_name=dataset_name or (file.filename or "Single-Cell .h5ad"),
         source_pipeline="scanpy_h5ad_fastapi",
         mapped_cell_type=extracted.get("mapped_cell_type"),
@@ -213,7 +289,11 @@ async def get_gene_annotation(symbol: str) -> Dict[str, Any]:
     uniprot_id = None
     if isinstance(uniprot, dict):
         sp = uniprot.get("Swiss-Prot")
-        uniprot_id = sp[0] if isinstance(sp, list) and sp else (sp if isinstance(sp, str) else None)
+        uniprot_id = (
+            sp[0]
+            if isinstance(sp, list) and sp
+            else (sp if isinstance(sp, str) else None)
+        )
 
     aliases = hit.get("alias", [])
     if isinstance(aliases, str):

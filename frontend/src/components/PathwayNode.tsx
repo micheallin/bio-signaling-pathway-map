@@ -14,6 +14,7 @@ export interface BioNodeData extends Record<string, unknown> {
   symbol: string;
   nameZh: string;
   category: NodeCategory;
+  pathwayCount?: number;
   perturbation: number;
   predicted: number;
   direction: ActivityDirection;
@@ -133,6 +134,14 @@ export const BioPathwayNode = memo(function BioPathwayNode({
               title={`手動擾動: ${fmt(d.perturbation)}`}
             >
               {pertLabel}
+            </span>
+          )}
+          {(d.pathwayCount ?? 0) > 1 && (
+            <span
+              className="hub-chip-mini"
+              title={`跨 ${d.pathwayCount} 條路徑交會樞紐蛋白`}
+            >
+              交會×{d.pathwayCount}
             </span>
           )}
           <span className="cat-chip">{CATEGORY_LABEL[d.category]}</span>

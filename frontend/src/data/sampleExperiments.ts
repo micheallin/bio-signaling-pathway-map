@@ -13,7 +13,7 @@ export interface BuiltInSampleExperiment {
 export const SAMPLE_EXPERIMENTS: BuiltInSampleExperiment[] = [
   {
     id: "tgfb_fibrosis_deg",
-    pathwayId: "canonical_tgfb_smad",
+    pathwayId: "tgfb_smad",
     labelZh: "TGF-β 誘導纖維化與 EMT 實驗 DEG",
     badge: "DEG CSV",
     descriptionZh:
@@ -34,12 +34,16 @@ export const SAMPLE_EXPERIMENTS: BuiltInSampleExperiment[] = [
         { gene: "CDKN1A", log2FC: 1.45, padj: 0.0003 },
         { gene: "SERPINE1", log2FC: 2.48, padj: 0.000001 },
         { gene: "SNAI1", log2FC: 1.94, padj: 0.00002 },
+        { gene: "MAP3K7", log2FC: 0.85, padj: 0.006 },
+        { gene: "MAPK14", log2FC: 0.94, padj: 0.003 },
+        { gene: "RHOA", log2FC: 1.12, padj: 0.001 },
+        { gene: "ROCK1", log2FC: 1.04, padj: 0.002 },
       ],
     },
   },
   {
     id: "epithelium_kras_deg",
-    pathwayId: "epithelium_egfr_mapk",
+    pathwayId: "egfr_mapk",
     labelZh: "EGFR 抗藥 KRAS 突變上皮細胞 DEG",
     badge: "DEG CSV",
     descriptionZh:
@@ -67,7 +71,7 @@ export const SAMPLE_EXPERIMENTS: BuiltInSampleExperiment[] = [
   },
   {
     id: "liver_ir_deg",
-    pathwayId: "liver_insulin_pi3k_akt",
+    pathwayId: "pi3k_akt",
     labelZh: "肝臟胰島素阻抗 DEG (RNA-seq)",
     badge: "DEG CSV",
     descriptionZh:
@@ -95,7 +99,7 @@ export const SAMPLE_EXPERIMENTS: BuiltInSampleExperiment[] = [
   },
   {
     id: "lung_hlca_archmap",
-    pathwayId: "lung_ifn_jak_stat",
+    pathwayId: "jak_stat",
     labelZh: "HLCA 肺泡巨噬細胞單細胞映射 (ArchMap)",
     badge: "scArches JSON",
     descriptionZh:
@@ -106,7 +110,7 @@ export const SAMPLE_EXPERIMENTS: BuiltInSampleExperiment[] = [
       source_pipeline: "archmap_scArches_colab",
       reference_atlas: "Human Lung Cell Atlas (HLCA Core v1.1)",
       mapped_cell_type: "Alveolar macrophage",
-      target_pathway_id: "lung_ifn_jak_stat",
+      target_pathway_id: "jak_stat",
       n_cells_mapped: 1482,
       mean_mapping_uncertainty: 0.14,
       pathway_activity_decoupler: {
@@ -133,7 +137,7 @@ export const SAMPLE_EXPERIMENTS: BuiltInSampleExperiment[] = [
   },
   {
     id: "tnf_nfkb_deg",
-    pathwayId: "canonical_tnf_nfkb",
+    pathwayId: "tnf_nfkb",
     labelZh: "TNF-α 急性發炎刺激 DEG",
     badge: "DEG CSV",
     descriptionZh:
@@ -158,7 +162,7 @@ export const SAMPLE_EXPERIMENTS: BuiltInSampleExperiment[] = [
   },
   {
     id: "wnt_apc_deg",
-    pathwayId: "canonical_wnt_betacatenin",
+    pathwayId: "wnt_betacatenin",
     labelZh: "大腸癌 APC 缺失 Wnt 活化 DEG",
     badge: "DEG CSV",
     descriptionZh:

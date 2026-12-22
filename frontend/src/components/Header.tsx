@@ -1,13 +1,15 @@
 "use client";
 
 import React from "react";
-import { Activity, LayoutGrid, RotateCcw, Server } from "lucide-react";
-import { BackendHealth, PathwayDefinition } from "@/lib/types";
+import { Activity, Database, LayoutGrid, RotateCcw, Server } from "lucide-react";
+import { BackendHealth, PoolEntryDef } from "@/lib/types";
 
 interface HeaderProps {
-  screen: "overview" | "detail";
+  screen: "overview" | "pool" | "detail";
   onGoOverview: () => void;
-  pathways: PathwayDefinition[];
+  onGoPool: () => void;
+  totalPoolProteins: number;
+  entries: PoolEntryDef[];
   activePathwayId: string;
   onSelectPathway: (id: string) => void;
   backendHealth: BackendHealth | null;
@@ -20,7 +22,9 @@ interface HeaderProps {
 export function Header({
   screen,
   onGoOverview,
-  pathways,
+  onGoPool,
+  totalPoolProteins,
+  entries,
   activePathwayId,
   onSelectPathway,
   backendHealth,
@@ -46,14 +50,12 @@ export function Header({
           </div>
           <div className="brand-titles">
             <h1 className="brand-title">SignalingMap</h1>
-            <span className="brand-subtitle">
-              通用細胞訊息傳遞總覽 × 擾動模擬與圖譜比對
-            </span>
+            <span className="brand-subtitle">統一蛋白池 × 動態路徑圖譜</span>
           </div>
         </button>
       </div>
 
-      <nav className="topbar-center" aria-label="切換細胞總覽或個別路徑">
+      <nav className="topbar-center" aria-label="切換細胞總覽、蛋白池或個別路徑">
         <button
           id="nav-cell-overview"
           type="button"
@@ -64,9 +66,19 @@ export function Header({
           <span>細胞總覽</span>
         </button>
 
+        <button
+          id="nav-protein-pool"
+          type="button"
+          className={`organ-tab ${screen === "pool" ? "active" : ""}`}
+          onClick={onGoPool}
+        >
+          <Database size={13} />
+          <span>蛋白池 ({totalPoolProteins})</span>
+        </button>
+
         <span className="topbar-divider" aria-hidden="true" />
 
-        {pathways.map((p) => {
+        {entries.map((p) => {
           const active = screen === "detail" && p.id === activePathwayId;
           return (
             <button
@@ -112,9 +124,9 @@ export function Header({
           <span>
             {isRemote
               ? backendHealth?.ready_for_h5ad
-                ? "Colab / FastAPI (單細胞就緒)"
+                ? "Colab / FastAPI"
                 : "FastAPI 已連線"
-              : "內建即時引擎"}
+              : "內建圖譜引擎"}
           </span>
         </button>
       </div>

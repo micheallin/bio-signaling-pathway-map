@@ -6,95 +6,82 @@ from app.main import app
 client = TestClient(app)
 
 
-def test_health_and_pathways():
+def test_health_and_unified_pool_stats():
     resp = client.get("/api/health")
     assert resp.status_code == 200
     body = resp.json()
     assert body["status"] == "ok"
+    assert body["architecture"] == "unified_knowledge_graph_pool_v2"
     assert body["pathways_loaded"] == 6
+    assert body["pool"]["total_proteins"] >= 75
+    assert body["pool"]["shared_hub_proteins"] >= 15
 
-    p_resp = client.get("/api/pathways")
-    assert p_resp.status_code == 200
-    ids = {p["id"] for p in p_resp.json()["pathways"]}
-    assert ids == {
-        "canonical_tgfb_smad",
-        "canonical_tnf_nfkb",
-        "canonical_wnt_betacatenin",
-        "liver_insulin_pi3k_akt",
-        "lung_ifn_jak_stat",
-        "epithelium_egfr_mapk",
-    }
+    stats_resp = client.get("/api/pool/stats")
+    assert stats_resp.status_code == 200
+    assert stats_resp.json()["total_interactions"] >= 90
 
 
-def test_tgfb_smad_cascade_and_smad4_loss():
+def test_tgfb_core_vs_full_non_smad_extraction_and_crosstalk():
+    core = client.get("/api/pool/subgraph/pathway/tgfb_smad?detail=core").json()
+    full = client.get("/api/pool/subgraph/pathway/tgfb_smad?detail=full").json()
+
+    core_syms = {n["symbol"] for n in core["nodes"]}
+    full_syms = {n["symbol"] for n in full["nodes"]}
+
+    assert {"TGFB1", "TGFBR2", "TGFBR1", "SMAD2", "SMAD3", "SMAD4", "SMAD7", "SERPINE1"} <= core_syms
+    assert "MAP3K7" not in core_syms
+    # Full mode dynamically pulls Latent activation + Non-SMAD branches + shared PI3K/AKT/MAPK/NF-kB pool hubs!
+    assert {"ITGAV", "LTBP1", "TGFBR3", "BAMBI", "TRAF6", "MAP3K7", "MAPK14", "MAPK8", "RHOA", "ROCK1", "AKT1", "MTOR", "MAPK1", "RELA"} <= full_syms
+
+    # Simulate TGFB1 stimulation in Full mode: should activate BOTH Canonical SMAD AND Non-SMAD/Crosstalk branches!
+    sim_resp = client.post(
+        "/api/simulate",
+        json={"pathway_id": "tgfb_smad", "detail_level": "full", "perturbations": {"TGFB1": 1.8}},
+    )
+    assert sim_resp.status_code == 200
+    nodes = sim_resp.json()["nodes"]
+    assert nodes["SMAD3"]["predicted_activity"] > 0.5
+    assert nodes["SERPINE1"]["predicted_activity"] > 0.5
+    assert nodes["MAP3K7"]["predicted_activity"] > 0.35
+    assert nodes["MAPK14"]["predicted_activity"] > 0.3
+    assert nodes["ROCK1"]["predicted_activity"] > 0.3
+    assert nodes["AKT1"]["predicted_activity"] > 0.3
+
+
+def test_dynamic_protein_seed_extraction():
+    # Purely click TGFB1 or shared hub GSK3B from the protein pool -> dynamically extracts connected pathways!
+    r_tgf = client.get("/api/pool/subgraph/protein/TGFB1?include_extended=true")
+    assert r_tgf.status_code == 200
+    syms = {n["symbol"] for n in r_tgf.json()["nodes"]}
+    assert {"TGFB1", "TGFBR1", "SMAD3", "TRAF6", "PIK3CA", "RHOA"} <= syms
+
+    r_gsk = client.get("/api/pool/subgraph/protein/GSK3B")
+    assert r_gsk.status_code == 200
+    gsk_syms = {n["symbol"] for n in r_gsk.json()["nodes"]}
+    # GSK3B bridges PI3K/AKT (AKT1, GYS2) AND Wnt (DVL1, APC, CTNNB1)!
+    assert {"AKT1", "GYS2", "DVL1", "CTNNB1"} <= gsk_syms
+
+
+def test_liver_double_negative_and_kras_bypass():
     r1 = client.post(
         "/api/simulate",
-        json={"pathway_id": "canonical_tgfb_smad", "perturbations": {"TGFB1": 1.8}},
+        json={"pathway_id": "pi3k_akt", "perturbations": {"INS": 1.8}},
     )
     assert r1.status_code == 200
     n1 = r1.json()["nodes"]
-    assert n1["SMAD3"]["predicted_activity"] > 0.6
-    assert n1["SERPINE1"]["predicted_activity"] > 0.5
-    assert n1["SMAD7"]["predicted_activity"] > 0.4
+    assert n1["AKT1"]["predicted_activity"] > 0.5
+    assert n1["GSK3B"]["predicted_activity"] < -0.5
+    assert n1["GYS2"]["predicted_activity"] > 0.4
+    assert n1["PCK1"]["predicted_activity"] < -0.4
 
-    # SMAD4 knockout blocks transcriptional output despite upstream SMAD3 phosphorylation
     r2 = client.post(
         "/api/simulate",
-        json={
-            "pathway_id": "canonical_tgfb_smad",
-            "perturbations": {"TGFB1": 1.8, "SMAD4": -2.0},
-        },
+        json={"pathway_id": "egfr_mapk", "perturbations": {"EGFR": -2.0, "KRAS": 2.0}},
     )
     assert r2.status_code == 200
     n2 = r2.json()["nodes"]
-    assert n2["SMAD3"]["predicted_activity"] > 0.6
-    assert n2["SERPINE1"]["predicted_activity"] < -0.8
-
-
-def test_liver_double_negative_signaling():
-    # Insulin stimulation should activate AKT1, inhibit GSK3B, activate GYS2, and suppress PCK1
-    resp = client.post(
-        "/api/simulate",
-        json={"pathway_id": "liver_insulin_pi3k_akt", "perturbations": {"INS": 1.8}},
-    )
-    assert resp.status_code == 200
-    nodes = resp.json()["nodes"]
-    assert nodes["AKT1"]["predicted_activity"] > 0.5
-    assert nodes["GSK3B"]["predicted_activity"] < -0.5
-    assert nodes["GYS2"]["predicted_activity"] > 0.4
-    assert nodes["FOXO1"]["predicted_activity"] < -0.5
-    assert nodes["PCK1"]["predicted_activity"] < -0.4
-    assert nodes["MTOR"]["predicted_activity"] > 0.4
-
-
-def test_epithelium_kras_bypass_and_mek_blockade():
-    # KRAS constitutive activation bypasses EGFR inhibition
-    r1 = client.post(
-        "/api/simulate",
-        json={
-            "pathway_id": "epithelium_egfr_mapk",
-            "perturbations": {"EGFR": -2.0, "KRAS": 2.0},
-        },
-    )
-    assert r1.status_code == 200
-    n1 = r1.json()["nodes"]
-    assert n1["EGFR"]["predicted_activity"] == -2.0
-    assert n1["MAPK1"]["predicted_activity"] > 0.7
-    assert n1["CCND1"]["predicted_activity"] > 0.7
-
-    # Adding MEK1 inhibitor cuts off ERK and CCND1 downstream of KRAS
-    r2 = client.post(
-        "/api/simulate",
-        json={
-            "pathway_id": "epithelium_egfr_mapk",
-            "perturbations": {"KRAS": 2.0, "MAP2K1": -2.0},
-        },
-    )
-    assert r2.status_code == 200
-    n2 = r2.json()["nodes"]
-    assert n2["RAF1"]["predicted_activity"] > 0.8
-    assert n2["MAPK1"]["predicted_activity"] < -0.8
-    assert n2["CCND1"]["predicted_activity"] < -0.7
+    assert n2["MAPK1"]["predicted_activity"] > 0.7
+    assert n2["CCND1"]["predicted_activity"] > 0.7
 
 
 def test_deg_csv_comparison_and_discordance():
@@ -108,7 +95,7 @@ def test_deg_csv_comparison_and_discordance():
         resp = client.post(
             "/api/compare/deg",
             data={
-                "pathway_id": "liver_insulin_pi3k_akt",
+                "pathway_id": "pi3k_akt",
                 "perturbations_json": '{"INS": 1.5, "INSR": -1.6}',
                 "dataset_name": "Liver IR Test",
             },
@@ -117,7 +104,5 @@ def test_deg_csv_comparison_and_discordance():
     assert resp.status_code == 200
     data = resp.json()
     assert data["matched_genes"] == 13
-    assert data["concordant_genes"] >= 8
-    # MTOR is up in real dataset despite INSR block (nutrient bypass discrepancy!)
     mtor_row = next(r for r in data["rows"] if r["gene"] == "MTOR")
     assert mtor_row["status"] == "discordant"

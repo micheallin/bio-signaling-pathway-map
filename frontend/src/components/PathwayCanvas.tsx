@@ -16,6 +16,7 @@ import {
   CanvasViewMode,
   Compartment,
   ComparisonSummary,
+  DetailLevel,
   PathwayDefinition,
   SimulationResult,
 } from "@/lib/types";
@@ -28,6 +29,8 @@ interface PathwayCanvasProps {
   selectedNodeId: string | null;
   viewMode: CanvasViewMode;
   onChangeViewMode: (mode: CanvasViewMode) => void;
+  detailLevel: DetailLevel;
+  onChangeDetailLevel: (level: DetailLevel) => void;
   onSelectNode: (nodeId: string) => void;
 }
 
@@ -60,17 +63,19 @@ function CanvasInner({
   selectedNodeId,
   viewMode,
   onChangeViewMode,
+  detailLevel,
+  onChangeDetailLevel,
   onSelectNode,
 }: PathwayCanvasProps) {
   const { fitView } = useReactFlow();
 
-  // Fit viewport smoothly whenever pathway or viewMode changes
+  // Fit viewport smoothly whenever pathway, detailLevel, or viewMode changes
   useEffect(() => {
     const t = setTimeout(() => {
       fitView({ padding: 0.08, duration: 280 });
     }, 45);
     return () => clearTimeout(t);
-  }, [pathway.id, viewMode, fitView]);
+  }, [pathway.id, detailLevel, viewMode, fitView]);
 
   const nodes: Node[] = useMemo(() => {
     const xs = pathway.nodes.map((n) => n.position.x);
@@ -128,6 +133,7 @@ function CanvasInner({
           symbol: n.symbol,
           nameZh: n.nameZh,
           category: n.category,
+          pathwayCount: n.pathways?.length ?? 1,
           perturbation: simNode?.perturbation ?? 0,
           predicted: simNode?.predicted_activity ?? 0,
           direction: simNode?.direction ?? "neutral",
@@ -205,56 +211,79 @@ function CanvasInner({
   return (
     <main className="canvas-stage" aria-label="互動式訊息傳遞畫布">
       <div className="canvas-hud-top">
-        <div className="hud-pill-group" role="tablist" aria-label="畫布檢視模式">
-          <button
-            id="mode-simulation"
-            type="button"
-            className={`mode-btn ${viewMode === "simulation" ? "active" : ""}`}
-            onClick={() => onChangeViewMode("simulation")}
-          >
-            模擬預測
-          </button>
-          <button
-            id="mode-comparison"
-            type="button"
-            className={`mode-btn ${viewMode === "comparison" ? "active" : ""}`}
-            onClick={() => onChangeViewMode("comparison")}
-            disabled={!hasComparison}
-            title={
-              hasComparison
-                ? "在節點上並排比較模擬預測與真實實驗表現量"
-                : "請先在右側「數據比對」分頁載入實驗資料"
-            }
-          >
-            預測 vs. 實測疊圖
-          </button>
-          <button
-            id="mode-experiment"
-            type="button"
-            className={`mode-btn ${viewMode === "experiment" ? "active" : ""}`}
-            onClick={() => onChangeViewMode("experiment")}
-            disabled={!hasComparison}
-          >
-            僅看實測 log2FC
-          </button>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+          {pathway.hasExtended && (
+            <div className="hud-pill-group" role="tablist" aria-label="路徑展開深度">
+              <button
+                id="detail-core"
+                type="button"
+                className={`mode-btn ${detailLevel === "core" ? "active" : ""}`}
+                onClick={() => onChangeDetailLevel("core")}
+              >
+                核心主幹 (新手)
+              </button>
+              <button
+                id="detail-full"
+                type="button"
+                className={`mode-btn ${detailLevel === "full" ? "active" : ""}`}
+                onClick={() => onChangeDetailLevel("full")}
+              >
+                完整含 Non-SMAD / 交會
+              </button>
+            </div>
+          )}
+
+          <div className="hud-pill-group" role="tablist" aria-label="畫布檢視模式">
+            <button
+              id="mode-simulation"
+              type="button"
+              className={`mode-btn ${viewMode === "simulation" ? "active" : ""}`}
+              onClick={() => onChangeViewMode("simulation")}
+            >
+              模擬預測
+            </button>
+            <button
+              id="mode-comparison"
+              type="button"
+              className={`mode-btn ${viewMode === "comparison" ? "active" : ""}`}
+              onClick={() => onChangeViewMode("comparison")}
+              disabled={!hasComparison}
+              title={
+                hasComparison
+                  ? "在節點上並排比較模擬預測與真實實驗表現量"
+                  : "請先在右側「數據比對」分頁載入實驗資料"
+              }
+            >
+              預測 vs. 實測
+            </button>
+            <button
+              id="mode-experiment"
+              type="button"
+              className={`mode-btn ${viewMode === "experiment" ? "active" : ""}`}
+              onClick={() => onChangeViewMode("experiment")}
+              disabled={!hasComparison}
+            >
+              實測 log2FC
+            </button>
+          </div>
         </div>
 
         <div className="legend-bar">
           <span className="legend-item">
             <span className="legend-swatch up" />
-            <span>活化 / 上調</span>
+            <span>活化</span>
           </span>
           <span className="legend-item">
             <span className="legend-swatch down" />
-            <span>抑制 / 下調</span>
+            <span>抑制</span>
           </span>
           <span className="legend-item">
             <span className="legend-line act" />
-            <span>活化箭頭</span>
+            <span>+P / 活化</span>
           </span>
           <span className="legend-item">
             <span className="legend-line inh" />
-            <span>抑制 / 負回饋</span>
+            <span>⊣ 抑制 / 降解</span>
           </span>
         </div>
       </div>

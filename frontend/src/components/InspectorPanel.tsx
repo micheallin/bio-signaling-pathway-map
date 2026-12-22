@@ -45,6 +45,7 @@ interface InspectorPanelProps {
   perturbations: Record<string, number>;
   onChangePerturbation: (geneId: string, value: number) => void;
   onSelectNode: (nodeId: string) => void;
+  onExploreFromProtein: (symbol: string) => void;
   comparison: ComparisonSummary | null;
   onLoadExperimentOverlay: (
     overlay: ExperimentOverlayPayload,
@@ -95,6 +96,7 @@ export function InspectorPanel({
   perturbations,
   onChangePerturbation,
   onSelectNode,
+  onExploreFromProtein,
   comparison,
   onLoadExperimentOverlay,
   onUploadH5ad,
@@ -317,6 +319,16 @@ export function InspectorPanel({
                 <span>0.0 正常基線</span>
                 <span>+2.0 過表現 / 活化</span>
               </div>
+
+              <button
+                id="btn-pivot-protein"
+                type="button"
+                className="btn btn-sm"
+                style={{ width: "100%", marginTop: 10 }}
+                onClick={() => onExploreFromProtein(selectedNode.symbol)}
+              >
+                <span>以 {selectedNode.symbol} 為起點從蛋白池展開上下游全關聯 →</span>
+              </button>
             </div>
 
             <div className="inspector-card tinted">

@@ -1,10 +1,17 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { getPathwayById, PATHWAYS } from "@/data/pathways";
+import {
+  extractPathwaySubgraph,
+  extractProteinSubgraph,
+  POOL_ENTRIES,
+  POOL_PROTEINS,
+  resolvePoolPathwayId,
+} from "@/lib/graphPool";
 import {
   BackendHealth,
   CanvasViewMode,
+  DetailLevel,
   ExperimentOverlayPayload,
   SavedScenario,
 } from "@/lib/types";
@@ -21,28 +28,42 @@ import {
 
 import { Header } from "@/components/Header";
 import { CellOverview } from "@/components/CellOverview";
+import { ProteinPoolExplorer } from "@/components/ProteinPoolExplorer";
 import { OrganRail } from "@/components/OrganRail";
 import { PathwayCanvas } from "@/components/PathwayCanvas";
 import { InspectorPanel, InspectorTab } from "@/components/InspectorPanel";
 
+type ScreenMode = "overview" | "pool" | "detail";
+
+type SubgraphQuery =
+  | { kind: "pathway"; pathwayId: string; detailLevel: DetailLevel }
+  | { kind: "protein"; symbol: string; detailLevel: DetailLevel };
+
 export default function HomePage() {
-  // Start in Canonical Cell Overview so newcomers first see the whole cell and click a pathway to drill in
-  const [screen, setScreen] = useState<"overview" | "detail">("overview");
-  const [activePathwayId, setActivePathwayId] = useState<string>(PATHWAYS[0].id);
-  const pathway = useMemo(
-    () => getPathwayById(activePathwayId),
-    [activePathwayId]
-  );
+  const [screen, setScreen] = useState<ScreenMode>("overview");
+  const [query, setQuery] = useState<SubgraphQuery>({
+    kind: "pathway",
+    pathwayId: POOL_ENTRIES[0].id,
+    detailLevel: "core",
+  });
+
+  // Dynamically extract the active pathway or protein-centered network from the unified pool!
+  const pathway = useMemo(() => {
+    if (query.kind === "protein") {
+      return extractProteinSubgraph(query.symbol, {
+        includeExtended: query.detailLevel === "full",
+      });
+    }
+    return extractPathwaySubgraph(query.pathwayId, query.detailLevel);
+  }, [query]);
 
   const [perturbations, setPerturbations] = useState<Record<string, number>>(
-    () => ({ ...PATHWAYS[0].presets[0].perturbations })
+    () => ({ ...POOL_ENTRIES[0].presets[0].perturbations })
   );
   const [activePresetId, setActivePresetId] = useState<string | null>(
-    PATHWAYS[0].presets[0].id
+    POOL_ENTRIES[0].presets[0].id
   );
-  const [selectedNodeId, setSelectedNodeId] = useState<string | null>(
-    PATHWAYS[0].nodes[Math.min(5, PATHWAYS[0].nodes.length - 1)]?.id ?? null
-  );
+  const [selectedNodeId, setSelectedNodeId] = useState<string | null>("SMAD3");
   const [activeTab, setActiveTab] = useState<InspectorTab>("gene");
   const [viewMode, setViewMode] = useState<CanvasViewMode>("simulation");
 
@@ -78,7 +99,7 @@ export default function HomePage() {
       } catch {
         if (!active) return;
         setBackendHealth(null);
-        setEngineStatusMessage("無法連上先前設定的後端，已自動切回內建即時引擎");
+        setEngineStatusMessage("無法連上先前設定的後端，已自動切回內建圖譜引擎");
       }
     };
     void hydrate();
@@ -111,16 +132,20 @@ export default function HomePage() {
     );
   }, [pathway, selectedNodeId]);
 
-  const handleSelectPathway = (nextId: string) => {
-    const nextPathway = getPathwayById(nextId);
-    setActivePathwayId(nextId);
+  const handleSelectPathway = (
+    nextId: string,
+    detail: DetailLevel = "core"
+  ) => {
+    const pid = resolvePoolPathwayId(nextId);
+    const extracted = extractPathwaySubgraph(pid, detail);
+    setQuery({ kind: "pathway", pathwayId: pid, detailLevel: detail });
     setScreen("detail");
-    const defaultPreset = nextPathway.presets[0];
+    const defaultPreset = extracted.presets[0];
     setPerturbations(defaultPreset ? { ...defaultPreset.perturbations } : {});
     setActivePresetId(defaultPreset?.id ?? null);
     setSelectedNodeId(
-      nextPathway.nodes[Math.min(5, nextPathway.nodes.length - 1)]?.id ??
-        nextPathway.nodes[0]?.id ??
+      extracted.nodes[Math.min(5, extracted.nodes.length - 1)]?.id ??
+        extracted.nodes[0]?.id ??
         null
     );
     setExperimentOverlay(null);
@@ -129,10 +154,31 @@ export default function HomePage() {
     setActiveTab("gene");
   };
 
+  const handleExploreFromProtein = (symbol: string) => {
+    const clean = symbol.trim().toUpperCase();
+    setQuery({ kind: "protein", symbol: clean, detailLevel: "full" });
+    setScreen("detail");
+    setPerturbations({ [clean]: 1.8 });
+    setActivePresetId(`${clean.toLowerCase()}_oe`);
+    setSelectedNodeId(clean);
+    setExperimentOverlay(null);
+    setUploadError(null);
+    setViewMode("simulation");
+    setActiveTab("gene");
+  };
+
+  const handleChangeDetailLevel = (nextDetail: DetailLevel) => {
+    setQuery((prev) => ({ ...prev, detailLevel: nextDetail }));
+  };
+
   const handleApplyPreset = (
     presetId: string,
-    perts: Record<string, number>
+    perts: Record<string, number>,
+    recommendedDetail?: DetailLevel
   ) => {
+    if (recommendedDetail && query.detailLevel !== recommendedDetail) {
+      setQuery((prev) => ({ ...prev, detailLevel: recommendedDetail }));
+    }
     setActivePresetId(presetId);
     setPerturbations({ ...perts });
   };
@@ -160,11 +206,11 @@ export default function HomePage() {
     recommendedPerts?: Record<string, number>
   ) => {
     setUploadError(null);
-    if (
-      overlay.target_pathway_id &&
-      overlay.target_pathway_id !== activePathwayId
-    ) {
-      setActivePathwayId(overlay.target_pathway_id);
+    if (overlay.target_pathway_id) {
+      const pid = resolvePoolPathwayId(overlay.target_pathway_id);
+      if (query.kind !== "pathway" || query.pathwayId !== pid) {
+        setQuery({ kind: "pathway", pathwayId: pid, detailLevel: "core" });
+      }
     }
     if (recommendedPerts) {
       setPerturbations({ ...recommendedPerts });
@@ -189,7 +235,7 @@ export default function HomePage() {
       const summary = await uploadH5adToBackend(
         engineUrl,
         file,
-        pathway.id,
+        query.kind === "pathway" ? query.pathwayId : POOL_ENTRIES[0].id,
         perturbations
       );
       setExperimentOverlay({
@@ -224,7 +270,7 @@ export default function HomePage() {
 
     if (!trimmed) {
       setBackendHealth(null);
-      setEngineStatusMessage("已切換回瀏覽器內建即時引擎（0 費用免後端）");
+      setEngineStatusMessage("已切換回瀏覽器內建圖譜引擎（0 費用免後端）");
       return;
     }
 
@@ -235,7 +281,7 @@ export default function HomePage() {
       setEngineStatusMessage(
         health.ready_for_h5ad
           ? "連線成功！此引擎已支援 scanpy / .h5ad 單細胞直接上傳。"
-          : "連線成功！FastAPI 正常運行（如需 .h5ad 分析請於 Colab 啟用單細胞套件）。"
+          : "連線成功！FastAPI 知識圖譜引擎正常運行（如需 .h5ad 分析請於 Colab 啟用單細胞套件）。"
       );
     } catch (err) {
       setBackendHealth(null);
@@ -261,7 +307,16 @@ export default function HomePage() {
   };
 
   const handleLoadScenario = (scenario: SavedScenario) => {
-    setActivePathwayId(scenario.pathwayId);
+    if (scenario.pathwayId.startsWith("protein_")) {
+      const sym = scenario.pathwayId.replace("protein_", "").toUpperCase();
+      setQuery({ kind: "protein", symbol: sym, detailLevel: "full" });
+    } else {
+      setQuery({
+        kind: "pathway",
+        pathwayId: resolvePoolPathwayId(scenario.pathwayId),
+        detailLevel: "core",
+      });
+    }
     setScreen("detail");
     setPerturbations({ ...scenario.perturbations });
     setActivePresetId(null);
@@ -277,9 +332,11 @@ export default function HomePage() {
       <Header
         screen={screen}
         onGoOverview={() => setScreen("overview")}
-        pathways={PATHWAYS}
-        activePathwayId={pathway.id}
-        onSelectPathway={handleSelectPathway}
+        onGoPool={() => setScreen("pool")}
+        totalPoolProteins={POOL_PROTEINS.length}
+        entries={POOL_ENTRIES}
+        activePathwayId={query.kind === "pathway" ? query.pathwayId : ""}
+        onSelectPathway={(id) => handleSelectPathway(id, "core")}
         backendHealth={backendHealth}
         engineUrl={engineUrl}
         onOpenEngineTab={() => {
@@ -290,12 +347,22 @@ export default function HomePage() {
         onResetPerturbations={handleResetPerturbations}
       />
 
-      {screen === "overview" ? (
+      {screen === "overview" && (
         <CellOverview
-          pathways={PATHWAYS}
+          entries={POOL_ENTRIES}
           onSelectPathway={handleSelectPathway}
+          onOpenPool={() => setScreen("pool")}
         />
-      ) : (
+      )}
+
+      {screen === "pool" && (
+        <ProteinPoolExplorer
+          onSelectSeedProtein={handleExploreFromProtein}
+          onSelectPathway={(id) => handleSelectPathway(id, "core")}
+        />
+      )}
+
+      {screen === "detail" && (
         <div className="workbench">
           <OrganRail
             pathway={pathway}
@@ -318,6 +385,8 @@ export default function HomePage() {
             selectedNodeId={selectedNode?.id ?? null}
             viewMode={viewMode}
             onChangeViewMode={setViewMode}
+            detailLevel={query.detailLevel}
+            onChangeDetailLevel={handleChangeDetailLevel}
             onSelectNode={(nid) => {
               setSelectedNodeId(nid);
               setActiveTab("gene");
@@ -336,6 +405,7 @@ export default function HomePage() {
               setSelectedNodeId(nid);
               setActiveTab("gene");
             }}
+            onExploreFromProtein={handleExploreFromProtein}
             comparison={comparison}
             onLoadExperimentOverlay={handleLoadExperimentOverlay}
             onUploadH5ad={handleUploadH5ad}

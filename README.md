@@ -90,14 +90,23 @@ PYTHONPATH=. .venv/bin/pytest tests/ -v
 ```text
 bio-signaling-pathway-map/
 ├── data/
-│   ├── pathways/                  # 3 條 OmniPath 對齊的結構化 Pathway JSON
+│   ├── pool/                      # 【統一知識圖譜池 v2】Single Source of Truth（對齊 OmniPath）
+│   │   ├── proteins.json          # 81 個不重複蛋白池（含 20 個跨路徑交會樞紐）
+│   │   ├── interactions.json      # 97 條帶正負號、+P/抑制/Ub 標籤與 core/extended 層級的邊池
+│   │   └── entries.json           # 6 大入口分類索引、起始種子蛋白與預設教學情境
+│   ├── pathways/                  # 原始路徑來源檔
 │   └── sample_experiments/        # 示範 DEG CSV 與 ArchMap JSON 測試資料
 ├── backend/
-│   ├── app/                       # FastAPI 服務（simulator / comparator / singlecell / MyGene proxy）
-│   ├── tests/                     # Pytest 單元與生物學方向性測試
+│   ├── app/
+│   │   ├── graph_pool.py          # 動態子圖抓取（依路徑 Core/Full 或任意蛋白起點）與自動分層排版
+│   │   ├── simulator.py           # 有向正負號擾動傳播引擎
+│   │   ├── comparator.py          # DEG CSV / ArchMap JSON 比對與一致度分析
+│   │   ├── singlecell.py          # .h5ad 單細胞讀取與 scanpy / ArchMap 介面
+│   │   └── main.py                # FastAPI 路由（/api/pool/*, /api/simulate, /api/compare/*）
+│   ├── tests/                     # Pytest 知識圖譜與生物學方向性測試
 │   ├── requirements.txt           # 輕量核心套件
 │   └── requirements-bio.txt       # 進階生資套件（scanpy / anndata / decoupler / scarches）
 ├── notebooks/
 │   └── archmap_colab_worker.ipynb # Google Colab 免費 GPU 單細胞分析與 Tunnel 啟動筆記本
-└── frontend/                      # Next.js + TypeScript + React Flow + Vanilla CSS
+└── frontend/                      # Next.js + TypeScript + React Flow + 動態圖譜引擎 (graphPool.ts)
 ```

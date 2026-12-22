@@ -2,14 +2,18 @@
 
 import React from "react";
 import { RotateCcw, Sparkles, X } from "lucide-react";
-import { PathwayDefinition, SimulationResult } from "@/lib/types";
+import { DetailLevel, PathwayDefinition, SimulationResult } from "@/lib/types";
 
 interface OrganRailProps {
   pathway: PathwayDefinition;
   perturbations: Record<string, number>;
   simulation: SimulationResult;
   activePresetId: string | null;
-  onApplyPreset: (presetId: string, perts: Record<string, number>) => void;
+  onApplyPreset: (
+    presetId: string,
+    perts: Record<string, number>,
+    recommendedDetail?: DetailLevel
+  ) => void;
   onChangePerturbation: (geneId: string, value: number) => void;
   onResetPerturbations: () => void;
   onSelectNode: (nodeId: string) => void;
@@ -69,6 +73,17 @@ export function OrganRail({
           </div>
           <h2 className="pathway-title-zh">{pathway.nameZh}</h2>
           <p className="pathway-desc-zh">{pathway.summaryZh}</p>
+          {pathway.referenceUrl && (
+            <a
+              href={pathway.referenceUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="ext-link"
+              style={{ marginTop: 6 }}
+            >
+              參考綜述：{pathway.referenceLabel || "Reference Paper"} ↗
+            </a>
+          )}
         </div>
       </section>
 
@@ -84,7 +99,13 @@ export function OrganRail({
               id={`preset-${preset.id}`}
               type="button"
               className={`preset-btn ${activePresetId === preset.id ? "active" : ""}`}
-              onClick={() => onApplyPreset(preset.id, preset.perturbations)}
+              onClick={() =>
+                onApplyPreset(
+                  preset.id,
+                  preset.perturbations,
+                  preset.recommendedDetail
+                )
+              }
             >
               <div className="preset-name">{preset.nameZh}</div>
               <div className="preset-desc">{preset.descriptionZh}</div>
