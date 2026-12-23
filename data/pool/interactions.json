@@ -590,7 +590,8 @@
     "branch": "Canonical",
     "isFeedback": false,
     "crosstalkPathways": [
-      "tgfb_smad"
+      "tgfb_smad",
+      "integrin_fak"
     ]
   },
   {
@@ -608,7 +609,8 @@
     "branch": "Canonical",
     "isFeedback": false,
     "crosstalkPathways": [
-      "tgfb_smad"
+      "tgfb_smad",
+      "integrin_fak"
     ]
   },
   {
@@ -641,7 +643,8 @@
     "branch": "Canonical",
     "isFeedback": false,
     "crosstalkPathways": [
-      "tgfb_smad"
+      "tgfb_smad",
+      "integrin_fak"
     ]
   },
   {
@@ -659,7 +662,8 @@
     "branch": "Canonical",
     "isFeedback": false,
     "crosstalkPathways": [
-      "tgfb_smad"
+      "tgfb_smad",
+      "integrin_fak"
     ]
   },
   {
@@ -677,7 +681,8 @@
     "branch": "Canonical",
     "isFeedback": false,
     "crosstalkPathways": [
-      "tgfb_smad"
+      "tgfb_smad",
+      "integrin_fak"
     ]
   },
   {
@@ -845,7 +850,8 @@
     "branch": "Canonical",
     "isFeedback": false,
     "crosstalkPathways": [
-      "tgfb_smad"
+      "tgfb_smad",
+      "integrin_fak"
     ]
   },
   {
@@ -863,7 +869,8 @@
     "branch": "Canonical",
     "isFeedback": false,
     "crosstalkPathways": [
-      "tgfb_smad"
+      "tgfb_smad",
+      "integrin_fak"
     ]
   },
   {
@@ -923,7 +930,8 @@
     "mechanism": "抑制 Rheb/mTORC1",
     "edgeTag": "⊣ GAP 抑制",
     "pathways": [
-      "pi3k_akt"
+      "pi3k_akt",
+      "ampk_autophagy"
     ],
     "tier": "core",
     "branch": "Canonical",
@@ -1469,7 +1477,8 @@
     "mechanism": "開啟肌動蛋白重組激酶",
     "edgeTag": "+P 骨架重組",
     "pathways": [
-      "tgfb_smad"
+      "tgfb_smad",
+      "integrin_fak"
     ],
     "tier": "extended",
     "branch": "Non-SMAD RhoA",
@@ -1724,7 +1733,8 @@
     "mechanism": "硬基質機械張力活化 ROCK1",
     "edgeTag": "張力活化",
     "pathways": [
-      "hippo_yap"
+      "hippo_yap",
+      "integrin_fak"
     ],
     "tier": "core",
     "branch": "Mechanotransduction",
@@ -2334,6 +2344,636 @@
     ],
     "tier": "extended",
     "branch": "AKT Survival Crosstalk",
+    "isFeedback": false
+  },
+  {
+    "id": "hh_shh_ptch1",
+    "source": "SHH",
+    "target": "PTCH1",
+    "sign": -1,
+    "weight": 1.0,
+    "mechanism": "SHH 結合並解除 PTCH1 抑制",
+    "edgeTag": "⊣ 解除受體煞車",
+    "pathways": [
+      "hedgehog"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "hh_ptch1_smo",
+    "source": "PTCH1",
+    "target": "SMO",
+    "sign": -1,
+    "weight": 1.0,
+    "mechanism": "平時把 SMO 擋在初級纖毛外",
+    "edgeTag": "⊣ 阻擋 SMO",
+    "pathways": [
+      "hedgehog"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "hh_smo_sufu",
+    "source": "SMO",
+    "target": "SUFU",
+    "sign": -1,
+    "weight": 1.0,
+    "mechanism": "初級纖毛活化 SMO 瓦解 SUFU 扣留",
+    "edgeTag": "⊣ 瓦解 SUFU",
+    "pathways": [
+      "hedgehog"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "hh_sufu_gli2",
+    "source": "SUFU",
+    "target": "GLI2",
+    "sign": -1,
+    "weight": 1.0,
+    "mechanism": "扣留於胞質並促使切割成抑制段",
+    "edgeTag": "⊣ 胞質扣留",
+    "pathways": [
+      "hedgehog"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "hh_sufu_gli1",
+    "source": "SUFU",
+    "target": "GLI1",
+    "sign": -1,
+    "weight": 0.75,
+    "mechanism": "直接結合抑制 GLI1 入核",
+    "edgeTag": "⊣ 扣留抑制",
+    "pathways": [
+      "hedgehog"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "hh_gli2_gli1",
+    "source": "GLI2",
+    "target": "GLI1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "入核直接轉錄放大 GLI1",
+    "edgeTag": "轉錄放大",
+    "pathways": [
+      "hedgehog"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "hh_gli1_ptch1",
+    "source": "GLI1",
+    "target": "PTCH1",
+    "sign": 1,
+    "weight": 0.38,
+    "mechanism": "誘導更多 PTCH1 吸收配體形成負回饋",
+    "edgeTag": "負回饋誘導",
+    "pathways": [
+      "hedgehog"
+    ],
+    "tier": "core",
+    "branch": "Feedback",
+    "isFeedback": true
+  },
+  {
+    "id": "hh_gli1_myc",
+    "source": "GLI1",
+    "target": "MYC",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "啟動增生主開關 MYC",
+    "edgeTag": "入核轉錄",
+    "pathways": [
+      "hedgehog"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "hh_gli1_ccnd1",
+    "source": "GLI1",
+    "target": "CCND1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "推動細胞週期 G1/S 轉換",
+    "edgeTag": "入核轉錄",
+    "pathways": [
+      "hedgehog"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "hh_gli1_bcl2",
+    "source": "GLI1",
+    "target": "BCL2",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "轉錄活化抗凋亡 BCL-2",
+    "edgeTag": "存活轉錄",
+    "pathways": [
+      "hedgehog"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "am_adipo_r1",
+    "source": "ADIPOQ",
+    "target": "ADIPOR1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "脂聯素結合細胞膜受體",
+    "edgeTag": "配體結合",
+    "pathways": [
+      "ampk_autophagy"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "am_r1_lkb1",
+    "source": "ADIPOR1",
+    "target": "STK11",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "促進 LKB1 移位活化",
+    "edgeTag": "活化 LKB1",
+    "pathways": [
+      "ampk_autophagy"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "am_lkb1_ampk",
+    "source": "STK11",
+    "target": "PRKAA1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "磷酸化 AMPKα1 Thr172",
+    "edgeTag": "+P Thr172",
+    "pathways": [
+      "ampk_autophagy"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "am_ampk_tsc2",
+    "source": "PRKAA1",
+    "target": "TSC2",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "磷酸化活化 TSC2 煞車進而關閉 mTOR",
+    "edgeTag": "+P 強化煞車",
+    "pathways": [
+      "ampk_autophagy"
+    ],
+    "tier": "core",
+    "branch": "Energy Brake",
+    "isFeedback": false
+  },
+  {
+    "id": "am_mtor_ulk1",
+    "source": "MTOR",
+    "target": "ULK1",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "營養充足時磷酸化 Ser757 關掉自噬",
+    "edgeTag": "⊣ +P 關自噬",
+    "pathways": [
+      "ampk_autophagy"
+    ],
+    "tier": "core",
+    "branch": "Energy Brake",
+    "isFeedback": false
+  },
+  {
+    "id": "am_ampk_ulk1",
+    "source": "PRKAA1",
+    "target": "ULK1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "直接磷酸化 Ser317/777 點燃自噬",
+    "edgeTag": "+P 開自噬",
+    "pathways": [
+      "ampk_autophagy"
+    ],
+    "tier": "core",
+    "branch": "Autophagy",
+    "isFeedback": false
+  },
+  {
+    "id": "am_ulk1_becn1",
+    "source": "ULK1",
+    "target": "BECN1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "磷酸化 Beclin-1 啟動自噬體成核",
+    "edgeTag": "+P 自噬成核",
+    "pathways": [
+      "ampk_autophagy"
+    ],
+    "tier": "core",
+    "branch": "Autophagy",
+    "isFeedback": false
+  },
+  {
+    "id": "am_becn1_lc3b",
+    "source": "BECN1",
+    "target": "MAP1LC3B",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "PI3P 招募 ATG 促使 LC3B-I→II 脂化",
+    "edgeTag": "LC3B 脂化",
+    "pathways": [
+      "ampk_autophagy"
+    ],
+    "tier": "core",
+    "branch": "Autophagy",
+    "isFeedback": false
+  },
+  {
+    "id": "am_lc3b_p62",
+    "source": "MAP1LC3B",
+    "target": "SQSTM1",
+    "sign": -1,
+    "weight": 1.0,
+    "mechanism": "自噬體包覆 p62 送進溶體分解清除",
+    "edgeTag": "⊣ 溶體清除 p62",
+    "pathways": [
+      "ampk_autophagy"
+    ],
+    "tier": "core",
+    "branch": "Autophagy",
+    "isFeedback": false
+  },
+  {
+    "id": "am_ampk_pgc1a",
+    "source": "PRKAA1",
+    "target": "PPARGC1A",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "直接磷酸化活化 PGC-1α 促進燃脂",
+    "edgeTag": "+P 粒線體生合",
+    "pathways": [
+      "ampk_autophagy"
+    ],
+    "tier": "core",
+    "branch": "Metabolism",
+    "isFeedback": false
+  },
+  {
+    "id": "if_fn1_itgb1",
+    "source": "FN1",
+    "target": "ITGB1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "細胞外基質結合整合素 β1",
+    "edgeTag": "ECM 貼附",
+    "pathways": [
+      "integrin_fak"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "if_fn1_itgav",
+    "source": "FN1",
+    "target": "ITGAV",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "RGD 序列結合整合素 αv",
+    "edgeTag": "RGD 結合",
+    "pathways": [
+      "integrin_fak"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "if_itgb1_fak",
+    "source": "ITGB1",
+    "target": "PTK2",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "整合素聚集促使 FAK Y397 自體磷酸化",
+    "edgeTag": "+P Y397",
+    "pathways": [
+      "integrin_fak"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "if_itgav_fak",
+    "source": "ITGAV",
+    "target": "PTK2",
+    "sign": 1,
+    "weight": 0.75,
+    "mechanism": "協同聚集活化局部黏附激酶",
+    "edgeTag": "黏附斑聚集",
+    "pathways": [
+      "integrin_fak"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "if_fak_src",
+    "source": "PTK2",
+    "target": "SRC",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "p-Y397 結合 SRC SH2 區解除自抑制",
+    "edgeTag": "SH2 招募",
+    "pathways": [
+      "integrin_fak"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "if_src_fak",
+    "source": "SRC",
+    "target": "PTK2",
+    "sign": 1,
+    "weight": 0.35,
+    "mechanism": "交互磷酸化 FAK 活化環放大激酶活性",
+    "edgeTag": "+P 交互放大",
+    "pathways": [
+      "integrin_fak"
+    ],
+    "tier": "core",
+    "branch": "Feedback",
+    "isFeedback": true
+  },
+  {
+    "id": "if_src_pxn",
+    "source": "SRC",
+    "target": "PXN",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "磷酸化 Paxillin 組裝遷移支架",
+    "edgeTag": "+P 黏附斑",
+    "pathways": [
+      "integrin_fak"
+    ],
+    "tier": "core",
+    "branch": "Migration",
+    "isFeedback": false
+  },
+  {
+    "id": "if_pxn_rac1",
+    "source": "PXN",
+    "target": "RAC1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "招募 GEF 活化 Rac1 伸出偽足",
+    "edgeTag": "GDP→GTP 偽足",
+    "pathways": [
+      "integrin_fak"
+    ],
+    "tier": "core",
+    "branch": "Migration",
+    "isFeedback": false
+  },
+  {
+    "id": "if_fak_rhoa",
+    "source": "PTK2",
+    "target": "RHOA",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "透過 p190RhoGEF 調節骨架張力",
+    "edgeTag": "張力重組",
+    "pathways": [
+      "integrin_fak"
+    ],
+    "tier": "core",
+    "branch": "Tension",
+    "isFeedback": false
+  },
+  {
+    "id": "ifx_fak_pi3k",
+    "source": "PTK2",
+    "target": "PIK3CA",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "結合 PI3K p85 啟動抗失巢凋亡存活交會",
+    "edgeTag": "交會 PI3K 存活",
+    "pathways": [
+      "integrin_fak"
+    ],
+    "tier": "extended",
+    "branch": "Anoikis Survival",
+    "isFeedback": false
+  },
+  {
+    "id": "ifx_src_grb2",
+    "source": "SRC",
+    "target": "GRB2",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "磷酸化 FAK Y925 招募 GRB2 連向 MAPK",
+    "edgeTag": "交會 MAPK 增生",
+    "pathways": [
+      "integrin_fak"
+    ],
+    "tier": "extended",
+    "branch": "MAPK Crosstalk",
+    "isFeedback": false
+  },
+  {
+    "id": "er_bip_ire1",
+    "source": "HSPA5",
+    "target": "ERN1",
+    "sign": -1,
+    "weight": 1.0,
+    "mechanism": "正常時 BiP 抱住 IRE1α 防止寡聚",
+    "edgeTag": "⊣ 伴侶抑制",
+    "pathways": [
+      "er_stress_upr"
+    ],
+    "tier": "core",
+    "branch": "IRE1 Arm",
+    "isFeedback": false
+  },
+  {
+    "id": "er_bip_perk",
+    "source": "HSPA5",
+    "target": "EIF2AK3",
+    "sign": -1,
+    "weight": 1.0,
+    "mechanism": "正常時 BiP 抱住 PERK 維持靜息",
+    "edgeTag": "⊣ 伴侶抑制",
+    "pathways": [
+      "er_stress_upr"
+    ],
+    "tier": "core",
+    "branch": "PERK Arm",
+    "isFeedback": false
+  },
+  {
+    "id": "er_bip_atf6",
+    "source": "HSPA5",
+    "target": "ATF6",
+    "sign": -1,
+    "weight": 1.0,
+    "mechanism": "正常時 BiP 遮蔽高基氏體轉運訊號",
+    "edgeTag": "⊣ 伴侶抑制",
+    "pathways": [
+      "er_stress_upr"
+    ],
+    "tier": "core",
+    "branch": "ATF6 Arm",
+    "isFeedback": false
+  },
+  {
+    "id": "er_ire1_xbp1",
+    "source": "ERN1",
+    "target": "XBP1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "RNase 剪接 XBP1 mRNA 產生 sXBP1",
+    "edgeTag": "剪接 sXBP1",
+    "pathways": [
+      "er_stress_upr"
+    ],
+    "tier": "core",
+    "branch": "IRE1 Arm",
+    "isFeedback": false
+  },
+  {
+    "id": "er_xbp1_bip",
+    "source": "XBP1",
+    "target": "HSPA5",
+    "sign": 1,
+    "weight": 0.35,
+    "mechanism": "補償性轉錄更多 BiP 緩解折疊危機",
+    "edgeTag": "補償增加 BiP",
+    "pathways": [
+      "er_stress_upr"
+    ],
+    "tier": "core",
+    "branch": "Feedback",
+    "isFeedback": true
+  },
+  {
+    "id": "er_atf6_bip",
+    "source": "ATF6",
+    "target": "HSPA5",
+    "sign": 1,
+    "weight": 0.35,
+    "mechanism": "入核轉錄伴侶蛋白回復內質網平衡",
+    "edgeTag": "補償增加 BiP",
+    "pathways": [
+      "er_stress_upr"
+    ],
+    "tier": "core",
+    "branch": "Feedback",
+    "isFeedback": true
+  },
+  {
+    "id": "er_perk_eif2a",
+    "source": "EIF2AK3",
+    "target": "EIF2S1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "磷酸化 eIF2α Ser51 暫停一般翻譯",
+    "edgeTag": "+P Ser51",
+    "pathways": [
+      "er_stress_upr"
+    ],
+    "tier": "core",
+    "branch": "PERK Arm",
+    "isFeedback": false
+  },
+  {
+    "id": "er_eif2a_atf4",
+    "source": "EIF2S1",
+    "target": "ATF4",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "uORF 選擇性翻譯啟動 ATF4",
+    "edgeTag": "選擇性翻譯",
+    "pathways": [
+      "er_stress_upr"
+    ],
+    "tier": "core",
+    "branch": "PERK Arm",
+    "isFeedback": false
+  },
+  {
+    "id": "er_atf4_chop",
+    "source": "ATF4",
+    "target": "DDIT3",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "持續壓力強烈誘導促凋亡 CHOP",
+    "edgeTag": "誘導 CHOP",
+    "pathways": [
+      "er_stress_upr"
+    ],
+    "tier": "core",
+    "branch": "PERK Arm",
+    "isFeedback": false
+  },
+  {
+    "id": "er_chop_bcl2",
+    "source": "DDIT3",
+    "target": "BCL2",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "CHOP 轉錄抑制抗凋亡 BCL-2",
+    "edgeTag": "⊣ 壓低 BCL-2",
+    "pathways": [
+      "er_stress_upr"
+    ],
+    "tier": "core",
+    "branch": "ER-Apoptosis",
+    "isFeedback": false
+  },
+  {
+    "id": "er_chop_puma",
+    "source": "DDIT3",
+    "target": "BBC3",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "CHOP 誘導 PUMA 交棒粒線體凋亡",
+    "edgeTag": "誘導 PUMA",
+    "pathways": [
+      "er_stress_upr"
+    ],
+    "tier": "core",
+    "branch": "ER-Apoptosis",
     "isFeedback": false
   }
 ]

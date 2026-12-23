@@ -12,13 +12,13 @@ def test_health_and_unified_pool_stats():
     body = resp.json()
     assert body["status"] == "ok"
     assert body["architecture"] == "unified_knowledge_graph_pool_v2"
-    assert body["pathways_loaded"] == 10
-    assert body["pool"]["total_proteins"] >= 120
-    assert body["pool"]["shared_hub_proteins"] >= 25
+    assert body["pathways_loaded"] == 14
+    assert body["pool"]["total_proteins"] >= 150
+    assert body["pool"]["shared_hub_proteins"] >= 30
 
     stats_resp = client.get("/api/pool/stats")
     assert stats_resp.status_code == 200
-    assert stats_resp.json()["total_interactions"] >= 150
+    assert stats_resp.json()["total_interactions"] >= 190
 
 
 def test_tgfb_core_vs_full_non_smad_extraction_and_crosstalk():
@@ -133,3 +133,32 @@ def test_four_new_canonical_pathways():
     assert a_on["BAX"]["predicted_activity"] > 0.7
     assert a_on["CASP3"]["predicted_activity"] > 0.4
     assert a_on["PARP1"]["predicted_activity"] > 0.35
+
+
+def test_additional_four_pathways_v4():
+    # 5. Hedgehog: SHH triple-negative activates GLI1; Vismodegib (SMO=-2) blocks it
+    hh_on = client.post("/api/simulate", json={"pathway_id": "hedgehog", "perturbations": {"SHH": 1.8}}).json()["nodes"]
+    assert hh_on["PTCH1"]["predicted_activity"] < -0.4
+    assert hh_on["SMO"]["predicted_activity"] > 0.35
+    assert hh_on["GLI1"]["predicted_activity"] > 0.3
+    hh_vis = client.post("/api/simulate", json={"pathway_id": "hedgehog", "perturbations": {"SHH": 1.8, "SMO": -2.0}}).json()["nodes"]
+    assert hh_vis["GLI1"]["predicted_activity"] < -0.4
+
+    # 6. AMPK / Autophagy: Metformin (PRKAA1=+1.8) suppresses MTOR, activates LC3B, clears p62 (SQSTM1 < 0)
+    am_on = client.post("/api/simulate", json={"pathway_id": "ampk_autophagy", "perturbations": {"PRKAA1": 1.8}}).json()["nodes"]
+    assert am_on["MTOR"]["predicted_activity"] < -0.5
+    assert am_on["MAP1LC3B"]["predicted_activity"] > 0.45
+    assert am_on["SQSTM1"]["predicted_activity"] < -0.35
+
+    # 7. Integrin / FAK: FN1 adhesion activates PTK2/SRC/RAC1 and (in full mode) AKT1 + MAPK1 crosstalk
+    fk_full = client.post("/api/simulate", json={"pathway_id": "integrin_fak", "detail_level": "full", "perturbations": {"FN1": 1.8}}).json()["nodes"]
+    assert fk_full["PTK2"]["predicted_activity"] > 0.5
+    assert fk_full["RAC1"]["predicted_activity"] > 0.35
+    assert fk_full["AKT1"]["predicted_activity"] > 0.3
+
+    # 8. ER Stress / UPR: BiP depletion (HSPA5=-1.8) releases IRE1/XBP1 and PERK/CHOP -> represses BCL2 & activates PUMA
+    er_on = client.post("/api/simulate", json={"pathway_id": "er_stress_upr", "perturbations": {"HSPA5": -1.8}}).json()["nodes"]
+    assert er_on["XBP1"]["predicted_activity"] > 0.5
+    assert er_on["DDIT3"]["predicted_activity"] > 0.4
+    assert er_on["BCL2"]["predicted_activity"] < -0.35
+    assert er_on["BBC3"]["predicted_activity"] > 0.35

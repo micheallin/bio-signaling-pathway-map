@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SignalingMap — 系統架構與檔案相依互動地圖</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --inset: #f7faf8;
+      --border: #dbe4df;
+      --ink: #14202b;
+      --muted: #5b6e7d;
+      --brand: #0f766e;
+      --brand-soft: #e6f5f2;
+      --up: #d97706;
+      --down: #0284c7;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: "Plus Jakarta Sans", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--sans); background: var(--bg); color: var(--ink); height: 100vh; display: flex; flex-direction: column; overflow: hidden; font-size: 13.5px; }
+    header {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 10px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon { width: 32px; height: 32px; border-radius: 9px; background: var(--brand); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 13px; }
+    .brand h1 { font-size: 15px; font-weight: 800; line-height: 1.2; }
+    .brand p { font-size: 12px; color: var(--muted); }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .search {
+      padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--inset);
+      font-size: 12.5px; width: 210px; outline: none;
+    }
+    .search:focus { border-color: var(--brand); background: #fff; }
+    .pill {
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.14s ease;
+    }
+    .pill:hover { border-color: var(--brand); background: var(--brand-soft); }
+    .pill.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 360px; min-height: 0; }
+    .canvas-col { display: flex; flex-direction: column; min-height: 0; background: radial-gradient(circle at 50% 35%, #f8fcfb 0%, #edf5f3 100%); }
+    .flow-bar {
+      padding: 8px 16px; background: rgba(255,255,255,0.88); border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .flow-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .flow-btn {
+      padding: 4px 10px; border-radius: 7px; border: 1px solid #b5ded7; background: var(--brand-soft);
+      color: var(--brand); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .flow-btn:hover, .flow-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .legend { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--muted); }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .svg-scroll { flex: 1; overflow: auto; padding: 14px; }
+    svg { width: 100%; min-width: 980px; height: auto; display: block; }
+    .node-g { cursor: pointer; transition: opacity 0.18s ease; }
+    .node-g.dim { opacity: 0.22; }
+    .node-g:hover .node-rect { stroke-width: 2.6; }
+    .edge-path { transition: opacity 0.18s ease, stroke-width 0.18s ease; }
+    .edge-path.dim { opacity: 0.1; }
+    .inspector {
+      background: var(--surface); border-left: 1px solid var(--border);
+      padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px;
+    }
+    .card { border: 1px solid var(--border); border-radius: 12px; padding: 13px; background: var(--surface); }
+    .card.tinted { background: var(--inset); }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; margin-bottom: 6px; }
+    .file-path { font-family: var(--mono); font-size: 12px; color: var(--brand); word-break: break-all; margin-top: 2px; }
+    .title { font-size: 16px; font-weight: 800; }
+    .sec-title { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 7px; }
+    .desc { font-size: 12.5px; line-height: 1.6; color: var(--ink); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font-family: var(--mono); font-size: 11.5px; font-weight: 600; padding: 4px 8px; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--inset); color: var(--ink); cursor: pointer;
+    }
+    .chip:hover { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); }
+    .chip.up { border-color: #bfdbfe; background: #eff6ff; color: #1d4ed8; }
+    .chip.down { border-color: #fde68a; background: #fffbeb; color: #b45309; }
+    .sym-list { display: flex; flex-wrap: wrap; gap: 5px; }
+    .sym { font-family: var(--mono); font-size: 11px; padding: 2px 6px; border-radius: 5px; background: #eef2f1; color: #334155; }
+    @media (max-width: 1024px) {
+      body { height: auto; overflow: auto; }
+      .main { grid-template-columns: 1fr; }
+      .inspector { border-left: none; border-top: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-icon">SM</div>
+      <div>
+        <h1>SignalingMap — 系統架構與檔案相依互動圖</h1>
+        <p>點擊任一檔案節點，立即追蹤它「依賴誰 (上游)」與「被誰呼叫 (下游)」</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <input id="search" class="search" type="text" placeholder="搜尋檔名或關鍵字（如 graphPool）..." />
+      <button class="pill active" data-layer="all">全部模組</button>
+      <button class="pill" data-layer="data">資料核心</button>
+      <button class="pill" data-layer="ui">前端介面</button>
+      <button class="pill" data-layer="engine">前端引擎</button>
+      <button class="pill" data-layer="backend">Python 後端</button>
+      <button class="pill" data-layer="ops">Colab / 部署 / 文件</button>
+    </div>
+  </header>
+
+  <div class="main">
+    <section class="canvas-col">
+      <div class="flow-bar">
+        <div class="flow-btns">
+          <span style="font-size:12px;font-weight:700;color:var(--muted);">資料流高亮：</span>
+          <button class="flow-btn" data-flow="subgraph">路徑動態擷取與渲染流</button>
+          <button class="flow-btn" data-flow="simulate">KO/OE 擾動模擬流</button>
+          <button class="flow-btn" data-flow="compare">實驗數據 / Colab 比對流</button>
+          <button class="flow-btn" data-flow="deploy">GitHub Pages 免費上架流</button>
+          <button class="pill" id="btn-clear" style="padding:4px 9px;">顯示全部</button>
+        </div>
+        <div class="legend">
+          <span><i class="dot" style="background:#0284c7"></i>讀取／依賴 (Upstream)</span>
+          <span><i class="dot" style="background:#d97706"></i>呼叫／輸出 (Downstream)</span>
+        </div>
+      </div>
+
+      <div class="svg-scroll">
+        <svg id="arch-svg" viewBox="0 0 1120 790"></svg>
+      </div>
+    </section>
+
+    <aside class="inspector" id="inspector"></aside>
+  </div>
+
+  <script>
+    const LAYERS = {
+      data:    { name: "1. 單一真相資料核心 (data/pool/)", fill: "#ecfdf5", stroke: "#6ee7b7", color: "#047857", y: 16, h: 126 },
+      engine:  { name: "2. 前端圖譜與模擬引擎 (frontend/src/lib/)", fill: "#eff6ff", stroke: "#93c5fd", color: "#1d4ed8", y: 160, h: 132 },
+      ui:      { name: "3. 前端互動工作台元件 (frontend/src/components/ & app/)", fill: "#f0fdfa", stroke: "#5eead4", color: "#0f766e", y: 310, h: 160 },
+      backend: { name: "4. 選配 Python FastAPI 後端與測試 (backend/)", fill: "#fffbeb", stroke: "#fcd34d", color: "#b45309", y: 488, h: 134 },
+      ops:     { name: "5. 外部生物資料庫、Colab GPU、CI 部署與文件", fill: "#f5f3ff", stroke: "#c4b5fd", color: "#6d28d9", y: 640, h: 134 }
+    };
+
+    const NODES = [
+      // Layer 1: Data Pool
+      { id: "proteins_json", label: "proteins.json", sub: "160+ 去重蛋白池", path: "data/pool/proteins.json (鏡像至 frontend/src/data/pool/)", layer: "data", x: 36, y: 54, w: 196,
+        desc: "所有訊息傳遞路徑共用的單一蛋白資料庫（HGNC Symbol 為主鍵），包含中英文名稱、胞器位置、角色說明、增減效應與所屬路徑陣列（跨多路徑即自動標記為交會樞紐）。",
+        symbols: ["id / symbol", "compartment", "pathways[]", "roleZh", "upEffectZh / downEffectZh"] },
+      { id: "interactions_json", label: "interactions.json", sub: "200+ 有向交互池", path: "data/pool/interactions.json (鏡像至 frontend/src/data/pool/)", layer: "data", x: 256, y: 54, w: 204,
+        desc: "對齊 OmniPath 的有向正負號邊資料庫，記載 +P 磷酸化、-P 去磷酸化、Ub 降解、⊣ 抑制與 core/extended 層級，供系統動態抽出路徑或跨路徑網路。",
+        symbols: ["source → target", "sign (+1/-1)", "weight", "edgeTag", "tier: core|extended", "isFeedback"] },
+      { id: "entries_json", label: "entries.json", sub: "14 條路徑入口索引", path: "data/pool/entries.json (鏡像至 frontend/src/data/pool/)", layer: "data", x: 484, y: 54, w: 196,
+        desc: "定義 14 條經典通用路徑的標題、配色、種子節點、下游生理指標 (readouts) 與一鍵教學／藥物預設情境 (presets)。",
+        symbols: ["seedNodes", "readouts[]", "presets[]", "hasExtended"] },
+      { id: "sample_exp", label: "sampleExperiments.ts", sub: "內建 DEG/ArchMap 範例", path: "frontend/src/data/sampleExperiments.ts & data/sample_experiments/", layer: "data", x: 704, y: 54, w: 210,
+        desc: "提供 14 條路徑對應的一鍵載入實測表現譜（含 HLCA 巨噬細胞 ArchMap JSON 與多組 RNA-seq DEG），方便新人零檔案即可體驗預測 vs. 實測比對。",
+        symbols: ["SAMPLE_EXPERIMENTS", "tgfb_fibrosis_deg", "hlca_archmap_json"] },
+      { id: "types_ts", label: "types.ts", sub: "前端 TypeScript 型別", path: "frontend/src/lib/types.ts", layer: "data", x: 936, y: 54, w: 150,
+        desc: "集中定義 PathwayDefinition、PathwayNodeDef、SimulationResult、ComparisonSummary、ExperimentOverlayPayload 等共用型別契約。",
+        symbols: ["PathwayNodeDef", "PathwayEdgeDef", "SimulationResult", "ComparisonSummary"] },
+
+      // Layer 2: Frontend Lib Engine
+      { id: "graphPool_ts", label: "graphPool.ts", sub: "子圖擷取 + 自動排版", path: "frontend/src/lib/graphPool.ts", layer: "engine", x: 36, y: 202, w: 186,
+        desc: "前端知識圖譜核心：提供依路徑 (Core/Full) 或依任意蛋白種子 (上游2層/下游5層) 動態抽圖，並以四分區 Kahn 拓撲 + 父節點重心排序自動計算不重疊座標。",
+        symbols: ["extractPathwaySubgraph()", "extractProteinSubgraph()", "autoLayoutSubgraph()", "POOL_PROTEINS"] },
+      { id: "simulator_ts", label: "simulator.ts", sub: "24 步阻尼擾動傳播", path: "frontend/src/lib/simulator.ts", layer: "engine", x: 242, y: 202, w: 174,
+        desc: "純瀏覽器端即時擾動模擬引擎：鎖定使用者設定的 KO/OE 值，以 24 步阻尼鬆弛迭代傳播正負訊號，精準呈現雙重負調控、負回饋與旁路繞過。",
+        symbols: ["simulatePathwayClient()"] },
+      { id: "comparator_ts", label: "comparator.ts", sub: "DEG CSV / JSON 比對", path: "frontend/src/lib/comparator.ts", layer: "engine", x: 436, y: 202, w: 180,
+        desc: "於瀏覽器解析使用者拖入的 CSV/TSV 或 ArchMap JSON，比對模擬預測與實測 log2FC，計算方向一致率、Pearson r 並標亮方向相反的意外基因。",
+        symbols: ["parseDegCsvClient()", "compareExperimentClient()"] },
+      { id: "mygene_ts", label: "mygene.ts", sub: "MyGene.info v3 查詢", path: "frontend/src/lib/mygene.ts", layer: "engine", x: 636, y: 202, w: 162,
+        desc: "即時串接免費公開的 MyGene.info v3 REST API，抓回人類基因官方 Entrez ID、Ensembl、UniProt 編號與摘要（支援記憶體快取避免重複查詢）。",
+        symbols: ["fetchMyGeneAnnotation()"] },
+      { id: "apiClient_ts", label: "apiClient.ts", sub: "FastAPI / Colab 客戶端", path: "frontend/src/lib/apiClient.ts", layer: "engine", x: 816, y: 202, w: 146,
+        desc: "負責與選配的本機 FastAPI 或 Google Colab Cloudflare Tunnel 溝通，檢查 /api/health 並上傳大型 .h5ad 單細胞檔進行伺服器端分析。",
+        symbols: ["checkBackendHealth()", "uploadH5adToBackend()"] },
+      { id: "storage_ts", label: "storage.ts", sub: "LocalStorage 儲存", path: "frontend/src/lib/storage.ts", layer: "engine", x: 978, y: 202, w: 112,
+        desc: "將使用者儲存的擾動實驗筆記與後端連線網址保存於瀏覽器 LocalStorage（未來可零痛點銜接 Firebase Spark 免費版）。",
+        symbols: ["saveScenario()", "loadEngineUrl()"] },
+
+      // Layer 3: Frontend UI Components
+      { id: "page_tsx", label: "page.tsx", sub: "三欄主工作台總控", path: "frontend/src/app/page.tsx", layer: "ui", x: 36, y: 354, w: 162,
+        desc: "整個 Web App 的狀態協調中樞：管理 centerMode (cell / pathway / pool)、選中胞器、選中路徑、擾動字典、實測疊圖，將資料串聯給左、中、右三欄元件。",
+        symbols: ["HomePage", "handleOpenPathway()", "handleExploreFromProtein()"] },
+      { id: "header_tsx", label: "Header.tsx", sub: "頂部導覽與麵包屑", path: "frontend/src/components/Header.tsx", layer: "ui", x: 214, y: 354, w: 142,
+        desc: "顯示品牌標誌、切換「互動細胞本體／統一蛋白池」、目前所在位置麵包屑、一鍵重設擾動與後端連線燈號。",
+        symbols: ["Header"] },
+      { id: "left_tsx", label: "LeftNavigator.tsx", sub: "左側胞器與路徑欄", path: "frontend/src/components/LeftNavigator.tsx", layer: "ui", x: 372, y: 354, w: 162,
+        desc: "以 1:1 色點膠囊呈現所有胞器（細胞膜、內質網、粒線體等）與 14 條訊息傳遞路徑；進入路徑後自動顯示教學預設、已套用擾動與生理效應儀表板。",
+        symbols: ["LeftNavigator"] },
+      { id: "cell_tsx", label: "InteractiveCellStage.tsx", sub: "2D 有機細胞 + 點膜展開", path: "frontend/src/components/InteractiveCellStage.tsx", layer: "ui", x: 550, y: 354, w: 184,
+        desc: "中欄核心視覺：繪製磷脂雙層細胞膜、各胞器與環繞膜上的受體複合物及流動訊號粒子；點擊細胞膜立即展開受體抽屜，點擊受體直接進入路徑圖。",
+        symbols: ["InteractiveCellStage", "getProteinsForOrganelle()", "RECEPTOR_ANCHORS"] },
+      { id: "canvas_tsx", label: "PathwayCanvas.tsx", sub: "React Flow 動態路徑圖", path: "frontend/src/components/PathwayCanvas.tsx & PathwayNode.tsx", layer: "ui", x: 750, y: 354, w: 168,
+        desc: "將 graphPool 抽出的節點與邊渲染為可縮放拖曳的細胞分區路徑圖，提供 Core/Full 切換、模擬/比對檢視、+P/抑制標籤與交會樞紐徽章。",
+        symbols: ["PathwayCanvas", "PathwayNode"] },
+      { id: "inspector_tsx", label: "InspectorPanel.tsx", sub: "右側參與蛋白 / 比對", path: "frontend/src/components/InspectorPanel.tsx", layer: "ui", x: 932, y: 354, w: 158,
+        desc: "右欄三大分頁：① 參與蛋白清單＋雙語解說＋NCBI/GeneCards/UniProt 直連＋KO/OE 滑桿；② 實驗數據上傳與比對表；③ Colab 連線與專案筆記。",
+        symbols: ["InspectorPanel", "#link-ncbi-gene", "#link-genecards"] },
+      { id: "pool_ui_tsx", label: "ProteinPoolExplorer.tsx", sub: "全池蛋白即時搜尋", path: "frontend/src/components/ProteinPoolExplorer.tsx", layer: "ui", x: 372, y: 418, w: 188,
+        desc: "提供依關鍵字、胞器位置、所屬路徑與「只看跨路徑交會樞紐」即時篩選全池蛋白，點任何一顆即可動態展開以它為中心的跨路徑網路。",
+        symbols: ["ProteinPoolExplorer"] },
+      { id: "globals_css", label: "globals.css", sub: "薄荷柔和設計系統", path: "frontend/src/app/globals.css", layer: "ui", x: 580, y: 418, w: 154,
+        desc: "全站 Vanilla CSS 設計變數與樣式，負責三欄網格、薄荷漸層細胞視窗、膠囊按鈕、膜展開抽屜與外連按鈕視覺。",
+        symbols: [".workbench", ".cell-stage-viewport", ".membrane-expand-drawer"] },
+
+      // Layer 4: Python Backend
+      { id: "main_py", label: "main.py", sub: "FastAPI REST 入口", path: "backend/app/main.py", layer: "backend", x: 36, y: 530, w: 164,
+        desc: "提供 /api/health、/api/pool/stats、/api/pool/subgraph/*、/api/simulate、/api/compare/deg、/api/compare/h5ad 等 API，含完整 CORS 標頭。",
+        symbols: ["GET /api/pool/stats", "POST /api/simulate", "POST /api/compare/h5ad"] },
+      { id: "graph_pool_py", label: "graph_pool.py", sub: "後端動態子圖引擎", path: "backend/app/graph_pool.py", layer: "backend", x: 222, y: 530, w: 170,
+        desc: "直接讀取 data/pool/*.json，與前端 graphPool.ts 邏輯對等，提供路徑 Core/Full 子圖與單一蛋白雙向 BFS 子圖及自動排版。",
+        symbols: ["UnifiedGraphPool", "extract_pathway()", "extract_protein_subgraph()"] },
+      { id: "simulator_py", label: "simulator.py", sub: "後端擾動傳播引擎", path: "backend/app/simulator.py", layer: "backend", x: 414, y: 530, w: 164,
+        desc: "與前端數學公式完全一致的 Python 阻尼有向傳播實作，供 API 呼叫與 Pytest 生物學方向性驗證使用。",
+        symbols: ["simulate_pathway()"] },
+      { id: "comparator_py", label: "comparator.py", sub: "後端 DEG / JSON 比對", path: "backend/app/comparator.py", layer: "backend", x: 600, y: 530, w: 164,
+        desc: "解析 CSV/TSV 或 ArchMap JSON，回傳基因層級預測 vs. 實測對照表、一致率與 Pearson r。",
+        symbols: ["parse_deg_csv()", "compare_experiment()"] },
+      { id: "singlecell_py", label: "singlecell.py", sub: ".h5ad / Scanpy 介面", path: "backend/app/singlecell.py", layer: "backend", x: 786, y: 530, w: 152,
+        desc: "讀取 .h5ad 單細胞資料集，執行差異表現量計算並橋接至 comparator 疊圖回 Pathway。",
+        symbols: ["analyze_h5ad_file()"] },
+      { id: "test_api_py", label: "test_api.py", sub: "Pytest 生物自動化測試", path: "backend/tests/test_api.py", layer: "backend", x: 954, y: 530, w: 136,
+        desc: "驗證全池統計、TGF-β Core/Full Non-SMAD、雙重負調控、KRAS 繞過、所有新路徑藥物預設與 DEG 比對準確性。",
+        symbols: ["pytest tests/ -v"] },
+
+      // Layer 5: External, Colab, CI & Docs
+      { id: "colab_ipynb", label: "archmap_colab_worker.ipynb", sub: "免費 T4 GPU 單細胞筆記本", path: "notebooks/archmap_colab_worker.ipynb", layer: "ops", x: 36, y: 682, w: 222,
+        desc: "在 Google Colab 免費跑 scanpy / scArches / decoupleR：支援 Mode A 匯出 archmap_pathway_overlay.json，或 Mode B 透過 Cloudflare Tunnel 連線前端。",
+        symbols: ["Mode A: Export JSON", "Mode B: Cloudflare Tunnel"] },
+      { id: "ext_bio_db", label: "NCBI / GeneCards / UniProt / MyGene", sub: "外部公開生資 API 與頁面", path: "https://mygene.info · ncbi.nlm.nih.gov · genecards.org · uniprot.org", layer: "ops", x: 282, y: 682, w: 256,
+        desc: "前端即時透過 MyGene.info v3 取回官方基因 ID 與註解，並在右側蛋白詳解提供直連 NCBI Gene、GeneCards 與 UniProtKB 的外連按鈕。",
+        symbols: ["MyGene v3 REST", "NCBI Gene", "GeneCards", "UniProtKB"] },
+      { id: "deploy_yml", label: "deploy-pages.yml + next.config.ts", sub: "GitHub Pages 免費公開網址", path: ".github/workflows/deploy-pages.yml & frontend/next.config.ts", layer: "ops", x: 562, y: 682, w: 244,
+        desc: "推送至 main 分支後，GitHub Actions 自動以 GITHUB_PAGES=true 編譯純靜態網站並免費上架至 GitHub Pages（免信用卡、免後端主機）。",
+        symbols: ["output: 'export'", "actions/deploy-pages"] },
+      { id: "docs_md", label: "docs/*.md + README.md", sub: "簡介 / 架構 / 紀錄 / TODO", path: "docs/PROJECT_OVERVIEW.md · ARCHITECTURE.md · DEVLOG.md · TODO.md · TOOLS_AND_STACK.md", layer: "ops", x: 830, y: 682, w: 260,
+        desc: "完整的專案文件庫，包含對外白話簡介、給工程師與 AI 的架構規格、開發歷史紀錄、待辦清單與本互動架構圖。",
+        symbols: ["PROJECT_OVERVIEW.md", "ARCHITECTURE.md", "DEVLOG.md", "TODO.md"] }
+    ];
+
+    // Directed dependency edges: [from (provider/dependency), to (consumer/caller), flowTags[]]
+    const EDGES = [
+      // Data Pool -> Frontend Engine & Backend
+      ["proteins_json", "graphPool_ts", ["subgraph"]],
+      ["interactions_json", "graphPool_ts", ["subgraph"]],
+      ["entries_json", "graphPool_ts", ["subgraph"]],
+      ["proteins_json", "graph_pool_py", ["subgraph", "compare"]],
+      ["interactions_json", "graph_pool_py", ["subgraph"]],
+      ["entries_json", "graph_pool_py", ["subgraph"]],
+      ["types_ts", "graphPool_ts", ["subgraph"]],
+      ["types_ts", "simulator_ts", ["simulate"]],
+      ["types_ts", "comparator_ts", ["compare"]],
+
+      // Engine -> UI
+      ["graphPool_ts", "page_tsx", ["subgraph"]],
+      ["graphPool_ts", "cell_tsx", ["subgraph"]],
+      ["graphPool_ts", "pool_ui_tsx", ["subgraph"]],
+      ["simulator_ts", "page_tsx", ["simulate"]],
+      ["comparator_ts", "page_tsx", ["compare"]],
+      ["comparator_ts", "inspector_tsx", ["compare"]],
+      ["sample_exp", "inspector_tsx", ["compare"]],
+      ["mygene_ts", "inspector_tsx", ["subgraph"]],
+      ["apiClient_ts", "page_tsx", ["compare"]],
+      ["storage_ts", "page_tsx", ["simulate"]],
+      ["globals_css", "page_tsx", ["deploy"]],
+
+      // Page -> UI children
+      ["page_tsx", "header_tsx", ["subgraph", "deploy"]],
+      ["page_tsx", "left_tsx", ["subgraph", "simulate"]],
+      ["page_tsx", "cell_tsx", ["subgraph"]],
+      ["page_tsx", "canvas_tsx", ["subgraph", "simulate", "compare"]],
+      ["page_tsx", "inspector_tsx", ["subgraph", "simulate", "compare"]],
+      ["page_tsx", "pool_ui_tsx", ["subgraph"]],
+
+      // Backend internal
+      ["graph_pool_py", "main_py", ["subgraph", "compare"]],
+      ["simulator_py", "main_py", ["simulate"]],
+      ["comparator_py", "main_py", ["compare"]],
+      ["singlecell_py", "main_py", ["compare"]],
+      ["main_py", "test_api_py", ["simulate", "compare"]],
+
+      // External / Colab / Deploy links
+      ["main_py", "apiClient_ts", ["compare"]],
+      ["colab_ipynb", "main_py", ["compare"]],
+      ["colab_ipynb", "inspector_tsx", ["compare"]],
+      ["ext_bio_db", "mygene_ts", ["subgraph"]],
+      ["ext_bio_db", "inspector_tsx", ["subgraph"]],
+      ["page_tsx", "deploy_yml", ["deploy"]],
+      ["docs_md", "deploy_yml", ["deploy"]]
+    ];
+
+    const NODE_MAP = new Map(NODES.map(n => [n.id, n]));
+    let selectedId = "page_tsx";
+    let activeLayer = "all";
+    let activeFlow = null;
+    let query = "";
+
+    function render() {
+      const svg = document.getElementById("arch-svg");
+      const q = query.trim().toLowerCase();
+
+      const upstreamSet = new Set();
+      const downstreamSet = new Set();
+      if (selectedId && !activeFlow) {
+        EDGES.forEach(([s, t]) => {
+          if (t === selectedId) upstreamSet.add(s);
+          if (s === selectedId) downstreamSet.add(t);
+        });
+      }
+
+      const flowNodes = new Set();
+      if (activeFlow) {
+        EDGES.forEach(([s, t, tags]) => {
+          if (tags.includes(activeFlow)) { flowNodes.add(s); flowNodes.add(t); }
+        });
+      }
+
+      const isVisible = (n) => {
+        if (activeLayer !== "all" && n.layer !== activeLayer) return false;
+        if (q && !(n.label.toLowerCase().includes(q) || n.sub.toLowerCase().includes(q) || n.path.toLowerCase().includes(q) || n.desc.toLowerCase().includes(q))) return false;
+        return true;
+      };
+
+      const isHighlighted = (id) => {
+        if (activeFlow) return flowNodes.has(id);
+        if (!selectedId) return true;
+        return id === selectedId || upstreamSet.has(id) || downstreamSet.has(id);
+      };
+
+      let html = `<defs>
+        <marker id="arr-def" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9z" fill="#94a3b8"/></marker>
+        <marker id="arr-up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9z" fill="#0284c7"/></marker>
+        <marker id="arr-dn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9z" fill="#d97706"/></marker>
+        <marker id="arr-fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9z" fill="#0f766e"/></marker>
+      </defs>`;
+
+      // Swimlanes
+      Object.entries(LAYERS).forEach(([k, l]) => {
+        const op = activeLayer === "all" || activeLayer === k ? 1 : 0.25;
+        html += `<g opacity="${op}">
+          <rect x="14" y="${l.y}" width="1092" height="${l.h}" rx="14" fill="${l.fill}" stroke="${l.stroke}" stroke-width="1.3" stroke-dasharray="5 4" />
+          <text x="28" y="${l.y + 22}" font-size="12" font-weight="800" fill="${l.color}">${l.name}</text>
+        </g>`;
+      });
+
+      // Edges
+      EDGES.forEach(([sId, tId, tags]) => {
+        const s = NODE_MAP.get(sId), t = NODE_MAP.get(tId);
+        if (!s || !t) return;
+        const vis = isVisible(s) && isVisible(t);
+        const sx = s.x + s.w / 2, sy = s.y + 28, tx = t.x + t.w / 2, ty = t.y + 28;
+        const goingDown = ty > sy + 10;
+        const startY = goingDown ? s.y + 54 : (ty < sy - 10 ? s.y : sy);
+        const endY = goingDown ? t.y : (ty < sy - 10 ? t.y + 54 : ty);
+        const midY = (startY + endY) / 2;
+        const d = Math.abs(ty - sy) < 15
+          ? `M ${sx < tx ? s.x + s.w : s.x} ${sy} C ${(sx + tx) / 2} ${sy - 26}, ${(sx + tx) / 2} ${ty - 26}, ${sx < tx ? t.x : t.x + t.w} ${ty}`
+          : `M ${sx} ${startY} C ${sx} ${midY}, ${tx} ${midY}, ${tx} ${endY}`;
+
+        let stroke = "#94a3b8", sw = 1.4, marker = "url(#arr-def)", dim = false;
+        if (!vis) { dim = true; }
+        else if (activeFlow) {
+          if (tags.includes(activeFlow)) { stroke = "#0f766e"; sw = 2.6; marker = "url(#arr-fl)"; }
+          else dim = true;
+        } else if (selectedId) {
+          if (tId === selectedId) { stroke = "#0284c7"; sw = 2.6; marker = "url(#arr-up)"; }
+          else if (sId === selectedId) { stroke = "#d97706"; sw = 2.6; marker = "url(#arr-dn)"; }
+          else dim = true;
+        }
+        html += `<path class="edge-path ${dim ? "dim" : ""}" d="${d}" fill="none" stroke="${stroke}" stroke-width="${sw}" marker-end="${marker}" />`;
+      });
+
+      // Nodes
+      NODES.forEach(n => {
+        const l = LAYERS[n.layer];
+        const vis = isVisible(n);
+        const hi = vis && isHighlighted(n.id);
+        const isSel = n.id === selectedId && !activeFlow;
+        const border = isSel ? "#14202b" : upstreamSet.has(n.id) && !activeFlow ? "#0284c7" : downstreamSet.has(n.id) && !activeFlow ? "#d97706" : l.stroke;
+        html += `<g class="node-g ${hi ? "" : "dim"}" data-node="${n.id}" transform="translate(${n.x}, ${n.y})">
+          <rect class="node-rect" width="${n.w}" height="54" rx="10" fill="${isSel ? "#14202b" : "#ffffff"}" stroke="${border}" stroke-width="${isSel ? 2.6 : 1.6}" />
+          <text x="10" y="22" font-size="12" font-weight="800" font-family="ui-monospace, monospace" fill="${isSel ? "#ffffff" : "#14202b"}">${n.label}</text>
+          <text x="10" y="40" font-size="11" font-weight="600" fill="${isSel ? "#cbd5e1" : "#5b6e7d"}">${n.sub}</text>
+        </g>`;
+      });
+
+      svg.innerHTML = html;
+      svg.querySelectorAll("[data-node]").forEach(el => {
+        el.addEventListener("click", () => { activeFlow = null; selectedId = el.dataset.node; updateFlowBtns(); render(); });
+      });
+
+      renderInspector();
+    }
+
+    function renderInspector() {
+      const panel = document.getElementById("inspector");
+      const n = NODE_MAP.get(selectedId) || NODES[0];
+      const l = LAYERS[n.layer];
+      const ups = EDGES.filter(([, t]) => t === n.id).map(([s]) => NODE_MAP.get(s)).filter(Boolean);
+      const downs = EDGES.filter(([s]) => s === n.id).map(([, t]) => NODE_MAP.get(t)).filter(Boolean);
+
+      panel.innerHTML = `
+        <div class="card">
+          <span class="badge" style="background:${l.fill};color:${l.color};border:1px solid ${l.stroke}">${l.name}</span>
+          <div class="title">${n.label}</div>
+          <div class="file-path">${n.path}</div>
+        </div>
+
+        <div class="card tinted">
+          <div class="sec-title">檔案職責與用途</div>
+          <p class="desc">${n.desc}</p>
+        </div>
+
+        <div class="card">
+          <div class="sec-title">關鍵匯出符號 / 欄位 / 路由</div>
+          <div class="sym-list">
+            ${n.symbols.map(s => `<span class="sym">${s}</span>`).join("")}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sec-title">它讀取／依賴的上游檔案 (${ups.length})</div>
+          ${ups.length
+            ? `<div class="chips">${ups.map(u => `<button class="chip up" data-jump="${u.id}">← ${u.label}</button>`).join("")}</div>`
+            : `<p class="desc" style="color:var(--muted)">此檔案為最底層資料來源或獨立外部服務。</p>`}
+        </div>
+
+        <div class="card">
+          <div class="sec-title">使用／呼叫它的下游檔案 (${downs.length})</div>
+          ${downs.length
+            ? `<div class="chips">${downs.map(d => `<button class="chip down" data-jump="${d.id}">${d.label} →</button>`).join("")}</div>`
+            : `<p class="desc" style="color:var(--muted)">此檔案為終端介面、測試或部署入口。</p>`}
+        </div>
+      `;
+
+      panel.querySelectorAll("[data-jump]").forEach(btn => {
+        btn.addEventListener("click", () => { activeFlow = null; selectedId = btn.dataset.jump; updateFlowBtns(); render(); });
+      });
+    }
+
+    function updateFlowBtns() {
+      document.querySelectorAll("[data-flow]").forEach(b => b.classList.toggle("active", b.dataset.flow === activeFlow));
+    }
+
+    document.querySelectorAll("[data-layer]").forEach(b => {
+      b.addEventListener("click", () => {
+        activeLayer = b.dataset.layer;
+        document.querySelectorAll("[data-layer]").forEach(x => x.classList.toggle("active", x === b));
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-flow]").forEach(b => {
+      b.addEventListener("click", () => {
+        activeFlow = activeFlow === b.dataset.flow ? null : b.dataset.flow;
+        updateFlowBtns();
+        render();
+      });
+    });
+
+    document.getElementById("btn-clear").addEventListener("click", () => {
+      activeFlow = null; selectedId = null; activeLayer = "all"; query = "";
+      document.getElementById("search").value = "";
+      document.querySelectorAll("[data-layer]").forEach(x => x.classList.toggle("active", x.dataset.layer === "all"));
+      updateFlowBtns();
+      render();
+    });
+
+    document.getElementById("search").addEventListener("input", e => { query = e.target.value; render(); });
+
+    render();
+  </script>
+</body>
+</html>

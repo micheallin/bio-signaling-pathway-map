@@ -46,7 +46,8 @@ const ORGANELLE_ITEMS: Array<{
   { id: "extracellular", labelZh: "細胞外液", subEn: "Extracellular", color: "#0891b2" },
   { id: "cytoplasm", labelZh: "細胞質", subEn: "Cytoplasm", color: "#0f766e" },
   { id: "nucleus", labelZh: "細胞核", subEn: "Nucleus", color: "#6366f1" },
-  { id: "endosome", labelZh: "內體／囊泡", subEn: "Endosome", color: "#ec4899" },
+  { id: "er", labelZh: "內質網 (ER)", subEn: "Endoplasmic Reticulum", color: "#2563eb" },
+  { id: "endosome", labelZh: "內體／自噬體", subEn: "Endosome", color: "#ec4899" },
   { id: "mitochondria", labelZh: "粒線體", subEn: "Mitochondria", color: "#ea580c" },
   { id: "cytoskeleton", labelZh: "細胞骨架", subEn: "Cytoskeleton", color: "#16a34a" },
 ];

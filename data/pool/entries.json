@@ -887,5 +887,327 @@
     "outcomeSummary": "Cleaved Casp3 · PARP1",
     "tagline": "整合外源性 FAS 與內源性 p53/BCL-2/粒線體凋亡（含 AKT 存活交會支線）",
     "hasExtended": true
+  },
+  {
+    "id": "hedgehog",
+    "legacyId": "canonical_hedgehog",
+    "shortName": "Hedgehog / GLI",
+    "nameZh": "Hedgehog / GLI 初級纖毛與發育路徑",
+    "nameEn": "Hedgehog / GLI Primary Cilium Pathway",
+    "themeColor": "#8b5cf6",
+    "summaryZh": "經典的「三重負調控」發育與腫瘤路徑！平時 PTCH1 壓住 SMO、SUFU 扣住 GLI；當 SHH 配體關閉 PTCH1，SMO 進入初級纖毛瓦解 SUFU，釋放 GLI2/GLI1 入核啟動 MYC、CCND1 與 BCL2，同時誘導 PTCH1 負回饋。",
+    "summaryEn": "Triple-negative developmental cascade at the primary cilium (SHH ⊣ PTCH1 ⊣ SMO ⊣ SUFU ⊣ GLI1/2) driving proliferation and stemness.",
+    "source": "Curated from OmniPath & KEGG (hsa04340)",
+    "organ": {
+      "id": "canonical",
+      "nameZh": "通用細胞",
+      "nameEn": "Canonical Cell",
+      "cellTypeZh": "發育前驅／初級纖毛細胞",
+      "cellTypeEn": "Primary Cilium / Progenitor"
+    },
+    "readouts": [
+      {
+        "id": "hh_gli",
+        "labelZh": "Hedgehog 核心指標 (GLI1)",
+        "labelEn": "GLI1 Amplification",
+        "genes": [
+          "GLI1"
+        ]
+      },
+      {
+        "id": "hh_growth",
+        "labelZh": "增生與存活輸出 (MYC, CCND1, BCL2)",
+        "labelEn": "Proliferation & Survival",
+        "genes": [
+          "MYC",
+          "CCND1",
+          "BCL2"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "hh_shh_on",
+        "nameZh": "SHH 經典三重負調控活化",
+        "descriptionZh": "體驗負負負得正：SHH 關掉 PTCH1 → SMO 關掉 SUFU → GLI1/2 大幅上升！",
+        "perturbations": {
+          "SHH": 1.8
+        }
+      },
+      {
+        "id": "hh_vismodegib",
+        "nameZh": "SMO 抑制劑 (Vismodegib 標靶藥)",
+        "descriptionZh": "臨床基底細胞癌藥物：阻斷 SMO，全面關掉 GLI1 與下游增生。",
+        "perturbations": {
+          "SHH": 1.8,
+          "SMO": -2.0
+        }
+      },
+      {
+        "id": "hh_ptch1_ko",
+        "nameZh": "PTCH1 抑癌基因缺失突變",
+        "descriptionZh": "不需 SHH 配體，缺少 PTCH1 煞車即讓 SMO 與 GLI1 失控暴衝。",
+        "perturbations": {
+          "PTCH1": -2.0
+        }
+      }
+    ],
+    "seedNodes": [
+      "SHH"
+    ],
+    "ligand": "SHH (Sonic Hedgehog)",
+    "receptor": "PTCH1 ⊣ SMO",
+    "cascadeLine1": "SMO ⊣ SUFU",
+    "cascadeLine2": "釋放 GLI2 / GLI1 入核",
+    "brakeSummary": "⊣ PTCH1 / SUFU",
+    "outcomeSummary": "GLI1 · 發育 · MYC",
+    "tagline": "初級纖毛上的三重負調控（SHH ⊣ PTCH1 ⊣ SMO ⊣ SUFU ⊣ GLI1），Vismodegib 標靶",
+    "hasExtended": false
+  },
+  {
+    "id": "ampk_autophagy",
+    "legacyId": "canonical_ampk_autophagy",
+    "shortName": "AMPK / 自噬",
+    "nameZh": "AMPK / 能量感測與細胞自噬 (Autophagy) 路徑",
+    "nameEn": "AMPK Energy Sensing & Autophagy Pathway",
+    "themeColor": "#16a34a",
+    "summaryZh": "當細胞能量（ATP）不足或加入糖尿病神藥 Metformin 時，LKB1 活化細胞電量表 AMPK，一邊透過 TSC2 關閉耗能的 mTOR、一邊直接點燃 ULK1 → Beclin-1 → LC3B-II 自噬體回收老舊胞器並清除受質 p62 (SQSTM1)！",
+    "summaryEn": "Energetic stress network where LKB1-AMPK suppresses mTORC1 via TSC2 and directly activates ULK1/Beclin-1/LC3B autophagy to degrade p62.",
+    "source": "Curated from OmniPath & KEGG (hsa04152 / hsa04140)",
+    "organ": {
+      "id": "canonical",
+      "nameZh": "通用細胞",
+      "nameEn": "Canonical Cell",
+      "cellTypeZh": "代謝／溶體自噬通用",
+      "cellTypeEn": "Metabolic & Autophagy"
+    },
+    "readouts": [
+      {
+        "id": "auto_lc3",
+        "labelZh": "自噬體生成指標 (LC3B-II / MAP1LC3B)",
+        "labelEn": "Autophagosome (LC3B-II)",
+        "genes": [
+          "MAP1LC3B"
+        ]
+      },
+      {
+        "id": "auto_p62",
+        "labelZh": "自噬受質清除 (p62 / SQSTM1，負值=暢通)",
+        "labelEn": "p62 Clearance",
+        "genes": [
+          "SQSTM1"
+        ]
+      },
+      {
+        "id": "auto_mtor",
+        "labelZh": "合成代謝開關 (MTOR，能量不足會關閉)",
+        "labelEn": "mTORC1 Activity",
+        "genes": [
+          "MTOR"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "ampk_metformin",
+        "nameZh": "低能量／二甲雙胍 (Metformin) 活化 AMPK",
+        "descriptionZh": "觀察 AMPK 關閉 mTOR、開啟 ULK1→LC3B-II 自噬，並讓 p62 順利下降！",
+        "perturbations": {
+          "PRKAA1": 1.8
+        }
+      },
+      {
+        "id": "ampk_rapamycin",
+        "nameZh": "mTOR 抑制劑 (Rapamycin 誘導自噬)",
+        "descriptionZh": "直接關掉 mTOR 對 ULK1 的煞車，迅速開啟 Beclin-1 與 LC3B 自噬。",
+        "perturbations": {
+          "MTOR": -2.0
+        }
+      },
+      {
+        "id": "ampk_lkb1_ko",
+        "nameZh": "LKB1 (STK11) 抑癌缺失（肺癌常見）",
+        "descriptionZh": "儘管外源脂聯素刺激，缺乏 LKB1 導致 AMPK 無法點燃。",
+        "perturbations": {
+          "ADIPOQ": 1.5,
+          "STK11": -2.0
+        }
+      }
+    ],
+    "seedNodes": [
+      "ADIPOQ",
+      "PRKAA1"
+    ],
+    "ligand": "脂聯素 / 低 ATP",
+    "receptor": "ADIPOR1 / LKB1",
+    "cascadeLine1": "+P AMPK ⊣ mTOR",
+    "cascadeLine2": "+P ULK1 → LC3B ⊣ p62",
+    "brakeSummary": "⊣ mTORC1 (營養充足)",
+    "outcomeSummary": "LC3B↑ · p62↓ · PGC-1α",
+    "tagline": "細胞電量表 AMPK 關閉 mTOR 並開啟 ULK1→Beclin-1→LC3B 自噬（Metformin / Rapamycin）",
+    "hasExtended": false
+  },
+  {
+    "id": "integrin_fak",
+    "legacyId": "canonical_integrin_fak",
+    "shortName": "Integrin / FAK",
+    "nameZh": "Integrin / FAK 基質黏附與細胞遷移路徑",
+    "nameEn": "Integrin / FAK / SRC Adhesion & Migration Pathway",
+    "themeColor": "#ea580c",
+    "summaryZh": "解釋細胞如何「抓住培養皿與胞外基質（Fibronectin）」並展開遷移！整合素聚集成斑活化 FAK 與 c-Src，下游啟動 Paxillin → Rac1 伸出偽足與 RhoA/ROCK1 收縮張力；切至完整模式還可看它如何交會 PI3K/AKT 防止失巢凋亡與交會 MAPK 增生！",
+    "summaryEn": "ECM-to-cytoskeleton mechanosignaling (FN1 → ITGB1/ITGAV → FAK/SRC → Paxillin/Rac1 & RhoA/ROCK1) with PI3K/AKT survival and MAPK crosstalk.",
+    "source": "Curated from OmniPath & KEGG (hsa04510)",
+    "organ": {
+      "id": "canonical",
+      "nameZh": "通用細胞",
+      "nameEn": "Canonical Cell",
+      "cellTypeZh": "貼附型上皮／遷移腫瘤細胞",
+      "cellTypeEn": "Adherent & Migratory Cells"
+    },
+    "readouts": [
+      {
+        "id": "fak_mig",
+        "labelZh": "前緣偽足與骨架張力 (RAC1, ROCK1)",
+        "labelEn": "Migration & Tension",
+        "genes": [
+          "RAC1",
+          "ROCK1"
+        ]
+      },
+      {
+        "id": "fak_surv",
+        "labelZh": "抗失巢凋亡與增生交會 (AKT1, MAPK1)",
+        "labelEn": "Survival & MAPK Crosstalk",
+        "genes": [
+          "AKT1",
+          "MAPK1"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "fak_adhesion",
+        "nameZh": "Fibronectin 基質貼附遷移",
+        "descriptionZh": "觀察整合素聚集活化 FAK/SRC → Paxillin/Rac1 偽足與 RhoA/ROCK1 張力。",
+        "perturbations": {
+          "FN1": 1.8
+        }
+      },
+      {
+        "id": "fak_full_crosstalk",
+        "nameZh": "完整貼附存活與增生交會（完整模式）",
+        "descriptionZh": "展開完整交會支線：看 FAK/SRC 同步啟動 PI3K/AKT（抗失巢凋亡）與 GRB2/ERK！",
+        "perturbations": {
+          "FN1": 1.8
+        },
+        "recommendedDetail": "full"
+      },
+      {
+        "id": "fak_defactinib",
+        "nameZh": "FAK 抑制劑 (Defactinib 抗轉移藥)",
+        "descriptionZh": "直接抑制 PTK2 (FAK)，阻斷 SRC、Rac1 遷移與 RhoA 張力。",
+        "perturbations": {
+          "FN1": 1.8,
+          "PTK2": -2.0
+        }
+      }
+    ],
+    "seedNodes": [
+      "FN1"
+    ],
+    "ligand": "Fibronectin (ECM)",
+    "receptor": "Integrin β1/αv",
+    "cascadeLine1": "+P FAK / c-Src",
+    "cascadeLine2": "Paxillin→Rac1 & RhoA",
+    "brakeSummary": "Defactinib ⊣ FAK",
+    "outcomeSummary": "細胞遷移 · 抗失巢凋亡",
+    "tagline": "胞外基質貼附 → FAK/SRC 驅動偽足遷移（支援切換完整模式看 PI3K/AKT 與 MAPK 交會）",
+    "hasExtended": true
+  },
+  {
+    "id": "er_stress_upr",
+    "legacyId": "canonical_er_stress_upr",
+    "shortName": "ER Stress / UPR",
+    "nameZh": "內質網壓力與未折疊蛋白反應 (ER Stress / UPR)",
+    "nameEn": "Endoplasmic Reticulum Stress & Unfolded Protein Response (UPR)",
+    "themeColor": "#d97706",
+    "summaryZh": "當內質網（ER）蛋白質折疊大塞車時，伴侶蛋白 BiP (HSPA5) 被搶去救火，立刻釋放三大跨膜感測器：① IRE1α 剪接 sXBP1 擴容救火、② ATF6 增產伴侶蛋白、③ PERK 磷酸化 eIF2α 暫停翻譯並開啟 ATF4 → CHOP（壓力過久則關掉 BCL-2、開啟 PUMA 交棒粒線體凋亡！）。",
+    "summaryEn": "Three-branch ER quality-control response (IRE1α-XBP1, ATF6, and PERK-eIF2α-ATF4-CHOP) released when BiP (HSPA5) is titrated by misfolded proteins.",
+    "source": "Curated from OmniPath & KEGG (hsa04141)",
+    "organ": {
+      "id": "canonical",
+      "nameZh": "通用細胞",
+      "nameEn": "Canonical Cell",
+      "cellTypeZh": "高分泌細胞／內質網品質監控",
+      "cellTypeEn": "Endoplasmic Reticulum QC"
+    },
+    "readouts": [
+      {
+        "id": "upr_adapt",
+        "labelZh": "內質網適應擴容 (sXBP1, ATF6)",
+        "labelEn": "ER Adaptation (sXBP1)",
+        "genes": [
+          "XBP1",
+          "ATF6"
+        ]
+      },
+      {
+        "id": "upr_chop",
+        "labelZh": "不可逆壓力凋亡開關 (CHOP / PUMA)",
+        "labelEn": "CHOP / PUMA Pro-Apoptotic",
+        "genes": [
+          "DDIT3",
+          "BBC3"
+        ]
+      },
+      {
+        "id": "upr_bcl2",
+        "labelZh": "抗凋亡保護 (BCL2，CHOP 會壓低它)",
+        "labelEn": "BCL2 Survival",
+        "genes": [
+          "BCL2"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "er_thapsigargin",
+        "nameZh": "內質網危機 (Thapsigargin / BiP 耗竭)",
+        "descriptionZh": "游離 BiP (HSPA5) 被錯誤折疊蛋白搶走，三大分支 sXBP1、ATF6、PERK→CHOP 齊鳴！",
+        "perturbations": {
+          "HSPA5": -1.8
+        }
+      },
+      {
+        "id": "er_perki",
+        "nameZh": "PERK 抑制劑 (GSK2606414) 阻斷 CHOP",
+        "descriptionZh": "在內質網危機中保留 IRE1α/sXBP1 救援，但關閉 PERK→eIF2α→CHOP 避免凋亡！",
+        "perturbations": {
+          "HSPA5": -1.8,
+          "EIF2AK3": -2.0
+        }
+      },
+      {
+        "id": "er_ire1_only",
+        "nameZh": "單獨啟動 IRE1α → sXBP1 救援",
+        "descriptionZh": "觀察 sXBP1 上升並透過負回饋補充 BiP (HSPA5) 恢復內質網穩態。",
+        "perturbations": {
+          "ERN1": 1.8
+        }
+      }
+    ],
+    "seedNodes": [
+      "HSPA5",
+      "ERN1",
+      "EIF2AK3"
+    ],
+    "ligand": "未折疊蛋白堆積",
+    "receptor": "ER 膜 BiP ⊣ 3感測器",
+    "cascadeLine1": "IRE1α→sXBP1 & ATF6",
+    "cascadeLine2": "PERK→eIF2α→ATF4→CHOP",
+    "brakeSummary": "⊣ BiP (HSPA5) 補償",
+    "outcomeSummary": "ER 擴容 或 CHOP 凋亡",
+    "tagline": "內質網 BiP 耗竭釋放 IRE1α / PERK / ATF6 三大支線，過久則由 CHOP 轉向凋亡！",
+    "hasExtended": false
   }
 ]

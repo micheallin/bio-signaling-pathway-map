@@ -32,6 +32,38 @@
     "downEffectZh": "阻斷 cAMP 來源，PKA 維持非活化四聚體。"
   },
   {
+    "id": "ADIPOQ",
+    "symbol": "ADIPOQ",
+    "nameZh": "脂聯素 (代謝低能量訊號)",
+    "nameEn": "Adiponectin, C1Q and Collagen Domain Containing",
+    "category": "ligand",
+    "compartment": "extracellular",
+    "pathways": [
+      "ampk_autophagy"
+    ],
+    "roleZh": "脂肪組織分泌的「好荷爾蒙」，結合細胞膜 ADIPOR1 後啟動 LKB1 → AMPK 幫助燃脂與提升胰島素敏感度。",
+    "roleEn": "Adipokine hormone that activates LKB1/AMPK signaling to promote catabolism, autophagy, and insulin sensitivity.",
+    "mechanismZh": "結合七次穿膜 ADIPOR1 啟動胞內 LKB1 (STK11) 激酶。",
+    "upEffectZh": "啟動 AMPK 節能模式、抑制 mTOR 並促進自噬與粒線體燃脂。",
+    "downEffectZh": "缺乏外源脂聯素刺激，AMPK 維持基礎低活性。"
+  },
+  {
+    "id": "ADIPOR1",
+    "symbol": "ADIPOR1",
+    "nameZh": "脂聯素受體-1",
+    "nameEn": "Adiponectin Receptor 1",
+    "category": "receptor",
+    "compartment": "membrane",
+    "pathways": [
+      "ampk_autophagy"
+    ],
+    "roleZh": "接收脂聯素並將 LKB1 移位至細胞質活化 AMPK 的代謝受體。",
+    "roleEn": "Membrane receptor transducing adiponectin signals to activate LKB1 and AMPK.",
+    "mechanismZh": "結合配體後促進 STK11 (LKB1) 活化磷酸化 AMPK。",
+    "upEffectZh": "增強細胞對能量不足與脂聯素的靈敏度。",
+    "downEffectZh": "降低脂聯素介導的 AMPK 活化。"
+  },
+  {
     "id": "ADRB2",
     "symbol": "ADRB2",
     "nameZh": "β2-腎上腺素受體 (7-TM GPCR)",
@@ -57,7 +89,8 @@
     "pathways": [
       "pi3k_akt",
       "tgfb_smad",
-      "apoptosis"
+      "apoptosis",
+      "integrin_fak"
     ],
     "roleZh": "整條路徑的「中央總控樞紐」，同時透過抑制三個下游煞車（GSK3B、TSC2、FOXO1）來協調代謝與生長。",
     "roleEn": "Central signaling hub that inhibits GSK3B, TSC2, and FOXO1 to drive glycogen storage, growth, and glucose suppression.",
@@ -96,6 +129,38 @@
     "mechanismZh": "結合 GRK 磷酸化後的 GPCR 形成負回饋煞車，終止 Gs 持續活化。",
     "upEffectZh": "加速 GPCR 去敏感化與內吞，壓低 cAMP 訊號。",
     "downEffectZh": "受體無法關機，造成 cAMP/PKA 反應過度延長。"
+  },
+  {
+    "id": "ATF4",
+    "symbol": "ATF4",
+    "nameZh": "ATF4 整合壓力轉錄因子",
+    "nameEn": "Activating Transcription Factor 4",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "er_stress_upr"
+    ],
+    "roleZh": "PERK-eIF2α 下游的雙面刃轉錄因子：短期壓力時幫忙補充胺基酸與抗氧化，但壓力太久就會開啟 CHOP (DDIT3) 執行自殺！",
+    "roleEn": "Master transcriptional effector of the PERK/eIF2α arm that drives adaptive recovery or pro-apoptotic CHOP.",
+    "mechanismZh": "結合 AARE/CARE 啟動子大量轉錄 DDIT3 (CHOP)。",
+    "upEffectZh": "強烈誘導 CHOP，將持續的內質網危機導向細胞凋亡。",
+    "downEffectZh": "關閉 PERK 支線下游的 CHOP 誘導。"
+  },
+  {
+    "id": "ATF6",
+    "symbol": "ATF6",
+    "nameZh": "ATF6 跨膜轉錄感測器",
+    "nameEn": "Activating Transcription Factor 6",
+    "category": "tf",
+    "compartment": "membrane",
+    "pathways": [
+      "er_stress_upr"
+    ],
+    "roleZh": "UPR 第三條分支：一旦 BiP 放手，它就搭囊泡跑去高基氏體被剪斷（像 Notch 一樣！），接著進核擴增 BiP 與折疊酵素救火！",
+    "roleEn": "ER transmembrane sensor that traffics to the Golgi for proteolytic release and nuclear induction of ER chaperones.",
+    "mechanismZh": "受 S1P/S2P 切割後入核結合 ERSE 序列，誘導 HSPA5 (BiP) 與折疊輔助基因。",
+    "upEffectZh": "提升內質網蛋白折疊與清除能力（保護性適應）。",
+    "downEffectZh": "削弱內質網伴侶蛋白的代償上調。"
   },
   {
     "id": "AXIN2",
@@ -153,7 +218,8 @@
     "category": "adaptor",
     "compartment": "cytoplasm",
     "pathways": [
-      "apoptosis"
+      "apoptosis",
+      "er_stress_upr"
     ],
     "roleZh": "p53 誘導的最強「BH3-only 引信蛋白」：專門衝去抱住抗凋亡的 BCL-2，讓 BCL-2 無法再攔阻 BAX！",
     "roleEn": "p53-induced BH3-only sensitizer that neutralizes anti-apoptotic BCL2 to unleash BAX.",
@@ -170,13 +236,31 @@
     "compartment": "cytoplasm",
     "pathways": [
       "tnf_nfkb",
-      "apoptosis"
+      "apoptosis",
+      "hedgehog",
+      "er_stress_upr"
     ],
     "roleZh": "守住粒線體防止細胞走向程式性死亡的關鍵存活蛋白，解釋為何發炎訊號常讓腫瘤細胞更抗死。",
     "roleEn": "Anti-apoptotic survival gene induced by NF-κB to protect cells from TNF-induced apoptosis.",
     "mechanismZh": "阻斷 BAX/BAK 造成粒線體外膜通透化。",
     "upEffectZh": "大幅提升細胞存活率與抗藥性。",
     "downEffectZh": "細胞對凋亡壓力變得敏感。"
+  },
+  {
+    "id": "BECN1",
+    "symbol": "BECN1",
+    "nameZh": "Beclin-1 自噬體成核支架",
+    "nameEn": "Beclin 1",
+    "category": "adaptor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "ampk_autophagy"
+    ],
+    "roleZh": "負責召募脂質激酶 VPS34 開始「包覆受損胞器」的自噬核心支架（還會被 BCL-2 抱住抑制！）。",
+    "roleEn": "Core subunit of the PI3KC3 nucleation complex required for autophagosome formation.",
+    "mechanismZh": "經 ULK1 磷酸化活化後產生 PI3P，招募 ATG 蛋白進行 LC3B 脂化。",
+    "upEffectZh": "大幅提升自噬體生成效率（LC3B-II 上升）。",
+    "downEffectZh": "阻斷自噬體成核步驟。"
   },
   {
     "id": "BIRC5",
@@ -268,7 +352,8 @@
     "pathways": [
       "wnt_betacatenin",
       "egfr_mapk",
-      "notch"
+      "notch",
+      "hedgehog"
     ],
     "roleZh": "推動細胞跨過 G1/S 檢查點開始複製 DNA 的最終執行蛋白。",
     "roleEn": "Core G1/S cell cycle progression target of β-Catenin/TCF.",
@@ -390,6 +475,22 @@
     "downEffectZh": "無法形成凋亡體，阻斷內源性凋亡。"
   },
   {
+    "id": "DDIT3",
+    "symbol": "DDIT3",
+    "nameZh": "CHOP (DDIT3) ER 壓力凋亡開關",
+    "nameEn": "DNA Damage Inducible Transcript 3 (CHOP)",
+    "category": "effector",
+    "compartment": "nucleus",
+    "pathways": [
+      "er_stress_upr"
+    ],
+    "roleZh": "內質網壓力「救不回來、宣告處決」的著名指標基因！它會直接壓低抗凋亡的 **BCL-2** 並開啟 **PUMA (BBC3)**，把訊號交棒給粒線體凋亡路徑！",
+    "roleEn": "Pro-apoptotic UPR transcription factor induced by ATF4 that represses BCL2 and activates PUMA (BBC3) to commit cells to apoptosis.",
+    "mechanismZh": "抑制 BCL2 轉錄並誘導 BBC3 (PUMA)，打通 ER Stress 與粒線體凋亡交會。",
+    "upEffectZh": "BCL-2 下降、PUMA 上升，將嚴重內質網壓力轉化為細胞凋亡！",
+    "downEffectZh": "減少內質網壓力誘導的細胞死亡。"
+  },
+  {
     "id": "DLL1",
     "symbol": "DLL1",
     "nameZh": "Delta-like 1 鄰近細胞配體",
@@ -470,6 +571,54 @@
     "downEffectZh": "模擬 EGFR-TKI 標靶抑制效果，從源頭阻斷生長訊號。"
   },
   {
+    "id": "EIF2AK3",
+    "symbol": "EIF2AK3",
+    "nameZh": "PERK 內質網壓力激酶",
+    "nameEn": "Eukaryotic Translation Initiation Factor 2 Alpha Kinase 3 (PERK)",
+    "category": "kinase",
+    "compartment": "membrane",
+    "pathways": [
+      "er_stress_upr"
+    ],
+    "roleZh": "內質網塞車時的「交通管制警察」：磷酸化 eIF2α 先暫停全身大部分新蛋白合成減輕負擔，但同時開啟 ATF4 → CHOP 決定要不要啟動自殺！",
+    "roleEn": "ER stress kinase that phosphorylates eIF2α to attenuate global translation while inducing ATF4 and CHOP.",
+    "mechanismZh": "脫離 BiP 後二聚化，磷酸化 EIF2S1 (eIF2α) Ser51。",
+    "upEffectZh": "減緩翻譯負擔並啟動 ATF4 → CHOP 壓力應變／凋亡開關。",
+    "downEffectZh": "模擬 GSK2606414 抑制劑：關閉 PERK-eIF2α-ATF4-CHOP 路徑。"
+  },
+  {
+    "id": "EIF2S1",
+    "symbol": "EIF2S1",
+    "nameZh": "eIF2α 翻譯總煞車 (p-eIF2α)",
+    "nameEn": "Eukaryotic Translation Initiation Factor 2 Subunit Alpha",
+    "category": "adaptor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "er_stress_upr"
+    ],
+    "roleZh": "實驗室 Western Blot 測整合壓力反應（ISR）的經典指標（p-eIF2α Ser51）！磷酸化後會暫停一般翻譯，卻反而讓 ATF4 優先被翻譯出來。",
+    "roleEn": "Translation initiation factor whose Ser51 phosphorylation halts global cap-dependent translation while selectively translating ATF4.",
+    "mechanismZh": "由 PERK 磷酸化後抑制 eIF2B，觸發 uORF 跳讀機制大量製造 ATF4。",
+    "upEffectZh": "p-eIF2α 升高，大幅誘導下游 ATF4 表現。",
+    "downEffectZh": "阻斷 PERK 往 ATF4 的壓力訊號傳遞。"
+  },
+  {
+    "id": "ERN1",
+    "symbol": "ERN1",
+    "nameZh": "IRE1α 內質網跨膜感測器",
+    "nameEn": "Endoplasmic Reticulum to Nucleus Signaling 1 (IRE1α)",
+    "category": "kinase",
+    "compartment": "membrane",
+    "pathways": [
+      "er_stress_upr"
+    ],
+    "roleZh": "演化最古老的 UPR 分支！它同時是激酶與核糖核酸內切酶，會在細胞質直接剪掉 XBP1 mRNA 的一段內含子來開啟救援程式！",
+    "roleEn": "Conserved ER transmembrane kinase/endoribonuclease that performs unconventional splicing of XBP1 mRNA.",
+    "mechanismZh": "脫離 BiP 後寡聚化自體磷酸化，活化 RNase 區切出 sXBP1。",
+    "upEffectZh": "開啟 XBP1 擴增內質網折疊酵素與伴侶蛋白以救活細胞。",
+    "downEffectZh": "阻斷 IRE1α-XBP1 適應救援分支。"
+  },
+  {
     "id": "FAS",
     "symbol": "FAS",
     "nameZh": "FAS / CD95 死亡受體",
@@ -532,6 +681,22 @@
     "mechanismZh": "辨識磷酸化 PEST 序列，促使核內 NICD 快速降解終止轉錄。",
     "upEffectZh": "迅速清除 NICD，避免 Notch 訊號過度延長。",
     "downEffectZh": "模擬白血病 FBXW7 突變：NICD 無法被清除，導致 HES1 與 MYC 持續暴衝！"
+  },
+  {
+    "id": "FN1",
+    "symbol": "FN1",
+    "nameZh": "纖維連接蛋白 (ECM 基質配體)",
+    "nameEn": "Fibronectin 1",
+    "category": "ligand",
+    "compartment": "extracellular",
+    "pathways": [
+      "integrin_fak"
+    ],
+    "roleZh": "細胞外基質（ECM）最重要的黏膠蛋白之一！細胞靠抓住 FN1 才知道自己有貼牢、可以放心存活與爬行。",
+    "roleEn": "Major extracellular matrix glycoprotein that engages integrins (ITGB1/ITGAV) to anchor cells.",
+    "mechanismZh": "以 RGD 序列結合整合素二聚體，誘導整合素聚集形成局部黏附斑。",
+    "upEffectZh": "強烈啟動 Integrin → FAK → SRC 黏附、遷移與抗失巢凋亡訊號。",
+    "downEffectZh": "模擬細胞懸浮失貼（Detachment）：FAK 失活，正常上皮將面臨失巢凋亡。"
   },
   {
     "id": "FOS",
@@ -615,6 +780,38 @@
     "downEffectZh": "關閉 Gs-cAMP-PKA 動員訊號。"
   },
   {
+    "id": "GLI1",
+    "symbol": "GLI1",
+    "nameZh": "GLI1 核心放大轉錄因子",
+    "nameEn": "GLI Family Zinc Finger 1",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "hedgehog"
+    ],
+    "roleZh": "實驗室 qPCR 測 Hedgehog 有沒有活化的頭號指標！同時開啟 MYC、CCND1、BCL2 與負回饋 PTCH1。",
+    "roleEn": "Constitutive transcriptional activator and gold-standard Hedgehog readout driving MYC, CCND1, BCL2, and PTCH1.",
+    "mechanismZh": "直接結合 GLI 共識序列啟動增生、抗凋亡與受體負回饋基因。",
+    "upEffectZh": "強力推動幹細胞自我更新、增生與抗凋亡。",
+    "downEffectZh": "關閉 Hedgehog 下游增生與存活輸出。"
+  },
+  {
+    "id": "GLI2",
+    "symbol": "GLI2",
+    "nameZh": "GLI2 主啟動轉錄因子",
+    "nameEn": "GLI Family Zinc Finger 2",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "hedgehog"
+    ],
+    "roleZh": "Hedgehog 第一波主轉錄活化子，脫離 SUFU 入核後會立刻放大轉錄 GLI1！",
+    "roleEn": "Primary transcriptional activator of Hedgehog signaling that induces GLI1 amplification.",
+    "mechanismZh": "以全長活化態（GLI2A）結合 DNA 啟動子誘導 GLI1 與發育基因。",
+    "upEffectZh": "啟動 GLI1 正回饋放大並開啟目標基因。",
+    "downEffectZh": "顯著削弱 Hedgehog 第一波轉錄啟動。"
+  },
+  {
     "id": "GNAS",
     "symbol": "GNAS",
     "nameZh": "Gαs 刺激型三聚體 G 蛋白",
@@ -639,7 +836,8 @@
     "compartment": "membrane",
     "pathways": [
       "egfr_mapk",
-      "tgfb_smad"
+      "tgfb_smad",
+      "integrin_fak"
     ],
     "roleZh": "負責把磷酸化的受體與 SOS1 串接起來的分子橋樑（SH2-SH3 結構域）。",
     "roleEn": "SH2/SH3 adaptor protein bridging phosphorylated EGFR to the RAS exchange factor SOS1.",
@@ -712,6 +910,22 @@
     "mechanismZh": "由 NICD/RBPJ 直接轉錄誘導，調控血管與組織發育程式。",
     "upEffectZh": "活化血管內皮 Notch 分化程式。",
     "downEffectZh": "削弱 Notch 依賴的血管重塑反應。"
+  },
+  {
+    "id": "HSPA5",
+    "symbol": "HSPA5",
+    "nameZh": "BiP / GRP78 內質網伴侶煞車",
+    "nameEn": "Heat Shock Protein Family A (Hsp70) Member 5 (BiP/GRP78)",
+    "category": "inhibitor",
+    "compartment": "membrane",
+    "pathways": [
+      "er_stress_upr"
+    ],
+    "roleZh": "內質網（ER）裡的總管保姆！平時抱住 IRE1α、PERK、ATF6 三大警報器不讓它們響；一旦折疊錯誤的蛋白暴增，BiP 被搶去救火，三大警報立刻齊鳴！",
+    "roleEn": "Master ER lumenal chaperone that holds IRE1α, PERK, and ATF6 inactive until unfolded proteins titrate it away.",
+    "mechanismZh": "正常時結合並抑制三大 UPR 感測器；壓力下降後由 sXBP1/ATF6 補充回填形成負回饋。",
+    "upEffectZh": "強化內質網折疊容量並壓下 UPR 壓力警報。",
+    "downEffectZh": "模擬 Thapsigargin / Tunicamycin 內質網危機（游離 BiP 耗竭）：三大 UPR 支線全面引爆！"
   },
   {
     "id": "IFNG",
@@ -850,13 +1064,30 @@
     "category": "receptor",
     "compartment": "extracellular",
     "pathways": [
-      "tgfb_smad"
+      "tgfb_smad",
+      "integrin_fak"
     ],
     "roleZh": "負責對潛伏態 TGF-β 施加機械拉力或招募蛋白酶，將被包覆住的 TGF-β 釋放成「活化態」。",
     "roleEn": "Cell-surface integrin that exerts mechanical tension on LAP to release active TGF-β from its latent complex.",
     "mechanismZh": "結合 LAP 的 RGD 序列並施力打開潛伏態籠子，釋放成熟 TGFB1 二聚體。",
     "upEffectZh": "大量釋放活化態 TGF-β，常見於組織纖維化與腫瘤微環境。",
     "downEffectZh": "阻止潛伏態 TGF-β 被活化，是新一代抗纖維化／抗癌藥物靶點。"
+  },
+  {
+    "id": "ITGB1",
+    "symbol": "ITGB1",
+    "nameZh": "整合素 β1 貼附主受體",
+    "nameEn": "Integrin Subunit Beta 1",
+    "category": "receptor",
+    "compartment": "membrane",
+    "pathways": [
+      "integrin_fak"
+    ],
+    "roleZh": "最廣泛使用的整合素 β 次單元，與 αv/α5 配對把細胞外基質（FN1/膠原蛋白）的機械力傳進細胞內！",
+    "roleEn": "Ubiquitous integrin beta subunit coupling extracellular matrix adhesion to intracellular FAK/SRC complexes.",
+    "mechanismZh": "結合 ECM 後聚集並招募 PTK2 (FAK) 進行自體磷酸化。",
+    "upEffectZh": "強化細胞貼附、骨架張力與遷移能力。",
+    "downEffectZh": "削弱細胞與基質黏附並關閉 FAK。"
   },
   {
     "id": "JAK1",
@@ -988,6 +1219,22 @@
     "downEffectZh": "模擬 dnMAML1（顯性負向抑制體）：鎖死 RBPJ 在抑制態。"
   },
   {
+    "id": "MAP1LC3B",
+    "symbol": "MAP1LC3B",
+    "nameZh": "LC3B-II 自噬體膜標記 (WB 金標準)",
+    "nameEn": "Microtubule Associated Protein 1 Light Chain 3 Beta (LC3B)",
+    "category": "effector",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "ampk_autophagy"
+    ],
+    "roleZh": "實驗室跑 Western Blot 或螢光點點（GFP-LC3 puncta）測自噬必看的頭號指標！鑲嵌在自噬體雙層膜上並負責抓受質 p62 進溶體分解。",
+    "roleEn": "Gold-standard autophagosome membrane marker (LC3B-II) that recruits p62/SQSTM1 cargo for lysosomal degradation.",
+    "mechanismZh": "脂化結合於自噬體膜並透過 LIR 區抓緊 SQSTM1 (p62) 進行降解清除。",
+    "upEffectZh": "自噬體大量生成並有效清除 p62 垃圾蛋白。",
+    "downEffectZh": "自噬體延伸受阻，p62 堆積上升。"
+  },
+  {
     "id": "MAP2K1",
     "symbol": "MAP2K1",
     "nameZh": "MEK1 雙特異性激酶 (MAPKK)",
@@ -1030,7 +1277,8 @@
     "compartment": "cytoplasm",
     "pathways": [
       "egfr_mapk",
-      "tgfb_smad"
+      "tgfb_smad",
+      "integrin_fak"
     ],
     "roleZh": "接力賽的終點執行長（MAPK），活化後進入細胞核啟動 c-FOS、c-MYC 等增生轉錄因子，同時誘發 DUSP6 負回饋。",
     "roleEn": "Terminal effector kinase (ERK2) that enters the nucleus to activate FOS/MYC and induce DUSP6 negative feedback.",
@@ -1095,7 +1343,8 @@
     "compartment": "cytoplasm",
     "pathways": [
       "pi3k_akt",
-      "tgfb_smad"
+      "tgfb_smad",
+      "ampk_autophagy"
     ],
     "roleZh": "營養與生長總開關，促進蛋白質與脂質合成；同時會經由 S6K1 回頭抑制 IRS1，形成經典負回饋迴路。",
     "roleEn": "Master anabolic kinase driving protein/lipid synthesis while triggering S6K1-mediated negative feedback onto IRS1.",
@@ -1114,7 +1363,8 @@
       "wnt_betacatenin",
       "egfr_mapk",
       "notch",
-      "hippo_yap"
+      "hippo_yap",
+      "hedgehog"
     ],
     "roleZh": "Wnt 路徑驅動細胞快速分裂與大腸腫瘤生成最關鍵的下游致癌基因之一。",
     "roleEn": "Major oncogenic transcriptional target of Wnt/β-Catenin driving proliferation.",
@@ -1294,7 +1544,8 @@
     "compartment": "membrane",
     "pathways": [
       "pi3k_akt",
-      "tgfb_smad"
+      "tgfb_smad",
+      "integrin_fak"
     ],
     "roleZh": "脂質激酶，將細胞膜上的 PIP2 磷酸化成 PIP3，替下游激酶搭建啟動平台。",
     "roleEn": "Class I PI3K catalytic subunit that converts membrane PIP2 into the second messenger PIP3.",
@@ -1310,13 +1561,30 @@
     "category": "effector",
     "compartment": "nucleus",
     "pathways": [
-      "gpcr_camp"
+      "gpcr_camp",
+      "ampk_autophagy"
     ],
     "roleZh": "運動、空腹與冷刺激時被 CREB1 開啟的代謝總調節因子，負責增加粒線體數量與協助肝臟產糖！",
     "roleEn": "Master transcriptional coactivator of mitochondrial biogenesis, oxidative metabolism, and fasting gluconeogenesis.",
     "mechanismZh": "受 CREB1 直接誘導後協同核受體提升氧化磷酸化與能量代謝。",
     "upEffectZh": "大幅提升粒線體生合成與能量動員能力。",
     "downEffectZh": "能量適應與粒線體更新能力下降。"
+  },
+  {
+    "id": "PRKAA1",
+    "symbol": "PRKAA1",
+    "nameZh": "AMPKα1 細胞能量電量表",
+    "nameEn": "Protein Kinase AMP-Activated Catalytic Subunit Alpha 1 (AMPK)",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "ampk_autophagy"
+    ],
+    "roleZh": "生化課最核心的「細胞低電量警報器」！ATP 偏低或加入 **Metformin (二甲雙胍)** 時活化，立刻關掉耗能的 mTOR 並打開自噬回收零件！",
+    "roleEn": "Master cellular energy sensor activated by high AMP/ATP or Metformin; inhibits mTOR via TSC2 and directly activates ULK1 autophagy.",
+    "mechanismZh": "磷酸化活化 TSC2（關閉 mTOR）、直接磷酸化活化 ULK1（開自噬）與 PGC-1α（增粒線體）。",
+    "upEffectZh": "模擬飢餓／Metformin 處理：mTOR 關閉、LC3B 自噬上升、p62 被清除、PGC-1α 提升！",
+    "downEffectZh": "細胞喪失低能量保護，無法即時啟動自噬回收。"
   },
   {
     "id": "PRKACA",
@@ -1351,6 +1619,22 @@
     "downEffectZh": "模擬實驗室經典藥物 DAPT：完全卡死膜內切割，阻斷整個 Notch 下游！"
   },
   {
+    "id": "PTCH1",
+    "symbol": "PTCH1",
+    "nameZh": "Patched-1 抑制型受體",
+    "nameEn": "Patched 1",
+    "category": "receptor",
+    "compartment": "membrane",
+    "pathways": [
+      "hedgehog"
+    ],
+    "roleZh": "少見的「煞車型受體」：沒有配體時主動把 SMO 擋在初級纖毛外頭；自己也是基底細胞癌常見的抑癌基因！",
+    "roleEn": "Twelve-pass transmembrane receptor that constitutively represses SMO until bound by SHH.",
+    "mechanismZh": "作為膽固醇轉運煞車抑制 SMO 活化；同時會被 GLI1 誘導形成負回饋。",
+    "upEffectZh": "強力壓制 SMO 與下游 GLI 轉錄。",
+    "downEffectZh": "模擬基底細胞癌 PTCH1 突變缺失：無需 SHH，SMO 與 GLI1 依然失控活化！"
+  },
+  {
     "id": "PTEN",
     "symbol": "PTEN",
     "nameZh": "PTEN 脂質磷酸酶",
@@ -1367,6 +1651,22 @@
     "downEffectZh": "煞車失靈！即使沒有胰島素，PI3K-AKT 與 mTOR 仍會過度活化（常見於腫瘤與脂肪肝）。"
   },
   {
+    "id": "PTK2",
+    "symbol": "PTK2",
+    "nameZh": "FAK 局部黏附激酶",
+    "nameEn": "Protein Tyrosine Kinase 2 (FAK)",
+    "category": "kinase",
+    "compartment": "membrane",
+    "pathways": [
+      "integrin_fak"
+    ],
+    "roleZh": "黏附斑上的核心酪胺酸激酶（臨床抗轉移藥 **Defactinib** 的靶點）！整合貼附、遷移（RhoA/Rac1）與存活（PI3K/AKT）三大交會。",
+    "roleEn": "Focal adhesion tyrosine kinase activated by integrin clustering; master hub for migration and anoikis resistance (Defactinib target).",
+    "mechanismZh": "自體磷酸化 Tyr397 創造 SRC 與 PI3K 結合位點，並活化 RhoA 骨架張力。",
+    "upEffectZh": "推動腫瘤遷移侵襲並活化 PI3K/AKT 防止失巢凋亡。",
+    "downEffectZh": "模擬 Defactinib 抑制劑：瓦解黏附遷移並切斷貼附存活支線！"
+  },
+  {
     "id": "PTPN2",
     "symbol": "PTPN2",
     "nameZh": "TC-PTP 磷酸酶",
@@ -1381,6 +1681,38 @@
     "mechanismZh": "去除 STAT1 的 Tyr701 磷酸基團，促使其解離 DNA 並回到細胞質。",
     "upEffectZh": "壓低 STAT1 訊號，削弱巨噬細胞活化與抗原呈現。",
     "downEffectZh": "解除對 STAT1 的去磷酸化抑制，顯著放大 IFN-γ 反應與抗原呈現（提升免疫治療敏感度）。"
+  },
+  {
+    "id": "PXN",
+    "symbol": "PXN",
+    "nameZh": "Paxillin 黏附斑轉接支架",
+    "nameEn": "Paxillin",
+    "category": "adaptor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "integrin_fak"
+    ],
+    "roleZh": "在顯微鏡免疫螢光染色常拿來標記「黏附斑（Focal Adhesion）」的經典支架蛋白，負責喚醒 Rac1 伸出細胞偽足！",
+    "roleEn": "Focal adhesion scaffold phosphorylated by FAK/SRC to recruit Rac1 GEFs for lamellipodia protrusion.",
+    "mechanismZh": "酪胺酸磷酸化後招募 Crk/DOCK180 活化 Rac1 推動細胞前緣爬行。",
+    "upEffectZh": "加速黏附斑重組與細胞前緣推進。",
+    "downEffectZh": "減緩細胞伸展與定向遷移。"
+  },
+  {
+    "id": "RAC1",
+    "symbol": "RAC1",
+    "nameZh": "Rac1 偽足遷移小 G 蛋白",
+    "nameEn": "Rac Family Small GTPase 1",
+    "category": "gtpase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "integrin_fak"
+    ],
+    "roleZh": "細胞爬行的「前輪驅動引擎」：控制前端肌動蛋白網狀分枝伸出板狀偽足（Lamellipodia），與負責尾端收縮的 RhoA 互補！",
+    "roleEn": "Rho-family GTPase driving branched actin polymerization and leading-edge lamellipodia during cell migration.",
+    "mechanismZh": "切換為 Rac1-GTP 後活化 WAVE/Arp2/3 複合體推動細胞前緣。",
+    "upEffectZh": "顯著增強細胞伸展、偽足形成與傷口癒合遷移。",
+    "downEffectZh": "細胞無法伸出前緣偽足，遷移停滯。"
   },
   {
     "id": "RAF1",
@@ -1441,7 +1773,8 @@
     "compartment": "cytoplasm",
     "pathways": [
       "tgfb_smad",
-      "hippo_yap"
+      "hippo_yap",
+      "integrin_fak"
     ],
     "roleZh": "控制肌動蛋白壓力纖維與細胞收縮的小 G 蛋白，是 TGF-β 讓上皮細胞變形移動（EMT）的機械引擎。",
     "roleEn": "Small Rho-family GTPase activated by TGF-β receptors to drive actin stress fibers and EMT motility.",
@@ -1458,7 +1791,8 @@
     "compartment": "cytoplasm",
     "pathways": [
       "tgfb_smad",
-      "hippo_yap"
+      "hippo_yap",
+      "integrin_fak"
     ],
     "roleZh": "RhoA 下游執行激酶，負責磷酸化肌球蛋白輕鏈產生壓力纖維並拆開細胞間緊密連接。",
     "roleEn": "Effector kinase downstream of RhoA promoting actomyosin contractility and tight-junction disassembly.",
@@ -1498,6 +1832,22 @@
     "mechanismZh": "被 TGFBR1 磷酸化後以磷酸酪胺酸抓住 GRB2，開啟 RAS-RAF-MEK-ERK 交會。",
     "upEffectZh": "把 TGF-β 訊號導向 ERK 增生與 EMT 路徑。",
     "downEffectZh": "切斷 TGF-β 往 ERK/MAPK 的交會路徑。"
+  },
+  {
+    "id": "SHH",
+    "symbol": "SHH",
+    "nameZh": "音速小子配體 (Sonic Hedgehog)",
+    "nameEn": "Sonic Hedgehog Signaling Molecule",
+    "category": "ligand",
+    "compartment": "extracellular",
+    "pathways": [
+      "hedgehog"
+    ],
+    "roleZh": "胚胎發育決定四肢指頭與神經管分化的關鍵形態素（Morphogen），以經典「三重負調控」開啟基因！",
+    "roleEn": "Canonical secreted morphogen governing embryonic patterning and stem cell maintenance via PTCH1 inhibition.",
+    "mechanismZh": "結合細胞膜上的 PTCH1，解除 PTCH1 對 SMO 的長期抑制。",
+    "upEffectZh": "解除 PTCH1 煞車 → 釋放 SMO → 關閉 SUFU → GLI1/2 進核啟動增生與幹性基因！",
+    "downEffectZh": "PTCH1 持續壓制 SMO，Hedgehog 路徑維持關閉。"
   },
   {
     "id": "SKI",
@@ -1580,6 +1930,22 @@
     "downEffectZh": "失去負回饋煞車，導致持續性纖維化與過度 TGF-β 活化。"
   },
   {
+    "id": "SMO",
+    "symbol": "SMO",
+    "nameZh": "Smoothened 初級纖毛訊號器",
+    "nameEn": "Smoothened, Frizzled Class Receptor",
+    "category": "receptor",
+    "compartment": "membrane",
+    "pathways": [
+      "hedgehog"
+    ],
+    "roleZh": "進入初級纖毛後把訊號傳給胞內 GLI 的七次穿膜訊號器，也是抗癌標靶藥 **Vismodegib** 的直接靶點！",
+    "roleEn": "GPCR-like transducer that enters the primary cilium to relieve SUFU repression of GLI; target of Vismodegib.",
+    "mechanismZh": "脫離 PTCH1 抑制後累積於初級纖毛，瓦解 SUFU 對 GLI1/2 的扣留。",
+    "upEffectZh": "強力瓦解 SUFU，釋放全長活化態 GLI2/GLI1 入核。",
+    "downEffectZh": "模擬 Vismodegib 標靶抑制劑：直接切斷 PTCH1 缺失造成的異常活化！"
+  },
+  {
     "id": "SMURF2",
     "symbol": "SMURF2",
     "nameZh": "SMURF2 泛素連接酶",
@@ -1645,6 +2011,38 @@
     "downEffectZh": "KRAS 停留在非活化的 GDP 結合狀態。"
   },
   {
+    "id": "SQSTM1",
+    "symbol": "SQSTM1",
+    "nameZh": "p62 / SQSTM1 自噬受質 (暢通會下降!)",
+    "nameEn": "Sequestosome 1 (p62)",
+    "category": "effector",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "ampk_autophagy"
+    ],
+    "roleZh": "實驗室測「自噬通量（Autophagic Flux）」必配指標！它是專門把垃圾帶進自噬體一起被消化的搬運工，所以**自噬越旺、p62 越低**！",
+    "roleEn": "Selective autophagy cargo receptor degraded inside autolysosomes; decreases when autophagic flux is active.",
+    "mechanismZh": "一邊抓泛素化蛋白垃圾、一邊結合 LC3B 進溶體降解。",
+    "upEffectZh": "p62 堆積代表自噬被阻斷或溶體降解受阻（如加入 Chloroquine）。",
+    "downEffectZh": "p62 順利下降代表自噬清除通量暢通！"
+  },
+  {
+    "id": "SRC",
+    "symbol": "SRC",
+    "nameZh": "c-Src 原癌酪胺酸激酶",
+    "nameEn": "SRC Proto-Oncogene, Non-Receptor Tyrosine Kinase",
+    "category": "kinase",
+    "compartment": "membrane",
+    "pathways": [
+      "integrin_fak"
+    ],
+    "roleZh": "人類史上第一個被發現的原癌基因！與 FAK 互相磷酸化放大訊號，進而活化 Paxillin 爬行與 GRB2-MAPK 增生（Dasatinib 靶點）。",
+    "roleEn": "Prototypical non-receptor tyrosine kinase that partners with FAK to phosphorylate Paxillin and couple to GRB2/MAPK.",
+    "mechanismZh": "結合 p-Y397-FAK 後回頭磷酸化 FAK 活化環，並磷酸化 PXN 與招募 GRB2。",
+    "upEffectZh": "強力放大黏附斑動態轉換與侵襲遷移。",
+    "downEffectZh": "模擬 Dasatinib 抑制劑：壓制 Paxillin 遷移與 MAPK 交會。"
+  },
+  {
     "id": "STAT1",
     "symbol": "STAT1",
     "nameZh": "STAT1 轉錄活化因子",
@@ -1661,6 +2059,22 @@
     "downEffectZh": "完全喪失 IFN-γ 下游轉錄反應。"
   },
   {
+    "id": "STK11",
+    "symbol": "STK11",
+    "nameZh": "LKB1 (STK11) 抑癌主激酶",
+    "nameEn": "Serine/Threonine Kinase 11 (LKB1)",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "ampk_autophagy"
+    ],
+    "roleZh": "肺癌常突變的重要抑癌激酶！負責在 ATP 不足時磷酸化點燃 AMPK Thr172 開關。",
+    "roleEn": "Master tumor-suppressor kinase that phosphorylates AMPK Thr172 under energetic stress.",
+    "mechanismZh": "與 STRAD/MO25 形成複合物，直接磷酸化 PRKAA1 (AMPK) 活化環。",
+    "upEffectZh": "強力點燃 AMPK，迅速關掉 mTOR 節省能量。",
+    "downEffectZh": "模擬肺癌 STK11 缺失：即使缺能量也無法啟動 AMPK 煞車！"
+  },
+  {
     "id": "STK4",
     "symbol": "STK4",
     "nameZh": "MST1 / Hippo 上游激酶",
@@ -1675,6 +2089,22 @@
     "mechanismZh": "與 SAV1 搭檔磷酸化 LATS1 疏水基序（+P）使其活化。",
     "upEffectZh": "點燃 LATS1 激酶，扣留並抑制 YAP1/TAZ。",
     "downEffectZh": "Hippo 煞車減弱，促使 YAP1/TAZ 累積入核。"
+  },
+  {
+    "id": "SUFU",
+    "symbol": "SUFU",
+    "nameZh": "SUFU 胞質扣留煞車",
+    "nameEn": "SUFU Negative Regulator of Hedgehog Signaling",
+    "category": "inhibitor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "hedgehog"
+    ],
+    "roleZh": "在細胞質死死抱住 GLI1/GLI2 並促使其被切成抑制段的抑癌煞車（髓母細胞瘤常突變）！",
+    "roleEn": "Core cytoplasmic brake that sequesters GLI transcription factors and promotes repressor processing.",
+    "mechanismZh": "直接結合 GLI 阻止入核；受活化的 SMO 解除結合。",
+    "upEffectZh": "牢牢扣留 GLI1/GLI2，完全關閉 Hedgehog 輸出。",
+    "downEffectZh": "繞過 SMO 藥物直接釋放 GLI1/2 進入細胞核！"
   },
   {
     "id": "TCF7L2",
@@ -1878,13 +2308,30 @@
     "compartment": "cytoplasm",
     "pathways": [
       "pi3k_akt",
-      "tgfb_smad"
+      "tgfb_smad",
+      "ampk_autophagy"
     ],
     "roleZh": "mTORC1 的專屬煞車蛋白；AKT 抑制 TSC2 後，mTORC1 才會啟動合成代謝。",
     "roleEn": "GTPase-activating protein complex that inhibits Rheb and suppresses mTORC1 until inhibited by AKT.",
     "mechanismZh": "促進小 G 蛋白 Rheb 水解 GTP 而關閉 mTORC1；被 AKT 磷酸化後失去抑制力。",
     "upEffectZh": "關閉 mTORC1，抑制蛋白質合成與細胞生長。",
     "downEffectZh": "解除煞車，導致 mTORC1 過度活化（亦會反過來透過負回饋抑制 IRS1）。"
+  },
+  {
+    "id": "ULK1",
+    "symbol": "ULK1",
+    "nameZh": "ULK1 自噬總啟動激酶",
+    "nameEn": "Unc-51 Like Autophagy Activating Kinase 1",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "ampk_autophagy"
+    ],
+    "roleZh": "同時聽命於 AMPK（加油門）與 mTOR（踩煞車）的「自噬第一棒總開關」！",
+    "roleEn": "Autophagy initiation kinase positively phosphorylated by AMPK and inhibited by mTORC1.",
+    "mechanismZh": "活化後磷酸化 Beclin-1 (BECN1) 與 VPS34 複合物，開始組裝自噬體膜。",
+    "upEffectZh": "啟動 Beclin-1 → LC3B 自噬體生成並加速清除 p62。",
+    "downEffectZh": "自噬無法啟動，受損胞器與 p62 堆積。"
   },
   {
     "id": "WNT3A",
@@ -1917,6 +2364,22 @@
     "mechanismZh": "未磷酸化時入核結合 TEAD1 啟動下游生長與幹性基因。",
     "upEffectZh": "增強 TEAD1 轉錄輸出與間質幹細胞特性。",
     "downEffectZh": "削弱 YAP/TAZ 總體轉錄活性。"
+  },
+  {
+    "id": "XBP1",
+    "symbol": "XBP1",
+    "nameZh": "sXBP1 內質網擴容轉錄因子",
+    "nameEn": "X-Box Binding Protein 1 (Spliced XBP1)",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "er_stress_upr"
+    ],
+    "roleZh": "實驗室跑 RT-PCR 看有沒有出現「剪接條帶（sXBP1）」的經典 ER Stress 指標！負責擴大內質網與增加伴侶蛋白（HSPA5）幫助存活。",
+    "roleEn": "Active spliced transcription factor generated by IRE1α that expands ER folding capacity and chaperone expression.",
+    "mechanismZh": "入核開啟 ERAD 降解酵素與伴侶蛋白基因（如 HSPA5）緩解壓力。",
+    "upEffectZh": "強力增強內質網適應與蛋白質品質控制。",
+    "downEffectZh": "喪失內質網擴容救援能力，細胞對分泌壓力更脆弱。"
   },
   {
     "id": "XIAP",

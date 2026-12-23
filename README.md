@@ -1,112 +1,84 @@
-# Bio Signaling Pathway Map (`SignalingMap`)
+# SignalingMap — 互動式細胞訊息傳遞模擬與單細胞圖譜比對平台
 
-**互動式細胞訊息傳遞模擬與單細胞圖譜比對平台**
+> 為剛學完生物化學、剛踏入分子生物學與細胞實驗室的新手打造：  
+> **點一顆 2D 有機細胞 → 點膜展開受體 → 點路徑看磷酸化與負回饋 → 拖滑桿模擬 KO / OE → 回填真實 DEG / 單細胞數據比對**。
 
-為實驗室新人與生醫研究者打造：將「靜態教科書 Pathway 知識」、「基因／蛋白擾動直覺（KO / 正常 / OE）」與「真實實驗差異基因（DEG CSV）及單細胞圖譜（ArchMap / scArches）」整合在同一個視覺化介面中，並採用 **零雲端費用（無需 GCP 綁卡）的混合架構**。
-
----
-
-## 核心功能
-
-1. **通用細胞總覽（Canonical Cell Overview）→ 點選路徑展開（模組 A）**
-   - 進站先呈現一顆完整的互動細胞剖面（細胞外液 → 細胞膜磷脂雙層 → 細胞質 → 細胞核），直接點選細胞膜上的經典通用路徑即可展開詳細圖譜（後續可再細分特定器官與單細胞型別差異）。
-   - 內建 6 條經典通用訊息傳遞路徑（皆標示 `+P 磷酸化`、`-P 去磷酸化`、`Ub 降解`、`⊣ 抑制` 與負回饋）：
-     - **TGF-β / SMAD**：`TGFBR2/1` 連續磷酸化 `SMAD2/3` + `SMAD4` 入核，搭配 `SMAD7` / `SMURF2` 泛素降解負回饋
-     - **EGFR / RAS-RAF-MEK-ERK (MAPK)**：三層激酶級聯、`KRAS` 開關與 `NF1` / `DUSP6` 雙重煞車
-     - **Insulin / PI3K-AKT-mTOR**：經典雙重負調控（`AKT1 ⊣ GSK3B ⊣ GYS2`、`AKT1 ⊣ TSC2 ⊣ MTOR`、`AKT1 ⊣ FOXO1`）與 `PTEN` 煞車
-     - **IFN-γ / JAK-STAT**：受體旁 `JAK1/2` 磷酸化 `STAT1` 直達細胞核，搭配 `SOCS1` / `PTPN2` 負回饋
-     - **TNF-α / NF-κB**：`IKKβ` 磷酸化摧毀 `IκBα` 鎖頭釋放 `RELA` 入核，搭配 `A20 (TNFAIP3)` 去泛素煞車
-     - **Wnt / β-Catenin**：`DVL1` 瓦解 `APC/GSK3β` 破壞複合物使 `β-Catenin` 累積入核啟動 `LGR5 / MYC / CCND1`
-
-2. **即時基因擾動模擬與雙語註解（模組 B）**
-   - 點擊任一節點即可透過快速按鈕（`KO -2` / `KD -1` / `正常 0` / `OE +1.5` / `CA +2`）或連續滑桿模擬基因／藥物擾動，即時預覽下游訊號傳播與生理效應指標。
-   - 內建新手白話中英文角色說明，並即時串接 **MyGene.info v3 API** 查詢人類基因官方編號（Entrez / Ensembl / UniProt / 染色體位置與摘要）。
-
-3. **真實實驗數據與單細胞圖譜疊圖比對（模組 C）**
-   - 支援拖曳匯入 **DEG CSV**（`gene, log2FC, padj`）、**Google Colab 匯出的 ArchMap / scArches JSON**，或連線至 FastAPI / Colab 引擎直接上傳 **`.h5ad`** 單細胞檔案。
-   - 在 Pathway 節點上並排比較「模擬預測 vs. 實測 log2FC」，計算方向一致率（Concordance %）與 Pearson 相關係數，並主動高亮**方向相反的意外基因**（提示旁路補償或負回饋機制）。
+[![零雲端費用](https://img.shields.io/badge/Cloud%20Cost-%240%20Zero--Billing-0f766e)](#)
+[![統一蛋白池](https://img.shields.io/badge/Pathways-14%20Universal%20Pathways-2563eb)](#內建-14-條經典通用訊息傳遞路徑)
+[![GitHub Pages](https://img.shields.io/badge/Deploy-GitHub%20Pages%20%2F%20Vercel-7c3aed)](#免費公開網址部署指南)
 
 ---
 
-## 零費用混合系統架構
+## 快速閱讀文件導覽（Documentation）
 
-```text
-[Frontend: Next.js + React Flow (@xyflow/react) + Vanilla CSS]
-   ├── 模組 A：器官與細胞選擇器 + 細胞分區 Pathway 畫布（內建前端即時擾動引擎）
-   ├── 模組 B：基因白話詳解 + MyGene.info v3 即時查詢
-   └── 模組 C：DEG CSV / ArchMap JSON 疊圖比對看板 + LocalStorage（可選接 Firebase Spark 免費版）
-             │
-             └── (選配重度運算 / .h5ad) ──▶ [Local FastAPI 或 Google Colab 免費 T4 GPU]
-                                              ├── backend/ (FastAPI + 有向擾動模擬 + scanpy 介面)
-                                              └── notebooks/archmap_colab_worker.ipynb
-```
+| 文件 | 適合對象 | 內容說明 |
+| :--- | :--- | :--- |
+| **[專案白話簡介 (`docs/PROJECT_OVERVIEW.md`)](docs/PROJECT_OVERVIEW.md)** | 老師、學弟妹、合作者 | 這個專案解決什麼痛點、三大核心功能與三分鐘上手方式 |
+| **[系統架構與開發手冊 (`docs/ARCHITECTURE.md`)](docs/ARCHITECTURE.md)** | 開發者、生資人員、AI | 統一蛋白池 Schema、動態子圖擷取、自動排版、擾動公式與新增路徑 SOP |
+| **[互動式架構與檔案相依圖 (`docs/architecture-map.html`)](docs/architecture-map.html)** | 開發者、AI、教學展示 | 用瀏覽器開啟即可點擊各檔案，追蹤上下游相依與 4 條核心資料流 |
+| **[工具與免費平台說明 (`docs/TOOLS_AND_STACK.md`)](docs/TOOLS_AND_STACK.md)** | 開發者、部署維護者 | Next.js / React Flow / FastAPI / Colab / MyGene 與免費上架比較 |
+| **[開發紀錄檔 (`docs/DEVLOG.md`)](docs/DEVLOG.md)** | 團隊與追蹤歷史 | v0.1 → v3.5 完整版本演進、設計轉向與除錯紀錄 |
+| **[待辦事項與路線圖 (`docs/TODO.md`)](docs/TODO.md)** | 專案規劃者 | 已完成清單與 P0～P3 後續擴充規劃 |
 
 ---
 
-## 快速啟動（本機開發）
+## 核心特色
 
-### 1. 啟動前端（Next.js）
-前端內建完整即時擾動引擎與 CSV / JSON 比對功能，即使**不啟動後端也能獨立運行**：
+1. **有機 2D 互動細胞三欄工作台**：
+   - **左欄**：一鍵切換胞器（細胞膜、內質網 ER、粒線體、內體、細胞骨架、細胞質、細胞核、細胞外液）與 **14 條訊息傳遞路徑**。
+   - **中欄**：磷脂雙層 2D 細胞本體；**點擊細胞膜**展開所有跨膜受體與膜蛋白抽屜，**點擊任一路徑**立即展開自動排版的訊息傳遞路線圖（標示 `+P 磷酸化`、`-P 去磷酸化`、`Ub 降解`、`⊣ 負回饋`）。
+   - **右欄**：即時列出目前胞器／路徑參與蛋白，附新手中英文白話解說、**MyGene.info v3** 即時基因資料，以及直連 **NCBI Gene**、**GeneCards**、**UniProt** 的按鈕。
+2. **統一蛋白池知識圖譜（Single Source of Truth）**：
+   - 全系統 **150+ 不重複蛋白、35+ 跨路徑交會樞紐、200+ 有向交互作用**，點任一蛋白（如 `AKT1`、`GSK3B`、`RHOA`、`MYC`、`BCL2`）即可由系統動態抓出跨路徑上下游網路！
+3. **真實實驗數據與單細胞比對（零費用混合架構）**：
+   - 前端純瀏覽器端即支援拖入 **DEG CSV** 或 **Colab 匯出的 ArchMap / scArches JSON**，自動計算方向一致率、Pearson $r$ 並標亮方向相反的旁路／負回饋基因。
+   - 處理大型 `.h5ad` 單細胞檔時，可透過 [`notebooks/archmap_colab_worker.ipynb`](notebooks/archmap_colab_worker.ipynb) 在 **Google Colab 免費 GPU** 執行，完全無需綁定信用卡。
+
+---
+
+## 內建 14 條經典通用訊息傳遞路徑
+
+1. **TGF-β / SMAD**（含 Core 核心主幹 ＋ Full 完整 *Nature STTT 2024* Non-SMAD `TAK1/PI3K/ERK/RhoA` 支線）
+2. **EGFR / RAS-RAF-MEK-ERK (MAPK)**（三層激酶級聯、`KRAS` 突變繞過與 `Trametinib`）
+3. **Insulin / PI3K-AKT-mTOR**（經典雙重負調控、`PTEN` 煞車與 `MTOR` 營養回饋）
+4. **IFN-γ / JAK-STAT**（膜直達細胞核、`SOCS1`/`PTPN2` 煞車與 `Baricitinib`）
+5. **TNF-α / NF-κB**（`IKKβ ⊣ IκBα ⊣ RELA` 釋放與 `A20` 去泛素煞車）
+6. **Wnt / β-Catenin**（`APC/GSK3β` 破壞複合物、`CHIR99021` 與 `LGR5` 幹細胞標記）
+7. **Notch 接觸命運**（鄰近細胞 `DLL1`、`ADAM10`/`PSEN1` 兩段切割與 `DAPT` 抑制劑）
+8. **Hippo / YAP-TAZ 機械力**（接觸抑制 `NF2→MST1→LATS1` vs. 硬基質 `RhoA/ROCK1` 釋放 `YAP/TAZ`）
+9. **GPCR / Gs-cAMP-PKA**（生化銜接分生橋樑：`ADRB2→Gαs→cAMP→PKA→CREB1`，與胰島素拮抗！）
+10. **p53 / 粒線體與外源性凋亡**（`FAS/Casp8` ＋ `p53/PUMA ⊣ BCL2 → BAX → Cyt c → Casp9/3 → PARP1`、`Venetoclax`、`Nutlin-3`）
+11. **Hedgehog / GLI**（初級纖毛 `SHH → PTCH1 ⊣ SMO ⊣ SUFU ⊣ GLI1/2` 與抗癌藥 `Vismodegib`）
+12. **AMPK / 自噬與能量感測**（`LKB1 → AMPK ⊣ mTOR`、`ULK1 → Beclin-1 → LC3B / p62`、`Metformin` 與 `Rapamycin`）
+13. **Integrin / FAK 基質黏附**（`FN1 → ITGB1/ITGAV → FAK (PTK2) → SRC → PXN`，串聯 `RhoA/AKT/MAPK` 與 `Defactinib`）
+14. **ER Stress / UPR 內質網壓力**（`BiP/HSPA5` 釋放 `IRE1α→XBP1`、`PERK→eIF2α→ATF4→CHOP`、`ATF6`，過度壓力串聯 `BCL2/PUMA` 凋亡！）
+
+---
+
+## 免費公開網址部署指南（\$0 免信用卡）
+
+本專案已內建 **GitHub Pages 自動部署工作流**（[`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml)）：
+
+1. 前往本儲存庫的 **Settings → Pages**。
+2. 在 **Build and deployment → Source** 選擇 **`GitHub Actions`**。
+3. 每次推送到 `main`，GitHub Actions 會自動編譯純靜態網站並發布至：  
+   **`https://micheallin.github.io/bio-signaling-pathway-map/`**
+
+（也可免費匯入 **Vercel Hobby**，將 Root Directory 設為 `frontend` 即可自動上線！）
+
+---
+
+## 本機開發快速啟動
 
 ```bash
-cd frontend
-npm install
-npm run dev
-```
+# 1. 前端（可完全獨立執行，免後端）
+cd frontend && npm install && npm run dev
 
-開啟 `http://localhost:3000`。
-
-### 2. 啟動 Python FastAPI 後端（選配）
-
-```bash
-cd backend
-python3 -m venv .venv
-source .venv/bin/activate
+# 2. 後端（選配，提供 REST API 與 .h5ad 單細胞介面）
+cd backend && python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
-```
 
-啟動後可在前端右側 **「Colab / 專案」** 分頁輸入 `http://localhost:8000` 測試連線。
-
-執行後端單元測試：
-
-```bash
-cd backend
-PYTHONPATH=. .venv/bin/pytest tests/ -v
-```
-
-### 3. Google Colab 免費 GPU 單細胞分析工作流（`.h5ad` / `scArches` / `decoupleR`）
-
-免綁定信用卡、不需在本機安裝 Conda / PyTorch：
-
-1. 在 Google Colab 開啟 [`notebooks/archmap_colab_worker.ipynb`](notebooks/archmap_colab_worker.ipynb)。
-2. **模式 A（檔案匯出，最穩推薦）**：執行第 1–4 格跑完 `scanpy` / `scArches` + `decoupleR`，自動下載 `archmap_pathway_overlay.json`，拖進前端「數據比對」分頁即刻疊圖。
-3. **模式 B（即時 API 連線）**：執行第 5 格啟動 FastAPI + Cloudflare Quick Tunnel，將印出的 `https://*.trycloudflare.com` 網址貼進前端「Colab / 專案」連線框。
-
----
-
-## 專案目錄結構
-
-```text
-bio-signaling-pathway-map/
-├── data/
-│   ├── pool/                      # 【統一知識圖譜池 v2】Single Source of Truth（對齊 OmniPath）
-│   │   ├── proteins.json          # 81 個不重複蛋白池（含 20 個跨路徑交會樞紐）
-│   │   ├── interactions.json      # 97 條帶正負號、+P/抑制/Ub 標籤與 core/extended 層級的邊池
-│   │   └── entries.json           # 6 大入口分類索引、起始種子蛋白與預設教學情境
-│   ├── pathways/                  # 原始路徑來源檔
-│   └── sample_experiments/        # 示範 DEG CSV 與 ArchMap JSON 測試資料
-├── backend/
-│   ├── app/
-│   │   ├── graph_pool.py          # 動態子圖抓取（依路徑 Core/Full 或任意蛋白起點）與自動分層排版
-│   │   ├── simulator.py           # 有向正負號擾動傳播引擎
-│   │   ├── comparator.py          # DEG CSV / ArchMap JSON 比對與一致度分析
-│   │   ├── singlecell.py          # .h5ad 單細胞讀取與 scanpy / ArchMap 介面
-│   │   └── main.py                # FastAPI 路由（/api/pool/*, /api/simulate, /api/compare/*）
-│   ├── tests/                     # Pytest 知識圖譜與生物學方向性測試
-│   ├── requirements.txt           # 輕量核心套件
-│   └── requirements-bio.txt       # 進階生資套件（scanpy / anndata / decoupler / scarches）
-├── notebooks/
-│   └── archmap_colab_worker.ipynb # Google Colab 免費 GPU 單細胞分析與 Tunnel 啟動筆記本
-└── frontend/                      # Next.js + TypeScript + React Flow + 動態圖譜引擎 (graphPool.ts)
+# 3. 後端自動化測試
+cd backend && PYTHONPATH=. .venv/bin/pytest tests/ -v
 ```

@@ -1,0 +1,75 @@
+# SignalingMap — 開發紀錄檔（Development Log）
+
+記錄專案從構想到現階段的每一次重大演進、架構決策、遭遇問題與驗證結果。
+
+---
+
+## 2026-12-23 — v3.5：完整專案文件體系、擴充至 14 條路徑（涵蓋 ER 胞器）與 GitHub Pages 免費公開部署
+
+### 本次新增與變更
+- **完整文件體系 (`docs/`)**：
+  - 新增 [`docs/PROJECT_OVERVIEW.md`](./PROJECT_OVERVIEW.md)（給教授與實驗室新人的白話簡介）。
+  - 新增 [`docs/ARCHITECTURE.md`](./ARCHITECTURE.md)（給開發者與 AI 的架構、演算法、Schema 與擴充 SOP）。
+  - 新增 [`docs/DEVLOG.md`](./DEVLOG.md)、[`docs/TODO.md`](./TODO.md)、[`docs/TOOLS_AND_STACK.md`](./TOOLS_AND_STACK.md)。
+  - 新增互動式檔案相依與架構視覺化網頁 [`docs/architecture-map.html`](./architecture-map.html)。
+- **路徑庫擴充（10 → 14 條路徑）**：
+  - 新增 **Hedgehog / GLI**（初級纖毛、`PTCH1 ⊣ SMO ⊣ SUFU ⊣ GLI1`、Vismodegib 藥物）。
+  - 新增 **AMPK / 自噬與能量感測**（`STK11 → AMPK ⊣ MTOR`、`ULK1 → BECN1 → LC3B/p62`、Metformin 與 Rapamycin）。
+  - 新增 **Integrin / FAK 細胞外基質黏附**（`FN1 → ITGB1/ITGAV → PTK2/SRC → PXN`，串聯 `RHOA`/`PIK3CA`/`GRB2` 跨路徑大交會）。
+  - 新增 **ER Stress / UPR 內質網壓力反應**（`HSPA5/BiP` 釋放 `IRE1α→XBP1`、`PERK→eIF2α→ATF4→CHOP`、`ATF6`，串聯 `BCL2`/`BBC3` 誘導凋亡）。
+- **新增「內質網 (ER)」為獨立可點擊胞器**：在左側胞器欄與 2D 有機細胞畫布上皆可直接點擊內質網檢視 ER Stress / UPR 相關蛋白。
+- **免費公開網址自動部署**：更新 `frontend/next.config.ts` 支援 `GITHUB_PAGES=true` 靜態匯出，並新增 `.github/workflows/deploy-pages.yml`，推送 GitHub 後即可於 GitHub Pages 免費生成公開網址。
+
+---
+
+## 2026-12-23 — v3.0：擴充至 10 條經典路徑（Commit `9506ac1`）
+
+### 新增內容
+- 新增 **4 條核心通用路徑**：
+  1. `notch`（Notch 接觸命運：`DLL1 → NOTCH1 → ADAM10/PSEN1 → RBPJ/MAML1 → HES1/HEY1/MYC`，內建 DAPT 預設）。
+  2. `hippo_yap`（Hippo / YAP-TAZ 機械力：`FAT4 → NF2 → STK4 → LATS1 ⊣ YAP1/WWTR1 → TEAD1 → CCN2/BIRC5`，跨連結 `RHOA/ROCK1`）。
+  3. `gpcr_camp`（GPCR / cAMP-PKA：`GCG → ADRB2 → GNAS → ADCY6 → PRKACA → CREB1 → PCK1/PPARGC1A`，直接拮抗胰島素 `GYS2`）。
+  4. `apoptosis`（p53 / 粒線體與外源性凋亡：`FASLG/FAS/CASP8` ＋ `TP53/MDM2/BBC3 ⊣ BCL2 → BAX → CYCS → CASP9 → CASP3 → PARP1`，含 `AKT1` 存活交會）。
+- 統一蛋白池成長至 **122 個不重複蛋白、27 個跨路徑交會樞紐、153 條交互作用**。
+- 2D 細胞畫布將 10 組膜受體以 36° 等距環繞排版，並擴充粒線體／細胞骨架／內體的參與蛋白清單。
+- 驗證：後端 `pytest` 6/6 通過；前端 `lint`/`build` 0 錯誤；無頭瀏覽器 1440×900 實測通過。
+
+---
+
+## 2026-12-22 — v2.5：2D 有機細胞三欄互動工作台（Commit `4f4ad4b`）
+
+### 設計轉向
+- 參考使用者分享的有機細胞視覺互動風格，將原本的靜態總覽頁重構為 **三欄式 2D 有機細胞工作台**：
+  - **左欄 (`LeftNavigator.tsx`)**：色點膠囊分類切換「胞器與構造」與「訊息傳遞」。
+  - **中欄 (`InteractiveCellStage.tsx`)**：柔和薄荷漸層上的 2D 磷脂雙層細胞本體、流動訊息粒子、懸停深色提示卡與底部浮動膠囊控制列；**點擊細胞膜即展開受體抽屜**。
+  - **右欄 (`InspectorPanel.tsx`)**：即時列出當前胞器或路徑的所有參與蛋白，並補上醒目的 **NCBI Gene**、**GeneCards**、**UniProt** 外連按鈕。
+- 修補細節：微調 SVG `viewBox` 與抽屜展開時的緊湊高度，確保頂部受體標籤不被狀態列遮擋；修正 Header 麵包屑重複後綴與 ESLint 警告。
+
+---
+
+## 2026-12-22 — v2.0：統一蛋白池知識圖譜與 TGF-β Non-SMAD 支線（Commit `a1d3e56`）
+
+### 架構升級
+- 應使用者「所有蛋白集中放池子，由系統動態抓分類，並對齊 *Nature STTT (2024)* TGF-β 綜述補齊省略分子」的需求，全面改寫為 **Unified Protein Pool v2**：
+  - 建立 `data/pool/{proteins,interactions,entries}.json`（初版 81 蛋白、20 跨路徑樞紐、97 條邊）。
+  - 前後端實作 `graphPool.ts` / `graph_pool.py` 動態子圖擷取與分區重心自動排版（消除所有硬編碼座標）。
+  - 新增 `ProteinPoolExplorer.tsx`，支援點選任一蛋白為種子展開跨路徑上下游網路。
+  - TGF-β 支援切換 **核心主幹 (Core)** 與 **完整含 Non-SMAD 支線 (Full)**（納入 Latent `ITGAV/LTBP1`、`TGFBR3`、`BAMBI`、`SARA`、`SKI` 與 `TAK1/p38/JNK/IKKβ`、`PI3K/AKT/mTOR`、`ShcA/GRB2/ERK`、`RhoA/ROCK1`）。
+
+---
+
+## 2026-12-22 — v1.0：通用細胞總覽與 6 條常見路徑（Commit `c8f4ca7`）
+
+- 依照「先給剛學完生化的新手看通用細胞與經典路徑，再細分器官」回饋，新增 `CellOverview.tsx` 通用細胞剖面，並擴充至 6 條通用路徑（新增 TGF-β/SMAD、TNF/NF-κB、Wnt/β-Catenin），全面於邊上標示 `+P 磷酸化`、`-P 去磷酸化`、`Ub 降解` 與 `⊣ 負回饋`。
+
+---
+
+## 2026-12-22 — v0.1：零費用混合架構 MVP（Commit `83d804d`）
+
+- 確認使用者既有 GCP 帳號免費試用額度已過期、不適用 Starter Tier，確立 **0 元免綁卡架構**（Next.js + React Flow + 本地/Colab FastAPI + `archmap_colab_worker.ipynb`）。
+- 完成初版 3 條器官路徑、有向擾動傳播模擬器、MyGene.info v3 查詢、DEG CSV / ArchMap JSON 比對與 5 份示範資料。
+- 解決過的前期技術坑：
+  - 移除 `next/font/google` 以避免無外網建置報錯。
+  - 修正 React 19 `react-hooks/set-state-in-effect` ESLint 規範。
+  - 將畫布上方 HUD 改為獨立不重疊列並移除遮擋節點的 MiniMap。
+  - 透過 `next.config.ts` `/local-engine/:path*` proxy 與 CORS 標頭解決瀏覽器跨來源問題。

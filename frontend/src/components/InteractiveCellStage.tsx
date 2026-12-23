@@ -10,6 +10,7 @@ export type OrganelleId =
   | "membrane"
   | "cytoplasm"
   | "nucleus"
+  | "er"
   | "endosome"
   | "mitochondria"
   | "cytoskeleton";
@@ -32,10 +33,11 @@ interface ReceptorAnchor {
   proteinSymbols: string[];
 }
 
+// 12 transmembrane receptor complexes spaced evenly every 30 degrees around the phospholipid bilayer (zero overlap!)
 const RECEPTOR_ANCHORS: ReceptorAnchor[] = [
   {
     pathwayId: "tgfb_smad",
-    angleDeg: -126,
+    angleDeg: -120,
     label: "TGF-β / SMAD",
     receptorText: "TGFBR2 / 1",
     color: "#0d9488",
@@ -53,7 +55,7 @@ const RECEPTOR_ANCHORS: ReceptorAnchor[] = [
   },
   {
     pathwayId: "pi3k_akt",
-    angleDeg: -54,
+    angleDeg: -60,
     label: "PI3K / AKT",
     receptorText: "INSR / PI3K",
     color: "#0f766e",
@@ -62,7 +64,7 @@ const RECEPTOR_ANCHORS: ReceptorAnchor[] = [
   },
   {
     pathwayId: "jak_stat",
-    angleDeg: -18,
+    angleDeg: -30,
     label: "IFN-γ / JAK-STAT",
     receptorText: "IFNGR / JAK",
     color: "#2563eb",
@@ -71,7 +73,7 @@ const RECEPTOR_ANCHORS: ReceptorAnchor[] = [
   },
   {
     pathwayId: "tnf_nfkb",
-    angleDeg: 18,
+    angleDeg: 0,
     label: "TNF / NF-κB",
     receptorText: "TNFR1 / TRAF2",
     color: "#d97706",
@@ -80,12 +82,21 @@ const RECEPTOR_ANCHORS: ReceptorAnchor[] = [
   },
   {
     pathwayId: "gpcr_camp",
-    angleDeg: 54,
+    angleDeg: 30,
     label: "GPCR / cAMP-PKA",
     receptorText: "ADRB2 / Gαs",
     color: "#db2777",
     ligand: "升糖素 / 腎上腺素",
     proteinSymbols: ["ADRB2", "GNAS", "ADCY6", "ARRB2"],
+  },
+  {
+    pathwayId: "ampk_autophagy",
+    angleDeg: 60,
+    label: "AMPK / 自噬",
+    receptorText: "ADIPOR1 / AMPK",
+    color: "#16a34a",
+    ligand: "脂聯素 / 低 ATP",
+    proteinSymbols: ["ADIPOR1", "STK11", "PRKAA1", "ULK1"],
   },
   {
     pathwayId: "apoptosis",
@@ -97,8 +108,17 @@ const RECEPTOR_ANCHORS: ReceptorAnchor[] = [
     proteinSymbols: ["FAS", "CASP8", "TP53", "BAX", "BCL2"],
   },
   {
+    pathwayId: "integrin_fak",
+    angleDeg: 120,
+    label: "Integrin / FAK",
+    receptorText: "ITGB1 / PTK2",
+    color: "#ea580c",
+    ligand: "Fibronectin",
+    proteinSymbols: ["ITGB1", "ITGAV", "PTK2", "SRC", "PXN"],
+  },
+  {
     pathwayId: "hippo_yap",
-    angleDeg: 126,
+    angleDeg: 150,
     label: "Hippo / YAP-TAZ",
     receptorText: "NF2 / Merlin",
     color: "#059669",
@@ -106,8 +126,30 @@ const RECEPTOR_ANCHORS: ReceptorAnchor[] = [
     proteinSymbols: ["NF2", "STK4", "LATS1", "YAP1"],
   },
   {
+    pathwayId: "hedgehog",
+    angleDeg: 180,
+    label: "Hedgehog / GLI",
+    receptorText: "PTCH1 ⊣ SMO",
+    color: "#8b5cf6",
+    ligand: "SHH",
+    proteinSymbols: ["PTCH1", "SMO", "SUFU", "GLI1"],
+  },
+  {
+    pathwayId: "wnt_betacatenin",
+    angleDeg: -150,
+    label: "Wnt / β-Catenin",
+    receptorText: "FZD1 / LRP6",
+    color: "#0284c7",
+    ligand: "Wnt3a",
+    proteinSymbols: ["FZD1", "LRP6"],
+  },
+];
+
+// Additional membrane/organelle pathways shown in the Membrane Expansion Drawer (all 14 accessible!)
+const EXTRA_MEMBRANE_GROUPS: ReceptorAnchor[] = [
+  {
     pathwayId: "notch",
-    angleDeg: 162,
+    angleDeg: 165,
     label: "Notch 接觸命運",
     receptorText: "NOTCH1 / PSEN1",
     color: "#7c3aed",
@@ -115,13 +157,13 @@ const RECEPTOR_ANCHORS: ReceptorAnchor[] = [
     proteinSymbols: ["NOTCH1", "ADAM10", "PSEN1", "NUMB"],
   },
   {
-    pathwayId: "wnt_betacatenin",
-    angleDeg: -162,
-    label: "Wnt / β-Catenin",
-    receptorText: "FZD1 / LRP6",
-    color: "#0284c7",
-    ligand: "Wnt3a",
-    proteinSymbols: ["FZD1", "LRP6"],
+    pathwayId: "er_stress_upr",
+    angleDeg: -135,
+    label: "ER Stress / UPR (內質網膜)",
+    receptorText: "BiP ⊣ IRE1α / PERK / ATF6",
+    color: "#d97706",
+    ligand: "未折疊蛋白",
+    proteinSymbols: ["HSPA5", "ERN1", "EIF2AK3", "ATF6"],
   },
 ];
 
@@ -132,43 +174,49 @@ const ORGANELLE_META: Record<
   extracellular: {
     nameZh: "細胞外液與配體",
     nameEn: "Extracellular Space",
-    descZh: "荷爾蒙、生長因子、細胞激素、鄰近細胞配體（DLL1/FAT4）與死亡配體（FasL）在此與膜受體結合。",
+    descZh: "荷爾蒙、生長因子、細胞激素、基質蛋白（FN1）、SHH 與死亡配體（FasL）在此與膜受體結合。",
     color: "#0891b2",
   },
   membrane: {
-    nameZh: "細胞膜（磷脂雙層與 10 大受體家族）",
+    nameZh: "細胞膜（磷脂雙層與 14 大受體／膜感測家族）",
     nameEn: "Plasma Membrane",
-    descZh: "細胞接收外界訊息的第一線大門！下方已展開鑲嵌在細胞膜上的 10 大受體與跨膜訊號入口；點選任一路徑即可展開完整傳遞路線圖。",
+    descZh: "細胞接收外界訊息的第一線大門！下方已展開 14 大路徑受體與膜上感測蛋白；點選任一路徑即可展開完整傳遞路線圖。",
     color: "#d97706",
   },
   cytoplasm: {
-    nameZh: "細胞質（激酶與傳訊中樞）",
+    nameZh: "細胞質（激酶、自噬與傳訊中樞）",
     nameEn: "Cytoplasm",
-    descZh: "激酶進行連續磷酸化（+P）、第二傳訊者 cAMP/PKA、YAP 扣留與凋亡蛋白酶級聯的核心戰場。",
+    descZh: "激酶進行連續磷酸化（+P）、第二傳訊者 cAMP/PKA、AMPK 自噬體（LC3B）與凋亡級聯的核心戰場。",
     color: "#0f766e",
   },
   nucleus: {
     nameZh: "細胞核（轉錄調控中心）",
     nameEn: "Nucleus",
-    descZh: "活化的轉錄因子（SMAD4、RBPJ、TEAD1、CREB1、STAT1、RELA、β-Catenin、MYC）在此開啟目標基因。",
+    descZh: "活化的轉錄因子（SMAD4、RBPJ、TEAD1、GLI1、CREB1、XBP1、ATF4、STAT1、RELA、β-Catenin）在此開啟目標基因。",
     color: "#6366f1",
   },
+  er: {
+    nameZh: "內質網（蛋白質折疊與 ER Stress / UPR）",
+    nameEn: "Endoplasmic Reticulum (ER)",
+    descZh: "分泌蛋白折疊工廠！當未折疊蛋白塞車耗竭 BiP (HSPA5) 時，立刻釋放 IRE1α→sXBP1、ATF6 與 PERK→eIF2α→ATF4→CHOP 三大警報！",
+    color: "#2563eb",
+  },
   endosome: {
-    nameZh: "內體與囊泡（受體內吞／SARA／β-Arrestin）",
-    nameEn: "Endosomes & Vesicles",
-    descZh: "早內體膜上的 SARA 遞送 SMAD2/3，同時 NUMB 與 β-Arrestin-2 負責調控 Notch 與 GPCR 受體內吞回收或降解。",
+    nameZh: "內體與囊泡（受體內吞／自噬體／SARA）",
+    nameEn: "Endosomes, Vesicles & Autophagosomes",
+    descZh: "早內體膜上的 SARA 遞送 SMAD2/3，NUMB/β-Arrestin 調控受體回收，同時 ULK1/Beclin-1/LC3B 負責自噬體包覆清除 p62。",
     color: "#db2777",
   },
   mitochondria: {
-    nameZh: "粒線體（能量與凋亡不歸點）",
+    nameZh: "粒線體（能量代謝與凋亡不歸點）",
     nameEn: "Mitochondria",
-    descZh: "外膜上的 BCL-2 與 BAX 決定是否釋放細胞色素 c（CYCS）啟動 Caspase-9/3 凋亡，亦受 PGC-1α 與 AKT 調控。",
+    descZh: "外膜上的 BCL-2 與 BAX 決定是否釋放細胞色素 c（CYCS）啟動 Caspase-9/3 凋亡，亦受 AMPK 與 PGC-1α 調控生合成。",
     color: "#ea580c",
   },
   cytoskeleton: {
-    nameZh: "細胞骨架（RhoA/ROCK1 與 Hippo 機械力）",
+    nameZh: "細胞骨架（Integrin/FAK 遷移與 Hippo 機械力）",
     nameEn: "Cytoskeleton",
-    descZh: "肌動蛋白張力（RhoA → ROCK1）同時驅動 TGF-β EMT 遷移並抑制 Hippo/LATS1 煞車，釋放 YAP/TAZ 入核！",
+    descZh: "整合素 FAK/SRC 驅動 Paxillin→Rac1 偽足遷移，而 RhoA→ROCK1 張力同步推動 EMT 並抑制 Hippo/LATS1 釋放 YAP/TAZ！",
     color: "#16a34a",
   },
 };
@@ -186,16 +234,31 @@ export function getProteinsForOrganelle(organelle: OrganelleId): PoolProtein[] {
   if (organelle === "nucleus") {
     return POOL_PROTEINS.filter((p) => p.compartment === "nucleus");
   }
+  if (organelle === "er") {
+    const syms = new Set([
+      "HSPA5",
+      "ERN1",
+      "EIF2AK3",
+      "ATF6",
+      "EIF2S1",
+      "XBP1",
+      "ATF4",
+      "DDIT3",
+    ]);
+    return POOL_PROTEINS.filter((p) => syms.has(p.symbol));
+  }
   if (organelle === "endosome") {
     const syms = new Set([
       "ZFYVE9",
       "TGFBR1",
-      "TGFBR2",
-      "SMURF2",
       "NUMB",
       "NOTCH1",
       "ARRB2",
       "ADRB2",
+      "ULK1",
+      "BECN1",
+      "MAP1LC3B",
+      "SQSTM1",
     ]);
     return POOL_PROTEINS.filter((p) => syms.has(p.symbol));
   }
@@ -209,20 +272,23 @@ export function getProteinsForOrganelle(organelle: OrganelleId): PoolProtein[] {
       "CASP3",
       "XIAP",
       "PPARGC1A",
+      "PRKAA1",
       "AKT1",
     ]);
     return POOL_PROTEINS.filter((p) => syms.has(p.symbol));
   }
   // cytoskeleton
   const syms = new Set([
+    "PTK2",
+    "SRC",
+    "PXN",
+    "RAC1",
     "RHOA",
     "ROCK1",
     "NF2",
     "LATS1",
     "YAP1",
     "WWTR1",
-    "SNAI1",
-    "MAPK14",
   ]);
   return POOL_PROTEINS.filter((p) => syms.has(p.symbol));
 }
@@ -391,20 +457,37 @@ export function InteractiveCellStage({
             <rect x="466" y="182" width="18" height="9" rx="3" fill="#0284c7" stroke="none" />
           </g>
 
-          {/* Rough ER Folded Ribbons wrapping near Nucleus */}
-          <g pointerEvents="none" opacity="0.82">
+          {/* Rough ER Folded Ribbons wrapping near Nucleus (Clickable ER Stress / UPR!) */}
+          <g
+            id="organelle-er"
+            className="cell-hit-part"
+            opacity={selectedOrganelle === "er" ? 1 : 0.85}
+            onMouseEnter={() =>
+              setHoverTip({
+                text: "內質網 Endoplasmic Reticulum",
+                sub: "ER Stress / UPR：BiP 釋放 IRE1α / PERK / ATF6",
+                x: 292,
+                y: 342,
+              })
+            }
+            onMouseLeave={() => setHoverTip(null)}
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelectOrganelle("er");
+            }}
+          >
             <path
               d="M 275 232 C 252 260 255 315 282 350 C 304 378 345 385 376 376"
               fill="none"
-              stroke="#3b82f6"
-              strokeWidth="12"
+              stroke={selectedOrganelle === "er" ? "#1d4ed8" : "#3b82f6"}
+              strokeWidth={selectedOrganelle === "er" ? "14" : "12"}
               strokeLinecap="round"
             />
             <path
               d="M 258 250 C 236 284 242 332 272 366 C 296 392 338 400 368 394"
               fill="none"
-              stroke="#2563eb"
-              strokeWidth="9"
+              stroke={selectedOrganelle === "er" ? "#1e40af" : "#2563eb"}
+              strokeWidth={selectedOrganelle === "er" ? "11" : "9"}
               strokeLinecap="round"
             />
           </g>
@@ -727,7 +810,7 @@ export function InteractiveCellStage({
           </div>
 
           <div className="membrane-receptor-grid">
-            {RECEPTOR_ANCHORS.map((r) => {
+            {[...RECEPTOR_ANCHORS, ...EXTRA_MEMBRANE_GROUPS].map((r) => {
               const entry = POOL_ENTRIES.find((e) => e.id === r.pathwayId);
               return (
                 <div key={r.pathwayId} className="membrane-group-card">

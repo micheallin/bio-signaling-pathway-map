@@ -50,9 +50,10 @@ const ORGANELLE_LABELS_ZH: Record<OrganelleId, string> = {
   extracellular: "細胞外液與配體",
   cytoplasm: "細胞質激酶與傳訊中樞",
   nucleus: "細胞核轉錄調控中心",
-  endosome: "內體／囊泡（SARA 內吞）",
-  mitochondria: "粒線體（存活與能量）",
-  cytoskeleton: "細胞骨架（RhoA / EMT）",
+  er: "內質網 ER（蛋白質折疊／UPR）",
+  endosome: "內體／自噬體（SARA／LC3B）",
+  mitochondria: "粒線體（能量與凋亡不歸點）",
+  cytoskeleton: "細胞骨架（FAK 遷移／RhoA）",
 };
 
 const POOL_BY_ID = new Map<string, PoolProtein>(
