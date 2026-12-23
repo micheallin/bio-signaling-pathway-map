@@ -1,0 +1,785 @@
+"use client";
+
+import React, { useMemo, useState } from "react";
+import { ArrowRight, Layers, Pause, Play, RotateCcw, Tag, ZoomIn, ZoomOut } from "lucide-react";
+import { POOL_ENTRIES, POOL_PROTEINS, PoolProtein } from "@/lib/graphPool";
+import { DetailLevel } from "@/lib/types";
+
+export type OrganelleId =
+  | "extracellular"
+  | "membrane"
+  | "cytoplasm"
+  | "nucleus"
+  | "endosome"
+  | "mitochondria"
+  | "cytoskeleton";
+
+interface InteractiveCellStageProps {
+  selectedOrganelle: OrganelleId | null;
+  onSelectOrganelle: (id: OrganelleId) => void;
+  onOpenPathway: (pathwayId: string, detail?: DetailLevel) => void;
+  onSelectProtein: (symbol: string) => void;
+  selectedProteinSymbol: string | null;
+}
+
+interface ReceptorAnchor {
+  pathwayId: string;
+  angleDeg: number;
+  label: string;
+  receptorText: string;
+  color: string;
+  ligand: string;
+  proteinSymbols: string[];
+}
+
+const RECEPTOR_ANCHORS: ReceptorAnchor[] = [
+  {
+    pathwayId: "tgfb_smad",
+    angleDeg: -132,
+    label: "TGF-β / SMAD",
+    receptorText: "TGFBR2 / 1",
+    color: "#0d9488",
+    ligand: "TGF-β1",
+    proteinSymbols: ["TGFBR2", "TGFBR1", "TGFBR3", "BAMBI", "SMURF2", "TRAF6", "SHC1"],
+  },
+  {
+    pathwayId: "egfr_mapk",
+    angleDeg: -96,
+    label: "EGFR / MAPK",
+    receptorText: "EGFR (RTK)",
+    color: "#c2410c",
+    ligand: "EGF",
+    proteinSymbols: ["EGFR", "GRB2", "SOS1", "KRAS", "NF1"],
+  },
+  {
+    pathwayId: "pi3k_akt",
+    angleDeg: -58,
+    label: "PI3K / AKT",
+    receptorText: "INSR / PI3K",
+    color: "#0f766e",
+    ligand: "Insulin",
+    proteinSymbols: ["INSR", "IRS1", "PIK3CA", "PTEN"],
+  },
+  {
+    pathwayId: "jak_stat",
+    angleDeg: -22,
+    label: "IFN-γ / JAK-STAT",
+    receptorText: "IFNGR / JAK",
+    color: "#2563eb",
+    ligand: "IFN-γ",
+    proteinSymbols: ["IFNGR1", "JAK1", "JAK2"],
+  },
+  {
+    pathwayId: "tnf_nfkb",
+    angleDeg: 18,
+    label: "TNF / NF-κB",
+    receptorText: "TNFR1 / TRAF2",
+    color: "#d97706",
+    ligand: "TNF-α",
+    proteinSymbols: ["TNFRSF1A", "TRAF2"],
+  },
+  {
+    pathwayId: "wnt_betacatenin",
+    angleDeg: -165,
+    label: "Wnt / β-Catenin",
+    receptorText: "FZD1 / LRP6",
+    color: "#0284c7",
+    ligand: "Wnt3a",
+    proteinSymbols: ["FZD1", "LRP6"],
+  },
+];
+
+const ORGANELLE_META: Record<
+  OrganelleId,
+  { nameZh: string; nameEn: string; descZh: string; color: string }
+> = {
+  extracellular: {
+    nameZh: "細胞外液與配體",
+    nameEn: "Extracellular Space",
+    descZh: "荷爾蒙、生長因子、細胞激素與潛伏態 TGF-β 複合物在此聚集，準備與膜受體結合。",
+    color: "#0891b2",
+  },
+  membrane: {
+    nameZh: "細胞膜（磷脂雙層與受體）",
+    nameEn: "Plasma Membrane",
+    descZh: "細胞接收外界訊息的第一線大門！下方已展開鑲嵌在細胞膜上的受體與膜內側轉接蛋白；點選任一路徑受體（如 TGF-β）即可展開整條傳遞路線圖。",
+    color: "#d97706",
+  },
+  cytoplasm: {
+    nameZh: "細胞質（激酶與傳訊中樞）",
+    nameEn: "Cytoplasm",
+    descZh: "激酶進行連續磷酸化（+P）、泛素降解與負回饋煞車的核心戰場。",
+    color: "#0f766e",
+  },
+  nucleus: {
+    nameZh: "細胞核（轉錄調控中心）",
+    nameEn: "Nucleus",
+    descZh: "活化的轉錄因子（SMAD4、STAT1、RELA、β-Catenin、MYC）穿過核孔進入此處開啟目標基因。",
+    color: "#6366f1",
+  },
+  endosome: {
+    nameZh: "內體與囊泡（受體內吞／SARA）",
+    nameEn: "Endosomes & Vesicles",
+    descZh: "早內體膜上的 SARA (ZFYVE9) 負責把 SMAD2/3 遞給內吞中的 TGFBR1 磷酸化，同時也調控受體回收或降解。",
+    color: "#db2777",
+  },
+  mitochondria: {
+    nameZh: "粒線體（能量與存活守門員）",
+    nameEn: "Mitochondria",
+    descZh: "除了提供 ATP 供激酶磷酸化使用，外膜上的 BCL2 家族也受 NF-κB / AKT 調控以決定細胞存活或凋亡。",
+    color: "#ea580c",
+  },
+  cytoskeleton: {
+    nameZh: "細胞骨架（微管與肌動蛋白）",
+    nameEn: "Cytoskeleton",
+    descZh: "TGF-β Non-SMAD 支線（RhoA → ROCK1）重組肌動蛋白壓力纖維，驅動 EMT 與細胞移動。",
+    color: "#16a34a",
+  },
+};
+
+export function getProteinsForOrganelle(organelle: OrganelleId): PoolProtein[] {
+  if (organelle === "extracellular") {
+    return POOL_PROTEINS.filter((p) => p.compartment === "extracellular");
+  }
+  if (organelle === "membrane") {
+    return POOL_PROTEINS.filter((p) => p.compartment === "membrane");
+  }
+  if (organelle === "cytoplasm") {
+    return POOL_PROTEINS.filter((p) => p.compartment === "cytoplasm");
+  }
+  if (organelle === "nucleus") {
+    return POOL_PROTEINS.filter((p) => p.compartment === "nucleus");
+  }
+  if (organelle === "endosome") {
+    const syms = new Set(["ZFYVE9", "TGFBR1", "TGFBR2", "SMURF2", "SMAD2", "SMAD3"]);
+    return POOL_PROTEINS.filter((p) => syms.has(p.symbol));
+  }
+  if (organelle === "mitochondria") {
+    const syms = new Set(["BCL2", "AKT1", "MTOR", "RELA", "MAPK8"]);
+    return POOL_PROTEINS.filter((p) => syms.has(p.symbol));
+  }
+  // cytoskeleton
+  const syms = new Set(["RHOA", "ROCK1", "SNAI1", "MAPK14", "TGFBR1"]);
+  return POOL_PROTEINS.filter((p) => syms.has(p.symbol));
+}
+
+export function InteractiveCellStage({
+  selectedOrganelle,
+  onSelectOrganelle,
+  onOpenPathway,
+  onSelectProtein,
+  selectedProteinSymbol,
+}: InteractiveCellStageProps) {
+  const [zoom, setZoom] = useState(1);
+  const [showLabels, setShowLabels] = useState(true);
+  const [paused, setPaused] = useState(false);
+  const [hoverTip, setHoverTip] = useState<{
+    text: string;
+    sub?: string;
+    x: number;
+    y: number;
+  } | null>(null);
+
+  // Generate phospholipid bilayer head dots around an organic cell ellipse
+  const bilayerBeads = useMemo(() => {
+    const beads: Array<{ ox: number; oy: number; ix: number; iy: number }> = [];
+    const cx = 420;
+    const cy = 278;
+    const rxOuter = 266;
+    const ryOuter = 212;
+    const rxInner = 250;
+    const ryInner = 196;
+    const total = 96;
+    for (let i = 0; i < total; i += 1) {
+      const a = (i / total) * Math.PI * 2;
+      // Subtle organic wobble so the cell feels alive rather than a rigid geometric oval
+      const wobble = 1 + 0.018 * Math.sin(a * 3 + 0.6) + 0.012 * Math.cos(a * 5);
+      beads.push({
+        ox: cx + Math.cos(a) * rxOuter * wobble,
+        oy: cy + Math.sin(a) * ryOuter * wobble,
+        ix: cx + Math.cos(a) * rxInner * wobble,
+        iy: cy + Math.sin(a) * ryInner * wobble,
+      });
+    }
+    return beads;
+  }, []);
+
+  const membraneExpanded = selectedOrganelle === "membrane";
+  const activeMeta = selectedOrganelle
+    ? ORGANELLE_META[selectedOrganelle]
+    : null;
+
+  const cx = 420;
+  const cy = 278;
+
+  return (
+    <main className="cell-stage-viewport" aria-label="互動式 2D 有機細胞畫布">
+      {/* Subtle Top Hint Pill */}
+      <div className="cell-top-hint">
+        {activeMeta ? (
+          <span>
+            已選取：<strong>{activeMeta.nameZh}</strong> · 點膜上任一受體可直接展開完整路徑圖
+          </span>
+        ) : (
+          <span>
+            點擊<strong>細胞膜</strong>展開膜上受體與蛋白；點擊受體（如 <strong>TGF-β</strong>）展開完整訊號路徑圖
+          </span>
+        )}
+      </div>
+
+      {/* Interactive Organic 2D Cell Canvas */}
+      <div className={`cell-canvas-center ${membraneExpanded ? "compact" : ""}`}>
+        <svg
+          viewBox="0 -18 840 580"
+          className={`organic-cell-svg ${paused ? "animations-paused" : ""}`}
+          style={{ transform: `scale(${zoom})` }}
+          role="img"
+          aria-label="互動式動物細胞剖面，包含細胞膜受體、細胞質、細胞核、粒線體、內體與細胞骨架"
+        >
+          <defs>
+            <radialGradient id="cytoFill" cx="48%" cy="46%" r="55%">
+              <stop offset="0%" stopColor="#e4f5f3" />
+              <stop offset="68%" stopColor="#cdebe7" />
+              <stop offset="100%" stopColor="#b2dfd9" />
+            </radialGradient>
+            <radialGradient id="nucleusFill" cx="42%" cy="38%" r="60%">
+              <stop offset="0%" stopColor="#dcd6fa" />
+              <stop offset="70%" stopColor="#b5a8f0" />
+              <stop offset="100%" stopColor="#8d7be0" />
+            </radialGradient>
+            <radialGradient id="nucleolusFill" cx="35%" cy="35%" r="65%">
+              <stop offset="0%" stopColor="#7c5cc4" />
+              <stop offset="100%" stopColor="#4c2f91" />
+            </radialGradient>
+            <linearGradient id="mitoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#fb923c" />
+              <stop offset="100%" stopColor="#ea580c" />
+            </linearGradient>
+            <filter id="softDrop" x="-15%" y="-15%" width="130%" height="130%">
+              <feDropShadow dx="0" dy="4" stdDeviation="6" floodColor="#0f3d3e" floodOpacity="0.12" />
+            </filter>
+          </defs>
+
+          {/* Clickable Extracellular Background Zone */}
+          <rect
+            x="0"
+            y="0"
+            width="840"
+            height="556"
+            fill="transparent"
+            onClick={() => onSelectOrganelle("extracellular")}
+          />
+
+          {/* Outer Soft Halo */}
+          <ellipse
+            cx={cx}
+            cy={cy}
+            rx="278"
+            ry="224"
+            fill={selectedOrganelle === "membrane" ? "rgba(217, 119, 6, 0.14)" : "rgba(15, 118, 110, 0.05)"}
+            pointerEvents="none"
+          />
+
+          {/* Cytoplasm Main Interior */}
+          <ellipse
+            id="organelle-cytoplasm"
+            cx={cx}
+            cy={cy}
+            rx="254"
+            ry="200"
+            fill="url(#cytoFill)"
+            filter="url(#softDrop)"
+            className="cell-hit-part"
+            onMouseEnter={() =>
+              setHoverTip({ text: "細胞質 Cytoplasm", sub: "激酶磷酸化與煞車戰場", x: 560, y: 360 })
+            }
+            onMouseLeave={() => setHoverTip(null)}
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelectOrganelle("cytoplasm");
+            }}
+          />
+
+          {/* Cytoskeleton Filaments (Radiating Microtubules) */}
+          <g
+            id="organelle-cytoskeleton"
+            className="cell-hit-part"
+            stroke={selectedOrganelle === "cytoskeleton" ? "#15803d" : "#6ea88b"}
+            strokeWidth={selectedOrganelle === "cytoskeleton" ? 2.6 : 1.5}
+            opacity={selectedOrganelle === "cytoskeleton" ? 0.95 : 0.55}
+            onMouseEnter={() =>
+              setHoverTip({ text: "細胞骨架 Cytoskeleton", sub: "RhoA → ROCK1 重組與 EMT", x: 515, y: 170 })
+            }
+            onMouseLeave={() => setHoverTip(null)}
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelectOrganelle("cytoskeleton");
+            }}
+          >
+            <path d="M 465 186 Q 530 155 615 190" fill="none" />
+            <path d="M 465 186 Q 555 210 640 278" fill="none" />
+            <path d="M 465 186 Q 490 295 575 395" fill="none" />
+            <path d="M 465 186 Q 370 152 248 188" fill="none" />
+            <path d="M 465 186 Q 335 230 220 328" fill="none" />
+            <path d="M 465 186 Q 445 310 412 440" fill="none" />
+            {/* Centrosome pair */}
+            <rect x="454" y="176" width="10" height="20" rx="3" fill="#0ea5e9" stroke="none" />
+            <rect x="466" y="182" width="18" height="9" rx="3" fill="#0284c7" stroke="none" />
+          </g>
+
+          {/* Rough ER Folded Ribbons wrapping near Nucleus */}
+          <g pointerEvents="none" opacity="0.82">
+            <path
+              d="M 275 232 C 252 260 255 315 282 350 C 304 378 345 385 376 376"
+              fill="none"
+              stroke="#3b82f6"
+              strokeWidth="12"
+              strokeLinecap="round"
+            />
+            <path
+              d="M 258 250 C 236 284 242 332 272 366 C 296 392 338 400 368 394"
+              fill="none"
+              stroke="#2563eb"
+              strokeWidth="9"
+              strokeLinecap="round"
+            />
+          </g>
+
+          {/* Golgi / Endosomes & Vesicles (SARA / Receptor Trafficking) */}
+          <g
+            id="organelle-endosome"
+            className="cell-hit-part"
+            onMouseEnter={() =>
+              setHoverTip({ text: "內體與囊泡 Endosome", sub: "SARA (ZFYVE9) 遞送 SMAD2/3", x: 545, y: 270 })
+            }
+            onMouseLeave={() => setHoverTip(null)}
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelectOrganelle("endosome");
+            }}
+          >
+            <g transform="translate(505, 224)">
+              <path d="M 8 10 Q 34 2 58 14" stroke="#ec4899" strokeWidth="11" strokeLinecap="round" fill="none" />
+              <path d="M 2 26 Q 34 18 64 30" stroke="#f472b6" strokeWidth="11" strokeLinecap="round" fill="none" />
+              <path d="M 6 42 Q 34 36 60 46" stroke="#ec4899" strokeWidth="10" strokeLinecap="round" fill="none" />
+              <path d="M 14 58 Q 34 54 54 62" stroke="#f9a8d4" strokeWidth="9" strokeLinecap="round" fill="none" />
+              <circle cx="72" cy="14" r="7" fill="#f472b6" stroke="#ffffff" strokeWidth="1.5" />
+              <circle cx="76" cy="36" r="5.5" fill="#fbcfe8" stroke="#db2777" strokeWidth="1.2" />
+              <circle cx="-6" cy="46" r="6" fill="#f472b6" stroke="#ffffff" strokeWidth="1.5" />
+              {selectedOrganelle === "endosome" && (
+                <ellipse cx="36" cy="36" rx="52" ry="44" fill="none" stroke="#db2777" strokeWidth="2.5" strokeDasharray="5 4" />
+              )}
+            </g>
+          </g>
+
+          {/* Mitochondria (x3 organic bean cross-sections with cristae — BCL2 survival) */}
+          <g
+            id="organelle-mitochondria"
+            className="cell-hit-part"
+            onMouseEnter={() =>
+              setHoverTip({ text: "粒線體 Mitochondria", sub: "ATP 供能與 BCL2 抗凋亡守門", x: 565, y: 365 })
+            }
+            onMouseLeave={() => setHoverTip(null)}
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelectOrganelle("mitochondria");
+            }}
+          >
+            {[
+              { x: 425, y: 128, rot: 12 },
+              { x: 582, y: 342, rot: -32 },
+              { x: 256, y: 378, rot: 38 },
+            ].map((m, idx) => (
+              <g key={idx} transform={`translate(${m.x}, ${m.y}) rotate(${m.rot})`}>
+                <rect x="-34" y="-17" width="68" height="34" rx="17" fill="url(#mitoGrad)" stroke="#c2410c" strokeWidth={selectedOrganelle === "mitochondria" ? 2.8 : 1.5} />
+                <rect x="-28" y="-12" width="56" height="24" rx="12" fill="#fed7aa" />
+                <path
+                  d="M -22 0 Q -16 -9 -11 0 Q -6 9 -1 0 Q 4 -9 9 0 Q 14 9 20 0"
+                  fill="none"
+                  stroke="#c2410c"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                />
+              </g>
+            ))}
+          </g>
+
+          {/* Nucleus & Nucleolus (Central Transcription Hub) */}
+          <g
+            id="organelle-nucleus"
+            className="cell-hit-part"
+            onMouseEnter={() =>
+              setHoverTip({ text: "細胞核 Nucleus", sub: "轉錄因子入核開啟目標基因", x: 370, y: 295 })
+            }
+            onMouseLeave={() => setHoverTip(null)}
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelectOrganelle("nucleus");
+            }}
+          >
+            <circle
+              cx="372"
+              cy="296"
+              r="78"
+              fill="url(#nucleusFill)"
+              stroke={selectedOrganelle === "nucleus" ? "#4338ca" : "#6d59c9"}
+              strokeWidth={selectedOrganelle === "nucleus" ? 4.5 : 3}
+              strokeDasharray="10 5"
+            />
+            {/* Chromatin threads */}
+            <path
+              d="M 326 276 C 344 248 394 248 416 272 C 434 294 416 336 382 344 C 348 352 322 326 334 302 C 346 280 392 284 402 310"
+              fill="none"
+              stroke="#5b3ea8"
+              strokeWidth="3.2"
+              strokeLinecap="round"
+              opacity="0.55"
+            />
+            <circle cx="364" cy="292" r="24" fill="url(#nucleolusFill)" />
+            {showLabels && (
+              <text x="372" y="346" textAnchor="middle" fontSize="12" fontWeight="700" fill="#31206b">
+                細胞核 Nucleus
+              </text>
+            )}
+          </g>
+
+          {/* Animated Signaling Particles Flowing from Membrane Receptors Toward Nucleus */}
+          <g pointerEvents="none" opacity={paused ? 0.35 : 0.9}>
+            {RECEPTOR_ANCHORS.map((r, idx) => {
+              const rad = (r.angleDeg * Math.PI) / 180;
+              const sx = cx + Math.cos(rad) * 246;
+              const sy = cy + Math.sin(rad) * 192;
+              const pathId = `sig-track-${r.pathwayId}`;
+              return (
+                <g key={r.pathwayId}>
+                  <path
+                    id={pathId}
+                    d={`M ${sx} ${sy} Q ${(sx + 372) / 2} ${(sy + 296) / 2 - 12} 372 296`}
+                    fill="none"
+                    stroke={r.color}
+                    strokeWidth="2"
+                    strokeDasharray="5 5"
+                    opacity="0.45"
+                  />
+                  {!paused && (
+                    <circle r="4.5" fill={r.color} stroke="#ffffff" strokeWidth="1.2">
+                      <animateMotion
+                        dur={`${2.6 + idx * 0.35}s`}
+                        repeatCount="indefinite"
+                        path={`M ${sx} ${sy} Q ${(sx + 372) / 2} ${(sy + 296) / 2 - 12} 372 296`}
+                      />
+                    </circle>
+                  )}
+                </g>
+              );
+            })}
+          </g>
+
+          {/* Clickable Phospholipid Bilayer Ring (Plasma Membrane) */}
+          <g
+            id="organelle-membrane"
+            className="cell-hit-part"
+            onMouseEnter={() =>
+              setHoverTip({
+                text: "細胞膜 Plasma Membrane",
+                sub: "點擊展開膜上所有受體與轉接蛋白",
+                x: 645,
+                y: 448,
+              })
+            }
+            onMouseLeave={() => setHoverTip(null)}
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelectOrganelle("membrane");
+            }}
+          >
+            {/* Thick invisible hit ring for effortless clicking */}
+            <ellipse
+              cx={cx}
+              cy={cy}
+              rx="258"
+              ry="204"
+              fill="none"
+              stroke={selectedOrganelle === "membrane" ? "rgba(217, 119, 6, 0.35)" : "rgba(217, 119, 6, 0.08)"}
+              strokeWidth="24"
+            />
+            {bilayerBeads.map((b, i) => (
+              <g key={i}>
+                <line x1={b.ox} y1={b.oy} x2={b.ix} y2={b.iy} stroke="#d49b35" strokeWidth="1.3" opacity="0.7" />
+                <circle cx={b.ox} cy={b.oy} r="3.4" fill="#eab308" stroke="#a16207" strokeWidth="0.7" />
+                <circle cx={b.ix} cy={b.iy} r="3.1" fill="#facc15" stroke="#a16207" strokeWidth="0.7" />
+              </g>
+            ))}
+          </g>
+
+          {/* Embedded Transmembrane Receptors (Click directly to launch that Signaling Pathway!) */}
+          {RECEPTOR_ANCHORS.map((r) => {
+            const rad = (r.angleDeg * Math.PI) / 180;
+            const wobble = 1 + 0.018 * Math.sin(rad * 3 + 0.6) + 0.012 * Math.cos(rad * 5);
+            const rx = cx + Math.cos(rad) * 258 * wobble;
+            const ry = cy + Math.sin(rad) * 204 * wobble;
+            const lx = cx + Math.cos(rad) * 324 * wobble;
+            const ly = cy + Math.sin(rad) * 246 * wobble;
+
+            return (
+              <g
+                key={r.pathwayId}
+                id={`cell-receptor-${r.pathwayId}`}
+                className="cell-receptor-btn"
+                onMouseEnter={() =>
+                  setHoverTip({
+                    text: `${r.label} 受體`,
+                    sub: "點擊立即展開整條訊息傳遞路線圖 →",
+                    x: rx,
+                    y: ry - 26,
+                  })
+                }
+                onMouseLeave={() => setHoverTip(null)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onOpenPathway(r.pathwayId, "core");
+                }}
+              >
+                {/* Transmembrane channel capsule */}
+                <g transform={`translate(${rx}, ${ry}) rotate(${r.angleDeg + 90})`}>
+                  <rect
+                    x="-11"
+                    y="-17"
+                    width="9"
+                    height="34"
+                    rx="4.5"
+                    fill={r.color}
+                    stroke="#ffffff"
+                    strokeWidth="1.6"
+                  />
+                  <rect
+                    x="2"
+                    y="-17"
+                    width="9"
+                    height="34"
+                    rx="4.5"
+                    fill={r.color}
+                    stroke="#ffffff"
+                    strokeWidth="1.6"
+                  />
+                  {/* Docked extracellular ligand bead */}
+                  <circle cx="0" cy="-24" r="6" fill="#ffffff" stroke={r.color} strokeWidth="2.4" />
+                </g>
+
+                {showLabels && (
+                  <g transform={`translate(${lx}, ${ly})`}>
+                    <rect
+                      x="-58"
+                      y="-14"
+                      width="116"
+                      height="28"
+                      rx="14"
+                      fill="#ffffff"
+                      stroke={r.color}
+                      strokeWidth="1.6"
+                      filter="url(#softDrop)"
+                    />
+                    <circle cx="-44" cy="0" r="4.5" fill={r.color} />
+                    <text
+                      x="-34"
+                      y="4"
+                      fontSize="11.5"
+                      fontWeight="700"
+                      fill="#14202b"
+                    >
+                      {r.label}
+                    </text>
+                  </g>
+                )}
+              </g>
+            );
+          })}
+
+          {/* Dark Slate Hover Tooltip Pill (Inspired by Slice into a cell) */}
+          {hoverTip && (
+            <g
+              transform={`translate(${Math.min(720, Math.max(120, hoverTip.x))}, ${Math.max(38, hoverTip.y)})`}
+              pointerEvents="none"
+            >
+              <rect
+                x="-108"
+                y="-26"
+                width="216"
+                height={hoverTip.sub ? 42 : 28}
+                rx="10"
+                fill="#14202b"
+                fillOpacity="0.93"
+              />
+              <text
+                x="0"
+                y="-8"
+                textAnchor="middle"
+                fontSize="12"
+                fontWeight="700"
+                fill="#ffffff"
+              >
+                {hoverTip.text}
+              </text>
+              {hoverTip.sub && (
+                <text
+                  x="0"
+                  y="9"
+                  textAnchor="middle"
+                  fontSize="10.5"
+                  fill="#cbd5e1"
+                >
+                  {hoverTip.sub}
+                </text>
+              )}
+            </g>
+          )}
+        </svg>
+      </div>
+
+      {/* Membrane Expansion Drawer — Appears when user clicks Plasma Membrane! */}
+      {membraneExpanded && (
+        <section
+          id="membrane-expanded-drawer"
+          className="membrane-expand-drawer"
+          aria-label="細胞膜受體展開視窗"
+        >
+          <div className="membrane-drawer-header">
+            <div>
+              <div className="membrane-drawer-title">
+                <Layers size={15} color="#b45309" />
+                <span>細胞膜展開視圖 — 膜上受體與跨膜訊號入口</span>
+              </div>
+              <p className="membrane-drawer-sub">
+                點擊任一受體蛋白可在右側查看詳解與 NCBI / GeneCards；點「展開完整路徑圖」立即看下游磷酸化與調控！
+              </p>
+            </div>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => onSelectOrganelle("cytoplasm")}
+            >
+              收合膜檢視
+            </button>
+          </div>
+
+          <div className="membrane-receptor-grid">
+            {RECEPTOR_ANCHORS.map((r) => {
+              const entry = POOL_ENTRIES.find((e) => e.id === r.pathwayId);
+              return (
+                <div key={r.pathwayId} className="membrane-group-card">
+                  <div className="membrane-group-top">
+                    <span
+                      className="membrane-group-badge"
+                      style={{
+                        backgroundColor: `${r.color}18`,
+                        color: r.color,
+                      }}
+                    >
+                      {r.label}
+                    </span>
+                    <button
+                      id={`membrane-open-${r.pathwayId}`}
+                      type="button"
+                      className="membrane-open-pathway-btn"
+                      onClick={() => onOpenPathway(r.pathwayId, "core")}
+                    >
+                      <span>展開路徑圖</span>
+                      <ArrowRight size={12} />
+                    </button>
+                  </div>
+                  <div className="membrane-protein-chips">
+                    {r.proteinSymbols.map((sym) => (
+                      <button
+                        key={sym}
+                        type="button"
+                        className={`mem-protein-chip ${
+                          selectedProteinSymbol === sym ? "active" : ""
+                        }`}
+                        onClick={() => onSelectProtein(sym)}
+                      >
+                        {sym}
+                      </button>
+                    ))}
+                  </div>
+                  {entry?.hasExtended && (
+                    <button
+                      type="button"
+                      className="membrane-full-link"
+                      onClick={() => onOpenPathway(r.pathwayId, "full")}
+                    >
+                      含 Non-SMAD 支線展開 ↗
+                    </button>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* Bottom Floating Dual-Pill Control Bar (Slice into a cell aesthetic!) */}
+      <div className="cell-floating-controls">
+        <div className="floating-pill">
+          <button
+            id="btn-expand-membrane"
+            type="button"
+            className={`pill-action-btn ${membraneExpanded ? "active" : ""}`}
+            onClick={() =>
+              onSelectOrganelle(membraneExpanded ? "cytoplasm" : "membrane")
+            }
+          >
+            <Layers size={13} />
+            <span>{membraneExpanded ? "收合細胞膜受體" : "展開細胞膜受體"}</span>
+          </button>
+        </div>
+
+        <div className="floating-pill">
+          <button
+            type="button"
+            className="pill-action-btn"
+            onClick={() => setZoom((z) => Math.max(0.75, +(z - 0.12).toFixed(2)))}
+            aria-label="縮小細胞"
+          >
+            <ZoomOut size={13} />
+          </button>
+          <button
+            type="button"
+            className="pill-action-btn"
+            onClick={() => setZoom((z) => Math.min(1.4, +(z + 0.12).toFixed(2)))}
+            aria-label="放大細胞"
+          >
+            <ZoomIn size={13} />
+          </button>
+          <button
+            type="button"
+            className={`pill-action-btn ${showLabels ? "active" : ""}`}
+            onClick={() => setShowLabels((v) => !v)}
+          >
+            <Tag size={13} />
+            <span>標籤</span>
+          </button>
+          <button
+            type="button"
+            className="pill-action-btn"
+            onClick={() => setPaused((v) => !v)}
+          >
+            {paused ? <Play size={13} /> : <Pause size={13} />}
+            <span>{paused ? "繼續" : "暫停"}</span>
+          </button>
+          <button
+            type="button"
+            className="pill-action-btn"
+            onClick={() => {
+              setZoom(1);
+              setShowLabels(true);
+              setPaused(false);
+            }}
+          >
+            <RotateCcw size={13} />
+            <span>重設</span>
+          </button>
+        </div>
+      </div>
+    </main>
+  );
+}

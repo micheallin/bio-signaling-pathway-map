@@ -34,11 +34,17 @@ import {
 } from "@/data/sampleExperiments";
 import { isFirebaseSparkConfigured } from "@/lib/storage";
 
+import { getEntryShortName, PoolProtein } from "@/lib/graphPool";
+import { DetailLevel } from "@/lib/types";
+
 export type InspectorTab = "gene" | "experiment" | "engine";
 
 interface InspectorPanelProps {
   activeTab: InspectorTab;
   onChangeTab: (tab: InspectorTab) => void;
+  isCellMode?: boolean;
+  contextTitle?: string;
+  participatingProteins: PoolProtein[];
   pathway: PathwayDefinition;
   selectedNode: PathwayNodeDef | null;
   simulation: SimulationResult;
@@ -46,6 +52,7 @@ interface InspectorPanelProps {
   onChangePerturbation: (geneId: string, value: number) => void;
   onSelectNode: (nodeId: string) => void;
   onExploreFromProtein: (symbol: string) => void;
+  onOpenPathway?: (pathwayId: string, detail?: DetailLevel) => void;
   comparison: ComparisonSummary | null;
   onLoadExperimentOverlay: (
     overlay: ExperimentOverlayPayload,
@@ -90,6 +97,9 @@ function fmt(val: number | null): string {
 export function InspectorPanel({
   activeTab,
   onChangeTab,
+  isCellMode = false,
+  contextTitle,
+  participatingProteins,
   pathway,
   selectedNode,
   simulation,
@@ -97,6 +107,7 @@ export function InspectorPanel({
   onChangePerturbation,
   onSelectNode,
   onExploreFromProtein,
+  onOpenPathway,
   comparison,
   onLoadExperimentOverlay,
   onUploadH5ad,
@@ -235,7 +246,7 @@ export function InspectorPanel({
           onClick={() => onChangeTab("gene")}
         >
           <BookOpen size={14} />
-          <span>基因詳解</span>
+          <span>參與蛋白</span>
         </button>
         <button
           id="tab-experiment"
@@ -258,78 +269,190 @@ export function InspectorPanel({
       </div>
 
       <div className="inspector-body">
-        {/* ================= TAB 1: GENE INSPECTOR ================= */}
-        {activeTab === "gene" && selectedNode && selectedSim && (
+        {/* ================= TAB 1: PARTICIPATING PROTEINS & GENE INSPECTOR ================= */}
+        {activeTab === "gene" && (
           <>
-            <div className="inspector-card">
-              <div className="gene-header-top">
-                <div>
-                  <div className="gene-title-symbol">{selectedNode.symbol}</div>
-                  <div className="gene-title-zh">{selectedNode.nameZh}</div>
-                  <div className="gene-title-en">
-                    {selectedNode.nameEn} · {COMPARTMENT_ZH[selectedNode.compartment]}
-                  </div>
-                </div>
-                <div className={`activity-pill-lg ${selectedSim.direction}`}>
-                  預測 {fmt(selectedSim.predicted_activity)}
-                </div>
+            {/* Participating Proteins List for Current Organelle or Pathway */}
+            <div className="inspector-card tinted">
+              <div className="section-label" style={{ marginBottom: 8 }}>
+                <span>{contextTitle || "目前參與的蛋白"}</span>
+                <span>{participatingProteins.length} 個</span>
               </div>
-
-              <div className="section-label" style={{ marginTop: 12 }}>
-                <span>調整基因／蛋白活性（模擬擾動）</span>
-                <span className="mono">{fmt(selectedPert)}</span>
-              </div>
-
-              <div className="quick-pert-row">
-                {QUICK_PERTS.map((qp) => {
-                  const isActive = Math.abs(selectedPert - qp.value) < 0.05;
+              <div className="participating-chip-list">
+                {participatingProteins.map((p) => {
+                  const isSel = selectedNode?.symbol === p.symbol;
+                  const nodeSim = !isCellMode ? simulation.nodes[p.id] : null;
+                  const dotColor =
+                    nodeSim?.direction === "up"
+                      ? "var(--up-bar)"
+                      : nodeSim?.direction === "down"
+                        ? "var(--down-bar)"
+                        : "var(--brand)";
                   return (
                     <button
-                      key={qp.label}
-                      id={`quick-pert-${selectedNode.id}-${qp.value}`}
+                      key={p.id}
+                      id={`right-protein-${p.id}`}
                       type="button"
-                      className={`quick-pert-btn ${
-                        isActive ? `active-${qp.kind}` : ""
-                      }`}
-                      onClick={() =>
-                        onChangePerturbation(selectedNode.id, qp.value)
-                      }
+                      className={`part-protein-chip ${isSel ? "active" : ""}`}
+                      onClick={() => onSelectNode(p.id)}
+                      title={`${p.symbol} · ${p.nameZh}`}
                     >
-                      {qp.label}
+                      <span
+                        className="part-chip-dot"
+                        style={{ backgroundColor: dotColor }}
+                      />
+                      <span className="mono">{p.symbol}</span>
+                      <span className="part-chip-zh">{p.nameZh}</span>
                     </button>
                   );
                 })}
               </div>
-
-              <input
-                id="inspector-pert-slider"
-                type="range"
-                min={-2}
-                max={2}
-                step={0.1}
-                value={selectedPert}
-                onChange={(e) =>
-                  onChangePerturbation(selectedNode.id, Number(e.target.value))
-                }
-                className="pert-slider"
-                aria-label={`調整 ${selectedNode.symbol} 活性`}
-              />
-              <div className="slider-labels">
-                <span>-2.0 剔除 / 抑制</span>
-                <span>0.0 正常基線</span>
-                <span>+2.0 過表現 / 活化</span>
-              </div>
-
-              <button
-                id="btn-pivot-protein"
-                type="button"
-                className="btn btn-sm"
-                style={{ width: "100%", marginTop: 10 }}
-                onClick={() => onExploreFromProtein(selectedNode.symbol)}
-              >
-                <span>以 {selectedNode.symbol} 為起點從蛋白池展開上下游全關聯 →</span>
-              </button>
             </div>
+
+            {selectedNode && (
+              <>
+                <div className="inspector-card">
+                  <div className="gene-header-top">
+                    <div>
+                      <div className="gene-title-symbol">{selectedNode.symbol}</div>
+                      <div className="gene-title-zh">{selectedNode.nameZh}</div>
+                      <div className="gene-title-en">
+                        {selectedNode.nameEn} ·{" "}
+                        {COMPARTMENT_ZH[selectedNode.compartment]}
+                      </div>
+                    </div>
+                    {!isCellMode && selectedSim && (
+                      <div className={`activity-pill-lg ${selectedSim.direction}`}>
+                        預測 {fmt(selectedSim.predicted_activity)}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Direct External Database Jump Buttons (NCBI Gene, GeneCards, UniProt) */}
+                  <div className="db-jump-row">
+                    <a
+                      id="link-ncbi-gene"
+                      className="db-jump-btn ncbi"
+                      href={
+                        myGene?.entrezgene
+                          ? `https://www.ncbi.nlm.nih.gov/gene/${myGene.entrezgene}`
+                          : `https://www.ncbi.nlm.nih.gov/gene/?term=${encodeURIComponent(selectedNode.symbol)}[sym]+AND+human[orgn]`
+                      }
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <span>NCBI Gene</span>
+                      <ExternalLink size={12} />
+                    </a>
+                    <a
+                      id="link-genecards"
+                      className="db-jump-btn genecards"
+                      href={`https://www.genecards.org/cgi-bin/carddisp.pl?gene=${encodeURIComponent(selectedNode.symbol)}`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <span>GeneCards</span>
+                      <ExternalLink size={12} />
+                    </a>
+                    <a
+                      id="link-uniprot"
+                      className="db-jump-btn uniprot"
+                      href={
+                        myGene?.uniprot
+                          ? `https://www.uniprot.org/uniprotkb/${myGene.uniprot}`
+                          : `https://www.uniprot.org/uniprotkb?query=(gene_exact:${encodeURIComponent(selectedNode.symbol)})+AND+(organism_id:9606)`
+                      }
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <span>UniProt</span>
+                      <ExternalLink size={12} />
+                    </a>
+                  </div>
+
+                  {/* Pathway Membership Chips (Click to open that pathway directly!) */}
+                  {selectedNode.pathways && selectedNode.pathways.length > 0 && onOpenPathway && (
+                    <div style={{ marginTop: 10 }}>
+                      <div className="field-label" style={{ marginBottom: 5 }}>
+                        所屬訊息傳遞路徑（點擊展開路線圖）
+                      </div>
+                      <div className="neighbor-chips" style={{ marginTop: 0 }}>
+                        {selectedNode.pathways.map((pid) => (
+                          <button
+                            key={pid}
+                            type="button"
+                            className="pool-pw-tag"
+                            onClick={() => onOpenPathway(pid, "core")}
+                          >
+                            {getEntryShortName(pid)} →
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {!isCellMode && selectedSim && (
+                    <>
+                      <div className="section-label" style={{ marginTop: 12 }}>
+                        <span>調整基因／蛋白活性（模擬擾動）</span>
+                        <span className="mono">{fmt(selectedPert)}</span>
+                      </div>
+
+                      <div className="quick-pert-row">
+                        {QUICK_PERTS.map((qp) => {
+                          const isActive = Math.abs(selectedPert - qp.value) < 0.05;
+                          return (
+                            <button
+                              key={qp.label}
+                              id={`quick-pert-${selectedNode.id}-${qp.value}`}
+                              type="button"
+                              className={`quick-pert-btn ${
+                                isActive ? `active-${qp.kind}` : ""
+                              }`}
+                              onClick={() =>
+                                onChangePerturbation(selectedNode.id, qp.value)
+                              }
+                            >
+                              {qp.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <input
+                        id="inspector-pert-slider"
+                        type="range"
+                        min={-2}
+                        max={2}
+                        step={0.1}
+                        value={selectedPert}
+                        onChange={(e) =>
+                          onChangePerturbation(
+                            selectedNode.id,
+                            Number(e.target.value)
+                          )
+                        }
+                        className="pert-slider"
+                        aria-label={`調整 ${selectedNode.symbol} 活性`}
+                      />
+                      <div className="slider-labels">
+                        <span>-2.0 剔除 / 抑制</span>
+                        <span>0.0 正常基線</span>
+                        <span>+2.0 過表現 / 活化</span>
+                      </div>
+                    </>
+                  )}
+
+                  <button
+                    id="btn-pivot-protein"
+                    type="button"
+                    className="btn btn-sm"
+                    style={{ width: "100%", marginTop: 10 }}
+                    onClick={() => onExploreFromProtein(selectedNode.symbol)}
+                  >
+                    <span>以 {selectedNode.symbol} 為起點從蛋白池展開上下游全關聯 →</span>
+                  </button>
+                </div>
 
             <div className="inspector-card tinted">
               <div className="bio-explain-block">
@@ -498,6 +621,8 @@ export function InspectorPanel({
                 </p>
               )}
             </div>
+              </>
+            )}
           </>
         )}
 

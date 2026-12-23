@@ -1,17 +1,15 @@
 "use client";
 
 import React from "react";
-import { Activity, Database, LayoutGrid, RotateCcw, Server } from "lucide-react";
-import { BackendHealth, PoolEntryDef } from "@/lib/types";
+import { Activity, Database, Dna, RotateCcw, Server } from "lucide-react";
+import { BackendHealth } from "@/lib/types";
 
 interface HeaderProps {
-  screen: "overview" | "pool" | "detail";
-  onGoOverview: () => void;
+  centerMode: "cell" | "pathway" | "pool";
+  contextBreadcrumb: string;
+  onGoCell: () => void;
   onGoPool: () => void;
   totalPoolProteins: number;
-  entries: PoolEntryDef[];
-  activePathwayId: string;
-  onSelectPathway: (id: string) => void;
   backendHealth: BackendHealth | null;
   engineUrl: string;
   onOpenEngineTab: () => void;
@@ -20,13 +18,11 @@ interface HeaderProps {
 }
 
 export function Header({
-  screen,
-  onGoOverview,
+  centerMode,
+  contextBreadcrumb,
+  onGoCell,
   onGoPool,
   totalPoolProteins,
-  entries,
-  activePathwayId,
-  onSelectPathway,
   backendHealth,
   engineUrl,
   onOpenEngineTab,
@@ -42,64 +38,50 @@ export function Header({
           id="btn-brand-home"
           type="button"
           className="brand-home-btn"
-          onClick={onGoOverview}
-          title="返回通用細胞總覽"
+          onClick={onGoCell}
+          title="返回互動細胞本體"
         >
           <div className="brand-mark" aria-hidden="true">
             <Activity size={19} strokeWidth={2.2} />
           </div>
           <div className="brand-titles">
             <h1 className="brand-title">SignalingMap</h1>
-            <span className="brand-subtitle">統一蛋白池 × 動態路徑圖譜</span>
+            <span className="brand-subtitle">互動式細胞訊息傳遞與單細胞比對</span>
           </div>
         </button>
       </div>
 
-      <nav className="topbar-center" aria-label="切換細胞總覽、蛋白池或個別路徑">
+      <nav className="topbar-center" aria-label="主要視圖切換">
         <button
-          id="nav-cell-overview"
+          id="nav-cell-stage"
           type="button"
-          className={`organ-tab ${screen === "overview" ? "active" : ""}`}
-          onClick={onGoOverview}
+          className={`organ-tab ${centerMode === "cell" ? "active" : ""}`}
+          onClick={onGoCell}
         >
-          <LayoutGrid size={14} />
-          <span>細胞總覽</span>
+          <Dna size={14} />
+          <span>互動細胞本體</span>
         </button>
 
         <button
           id="nav-protein-pool"
           type="button"
-          className={`organ-tab ${screen === "pool" ? "active" : ""}`}
+          className={`organ-tab ${centerMode === "pool" ? "active" : ""}`}
           onClick={onGoPool}
         >
           <Database size={13} />
-          <span>蛋白池 ({totalPoolProteins})</span>
+          <span>統一蛋白池 ({totalPoolProteins})</span>
         </button>
 
         <span className="topbar-divider" aria-hidden="true" />
 
-        {entries.map((p) => {
-          const active = screen === "detail" && p.id === activePathwayId;
-          return (
-            <button
-              key={p.id}
-              id={`pathway-tab-${p.id}`}
-              type="button"
-              className={`organ-tab ${active ? "active" : ""}`}
-              onClick={() => onSelectPathway(p.id)}
-            >
-              <span
-                className="pathway-tab-dot"
-                style={{ backgroundColor: p.themeColor || "var(--brand)" }}
-              />
-              <span>{p.shortName}</span>
-            </button>
-          );
-        })}
+        <div className="topbar-breadcrumb" title={contextBreadcrumb}>
+          <span className="breadcrumb-dot" />
+          <span>{contextBreadcrumb}</span>
+        </div>
       </nav>
 
       <div className="topbar-actions">
-        {screen === "detail" && activePerturbationCount > 0 && (
+        {centerMode === "pathway" && activePerturbationCount > 0 && (
           <button
             id="btn-reset-all"
             type="button"

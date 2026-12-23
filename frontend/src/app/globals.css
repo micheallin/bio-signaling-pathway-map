@@ -1936,3 +1936,489 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==================== 3-Column Organic 2D Cell Workbench ==================== */
+
+.workbench-pool {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 288px minmax(0, 1fr);
+}
+
+.topbar-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  max-width: 440px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.breadcrumb-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand);
+  flex-shrink: 0;
+}
+
+/* Left Navigator: 1:1 Color-Coded Pill Chips */
+.pill-chip-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.bio-pill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  transition: all 0.16s ease;
+  box-shadow: var(--shadow-xs);
+}
+
+.bio-pill-chip:hover {
+  border-color: var(--brand-border);
+  background: var(--brand-soft);
+  transform: translateY(-1px);
+}
+
+.bio-pill-chip.active {
+  background: #14202b;
+  border-color: #14202b;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(20, 32, 43, 0.16);
+}
+
+.bio-pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.bio-pill-hint {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(234, 179, 8, 0.18);
+  color: #92400e;
+}
+
+.bio-pill-chip.active .bio-pill-hint {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fde68a;
+}
+
+.pedagogical-note {
+  font-size: 11px;
+  color: var(--ink-muted);
+  line-height: 1.45;
+  margin-top: 2px;
+}
+
+/* Center Stage: Soft Ice-Mint Organic 2D Cell Canvas */
+.cell-stage-viewport {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 14px 18px 18px;
+  gap: 12px;
+  background: radial-gradient(
+    circle at 50% 42%,
+    #f6fcfb 0%,
+    #eaf5f3 54%,
+    #deeeec 100%
+  );
+}
+
+.cell-top-hint {
+  align-self: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(15, 118, 110, 0.18);
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  box-shadow: var(--shadow-xs);
+  text-align: center;
+  z-index: 4;
+}
+
+.cell-top-hint strong {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.cell-canvas-center {
+  flex: 1;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.cell-canvas-center.compact {
+  min-height: 260px;
+}
+
+.cell-canvas-center.compact .organic-cell-svg {
+  max-height: 365px;
+}
+
+.organic-cell-svg {
+  width: 100%;
+  max-width: 790px;
+  max-height: 520px;
+  height: auto;
+  transition: transform 0.22s ease, max-height 0.2s ease;
+  user-select: none;
+}
+
+.cell-hit-part {
+  cursor: pointer;
+  transition: opacity 0.15s ease, filter 0.15s ease;
+}
+
+.cell-hit-part:hover {
+  filter: brightness(1.04) drop-shadow(0 2px 6px rgba(15, 118, 110, 0.22));
+}
+
+.cell-receptor-btn {
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.cell-receptor-btn:hover {
+  filter: drop-shadow(0 3px 8px rgba(15, 118, 110, 0.34));
+}
+
+.animations-paused animateMotion {
+  animation-play-state: paused;
+}
+
+/* Membrane Expansion Drawer */
+.membrane-expand-drawer {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid #f3d08a;
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.membrane-drawer-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.membrane-drawer-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #92400e;
+}
+
+.membrane-drawer-sub {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  margin-top: 2px;
+}
+
+.membrane-receptor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.membrane-group-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 10px 11px;
+  background: #fbfdfb;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.membrane-group-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.membrane-group-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.membrane-open-pathway-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--brand-border);
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.14s ease;
+}
+
+.membrane-open-pathway-btn:hover {
+  background: var(--brand);
+  color: #ffffff;
+}
+
+.membrane-protein-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.mem-protein-chip {
+  font-family: var(--font-mono-stack);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: #ffffff;
+  color: var(--ink-primary);
+  transition: all 0.14s ease;
+}
+
+.mem-protein-chip:hover {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.mem-protein-chip.active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #ffffff;
+}
+
+.membrane-full-link {
+  align-self: flex-start;
+  border: none;
+  background: transparent;
+  color: #b45309;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 0;
+}
+
+.membrane-full-link:hover {
+  text-decoration: underline;
+}
+
+/* Bottom Floating Dual-Pill Control Bar */
+.cell-floating-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 4px;
+  z-index: 5;
+}
+
+.floating-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(20, 32, 43, 0.12);
+  box-shadow: var(--shadow-sm);
+}
+
+.pill-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.14s ease;
+}
+
+.pill-action-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+}
+
+.pill-action-btn.active {
+  background: var(--brand);
+  color: #ffffff;
+}
+
+/* Right Inspector: Participating Proteins Chip List & Prominent NCBI / GeneCards / UniProt Links */
+.participating-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 158px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.part-protein-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border-subtle);
+  background: #ffffff;
+  color: var(--ink-primary);
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: all 0.14s ease;
+}
+
+.part-protein-chip:hover {
+  border-color: var(--brand-border);
+  background: var(--brand-soft);
+}
+
+.part-protein-chip.active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #ffffff;
+}
+
+.part-chip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.part-protein-chip.active .part-chip-dot {
+  background: #ffffff !important;
+}
+
+.part-chip-zh {
+  font-weight: 500;
+  color: var(--ink-muted);
+  max-width: 90px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.part-protein-chip.active .part-chip-zh {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.db-jump-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.db-jump-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.db-jump-btn.ncbi {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+}
+
+.db-jump-btn.ncbi:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+}
+
+.db-jump-btn.genecards {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #15803d;
+}
+
+.db-jump-btn.genecards:hover {
+  background: #15803d;
+  border-color: #15803d;
+  color: #ffffff;
+}
+
+.db-jump-btn.uniprot {
+  background: #fdf4ff;
+  border: 1px solid #f5d0fe;
+  color: #a21caf;
+}
+
+.db-jump-btn.uniprot:hover {
+  background: #a21caf;
+  border-color: #a21caf;
+  color: #ffffff;
+}
+
+@media (max-width: 1260px) {
+  .membrane-receptor-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

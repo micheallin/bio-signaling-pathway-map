@@ -6,6 +6,7 @@ import {
   extractProteinSubgraph,
   POOL_ENTRIES,
   POOL_PROTEINS,
+  PoolProtein,
   resolvePoolPathwayId,
 } from "@/lib/graphPool";
 import {
@@ -13,6 +14,7 @@ import {
   CanvasViewMode,
   DetailLevel,
   ExperimentOverlayPayload,
+  PathwayNodeDef,
   SavedScenario,
 } from "@/lib/types";
 import { simulatePathwayClient } from "@/lib/simulator";
@@ -27,27 +29,65 @@ import {
 } from "@/lib/storage";
 
 import { Header } from "@/components/Header";
-import { CellOverview } from "@/components/CellOverview";
+import { LeftNavigator } from "@/components/LeftNavigator";
+import {
+  getProteinsForOrganelle,
+  InteractiveCellStage,
+  OrganelleId,
+} from "@/components/InteractiveCellStage";
 import { ProteinPoolExplorer } from "@/components/ProteinPoolExplorer";
-import { OrganRail } from "@/components/OrganRail";
 import { PathwayCanvas } from "@/components/PathwayCanvas";
 import { InspectorPanel, InspectorTab } from "@/components/InspectorPanel";
 
-type ScreenMode = "overview" | "pool" | "detail";
+type CenterMode = "cell" | "pathway" | "pool";
 
 type SubgraphQuery =
   | { kind: "pathway"; pathwayId: string; detailLevel: DetailLevel }
   | { kind: "protein"; symbol: string; detailLevel: DetailLevel };
 
+const ORGANELLE_LABELS_ZH: Record<OrganelleId, string> = {
+  membrane: "細胞膜（受體與跨膜入口）",
+  extracellular: "細胞外液與配體",
+  cytoplasm: "細胞質激酶與傳訊中樞",
+  nucleus: "細胞核轉錄調控中心",
+  endosome: "內體／囊泡（SARA 內吞）",
+  mitochondria: "粒線體（存活與能量）",
+  cytoskeleton: "細胞骨架（RhoA / EMT）",
+};
+
+const POOL_BY_ID = new Map<string, PoolProtein>(
+  POOL_PROTEINS.map((p) => [p.id.toUpperCase(), p])
+);
+
+function poolProteinToNodeDef(p: PoolProtein): PathwayNodeDef {
+  return {
+    id: p.id,
+    symbol: p.symbol,
+    nameZh: p.nameZh,
+    nameEn: p.nameEn,
+    category: p.category,
+    compartment: p.compartment,
+    pathways: p.pathways,
+    roleZh: p.roleZh,
+    roleEn: p.roleEn,
+    mechanismZh: p.mechanismZh,
+    upEffectZh: p.upEffectZh,
+    downEffectZh: p.downEffectZh,
+    position: { x: 0, y: 0 },
+  };
+}
+
 export default function HomePage() {
-  const [screen, setScreen] = useState<ScreenMode>("overview");
+  const [centerMode, setCenterMode] = useState<CenterMode>("cell");
+  const [selectedOrganelle, setSelectedOrganelle] =
+    useState<OrganelleId | null>(null);
   const [query, setQuery] = useState<SubgraphQuery>({
     kind: "pathway",
     pathwayId: POOL_ENTRIES[0].id,
     detailLevel: "core",
   });
 
-  // Dynamically extract the active pathway or protein-centered network from the unified pool!
+  // Dynamically extract the active pathway or protein-centered network from the unified pool
   const pathway = useMemo(() => {
     if (query.kind === "protein") {
       return extractProteinSubgraph(query.symbol, {
@@ -63,7 +103,7 @@ export default function HomePage() {
   const [activePresetId, setActivePresetId] = useState<string | null>(
     POOL_ENTRIES[0].presets[0].id
   );
-  const [selectedNodeId, setSelectedNodeId] = useState<string | null>("SMAD3");
+  const [selectedNodeId, setSelectedNodeId] = useState<string | null>("TGFBR1");
   const [activeTab, setActiveTab] = useState<InspectorTab>("gene");
   const [viewMode, setViewMode] = useState<CanvasViewMode>("simulation");
 
@@ -123,23 +163,75 @@ export default function HomePage() {
     );
   }, [pathway, experimentOverlay, perturbations, simulation]);
 
-  const selectedNode = useMemo(() => {
-    if (!selectedNodeId) return pathway.nodes[0] ?? null;
-    return (
-      pathway.nodes.find((n) => n.id === selectedNodeId) ??
-      pathway.nodes[0] ??
-      null
-    );
-  }, [pathway, selectedNodeId]);
+  // Right sidebar participating proteins list adapts to current Organelle (cell mode) or Pathway (pathway mode)
+  const participatingProteins = useMemo<PoolProtein[]>(() => {
+    if (centerMode === "pathway") {
+      return pathway.nodes
+        .map((n) => POOL_BY_ID.get(n.id.toUpperCase()))
+        .filter((p): p is PoolProtein => Boolean(p));
+    }
+    return getProteinsForOrganelle(selectedOrganelle ?? "membrane");
+  }, [centerMode, pathway.nodes, selectedOrganelle]);
 
-  const handleSelectPathway = (
+  const contextTitle = useMemo(() => {
+    if (centerMode === "pathway") {
+      return `${pathway.shortName} 參與蛋白`;
+    }
+    if (selectedOrganelle) {
+      return `${ORGANELLE_LABELS_ZH[selectedOrganelle]} · 參與蛋白`;
+    }
+    return "細胞膜受體與核心參與蛋白";
+  }, [centerMode, pathway.shortName, selectedOrganelle]);
+
+  const contextBreadcrumb = useMemo(() => {
+    if (centerMode === "pool") {
+      return `統一蛋白池搜尋（共 ${POOL_PROTEINS.length} 個不重複蛋白）`;
+    }
+    if (centerMode === "pathway") {
+      return pathway.nameZh;
+    }
+    if (selectedOrganelle) {
+      return `互動細胞本體 › ${ORGANELLE_LABELS_ZH[selectedOrganelle]}`;
+    }
+    return "互動細胞本體 › 點擊細胞膜展開受體，或點 TGF-β 展開路徑圖";
+  }, [centerMode, pathway.nameZh, selectedOrganelle]);
+
+  const selectedNode = useMemo<PathwayNodeDef | null>(() => {
+    if (centerMode === "pathway") {
+      if (selectedNodeId) {
+        const inPathway = pathway.nodes.find((n) => n.id === selectedNodeId);
+        if (inPathway) return inPathway;
+      }
+      return pathway.nodes[0] ?? null;
+    }
+
+    // In cell or pool mode, resolve directly from the unified protein pool
+    if (selectedNodeId) {
+      const fromPool = POOL_BY_ID.get(selectedNodeId.toUpperCase());
+      if (fromPool) return poolProteinToNodeDef(fromPool);
+    }
+    const first = participatingProteins[0];
+    return first ? poolProteinToNodeDef(first) : null;
+  }, [centerMode, pathway.nodes, selectedNodeId, participatingProteins]);
+
+  const handleSelectOrganelle = (org: OrganelleId) => {
+    setCenterMode("cell");
+    setSelectedOrganelle(org);
+    const list = getProteinsForOrganelle(org);
+    if (list.length > 0) {
+      setSelectedNodeId(list[0].id);
+    }
+    setActiveTab("gene");
+  };
+
+  const handleOpenPathway = (
     nextId: string,
     detail: DetailLevel = "core"
   ) => {
     const pid = resolvePoolPathwayId(nextId);
     const extracted = extractPathwaySubgraph(pid, detail);
     setQuery({ kind: "pathway", pathwayId: pid, detailLevel: detail });
-    setScreen("detail");
+    setCenterMode("pathway");
     const defaultPreset = extracted.presets[0];
     setPerturbations(defaultPreset ? { ...defaultPreset.perturbations } : {});
     setActivePresetId(defaultPreset?.id ?? null);
@@ -157,7 +249,7 @@ export default function HomePage() {
   const handleExploreFromProtein = (symbol: string) => {
     const clean = symbol.trim().toUpperCase();
     setQuery({ kind: "protein", symbol: clean, detailLevel: "full" });
-    setScreen("detail");
+    setCenterMode("pathway");
     setPerturbations({ [clean]: 1.8 });
     setActivePresetId(`${clean.toLowerCase()}_oe`);
     setSelectedNodeId(clean);
@@ -217,6 +309,7 @@ export default function HomePage() {
       setActivePresetId(null);
     }
     setExperimentOverlay(overlay);
+    setCenterMode("pathway");
     setViewMode("comparison");
     setActiveTab("experiment");
   };
@@ -255,6 +348,7 @@ export default function HomePage() {
             pct_expressed: r.pct_expressed,
           })),
       });
+      setCenterMode("pathway");
       setViewMode("comparison");
     } catch (err) {
       setUploadError(err instanceof Error ? err.message : ".h5ad 上傳分析失敗");
@@ -317,7 +411,7 @@ export default function HomePage() {
         detailLevel: "core",
       });
     }
-    setScreen("detail");
+    setCenterMode("pathway");
     setPerturbations({ ...scenario.perturbations });
     setActivePresetId(null);
     setActiveTab("gene");
@@ -330,54 +424,58 @@ export default function HomePage() {
   return (
     <div className="app-shell">
       <Header
-        screen={screen}
-        onGoOverview={() => setScreen("overview")}
-        onGoPool={() => setScreen("pool")}
+        centerMode={centerMode}
+        contextBreadcrumb={contextBreadcrumb}
+        onGoCell={() => setCenterMode("cell")}
+        onGoPool={() => setCenterMode("pool")}
         totalPoolProteins={POOL_PROTEINS.length}
-        entries={POOL_ENTRIES}
-        activePathwayId={query.kind === "pathway" ? query.pathwayId : ""}
-        onSelectPathway={(id) => handleSelectPathway(id, "core")}
         backendHealth={backendHealth}
         engineUrl={engineUrl}
         onOpenEngineTab={() => {
-          setScreen("detail");
           setActiveTab("engine");
         }}
         activePerturbationCount={Object.keys(perturbations).length}
         onResetPerturbations={handleResetPerturbations}
       />
 
-      {screen === "overview" && (
-        <CellOverview
+      <div className={centerMode === "pool" ? "workbench-pool" : "workbench"}>
+        <LeftNavigator
+          centerMode={centerMode}
+          selectedOrganelle={selectedOrganelle}
+          onSelectOrganelle={handleSelectOrganelle}
           entries={POOL_ENTRIES}
-          onSelectPathway={handleSelectPathway}
-          onOpenPool={() => setScreen("pool")}
+          activePathwayId={query.kind === "pathway" ? query.pathwayId : null}
+          onOpenPathway={handleOpenPathway}
+          onBackToCell={() => setCenterMode("cell")}
+          onOpenPool={() => setCenterMode("pool")}
+          totalPoolProteins={POOL_PROTEINS.length}
+          activePathway={centerMode === "pathway" ? pathway : null}
+          perturbations={perturbations}
+          simulation={centerMode === "pathway" ? simulation : null}
+          activePresetId={activePresetId}
+          onApplyPreset={handleApplyPreset}
+          onChangePerturbation={handleChangePerturbation}
+          onResetPerturbations={handleResetPerturbations}
+          onSelectNode={(nid) => {
+            setSelectedNodeId(nid);
+            setActiveTab("gene");
+          }}
         />
-      )}
 
-      {screen === "pool" && (
-        <ProteinPoolExplorer
-          onSelectSeedProtein={handleExploreFromProtein}
-          onSelectPathway={(id) => handleSelectPathway(id, "core")}
-        />
-      )}
-
-      {screen === "detail" && (
-        <div className="workbench">
-          <OrganRail
-            pathway={pathway}
-            perturbations={perturbations}
-            simulation={simulation}
-            activePresetId={activePresetId}
-            onApplyPreset={handleApplyPreset}
-            onChangePerturbation={handleChangePerturbation}
-            onResetPerturbations={handleResetPerturbations}
-            onSelectNode={(nid) => {
-              setSelectedNodeId(nid);
+        {centerMode === "cell" && (
+          <InteractiveCellStage
+            selectedOrganelle={selectedOrganelle}
+            onSelectOrganelle={handleSelectOrganelle}
+            onOpenPathway={handleOpenPathway}
+            onSelectProtein={(sym) => {
+              setSelectedNodeId(sym);
               setActiveTab("gene");
             }}
+            selectedProteinSymbol={selectedNode?.symbol ?? null}
           />
+        )}
 
+        {centerMode === "pathway" && (
           <PathwayCanvas
             pathway={pathway}
             simulation={simulation}
@@ -392,10 +490,22 @@ export default function HomePage() {
               setActiveTab("gene");
             }}
           />
+        )}
 
+        {centerMode === "pool" && (
+          <ProteinPoolExplorer
+            onSelectSeedProtein={handleExploreFromProtein}
+            onSelectPathway={(id) => handleOpenPathway(id, "core")}
+          />
+        )}
+
+        {centerMode !== "pool" && (
           <InspectorPanel
             activeTab={activeTab}
             onChangeTab={setActiveTab}
+            isCellMode={centerMode === "cell"}
+            contextTitle={contextTitle}
+            participatingProteins={participatingProteins}
             pathway={pathway}
             selectedNode={selectedNode}
             simulation={simulation}
@@ -406,6 +516,7 @@ export default function HomePage() {
               setActiveTab("gene");
             }}
             onExploreFromProtein={handleExploreFromProtein}
+            onOpenPathway={handleOpenPathway}
             comparison={comparison}
             onLoadExperimentOverlay={handleLoadExperimentOverlay}
             onUploadH5ad={handleUploadH5ad}
@@ -425,8 +536,8 @@ export default function HomePage() {
             onLoadScenario={handleLoadScenario}
             onDeleteScenario={handleDeleteScenario}
           />
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }
