@@ -1489,5 +1489,851 @@
     "tier": "extended",
     "branch": "Non-SMAD RhoA",
     "isFeedback": false
+  },
+  {
+    "id": "nt_dll1_n1",
+    "source": "DLL1",
+    "target": "NOTCH1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "相鄰細胞接觸拉開 NRR",
+    "edgeTag": "細胞接觸",
+    "pathways": [
+      "notch"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "nt_adam_n1",
+    "source": "ADAM10",
+    "target": "NOTCH1",
+    "sign": 1,
+    "weight": 0.75,
+    "mechanism": "S2 胞外切割",
+    "edgeTag": "S2 切割",
+    "pathways": [
+      "notch"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "nt_numb_n1",
+    "source": "NUMB",
+    "target": "NOTCH1",
+    "sign": -1,
+    "weight": 0.8,
+    "mechanism": "促進受體內吞降解",
+    "edgeTag": "⊣ 內吞降解",
+    "pathways": [
+      "notch"
+    ],
+    "tier": "core",
+    "branch": "Brake",
+    "isFeedback": false
+  },
+  {
+    "id": "nt_n1_psen",
+    "source": "NOTCH1",
+    "target": "PSEN1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "提供 γ-Secretase 跨膜受質",
+    "edgeTag": "受質暴露",
+    "pathways": [
+      "notch"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "nt_psen_rbpj",
+    "source": "PSEN1",
+    "target": "RBPJ",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "S3 膜內切割釋放 NICD 入核",
+    "edgeTag": "S3 釋放 NICD",
+    "pathways": [
+      "notch"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "nt_fbxw_rbpj",
+    "source": "FBXW7",
+    "target": "RBPJ",
+    "sign": -1,
+    "weight": 0.85,
+    "mechanism": "泛素化降解核內 NICD",
+    "edgeTag": "⊣ Ub 降解",
+    "pathways": [
+      "notch"
+    ],
+    "tier": "core",
+    "branch": "Brake",
+    "isFeedback": false
+  },
+  {
+    "id": "nt_maml_rbpj",
+    "source": "MAML1",
+    "target": "RBPJ",
+    "sign": 1,
+    "weight": 0.65,
+    "mechanism": "招募 p300 共活化複合物",
+    "edgeTag": "共活化",
+    "pathways": [
+      "notch"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "nt_rbpj_hes1",
+    "source": "RBPJ",
+    "target": "HES1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "CSL 序列直接轉錄活化",
+    "edgeTag": "入核轉錄",
+    "pathways": [
+      "notch"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "nt_rbpj_hey1",
+    "source": "RBPJ",
+    "target": "HEY1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "CSL 序列直接轉錄活化",
+    "edgeTag": "入核轉錄",
+    "pathways": [
+      "notch"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "nt_rbpj_myc",
+    "source": "RBPJ",
+    "target": "MYC",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "強化子轉錄活化 c-MYC",
+    "edgeTag": "轉錄活化",
+    "pathways": [
+      "notch"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "nt_rbpj_ccnd1",
+    "source": "RBPJ",
+    "target": "CCND1",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "推動細胞週期進入 S 期",
+    "edgeTag": "轉錄活化",
+    "pathways": [
+      "notch"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "nt_hes1_dll1",
+    "source": "HES1",
+    "target": "DLL1",
+    "sign": -1,
+    "weight": 0.35,
+    "mechanism": "側向抑制回頭壓低 DLL1",
+    "edgeTag": "⊣ 側向抑制",
+    "pathways": [
+      "notch"
+    ],
+    "tier": "core",
+    "branch": "Feedback",
+    "isFeedback": true
+  },
+  {
+    "id": "hp_fat4_nf2",
+    "source": "FAT4",
+    "target": "NF2",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "高密度細胞接觸活化 Merlin",
+    "edgeTag": "接觸訊號",
+    "pathways": [
+      "hippo_yap"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "hp_nf2_stk4",
+    "source": "NF2",
+    "target": "STK4",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "膜下支架招募活化 MST1",
+    "edgeTag": "招募活化",
+    "pathways": [
+      "hippo_yap"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "hp_stk4_lats1",
+    "source": "STK4",
+    "target": "LATS1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "磷酸化 LATS1 疏水基序",
+    "edgeTag": "+P 磷酸化",
+    "pathways": [
+      "hippo_yap"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "hp_rhoa_rock1",
+    "source": "RHOA",
+    "target": "ROCK1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "硬基質機械張力活化 ROCK1",
+    "edgeTag": "張力活化",
+    "pathways": [
+      "hippo_yap"
+    ],
+    "tier": "core",
+    "branch": "Mechanotransduction",
+    "isFeedback": false
+  },
+  {
+    "id": "hp_rock1_lats1",
+    "source": "ROCK1",
+    "target": "LATS1",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "肌動蛋白張力抑制 LATS1 煞車",
+    "edgeTag": "⊣ 機械力抑制",
+    "pathways": [
+      "hippo_yap"
+    ],
+    "tier": "core",
+    "branch": "Mechanotransduction",
+    "isFeedback": false
+  },
+  {
+    "id": "hp_lats1_yap1",
+    "source": "LATS1",
+    "target": "YAP1",
+    "sign": -1,
+    "weight": 1.0,
+    "mechanism": "磷酸化 Ser127 扣留胞質",
+    "edgeTag": "⊣ +P 扣留",
+    "pathways": [
+      "hippo_yap"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "hp_lats1_wwtr1",
+    "source": "LATS1",
+    "target": "WWTR1",
+    "sign": -1,
+    "weight": 1.0,
+    "mechanism": "磷酸化抑制並促進降解",
+    "edgeTag": "⊣ +P 降解",
+    "pathways": [
+      "hippo_yap"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "hp_1433_yap1",
+    "source": "YWHAQ",
+    "target": "YAP1",
+    "sign": -1,
+    "weight": 0.65,
+    "mechanism": "14-3-3 結合 p-YAP1 扣留於胞質",
+    "edgeTag": "⊣ 胞質扣留",
+    "pathways": [
+      "hippo_yap"
+    ],
+    "tier": "core",
+    "branch": "Brake",
+    "isFeedback": false
+  },
+  {
+    "id": "hp_yap1_tead1",
+    "source": "YAP1",
+    "target": "TEAD1",
+    "sign": 1,
+    "weight": 0.75,
+    "mechanism": "去磷酸化 YAP1 入核結合 TEAD1",
+    "edgeTag": "入核合體",
+    "pathways": [
+      "hippo_yap"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "hp_wwtr1_tead1",
+    "source": "WWTR1",
+    "target": "TEAD1",
+    "sign": 1,
+    "weight": 0.65,
+    "mechanism": "TAZ 入核協同活化 TEAD1",
+    "edgeTag": "入核合體",
+    "pathways": [
+      "hippo_yap"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "hp_tead1_ccn2",
+    "source": "TEAD1",
+    "target": "CCN2",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "直接轉錄 CTGF (CCN2)",
+    "edgeTag": "入核轉錄",
+    "pathways": [
+      "hippo_yap"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "hp_tead1_birc5",
+    "source": "TEAD1",
+    "target": "BIRC5",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "直接轉錄 Survivin (BIRC5)",
+    "edgeTag": "入核轉錄",
+    "pathways": [
+      "hippo_yap"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "hp_tead1_myc",
+    "source": "TEAD1",
+    "target": "MYC",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "活化增生主開關 MYC",
+    "edgeTag": "入核轉錄",
+    "pathways": [
+      "hippo_yap"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "hp_tead1_nf2",
+    "source": "TEAD1",
+    "target": "NF2",
+    "sign": 1,
+    "weight": 0.35,
+    "mechanism": "負回饋誘導 NF2 限制過度增生",
+    "edgeTag": "負回饋誘導",
+    "pathways": [
+      "hippo_yap"
+    ],
+    "tier": "core",
+    "branch": "Feedback",
+    "isFeedback": true
+  },
+  {
+    "id": "gp_gcg_adrb2",
+    "source": "GCG",
+    "target": "ADRB2",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "胞外荷爾蒙結合七次穿膜受體",
+    "edgeTag": "配體結合",
+    "pathways": [
+      "gpcr_camp"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "gp_adrb2_gnas",
+    "source": "ADRB2",
+    "target": "GNAS",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "催化 Gαs 進行 GDP→GTP 交換",
+    "edgeTag": "GDP→GTP",
+    "pathways": [
+      "gpcr_camp"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "gp_adrb2_arrb2",
+    "source": "ADRB2",
+    "target": "ARRB2",
+    "sign": 1,
+    "weight": 0.65,
+    "mechanism": "GRK 磷酸化受體後招募 β-Arrestin",
+    "edgeTag": "招募煞車",
+    "pathways": [
+      "gpcr_camp"
+    ],
+    "tier": "core",
+    "branch": "Feedback",
+    "isFeedback": false
+  },
+  {
+    "id": "gp_arrb2_adrb2",
+    "source": "ARRB2",
+    "target": "ADRB2",
+    "sign": -1,
+    "weight": 0.4,
+    "mechanism": "受體去敏感化與內吞關機",
+    "edgeTag": "⊣ 去敏感化",
+    "pathways": [
+      "gpcr_camp"
+    ],
+    "tier": "core",
+    "branch": "Feedback",
+    "isFeedback": true
+  },
+  {
+    "id": "gp_gnas_adcy6",
+    "source": "GNAS",
+    "target": "ADCY6",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "Gαs-GTP 活化腺苷酸環化酶製造 cAMP",
+    "edgeTag": "產製 cAMP",
+    "pathways": [
+      "gpcr_camp"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "gp_adcy6_pka",
+    "source": "ADCY6",
+    "target": "PRKACA",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "第二傳訊者 cAMP 釋放 PKA 催化次單元",
+    "edgeTag": "cAMP 活化",
+    "pathways": [
+      "gpcr_camp"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "gp_pde4_pka",
+    "source": "PDE4A",
+    "target": "PRKACA",
+    "sign": -1,
+    "weight": 0.85,
+    "mechanism": "水解 cAMP 為 AMP 關閉 PKA",
+    "edgeTag": "⊣ 水解 cAMP",
+    "pathways": [
+      "gpcr_camp"
+    ],
+    "tier": "core",
+    "branch": "Brake",
+    "isFeedback": false
+  },
+  {
+    "id": "gp_pka_gys2",
+    "source": "PRKACA",
+    "target": "GYS2",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "抑制性磷酸化肝醣合成酶停止儲糖",
+    "edgeTag": "⊣ +P 停儲糖",
+    "pathways": [
+      "gpcr_camp"
+    ],
+    "tier": "core",
+    "branch": "Metabolism",
+    "isFeedback": false
+  },
+  {
+    "id": "gp_pka_creb1",
+    "source": "PRKACA",
+    "target": "CREB1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "入核磷酸化 CREB1 Ser133",
+    "edgeTag": "+P Ser133",
+    "pathways": [
+      "gpcr_camp"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "gp_creb1_pgc1a",
+    "source": "CREB1",
+    "target": "PPARGC1A",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "CRE 啟動子轉錄 PGC-1α",
+    "edgeTag": "入核轉錄",
+    "pathways": [
+      "gpcr_camp"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "gp_creb1_pck1",
+    "source": "CREB1",
+    "target": "PCK1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "活化糖質新生限速酶 PEPCK",
+    "edgeTag": "入核產糖",
+    "pathways": [
+      "gpcr_camp"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "gp_creb1_fos",
+    "source": "CREB1",
+    "target": "FOS",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "誘導即刻早期基因 c-FOS",
+    "edgeTag": "入核轉錄",
+    "pathways": [
+      "gpcr_camp"
+    ],
+    "tier": "core",
+    "branch": "Canonical",
+    "isFeedback": false
+  },
+  {
+    "id": "ap_faslg_fas",
+    "source": "FASLG",
+    "target": "FAS",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "死亡配體三聚化結合 FAS 受體",
+    "edgeTag": "死亡配體",
+    "pathways": [
+      "apoptosis"
+    ],
+    "tier": "core",
+    "branch": "Extrinsic",
+    "isFeedback": false
+  },
+  {
+    "id": "ap_fas_casp8",
+    "source": "FAS",
+    "target": "CASP8",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "組裝 DISC 複合物切割活化 Caspase-8",
+    "edgeTag": "DISC 切割",
+    "pathways": [
+      "apoptosis"
+    ],
+    "tier": "core",
+    "branch": "Extrinsic",
+    "isFeedback": false
+  },
+  {
+    "id": "ap_casp8_bax",
+    "source": "CASP8",
+    "target": "BAX",
+    "sign": 1,
+    "weight": 0.8,
+    "mechanism": "經 tBID 傳遞啟動粒線體打洞",
+    "edgeTag": "tBID 放大",
+    "pathways": [
+      "apoptosis"
+    ],
+    "tier": "core",
+    "branch": "Extrinsic",
+    "isFeedback": false
+  },
+  {
+    "id": "ap_casp8_casp3",
+    "source": "CASP8",
+    "target": "CASP3",
+    "sign": 1,
+    "weight": 0.75,
+    "mechanism": "外源性直接切割 pro-Caspase-3",
+    "edgeTag": "直接切割",
+    "pathways": [
+      "apoptosis"
+    ],
+    "tier": "core",
+    "branch": "Extrinsic",
+    "isFeedback": false
+  },
+  {
+    "id": "ap_tp53_bbc3",
+    "source": "TP53",
+    "target": "BBC3",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "DNA 損傷誘導 PUMA 引信蛋白",
+    "edgeTag": "誘導 PUMA",
+    "pathways": [
+      "apoptosis"
+    ],
+    "tier": "core",
+    "branch": "Intrinsic",
+    "isFeedback": false
+  },
+  {
+    "id": "ap_tp53_bax",
+    "source": "TP53",
+    "target": "BAX",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "轉錄並直接活化粒線體 BAX",
+    "edgeTag": "活化 BAX",
+    "pathways": [
+      "apoptosis"
+    ],
+    "tier": "core",
+    "branch": "Intrinsic",
+    "isFeedback": false
+  },
+  {
+    "id": "ap_tp53_p21",
+    "source": "TP53",
+    "target": "CDKN1A",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "誘導 p21 暫停細胞週期以修補 DNA",
+    "edgeTag": "誘導 p21",
+    "pathways": [
+      "apoptosis"
+    ],
+    "tier": "core",
+    "branch": "Intrinsic",
+    "isFeedback": false
+  },
+  {
+    "id": "ap_tp53_mdm2",
+    "source": "TP53",
+    "target": "MDM2",
+    "sign": 1,
+    "weight": 0.7,
+    "mechanism": "誘導 MDM2 建立經典負回饋振盪",
+    "edgeTag": "誘導煞車",
+    "pathways": [
+      "apoptosis"
+    ],
+    "tier": "core",
+    "branch": "Feedback",
+    "isFeedback": false
+  },
+  {
+    "id": "ap_mdm2_tp53",
+    "source": "MDM2",
+    "target": "TP53",
+    "sign": -1,
+    "weight": 0.45,
+    "mechanism": "泛素化送進蛋白酶體降解 p53",
+    "edgeTag": "⊣ Ub 降解",
+    "pathways": [
+      "apoptosis"
+    ],
+    "tier": "core",
+    "branch": "Feedback",
+    "isFeedback": true
+  },
+  {
+    "id": "ap_bbc3_bcl2",
+    "source": "BBC3",
+    "target": "BCL2",
+    "sign": -1,
+    "weight": 1.0,
+    "mechanism": "BH3 區結合並中和抗凋亡 BCL-2",
+    "edgeTag": "⊣ 中和 BCL2",
+    "pathways": [
+      "apoptosis"
+    ],
+    "tier": "core",
+    "branch": "Intrinsic",
+    "isFeedback": false
+  },
+  {
+    "id": "ap_bcl2_bax",
+    "source": "BCL2",
+    "target": "BAX",
+    "sign": -1,
+    "weight": 1.0,
+    "mechanism": "在粒線體外膜攔阻 BAX 成孔",
+    "edgeTag": "⊣ 守住粒線體",
+    "pathways": [
+      "apoptosis"
+    ],
+    "tier": "core",
+    "branch": "Brake",
+    "isFeedback": false
+  },
+  {
+    "id": "ap_bax_cycs",
+    "source": "BAX",
+    "target": "CYCS",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "粒線體外膜打洞（MOMP）釋放細胞色素 c",
+    "edgeTag": "MOMP 釋放",
+    "pathways": [
+      "apoptosis"
+    ],
+    "tier": "core",
+    "branch": "Intrinsic",
+    "isFeedback": false
+  },
+  {
+    "id": "ap_cycs_casp9",
+    "source": "CYCS",
+    "target": "CASP9",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "與 Apaf-1 組裝凋亡體喚醒 Caspase-9",
+    "edgeTag": "凋亡體活化",
+    "pathways": [
+      "apoptosis"
+    ],
+    "tier": "core",
+    "branch": "Intrinsic",
+    "isFeedback": false
+  },
+  {
+    "id": "ap_casp9_casp3",
+    "source": "CASP9",
+    "target": "CASP3",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "蛋白水解切割活化 Cleaved Caspase-3",
+    "edgeTag": "切割活化",
+    "pathways": [
+      "apoptosis"
+    ],
+    "tier": "core",
+    "branch": "Intrinsic",
+    "isFeedback": false
+  },
+  {
+    "id": "ap_xiap_casp3",
+    "source": "XIAP",
+    "target": "CASP3",
+    "sign": -1,
+    "weight": 0.85,
+    "mechanism": "直接結合阻斷 Caspase-3 催化活性",
+    "edgeTag": "⊣ 阻斷執行",
+    "pathways": [
+      "apoptosis"
+    ],
+    "tier": "core",
+    "branch": "Brake",
+    "isFeedback": false
+  },
+  {
+    "id": "ap_casp3_parp1",
+    "source": "CASP3",
+    "target": "PARP1",
+    "sign": 1,
+    "weight": 1.0,
+    "mechanism": "切割 PARP1 產生 89 kDa 凋亡指標",
+    "edgeTag": "切割 PARP1",
+    "pathways": [
+      "apoptosis"
+    ],
+    "tier": "core",
+    "branch": "Intrinsic",
+    "isFeedback": false
+  },
+  {
+    "id": "apx_akt_bax",
+    "source": "AKT1",
+    "target": "BAX",
+    "sign": -1,
+    "weight": 0.85,
+    "mechanism": "AKT1 磷酸化抑制 BAX 與 BAD 保護粒線體",
+    "edgeTag": "⊣ AKT 存活交會",
+    "pathways": [
+      "apoptosis"
+    ],
+    "crosstalkPathways": [
+      "pi3k_akt"
+    ],
+    "tier": "extended",
+    "branch": "AKT Survival Crosstalk",
+    "isFeedback": false
+  },
+  {
+    "id": "apx_akt_mdm2",
+    "source": "AKT1",
+    "target": "MDM2",
+    "sign": 1,
+    "weight": 0.8,
+    "mechanism": "AKT1 磷酸化穩定 MDM2 壓低 p53",
+    "edgeTag": "+P 穩定 MDM2",
+    "pathways": [
+      "apoptosis"
+    ],
+    "crosstalkPathways": [
+      "pi3k_akt"
+    ],
+    "tier": "extended",
+    "branch": "AKT Survival Crosstalk",
+    "isFeedback": false
   }
 ]

@@ -35,7 +35,7 @@ interface ReceptorAnchor {
 const RECEPTOR_ANCHORS: ReceptorAnchor[] = [
   {
     pathwayId: "tgfb_smad",
-    angleDeg: -132,
+    angleDeg: -126,
     label: "TGF-β / SMAD",
     receptorText: "TGFBR2 / 1",
     color: "#0d9488",
@@ -44,7 +44,7 @@ const RECEPTOR_ANCHORS: ReceptorAnchor[] = [
   },
   {
     pathwayId: "egfr_mapk",
-    angleDeg: -96,
+    angleDeg: -90,
     label: "EGFR / MAPK",
     receptorText: "EGFR (RTK)",
     color: "#c2410c",
@@ -53,7 +53,7 @@ const RECEPTOR_ANCHORS: ReceptorAnchor[] = [
   },
   {
     pathwayId: "pi3k_akt",
-    angleDeg: -58,
+    angleDeg: -54,
     label: "PI3K / AKT",
     receptorText: "INSR / PI3K",
     color: "#0f766e",
@@ -62,7 +62,7 @@ const RECEPTOR_ANCHORS: ReceptorAnchor[] = [
   },
   {
     pathwayId: "jak_stat",
-    angleDeg: -22,
+    angleDeg: -18,
     label: "IFN-γ / JAK-STAT",
     receptorText: "IFNGR / JAK",
     color: "#2563eb",
@@ -79,8 +79,44 @@ const RECEPTOR_ANCHORS: ReceptorAnchor[] = [
     proteinSymbols: ["TNFRSF1A", "TRAF2"],
   },
   {
+    pathwayId: "gpcr_camp",
+    angleDeg: 54,
+    label: "GPCR / cAMP-PKA",
+    receptorText: "ADRB2 / Gαs",
+    color: "#db2777",
+    ligand: "升糖素 / 腎上腺素",
+    proteinSymbols: ["ADRB2", "GNAS", "ADCY6", "ARRB2"],
+  },
+  {
+    pathwayId: "apoptosis",
+    angleDeg: 90,
+    label: "p53 / 細胞凋亡",
+    receptorText: "FAS / 粒線體 BAX",
+    color: "#e11d48",
+    ligand: "FasL / DNA 損傷",
+    proteinSymbols: ["FAS", "CASP8", "TP53", "BAX", "BCL2"],
+  },
+  {
+    pathwayId: "hippo_yap",
+    angleDeg: 126,
+    label: "Hippo / YAP-TAZ",
+    receptorText: "NF2 / Merlin",
+    color: "#059669",
+    ligand: "FAT4 / 基質硬度",
+    proteinSymbols: ["NF2", "STK4", "LATS1", "YAP1"],
+  },
+  {
+    pathwayId: "notch",
+    angleDeg: 162,
+    label: "Notch 接觸命運",
+    receptorText: "NOTCH1 / PSEN1",
+    color: "#7c3aed",
+    ligand: "DLL1",
+    proteinSymbols: ["NOTCH1", "ADAM10", "PSEN1", "NUMB"],
+  },
+  {
     pathwayId: "wnt_betacatenin",
-    angleDeg: -165,
+    angleDeg: -162,
     label: "Wnt / β-Catenin",
     receptorText: "FZD1 / LRP6",
     color: "#0284c7",
@@ -96,43 +132,43 @@ const ORGANELLE_META: Record<
   extracellular: {
     nameZh: "細胞外液與配體",
     nameEn: "Extracellular Space",
-    descZh: "荷爾蒙、生長因子、細胞激素與潛伏態 TGF-β 複合物在此聚集，準備與膜受體結合。",
+    descZh: "荷爾蒙、生長因子、細胞激素、鄰近細胞配體（DLL1/FAT4）與死亡配體（FasL）在此與膜受體結合。",
     color: "#0891b2",
   },
   membrane: {
-    nameZh: "細胞膜（磷脂雙層與受體）",
+    nameZh: "細胞膜（磷脂雙層與 10 大受體家族）",
     nameEn: "Plasma Membrane",
-    descZh: "細胞接收外界訊息的第一線大門！下方已展開鑲嵌在細胞膜上的受體與膜內側轉接蛋白；點選任一路徑受體（如 TGF-β）即可展開整條傳遞路線圖。",
+    descZh: "細胞接收外界訊息的第一線大門！下方已展開鑲嵌在細胞膜上的 10 大受體與跨膜訊號入口；點選任一路徑即可展開完整傳遞路線圖。",
     color: "#d97706",
   },
   cytoplasm: {
     nameZh: "細胞質（激酶與傳訊中樞）",
     nameEn: "Cytoplasm",
-    descZh: "激酶進行連續磷酸化（+P）、泛素降解與負回饋煞車的核心戰場。",
+    descZh: "激酶進行連續磷酸化（+P）、第二傳訊者 cAMP/PKA、YAP 扣留與凋亡蛋白酶級聯的核心戰場。",
     color: "#0f766e",
   },
   nucleus: {
     nameZh: "細胞核（轉錄調控中心）",
     nameEn: "Nucleus",
-    descZh: "活化的轉錄因子（SMAD4、STAT1、RELA、β-Catenin、MYC）穿過核孔進入此處開啟目標基因。",
+    descZh: "活化的轉錄因子（SMAD4、RBPJ、TEAD1、CREB1、STAT1、RELA、β-Catenin、MYC）在此開啟目標基因。",
     color: "#6366f1",
   },
   endosome: {
-    nameZh: "內體與囊泡（受體內吞／SARA）",
+    nameZh: "內體與囊泡（受體內吞／SARA／β-Arrestin）",
     nameEn: "Endosomes & Vesicles",
-    descZh: "早內體膜上的 SARA (ZFYVE9) 負責把 SMAD2/3 遞給內吞中的 TGFBR1 磷酸化，同時也調控受體回收或降解。",
+    descZh: "早內體膜上的 SARA 遞送 SMAD2/3，同時 NUMB 與 β-Arrestin-2 負責調控 Notch 與 GPCR 受體內吞回收或降解。",
     color: "#db2777",
   },
   mitochondria: {
-    nameZh: "粒線體（能量與存活守門員）",
+    nameZh: "粒線體（能量與凋亡不歸點）",
     nameEn: "Mitochondria",
-    descZh: "除了提供 ATP 供激酶磷酸化使用，外膜上的 BCL2 家族也受 NF-κB / AKT 調控以決定細胞存活或凋亡。",
+    descZh: "外膜上的 BCL-2 與 BAX 決定是否釋放細胞色素 c（CYCS）啟動 Caspase-9/3 凋亡，亦受 PGC-1α 與 AKT 調控。",
     color: "#ea580c",
   },
   cytoskeleton: {
-    nameZh: "細胞骨架（微管與肌動蛋白）",
+    nameZh: "細胞骨架（RhoA/ROCK1 與 Hippo 機械力）",
     nameEn: "Cytoskeleton",
-    descZh: "TGF-β Non-SMAD 支線（RhoA → ROCK1）重組肌動蛋白壓力纖維，驅動 EMT 與細胞移動。",
+    descZh: "肌動蛋白張力（RhoA → ROCK1）同時驅動 TGF-β EMT 遷移並抑制 Hippo/LATS1 煞車，釋放 YAP/TAZ 入核！",
     color: "#16a34a",
   },
 };
@@ -151,15 +187,43 @@ export function getProteinsForOrganelle(organelle: OrganelleId): PoolProtein[] {
     return POOL_PROTEINS.filter((p) => p.compartment === "nucleus");
   }
   if (organelle === "endosome") {
-    const syms = new Set(["ZFYVE9", "TGFBR1", "TGFBR2", "SMURF2", "SMAD2", "SMAD3"]);
+    const syms = new Set([
+      "ZFYVE9",
+      "TGFBR1",
+      "TGFBR2",
+      "SMURF2",
+      "NUMB",
+      "NOTCH1",
+      "ARRB2",
+      "ADRB2",
+    ]);
     return POOL_PROTEINS.filter((p) => syms.has(p.symbol));
   }
   if (organelle === "mitochondria") {
-    const syms = new Set(["BCL2", "AKT1", "MTOR", "RELA", "MAPK8"]);
+    const syms = new Set([
+      "BCL2",
+      "BAX",
+      "BBC3",
+      "CYCS",
+      "CASP9",
+      "CASP3",
+      "XIAP",
+      "PPARGC1A",
+      "AKT1",
+    ]);
     return POOL_PROTEINS.filter((p) => syms.has(p.symbol));
   }
   // cytoskeleton
-  const syms = new Set(["RHOA", "ROCK1", "SNAI1", "MAPK14", "TGFBR1"]);
+  const syms = new Set([
+    "RHOA",
+    "ROCK1",
+    "NF2",
+    "LATS1",
+    "YAP1",
+    "WWTR1",
+    "SNAI1",
+    "MAPK14",
+  ]);
   return POOL_PROTEINS.filter((p) => syms.has(p.symbol));
 }
 

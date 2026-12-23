@@ -1,5 +1,53 @@
 [
   {
+    "id": "ADAM10",
+    "symbol": "ADAM10",
+    "nameZh": "ADAM10 胞外剪刀蛋白酶 (S2)",
+    "nameEn": "ADAM Metallopeptidase Domain 10",
+    "category": "adaptor",
+    "compartment": "membrane",
+    "pathways": [
+      "notch"
+    ],
+    "roleZh": "Notch 活化的「第一把剪刀（S2 切割）」，剪掉被拉開的胞外帽蓋，讓第二把剪刀接手。",
+    "roleEn": "Membrane metalloprotease that executes S2 cleavage of ligand-engaged NOTCH1.",
+    "mechanismZh": "在細胞膜外側切斷 NOTCH1 的負調控區（NRR），產生膜內切割受質。",
+    "upEffectZh": "加速 NOTCH1 進入 γ-Secretase 切割流程。",
+    "downEffectZh": "阻止 S2 切割，使 NOTCH1 卡在細胞膜上無法釋放訊號。"
+  },
+  {
+    "id": "ADCY6",
+    "symbol": "ADCY6",
+    "nameZh": "腺苷酸環化酶 (AC，製造 cAMP)",
+    "nameEn": "Adenylate Cyclase 6",
+    "category": "kinase",
+    "compartment": "membrane",
+    "pathways": [
+      "gpcr_camp"
+    ],
+    "roleZh": "把 ATP 瞬間轉換成第二傳訊者 **cAMP** 的膜上酵素（實驗室常用小分子 **Forskolin** 直接活化它）！",
+    "roleEn": "Transmembrane enzyme converting ATP into the second messenger cAMP; directly activated by Forskolin.",
+    "mechanismZh": "受 Gαs-GTP 刺激後快速合成 cAMP，擴散至細胞質釋放 PKA 催化次單元。",
+    "upEffectZh": "模擬 Forskolin 處理：繞過受體直接讓 cAMP 與 PKA 飆升！",
+    "downEffectZh": "阻斷 cAMP 來源，PKA 維持非活化四聚體。"
+  },
+  {
+    "id": "ADRB2",
+    "symbol": "ADRB2",
+    "nameZh": "β2-腎上腺素受體 (7-TM GPCR)",
+    "nameEn": "Adrenoceptor Beta 2 (Gs-Coupled GPCR)",
+    "category": "receptor",
+    "compartment": "membrane",
+    "pathways": [
+      "gpcr_camp"
+    ],
+    "roleZh": "教科書最經典的「七次穿膜 G 蛋白偶聯受體（GPCR）」代表（超過 30% 臨床藥物靶點皆屬 GPCR 家族）！",
+    "roleEn": "Archetypal seven-transmembrane Gs-coupled GPCR activating adenylyl cyclase via GNAS.",
+    "mechanismZh": "結合配體後扮演 GEF 幫 Gαs（GNAS）把 GDP 換成 GTP，隨後招募 β-Arrestin 去敏感化。",
+    "upEffectZh": "強烈啟動 Gαs → 腺苷酸環化酶 → cAMP 爆衝。",
+    "downEffectZh": "模擬 β-阻斷劑（Beta-blocker）：從受體切斷 cAMP/PKA 活化。"
+  },
+  {
     "id": "AKT1",
     "symbol": "AKT1",
     "nameZh": "AKT1 / 蛋白激酶 B",
@@ -8,7 +56,8 @@
     "compartment": "cytoplasm",
     "pathways": [
       "pi3k_akt",
-      "tgfb_smad"
+      "tgfb_smad",
+      "apoptosis"
     ],
     "roleZh": "整條路徑的「中央總控樞紐」，同時透過抑制三個下游煞車（GSK3B、TSC2、FOXO1）來協調代謝與生長。",
     "roleEn": "Central signaling hub that inhibits GSK3B, TSC2, and FOXO1 to drive glycogen storage, growth, and glucose suppression.",
@@ -31,6 +80,22 @@
     "mechanismZh": "與 AXIN1 共同固定 β-Catenin，方便 GSK3β 進行磷酸化標記。",
     "upEffectZh": "強化 β-Catenin 降解，壓低異常增生。",
     "downEffectZh": "模擬大腸癌 APC 缺失突變：即使沒有 Wnt，β-Catenin 也無法降解而失控累積！"
+  },
+  {
+    "id": "ARRB2",
+    "symbol": "ARRB2",
+    "nameZh": "β-Arrestin-2 受體去敏感煞車",
+    "nameEn": "Arrestin Beta 2",
+    "category": "inhibitor",
+    "compartment": "membrane",
+    "pathways": [
+      "gpcr_camp"
+    ],
+    "roleZh": "防止 GPCR 一直響不停的「膜上自動關機煞車」：遮住受體不讓 G 蛋白靠近，並把受體拉進內體回收。",
+    "roleEn": "Desensitization adaptor that uncouples phosphorylated GPCRs from G-proteins and drives internalization.",
+    "mechanismZh": "結合 GRK 磷酸化後的 GPCR 形成負回饋煞車，終止 Gs 持續活化。",
+    "upEffectZh": "加速 GPCR 去敏感化與內吞，壓低 cAMP 訊號。",
+    "downEffectZh": "受體無法關機，造成 cAMP/PKA 反應過度延長。"
   },
   {
     "id": "AXIN2",
@@ -65,20 +130,133 @@
     "downEffectZh": "移除膜上誘餌煞車，放大 TGF-β 訊號。"
   },
   {
+    "id": "BAX",
+    "symbol": "BAX",
+    "nameZh": "BAX 粒線體打洞蛋白",
+    "nameEn": "BCL2 Associated X, Apoptosis Regulator",
+    "category": "adaptor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "apoptosis"
+    ],
+    "roleZh": "決定細胞「過了不歸點（Point of No Return）」的關鍵！聚集在粒線體外膜打出孔洞（MOMP）放出細胞色素 c！",
+    "roleEn": "Pro-apoptotic pore-forming effector that permeabilizes the mitochondrial outer membrane (MOMP).",
+    "mechanismZh": "逃過 BCL-2 阻攔後於粒線體外膜寡聚成孔，釋放 CYCS 至細胞質。",
+    "upEffectZh": "造成粒線體外膜通透化，啟動不可逆凋亡級聯。",
+    "downEffectZh": "粒線體維持完整，細胞色素 c 不會外漏。"
+  },
+  {
+    "id": "BBC3",
+    "symbol": "BBC3",
+    "nameZh": "PUMA (BBC3) 凋亡引信蛋白",
+    "nameEn": "BCL2 Binding Component 3 (PUMA)",
+    "category": "adaptor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "apoptosis"
+    ],
+    "roleZh": "p53 誘導的最強「BH3-only 引信蛋白」：專門衝去抱住抗凋亡的 BCL-2，讓 BCL-2 無法再攔阻 BAX！",
+    "roleEn": "p53-induced BH3-only sensitizer that neutralizes anti-apoptotic BCL2 to unleash BAX.",
+    "mechanismZh": "以 BH3 區域高親和力中和 BCL-2，間接釋放 BAX 在粒線體打洞。",
+    "upEffectZh": "瓦解 BCL-2 防線，大幅降低凋亡門檻。",
+    "downEffectZh": "BCL-2 持續守住粒線體，抗拒 p53 誘導的凋亡。"
+  },
+  {
     "id": "BCL2",
     "symbol": "BCL2",
     "nameZh": "BCL-2 抗凋亡存活蛋白",
     "nameEn": "BCL2 Apoptosis Regulator",
     "category": "effector",
-    "compartment": "nucleus",
+    "compartment": "cytoplasm",
     "pathways": [
-      "tnf_nfkb"
+      "tnf_nfkb",
+      "apoptosis"
     ],
     "roleZh": "守住粒線體防止細胞走向程式性死亡的關鍵存活蛋白，解釋為何發炎訊號常讓腫瘤細胞更抗死。",
     "roleEn": "Anti-apoptotic survival gene induced by NF-κB to protect cells from TNF-induced apoptosis.",
     "mechanismZh": "阻斷 BAX/BAK 造成粒線體外膜通透化。",
     "upEffectZh": "大幅提升細胞存活率與抗藥性。",
     "downEffectZh": "細胞對凋亡壓力變得敏感。"
+  },
+  {
+    "id": "BIRC5",
+    "symbol": "BIRC5",
+    "nameZh": "Survivin (BIRC5) 存活蛋白",
+    "nameEn": "Baculoviral IAP Repeat Containing 5 (Survivin)",
+    "category": "effector",
+    "compartment": "nucleus",
+    "pathways": [
+      "hippo_yap"
+    ],
+    "roleZh": "同時促進有絲分裂並抑制細胞凋亡的經典 YAP/TEAD 指標基因，在多數腫瘤高度表現。",
+    "roleEn": "Dual mitotic and anti-apoptotic YAP/TEAD target gene driving tissue expansion and tumor survival.",
+    "mechanismZh": "由 YAP1/TEAD1 轉錄活化，保護分裂中的細胞不走向凋亡。",
+    "upEffectZh": "提升細胞存活率與分裂推進。",
+    "downEffectZh": "降低抗凋亡保護並抑制異常增殖。"
+  },
+  {
+    "id": "CASP3",
+    "symbol": "CASP3",
+    "nameZh": "Caspase-3 執行者蛋白酶 (Cleaved)",
+    "nameEn": "Caspase 3",
+    "category": "effector",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "apoptosis"
+    ],
+    "roleZh": "實驗室 Western Blot 測凋亡的「頭號指標（Cleaved Caspase-3）」！負責系統性拆解細胞骨架與啟動 DNA 片段化。",
+    "roleEn": "Executioner caspase (Cleaved Caspase-3) that dismantles cellular substrates including PARP1.",
+    "mechanismZh": "被 Caspase-8 或 Caspase-9 切割活化後，大量切割 PARP1 等數百種關鍵受質。",
+    "upEffectZh": "全面執行細胞凋亡（出現凋亡小體與 Annexin V 陽性）。",
+    "downEffectZh": "阻斷凋亡執行階段。"
+  },
+  {
+    "id": "CASP8",
+    "symbol": "CASP8",
+    "nameZh": "Caspase-8 外源啟動子蛋白酶",
+    "nameEn": "Caspase 8",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "apoptosis"
+    ],
+    "roleZh": "外源性凋亡的第一把蛋白酶剪刀：既可以直接剪開 Caspase-3，也會透過切割 BID 通知粒線體 BAX 放大死亡訊號！",
+    "roleEn": "Initiator caspase of extrinsic apoptosis that directly cleaves CASP3 and amplifies mitochondrial BAX via BID.",
+    "mechanismZh": "蛋白水解切割活化下游 Caspase-3 並經 tBID 活化 BAX 造成粒線體滲漏。",
+    "upEffectZh": "雙路同步點燃粒線體與執行者 Caspase-3。",
+    "downEffectZh": "切斷死亡受體往下游凋亡的傳遞。"
+  },
+  {
+    "id": "CASP9",
+    "symbol": "CASP9",
+    "nameZh": "Caspase-9 內源啟動子蛋白酶",
+    "nameEn": "Caspase 9",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "apoptosis"
+    ],
+    "roleZh": "在凋亡體（Cytochrome c + Apaf-1）上被喚醒的內源性啟動子蛋白酶，負責剪開執行者 Caspase-3！",
+    "roleEn": "Initiator caspase activated by the cytochrome c / Apaf-1 apoptosome to cleave and activate CASP3.",
+    "mechanismZh": "於凋亡體上二聚化自我活化，進而切割 pro-Caspase-3。",
+    "upEffectZh": "強力活化執行者 Caspase-3。",
+    "downEffectZh": "阻斷粒線體凋亡往下游 Caspase-3 傳遞。"
+  },
+  {
+    "id": "CCN2",
+    "symbol": "CCN2",
+    "nameZh": "CTGF (CCN2) 結締組織生長因子",
+    "nameEn": "Cellular Communication Network Factor 2 (CTGF)",
+    "category": "effector",
+    "compartment": "nucleus",
+    "pathways": [
+      "hippo_yap"
+    ],
+    "roleZh": "實驗室跑 qPCR 驗證 YAP/TAZ 有沒有活化的「第一金標準 Readout 基因」！",
+    "roleEn": "Gold-standard transcriptional readout of YAP/TAZ-TEAD activation promoting matrix remodeling and proliferation.",
+    "mechanismZh": "由核內 YAP1/TAZ-TEAD1 複合物直接高倍數轉錄誘導。",
+    "upEffectZh": "促進胞外基質重塑、組織修復與纖維化。",
+    "downEffectZh": "顯示 Hippo 煞車生效，YAP/TAZ 處於靜息。"
   },
   {
     "id": "CCND1",
@@ -89,7 +267,8 @@
     "compartment": "nucleus",
     "pathways": [
       "wnt_betacatenin",
-      "egfr_mapk"
+      "egfr_mapk",
+      "notch"
     ],
     "roleZh": "推動細胞跨過 G1/S 檢查點開始複製 DNA 的最終執行蛋白。",
     "roleEn": "Core G1/S cell cycle progression target of β-Catenin/TCF.",
@@ -105,7 +284,8 @@
     "category": "effector",
     "compartment": "nucleus",
     "pathways": [
-      "tgfb_smad"
+      "tgfb_smad",
+      "apoptosis"
     ],
     "roleZh": "正常上皮細胞對 TGF-β 的經典反應：啟動 p21 暫停細胞分裂（抑癌保護機制）。",
     "roleEn": "CDK inhibitor (p21/WAF1) induced by SMAD complexes to enforce G1 cytostatic arrest.",
@@ -128,6 +308,22 @@
     "mechanismZh": "由 IRF1 誘導表現，招募轉錄機器開啟 HLA-DRA/DRB 等基因。",
     "upEffectZh": "大幅提升抗原呈現與後天免疫啟動效率。",
     "downEffectZh": "抗原呈現能力受損，削弱 T 細胞辨識。"
+  },
+  {
+    "id": "CREB1",
+    "symbol": "CREB1",
+    "nameZh": "CREB1 (cAMP 反應元件結合蛋白)",
+    "nameEn": "cAMP Responsive Element Binding Protein 1",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "gpcr_camp"
+    ],
+    "roleZh": "cAMP/PKA 在細胞核內的總指揮，被 PKA 磷酸化後招募 CBP/p300 開啟產糖（PCK1）、粒線體生合成（PGC-1α）與記憶相關基因！",
+    "roleEn": "Nuclear transcription factor activated by PKA Ser133 phosphorylation to drive gluconeogenic and metabolic genes.",
+    "mechanismZh": "結合 DNA 上的 CRE 序列，轉錄活化 PPARGC1A、PCK1 與 FOS。",
+    "upEffectZh": "強力啟動糖質新生與粒線體氧化代謝基因。",
+    "downEffectZh": "關閉 cAMP 依賴的核內基因轉錄。"
   },
   {
     "id": "CTNNB1",
@@ -176,6 +372,38 @@
     "mechanismZh": "由 RELA 強效轉錄誘導分泌。",
     "upEffectZh": "迅速招募大量嗜中性球浸潤。",
     "downEffectZh": "減少急性嗜中性球發炎浸潤。"
+  },
+  {
+    "id": "CYCS",
+    "symbol": "CYCS",
+    "nameZh": "細胞色素 c (粒線體釋放)",
+    "nameEn": "Cytochrome C, Somatic",
+    "category": "adaptor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "apoptosis"
+    ],
+    "roleZh": "生化課電子傳遞鏈的老熟人！留在粒線體時負責產 ATP，一旦漏進細胞質就變成組裝凋亡體（Apoptosome）的致命警鈴！",
+    "roleEn": "Dual-role mitochondrial electron carrier that triggers Apaf-1 apoptosome assembly once released into the cytosol.",
+    "mechanismZh": "從 BAX 孔洞漏出後結合 APAF1 組裝七聚體凋亡體，活化 Caspase-9。",
+    "upEffectZh": "迅速組裝凋亡體並點燃 Caspase-9。",
+    "downEffectZh": "無法形成凋亡體，阻斷內源性凋亡。"
+  },
+  {
+    "id": "DLL1",
+    "symbol": "DLL1",
+    "nameZh": "Delta-like 1 鄰近細胞配體",
+    "nameEn": "Delta Like Canonical Notch Ligand 1",
+    "category": "ligand",
+    "compartment": "extracellular",
+    "pathways": [
+      "notch"
+    ],
+    "roleZh": "長在「相鄰細胞膜上」的配體！不同於可溶荷爾蒙，Notch 必須靠兩個細胞緊貼拉扯才能傳訊（Juxtacrine）。",
+    "roleEn": "Membrane-bound Notch ligand on neighboring cells that activates NOTCH1 via cell-to-cell contact.",
+    "mechanismZh": "與接收細胞的 NOTCH1 胞外區結合並經內吞產生機械拉力，暴露切割位點。",
+    "upEffectZh": "強烈啟動鄰近細胞的 NOTCH1 切割與 HES1/HEY1 轉錄。",
+    "downEffectZh": "缺乏細胞間接觸刺激，Notch 受體維持未切割靜息態。"
   },
   {
     "id": "DUSP6",
@@ -242,6 +470,70 @@
     "downEffectZh": "模擬 EGFR-TKI 標靶抑制效果，從源頭阻斷生長訊號。"
   },
   {
+    "id": "FAS",
+    "symbol": "FAS",
+    "nameZh": "FAS / CD95 死亡受體",
+    "nameEn": "Fas Cell Surface Death Receptor",
+    "category": "receptor",
+    "compartment": "membrane",
+    "pathways": [
+      "apoptosis"
+    ],
+    "roleZh": "細胞膜上的死亡開關受體：胞內帶有死亡結構域（Death Domain），專門招募 FADD 與 Caspase-8。",
+    "roleEn": "Canonical death receptor that recruits FADD and activates initiator Caspase-8 upon FASLG binding.",
+    "mechanismZh": "受體三聚化後透過死亡結構域促使 pro-Caspase-8 自我切割活化。",
+    "upEffectZh": "強烈啟動外源性 Caspase-8 級聯反應。",
+    "downEffectZh": "阻斷來自胞外 FasL 的免疫殺傷訊號。"
+  },
+  {
+    "id": "FASLG",
+    "symbol": "FASLG",
+    "nameZh": "FasL 死亡配體 (外源性凋亡)",
+    "nameEn": "Fas Ligand (CD95L)",
+    "category": "ligand",
+    "compartment": "extracellular",
+    "pathways": [
+      "apoptosis"
+    ],
+    "roleZh": "殺手 T 細胞用來處決受感染或異常細胞的「死亡宣告配體」，啟動外源性細胞凋亡！",
+    "roleEn": "Death-receptor ligand expressed by cytotoxic lymphocytes to trigger extrinsic apoptosis via FAS.",
+    "mechanismZh": "三聚體結合目標細胞膜上的 FAS 受體，組裝 DISC 死亡訊號複合物。",
+    "upEffectZh": "啟動 FAS → Caspase-8 → BAX/Caspase-3 迅速處決細胞。",
+    "downEffectZh": "無外源性死亡指令。"
+  },
+  {
+    "id": "FAT4",
+    "symbol": "FAT4",
+    "nameZh": "FAT4 細胞擁擠感測鈣黏素",
+    "nameEn": "FAT Atypical Cadherin 4",
+    "category": "ligand",
+    "compartment": "extracellular",
+    "pathways": [
+      "hippo_yap"
+    ],
+    "roleZh": "細胞表面的「社交距離感測器」：當細胞長太密互相擠在一起時，會敲響 Hippo 煞車叫大家停止分裂！",
+    "roleEn": "Atypical cadherin mediating cell-cell contact sensing to activate the Hippo growth-control cascade.",
+    "mechanismZh": "透過胞外鈣黏素重複區感測鄰近細胞接觸，啟動膜下 NF2 支架。",
+    "upEffectZh": "啟動高密度接觸抑制（Hippo ON），把 YAP/TAZ 鎖在細胞質。",
+    "downEffectZh": "喪失擁擠感測（低密度狀態），讓細胞繼續增生。"
+  },
+  {
+    "id": "FBXW7",
+    "symbol": "FBXW7",
+    "nameZh": "FBXW7 泛素降解煞車 (E3)",
+    "nameEn": "F-Box and WD Repeat Domain Containing 7",
+    "category": "inhibitor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "notch"
+    ],
+    "roleZh": "專門替活化態 NICD（以及 MYC）貼上泛素標籤送進蛋白酶體的抑癌煞車，T-ALL 白血病常缺失！",
+    "roleEn": "SCF E3 ubiquitin ligase substrate receptor that targets active NICD and MYC for proteasomal degradation.",
+    "mechanismZh": "辨識磷酸化 PEST 序列，促使核內 NICD 快速降解終止轉錄。",
+    "upEffectZh": "迅速清除 NICD，避免 Notch 訊號過度延長。",
+    "downEffectZh": "模擬白血病 FBXW7 突變：NICD 無法被清除，導致 HES1 與 MYC 持續暴衝！"
+  },
+  {
     "id": "FOS",
     "symbol": "FOS",
     "nameZh": "c-FOS 轉錄因子",
@@ -249,7 +541,8 @@
     "category": "tf",
     "compartment": "nucleus",
     "pathways": [
-      "egfr_mapk"
+      "egfr_mapk",
+      "gpcr_camp"
     ],
     "roleZh": "即刻早期反應基因（Immediate-Early Gene），與 JUN 組成 AP-1 轉錄因子推動細胞進入分裂。",
     "roleEn": "Immediate-early transcription factor stabilized by ERK to form AP-1 and drive Cyclin D1 expression.",
@@ -306,6 +599,38 @@
     "downEffectZh": "降低胞內自主防禦能力。"
   },
   {
+    "id": "GCG",
+    "symbol": "GCG",
+    "nameZh": "升糖素／腎上腺素類 GPCR 配體",
+    "nameEn": "Glucagon / Catecholamine Gs-Coupled Ligand",
+    "category": "ligand",
+    "compartment": "extracellular",
+    "pathways": [
+      "gpcr_camp"
+    ],
+    "roleZh": "生化課最經典的「飢餓／戰鬥逃跑」胞外荷爾蒙訊號！與胰島素唱反調，啟動 GPCR → cAMP → PKA 動員血糖與能量。",
+    "roleEn": "Classic Gs-coupled metabolic hormone signal antagonizing insulin by elevating intracellular cAMP and PKA.",
+    "mechanismZh": "結合細胞膜七次穿膜受體（GPCR）誘導構型改變以活化 Gs 蛋白。",
+    "upEffectZh": "大量製造 cAMP、啟動 PKA 停止肝醣合成並開啟糖質新生（PCK1）！",
+    "downEffectZh": "關閉 Gs-cAMP-PKA 動員訊號。"
+  },
+  {
+    "id": "GNAS",
+    "symbol": "GNAS",
+    "nameZh": "Gαs 刺激型三聚體 G 蛋白",
+    "nameEn": "GNAS Complex Locus (G-alpha-s Subunit)",
+    "category": "gtpase",
+    "compartment": "membrane",
+    "pathways": [
+      "gpcr_camp"
+    ],
+    "roleZh": "受體活化後換上 GTP 就跑去開機腺苷酸環化酶的「第一棒分子開關」（霍亂毒素即鎖死 Gαs 導致 cAMP 狂飆）！",
+    "roleEn": "Stimulatory heterotrimeric G-protein alpha subunit that binds GTP to activate adenylyl cyclase.",
+    "mechanismZh": "與 Gβγ 分離後直接結合並活化細胞膜上的腺苷酸環化酶（ADCY6）。",
+    "upEffectZh": "持續活化腺苷酸環化酶產生大量 cAMP。",
+    "downEffectZh": "無法把 GPCR 訊號傳給腺苷酸環化酶。"
+  },
+  {
     "id": "GRB2",
     "symbol": "GRB2",
     "nameZh": "GRB2 轉接蛋白",
@@ -347,13 +672,46 @@
     "category": "effector",
     "compartment": "cytoplasm",
     "pathways": [
-      "pi3k_akt"
+      "pi3k_akt",
+      "gpcr_camp"
     ],
     "roleZh": "執行肝醣合成的關鍵酵素，把多餘葡萄糖串聯成肝醣儲存起來。",
     "roleEn": "Rate-limiting enzyme in hepatocytes that polymerizes glucose into glycogen.",
     "mechanismZh": "催化 UDP-葡萄糖聚合成 α-1,4 肝醣鏈；被 GSK3B 磷酸化時會失活。",
     "upEffectZh": "加速將血糖轉存為肝醣，降低餐後血糖。",
     "downEffectZh": "肝臟無法有效儲存肝醣，降低血糖緩衝能力。"
+  },
+  {
+    "id": "HES1",
+    "symbol": "HES1",
+    "nameZh": "HES1 命運決定轉錄因子",
+    "nameEn": "Hes Family bHLH Transcription Factor 1",
+    "category": "effector",
+    "compartment": "nucleus",
+    "pathways": [
+      "notch"
+    ],
+    "roleZh": "Notch 路徑最經典的直接指標基因（Readout）！它會抑制神經／內分泌分化，並回頭壓低自己的 DLL1 形成「側向抑制」。",
+    "roleEn": "Canonical Notch target bHLH repressor controlling stemness, differentiation timing, and lateral inhibition.",
+    "mechanismZh": "抑制前分化基因並回饋壓低 DLL1，使相鄰兩顆細胞分化成不同類型。",
+    "upEffectZh": "維持未分化幹／前驅細胞狀態並強化側向抑制。",
+    "downEffectZh": "解除分化煞車，促使細胞加速分化成熟。"
+  },
+  {
+    "id": "HEY1",
+    "symbol": "HEY1",
+    "nameZh": "HEY1 血管與幹性指標",
+    "nameEn": "Hes Related Family bHLH Transcription Factor with YRPW Motif 1",
+    "category": "effector",
+    "compartment": "nucleus",
+    "pathways": [
+      "notch"
+    ],
+    "roleZh": "與 HES1 並列的經典 Notch 輸出基因，在血管內皮發芽（Angiogenesis）與心臟發育中極為關鍵。",
+    "roleEn": "Canonical Notch target effector regulating vascular morphogenesis and arterial specification.",
+    "mechanismZh": "由 NICD/RBPJ 直接轉錄誘導，調控血管與組織發育程式。",
+    "upEffectZh": "活化血管內皮 Notch 分化程式。",
+    "downEffectZh": "削弱 Notch 依賴的血管重塑反應。"
   },
   {
     "id": "IFNG",
@@ -550,6 +908,22 @@
     "downEffectZh": "模擬 KRAS 抑制劑（如 Sotorasib），有效壓制下游增生級聯。"
   },
   {
+    "id": "LATS1",
+    "symbol": "LATS1",
+    "nameZh": "LATS1 核心煞車激酶",
+    "nameEn": "Large Tumor Suppressor Kinase 1",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "hippo_yap"
+    ],
+    "roleZh": "直接對 YAP1 與 TAZ 貼上「磷酸化禁足令」的核心激酶！同時會被細胞骨架張力（RhoA/ROCK1）關掉。",
+    "roleEn": "Core Hippo effector kinase that phosphorylates YAP1/TAZ to sequester them in the cytoplasm; inhibited by RhoA/ROCK1 tension.",
+    "mechanismZh": "磷酸化 YAP1 Ser127，讓 14-3-3 蛋白把 YAP1 扣留在細胞質無法入核。",
+    "upEffectZh": "牢牢扣住 YAP1 與 TAZ，停止細胞過度分裂。",
+    "downEffectZh": "解除禁足令：YAP1/TAZ 立刻衝進細胞核啟動 CTGF 與 Survivin！"
+  },
+  {
     "id": "LGR5",
     "symbol": "LGR5",
     "nameZh": "LGR5 幹細胞標記受體",
@@ -596,6 +970,22 @@
     "mechanismZh": "與 LAP 形成大型潛伏複合物並錨定於微纖維，控制胞外 TGF-β 的局部釋放。",
     "upEffectZh": "提供充足的胞外 TGF-β 潛伏庫存以利活化釋放。",
     "downEffectZh": "減少基質中可被整合素拉開的潛伏 TGF-β 來源。"
+  },
+  {
+    "id": "MAML1",
+    "symbol": "MAML1",
+    "nameZh": "MAML1 核內共活化子",
+    "nameEn": "Mastermind Like Transcriptional Coactivator 1",
+    "category": "adaptor",
+    "compartment": "nucleus",
+    "pathways": [
+      "notch"
+    ],
+    "roleZh": "替 NICD 與 RBPJ 招募組蛋白乙醯轉移酶（p300）的關鍵核內助手，缺它就無法啟動基因。",
+    "roleEn": "Essential transcriptional coactivator that bridges NICD/RBPJ to p300/CBP chromatin remodelers.",
+    "mechanismZh": "與入核的 NICD 及 RBPJ 組成三元活化複合物，打開目標基因染色質。",
+    "upEffectZh": "大幅強化 RBPJ 轉錄活性。",
+    "downEffectZh": "模擬 dnMAML1（顯性負向抑制體）：鎖死 RBPJ 在抑制態。"
   },
   {
     "id": "MAP2K1",
@@ -681,6 +1071,22 @@
     "downEffectZh": "降低 JNK 介導的發炎與凋亡反應。"
   },
   {
+    "id": "MDM2",
+    "symbol": "MDM2",
+    "nameZh": "MDM2 (p53 專屬 E3 泛素煞車)",
+    "nameEn": "MDM2 Proto-Oncogene",
+    "category": "inhibitor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "apoptosis"
+    ],
+    "roleZh": "平時把 p53 隨時貼泛素送去銷毀的專職保鑣（臨床藥物 **Nutlin-3** 即阻斷 MDM2 來喚醒 p53 殺癌細胞！）",
+    "roleEn": "E3 ubiquitin ligase that degrades TP53 in a tight autoregulatory feedback loop; target of Nutlin-3.",
+    "mechanismZh": "由 p53 自己轉錄誘導，再回頭對 p53 進行泛素化降解以防正常細胞誤死。",
+    "upEffectZh": "過度壓制 p53，讓腫瘤細胞逃避凋亡。",
+    "downEffectZh": "模擬 Nutlin-3 抑制劑：解除對 p53 的壓制，重新喚醒凋亡程式！"
+  },
+  {
     "id": "MTOR",
     "symbol": "MTOR",
     "nameZh": "mTORC1 生長調控激酶",
@@ -706,7 +1112,9 @@
     "compartment": "nucleus",
     "pathways": [
       "wnt_betacatenin",
-      "egfr_mapk"
+      "egfr_mapk",
+      "notch",
+      "hippo_yap"
     ],
     "roleZh": "Wnt 路徑驅動細胞快速分裂與大腸腫瘤生成最關鍵的下游致癌基因之一。",
     "roleEn": "Major oncogenic transcriptional target of Wnt/β-Catenin driving proliferation.",
@@ -729,6 +1137,22 @@
     "mechanismZh": "將精胺酸指插入 KRAS 活性位點，加速 GTP 水解成 GDP。",
     "upEffectZh": "迅速關閉 KRAS 活性，抑制過度增生。",
     "downEffectZh": "KRAS 關不掉，導致下游 RAF-MEK-ERK 持續活化。"
+  },
+  {
+    "id": "NF2",
+    "symbol": "NF2",
+    "nameZh": "NF2 / Merlin 膜下抑癌支架",
+    "nameEn": "NF2, Moesin-Ezrin-Radixin Like (Merlin) Tumor Suppressor",
+    "category": "inhibitor",
+    "compartment": "membrane",
+    "pathways": [
+      "hippo_yap"
+    ],
+    "roleZh": "把 MST1 與 LATS1 召集到細胞膜下組隊的經典抑癌蛋白（神經纖維瘤第二型基因）！",
+    "roleEn": "Cortical membrane scaffold that recruits MST1/LATS1 to activate the Hippo kinase cascade.",
+    "mechanismZh": "將細胞接觸訊號傳給 STK4/LATS1，促進 LATS1 磷酸化活化。",
+    "upEffectZh": "強烈開啟 Hippo 煞車，關閉 YAP/TAZ 防止器官過度長大。",
+    "downEffectZh": "模擬 NF2 抑癌基因缺失：Hippo 煞車失靈，YAP1 湧入細胞核瘋狂增生！"
   },
   {
     "id": "NFKBIA",
@@ -764,6 +1188,54 @@
     "downEffectZh": "巨噬細胞偏向抗發炎／修復表型，殺菌火力下降。"
   },
   {
+    "id": "NOTCH1",
+    "symbol": "NOTCH1",
+    "nameZh": "Notch1 單次穿膜受體",
+    "nameEn": "Notch Receptor 1",
+    "category": "receptor",
+    "compartment": "membrane",
+    "pathways": [
+      "notch"
+    ],
+    "roleZh": "最特別的受體：它自己沒有激酶，而是被剪刀（ADAM10 與 γ-Secretase）剪斷後，把尾巴 NICD 直接送進細胞核當轉錄開關！",
+    "roleEn": "Single-pass transmembrane receptor activated by proteolytic cleavage to release its intracellular domain (NICD).",
+    "mechanismZh": "結合 DLL1 後先經 ADAM10（S2）再經 γ-Secretase（S3）依序切割釋放 NICD。",
+    "upEffectZh": "模擬 T-ALL 白血病常見的 NOTCH1 活化突變：大量釋放 NICD 推動 MYC 與增生。",
+    "downEffectZh": "阻斷 Notch 訊號源頭，改變幹細胞分化與血管新生命運。"
+  },
+  {
+    "id": "NUMB",
+    "symbol": "NUMB",
+    "nameZh": "NUMB 不對稱分裂煞車",
+    "nameEn": "NUMB Endocytic Adaptor Protein",
+    "category": "inhibitor",
+    "compartment": "membrane",
+    "pathways": [
+      "notch"
+    ],
+    "roleZh": "決定兩個子細胞「命運分岔」的抑癌煞車！分到較多 NUMB 的子細胞會把 Notch 吞進溶體銷毀。",
+    "roleEn": "Endocytic adaptor that suppresses Notch signaling by promoting receptor internalization and degradation.",
+    "mechanismZh": "結合 NOTCH1 與泛素連接酶促使受體內吞降解，降低膜上可用受體。",
+    "upEffectZh": "壓低 Notch 訊號，引導子細胞走向分化。",
+    "downEffectZh": "解除膜上煞車，使 Notch 持續活化並維持幹細胞態。"
+  },
+  {
+    "id": "PARP1",
+    "symbol": "PARP1",
+    "nameZh": "PARP1 切割指標 (Cleaved PARP)",
+    "nameEn": "Poly(ADP-Ribose) Polymerase 1 (Apoptosis Cleavage Readout)",
+    "category": "effector",
+    "compartment": "nucleus",
+    "pathways": [
+      "apoptosis"
+    ],
+    "roleZh": "與 Cleaved Caspase-3 並列的 Western Blot 凋亡金標準！被 Caspase-3 剪成 89 kDa 片段後停止耗能修補 DNA，宣告凋亡完成。",
+    "roleEn": "Nuclear DNA-repair enzyme cleaved by CASP3 (producing the classic 89 kDa Cleaved PARP WB readout).",
+    "mechanismZh": "被核內活化的 Caspase-3 特異性切割失活（在模擬圖中以正值代表 Cleaved PARP 凋亡輸出）。",
+    "upEffectZh": "Cleaved PARP1 顯著升高，確認細胞已進入不可逆凋亡執行。",
+    "downEffectZh": "維持完整未切割狀態，細胞存活。"
+  },
+  {
     "id": "PCK1",
     "symbol": "PCK1",
     "nameZh": "PEPCK 糖質新生限速酶",
@@ -771,13 +1243,30 @@
     "category": "effector",
     "compartment": "nucleus",
     "pathways": [
-      "pi3k_akt"
+      "pi3k_akt",
+      "gpcr_camp"
     ],
     "roleZh": "糖質新生（Gluconeogenesis）的經典指標基因，負責把非醣類物質轉回葡萄糖。",
     "roleEn": "Canonical rate-limiting gluconeogenesis gene transcriptionally activated by FOXO1.",
     "mechanismZh": "催化草醯乙酸轉化為磷酸烯醇丙酮酸（PEP），決定肝臟產糖速率。",
     "upEffectZh": "肝臟葡萄糖輸出增加，常見於空腹或胰島素阻抗狀態。",
     "downEffectZh": "肝臟停止產糖，符合正常餐後胰島素生理反應。"
+  },
+  {
+    "id": "PDE4A",
+    "symbol": "PDE4A",
+    "nameZh": "PDE4 磷酸二酯酶 (分解 cAMP)",
+    "nameEn": "Phosphodiesterase 4A",
+    "category": "inhibitor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "gpcr_camp"
+    ],
+    "roleZh": "專門把 cAMP 水解回無活性 AMP 的「橡皮擦煞車」！（咖啡因與 Rolipram 就是抑制 PDE 來延長 cAMP 效果！）",
+    "roleEn": "cAMP-specific phosphodiesterase that hydrolyzes cAMP to AMP, terminating PKA activation.",
+    "mechanismZh": "快速降解細胞質中的 cAMP 濃度，使 PKA 調節次單元重新鎖回催化次單元。",
+    "upEffectZh": "迅速清空 cAMP，壓制 PKA 與 CREB1。",
+    "downEffectZh": "模擬 PDE4 抑制劑（Rolipram / 咖啡因機制）：cAMP 降不下來，PKA 與 CREB1 大幅放大！"
   },
   {
     "id": "PDPK1",
@@ -812,6 +1301,54 @@
     "mechanismZh": "被 IRS1 招募活化後產生 PIP3，讓帶有 PH domain 的 PDK1 與 AKT 聚集到細胞膜。",
     "upEffectZh": "大量產生 PIP3，強力啟動 AKT 生長與代謝路徑。",
     "downEffectZh": "切斷受體與 AKT 之間的連結，抑制肝醣合成與 mTOR。"
+  },
+  {
+    "id": "PPARGC1A",
+    "symbol": "PPARGC1A",
+    "nameZh": "PGC-1α 粒線體生合成總開關",
+    "nameEn": "PPARG Coactivator 1 Alpha (PGC-1α)",
+    "category": "effector",
+    "compartment": "nucleus",
+    "pathways": [
+      "gpcr_camp"
+    ],
+    "roleZh": "運動、空腹與冷刺激時被 CREB1 開啟的代謝總調節因子，負責增加粒線體數量與協助肝臟產糖！",
+    "roleEn": "Master transcriptional coactivator of mitochondrial biogenesis, oxidative metabolism, and fasting gluconeogenesis.",
+    "mechanismZh": "受 CREB1 直接誘導後協同核受體提升氧化磷酸化與能量代謝。",
+    "upEffectZh": "大幅提升粒線體生合成與能量動員能力。",
+    "downEffectZh": "能量適應與粒線體更新能力下降。"
+  },
+  {
+    "id": "PRKACA",
+    "symbol": "PRKACA",
+    "nameZh": "PKA 蛋白激酶 A 催化次單元",
+    "nameEn": "Protein Kinase cAMP-Activated Catalytic Subunit Alpha (PKA)",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "gpcr_camp"
+    ],
+    "roleZh": "生化課明星激酶！平時被調節次單元鎖住，cAMP 一來就釋放，立刻磷酸化關閉肝醣合成（GYS2）並進核點燃 CREB1！",
+    "roleEn": "Catalytic subunit of cAMP-dependent Protein Kinase A; phosphorylates metabolic enzymes (GYS2) and nuclear CREB1.",
+    "mechanismZh": "磷酸化抑制 GYS2 停止存肝醣，並入核磷酸化 CREB1 Ser133（+P）。",
+    "upEffectZh": "同步關閉肝醣合成、啟動 CREB1 → PCK1 產糖與 PGC-1α 代謝程式。",
+    "downEffectZh": "模擬 PKA 抑制劑（H-89）：切斷 cAMP 下游所有代謝與轉錄效應。"
+  },
+  {
+    "id": "PSEN1",
+    "symbol": "PSEN1",
+    "nameZh": "早老素-1 / γ-分泌酶 (S3 剪刀)",
+    "nameEn": "Presenilin 1 (γ-Secretase Catalytic Subunit)",
+    "category": "kinase",
+    "compartment": "membrane",
+    "pathways": [
+      "notch"
+    ],
+    "roleZh": "Notch 活化的「第二把膜內剪刀（S3 切割）」，也是實驗室常用抑制劑 DAPT 的直接靶點！",
+    "roleEn": "Catalytic subunit of γ-secretase that performs intramembrane S3 cleavage to release NICD; target of DAPT.",
+    "mechanismZh": "在磷脂雙層內部切斷 NOTCH1 跨膜區，釋放可溶的 NICD 進入細胞核。",
+    "upEffectZh": "促進 NICD 釋放並活化核內 RBPJ 轉錄複合物。",
+    "downEffectZh": "模擬實驗室經典藥物 DAPT：完全卡死膜內切割，阻斷整個 Notch 下游！"
   },
   {
     "id": "PTEN",
@@ -863,6 +1400,22 @@
     "downEffectZh": "阻斷 KRAS 往 MEK1 的訊息傳遞。"
   },
   {
+    "id": "RBPJ",
+    "symbol": "RBPJ",
+    "nameZh": "RBPJ / CSL 核內 DNA 開關",
+    "nameEn": "Recombination Signal Binding Protein for Immunoglobulin Kappa J Region",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "notch"
+    ],
+    "roleZh": "Notch 路徑在細胞核內的總開關：沒訊號時鎖住基因，一旦 NICD 與 MAML1 結合立刻翻轉成強力開啟！",
+    "roleEn": "Canonical nuclear DNA-binding switch of Notch signaling; converts from repressor to activator upon NICD binding.",
+    "mechanismZh": "結合 DNA 序列後在 NICD/MAML1 協助下置換共抑制子，活化 HES1、HEY1、MYC。",
+    "upEffectZh": "全面開啟 Notch 下游細胞命運與增生基因。",
+    "downEffectZh": "切斷 Notch 在細胞核內的轉錄輸出。"
+  },
+  {
     "id": "RELA",
     "symbol": "RELA",
     "nameZh": "NF-κB p65 (RELA)",
@@ -887,7 +1440,8 @@
     "category": "gtpase",
     "compartment": "cytoplasm",
     "pathways": [
-      "tgfb_smad"
+      "tgfb_smad",
+      "hippo_yap"
     ],
     "roleZh": "控制肌動蛋白壓力纖維與細胞收縮的小 G 蛋白，是 TGF-β 讓上皮細胞變形移動（EMT）的機械引擎。",
     "roleEn": "Small Rho-family GTPase activated by TGF-β receptors to drive actin stress fibers and EMT motility.",
@@ -903,7 +1457,8 @@
     "category": "kinase",
     "compartment": "cytoplasm",
     "pathways": [
-      "tgfb_smad"
+      "tgfb_smad",
+      "hippo_yap"
     ],
     "roleZh": "RhoA 下游執行激酶，負責磷酸化肌球蛋白輕鏈產生壓力纖維並拆開細胞間緊密連接。",
     "roleEn": "Effector kinase downstream of RhoA promoting actomyosin contractility and tight-junction disassembly.",
@@ -1106,6 +1661,22 @@
     "downEffectZh": "完全喪失 IFN-γ 下游轉錄反應。"
   },
   {
+    "id": "STK4",
+    "symbol": "STK4",
+    "nameZh": "MST1 / Hippo 上游激酶",
+    "nameEn": "Serine/Threonine Kinase 4 (MST1)",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "hippo_yap"
+    ],
+    "roleZh": "哺乳類版的「Hippo 本尊」激酶！負責磷酸化下一棒 LATS1 啟動器官大小煞車。",
+    "roleEn": "Mammalian ortholog of Drosophila Hippo kinase; phosphorylates and activates LATS1.",
+    "mechanismZh": "與 SAV1 搭檔磷酸化 LATS1 疏水基序（+P）使其活化。",
+    "upEffectZh": "點燃 LATS1 激酶，扣留並抑制 YAP1/TAZ。",
+    "downEffectZh": "Hippo 煞車減弱，促使 YAP1/TAZ 累積入核。"
+  },
+  {
     "id": "TCF7L2",
     "symbol": "TCF7L2",
     "nameZh": "TCF4 核內 DNA 結合因子",
@@ -1120,6 +1691,22 @@
     "mechanismZh": "結合 WRE DNA 元件，與 β-Catenin 共組轉錄活化複合物。",
     "upEffectZh": "開啟 LGR5、MYC、CCND1 與 AXIN2 表現。",
     "downEffectZh": "阻斷 β-Catenin 在核內的轉錄輸出。"
+  },
+  {
+    "id": "TEAD1",
+    "symbol": "TEAD1",
+    "nameZh": "TEAD1 核內 DNA 結合因子",
+    "nameEn": "TEA Domain Transcription Factor 1",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "hippo_yap"
+    ],
+    "roleZh": "YAP1/TAZ 自己不會抓 DNA，必須靠細胞核裡的 TEAD1 幫忙抓住啟動子（Verteporfin 藥物即阻斷 YAP-TEAD 結合）！",
+    "roleEn": "Primary nuclear DNA-binding partner of YAP1/TAZ; target of YAP-TEAD interface inhibitors.",
+    "mechanismZh": "與入核的 YAP1/TAZ 結合後開啟 CCN2 (CTGF)、BIRC5 與 MYC。",
+    "upEffectZh": "啟動完整 Hippo 下游再生與增生程式。",
+    "downEffectZh": "模擬 Verteporfin 抑制劑：就算 YAP1 進核也無法啟動下游基因！"
   },
   {
     "id": "TGFB1",
@@ -1234,6 +1821,22 @@
     "downEffectZh": "阻斷細胞對 TNF-α 的反應。"
   },
   {
+    "id": "TP53",
+    "symbol": "TP53",
+    "nameZh": "p53 基因組守護者",
+    "nameEn": "Tumor Protein P53",
+    "category": "tf",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "apoptosis"
+    ],
+    "roleZh": "全人類癌症突變率最高（>50%）的抑癌基因！偵測 DNA 損傷後先開 p21 暫停分裂，修不好就開 PUMA/BAX 啟動自殺保護全身！",
+    "roleEn": "Guardian of the genome; arrests the cell cycle via p21 (CDKN1A) or triggers mitochondrial apoptosis via PUMA/BAX upon DNA damage.",
+    "mechanismZh": "穩定累積後啟動 CDKN1A、BBC3 (PUMA)、BAX，同時誘導 MDM2 形成經典負回饋振盪。",
+    "upEffectZh": "模擬 DNA 損傷／化療刺激：同步開啟 p21 停滯與粒線體凋亡！",
+    "downEffectZh": "模擬癌症 TP53 突變缺失：即使 DNA 嚴重受損也不停滯、不凋亡！"
+  },
+  {
     "id": "TRAF2",
     "symbol": "TRAF2",
     "nameZh": "TRAF2 訊號支架蛋白",
@@ -1298,6 +1901,70 @@
     "mechanismZh": "同時橋接細胞膜上的 Frizzled (FZD1) 與共受體 LRP6。",
     "upEffectZh": "關閉胞質破壞複合物，穩定 β-Catenin 入核。",
     "downEffectZh": "破壞複合物保持運作，β-Catenin 被持續磷酸化銷毀。"
+  },
+  {
+    "id": "WWTR1",
+    "symbol": "WWTR1",
+    "nameZh": "TAZ (WWTR1) 轉錄共活化子",
+    "nameEn": "WW Domain Containing Transcription Regulator 1 (TAZ)",
+    "category": "tf",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "hippo_yap"
+    ],
+    "roleZh": "YAP1 的雙胞胎搭檔（文獻常合稱 YAP/TAZ），同樣受 LATS1 磷酸化抑制，並協同 TEAD1 推動幹性與 EMT。",
+    "roleEn": "Paralog of YAP1 regulated by LATS1 phosphorylation that coactivates TEAD transcription factors.",
+    "mechanismZh": "未磷酸化時入核結合 TEAD1 啟動下游生長與幹性基因。",
+    "upEffectZh": "增強 TEAD1 轉錄輸出與間質幹細胞特性。",
+    "downEffectZh": "削弱 YAP/TAZ 總體轉錄活性。"
+  },
+  {
+    "id": "XIAP",
+    "symbol": "XIAP",
+    "nameZh": "XIAP 凋亡最後防線煞車",
+    "nameEn": "X-Linked Inhibitor of Apoptosis",
+    "category": "inhibitor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "apoptosis"
+    ],
+    "roleZh": "直接掐住 Caspase-9 與 Caspase-3 活性口袋的最後一道防呆煞車，避免偶發微量外漏就誤殺細胞。",
+    "roleEn": "Potent endogenous inhibitor of apoptosis that directly binds and blocks CASP9 and CASP3 catalytic sites.",
+    "mechanismZh": "透過 BIR 結構域直接抑制活化的 Caspase-3 與 Caspase-9。",
+    "upEffectZh": "壓制 Caspase-3 執行凋亡，提高腫瘤抗藥性。",
+    "downEffectZh": "模擬 SMAC mimetic 藥物：拆除最後防線，加速細胞凋亡！"
+  },
+  {
+    "id": "YAP1",
+    "symbol": "YAP1",
+    "nameZh": "YAP1 機械力轉錄共活化子",
+    "nameEn": "Yes1 Associated Transcriptional Regulator",
+    "category": "tf",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "hippo_yap"
+    ],
+    "roleZh": "現代機械生物學大明星！基質硬、細胞不擠（Hippo OFF）時會衝進細胞核跟 TEAD1 合體推動再生與腫瘤生長。",
+    "roleEn": "Master mechanosensitive transcriptional coactivator of the Hippo pathway; enters nucleus when Hippo is OFF.",
+    "mechanismZh": "去磷酸化後轉位入核結合 TEAD1，開啟 CCN2 (CTGF)、BIRC5 與 MYC。",
+    "upEffectZh": "強力推動組織再生、增生與抗凋亡（器官變大／腫瘤惡化）。",
+    "downEffectZh": "關閉 YAP 依賴的增生與纖維化硬度感應。"
+  },
+  {
+    "id": "YWHAQ",
+    "symbol": "YWHAQ",
+    "nameZh": "14-3-3 胞質扣留蛋白",
+    "nameEn": "Tyrosine 3-Monooxygenase/Tryptophan 5-Monooxygenase Activation Protein Theta (14-3-3)",
+    "category": "inhibitor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "hippo_yap"
+    ],
+    "roleZh": "辨識被 LATS1 磷酸化的 YAP1，像手銬一樣把它留在細胞質不准進核！",
+    "roleEn": "Phosphoserine-binding anchor protein that retains phosphorylated YAP1 in the cytoplasm.",
+    "mechanismZh": "結合 p-Ser127-YAP1 遮蔽核定位訊號，阻斷其入核。",
+    "upEffectZh": "加強 YAP1 胞質滯留，降低 TEAD1 轉錄。",
+    "downEffectZh": "放開 YAP1，提高入核機率。"
   },
   {
     "id": "ZFYVE9",

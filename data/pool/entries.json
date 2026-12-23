@@ -571,5 +571,321 @@
     "outcomeSummary": "幹細胞 LGR5 · MYC",
     "tagline": "關閉破壞複合物避免 β-Catenin 被磷酸化降解",
     "hasExtended": false
+  },
+  {
+    "id": "notch",
+    "legacyId": "canonical_notch",
+    "shortName": "Notch 接觸命運",
+    "nameZh": "Notch 細胞接觸與命運決定路徑",
+    "nameEn": "Notch Juxtacrine Signaling Pathway",
+    "themeColor": "#7c3aed",
+    "summaryZh": "不靠可溶荷爾蒙、而是由相鄰細胞膜直接接觸拉扯啟動的經典路徑！配體 DLL1 結合 NOTCH1 後經由兩把剪刀（ADAM10 與 γ-Secretase/PSEN1）連續切割，釋放胞內段 NICD 直達細胞核啟動 HES1、HEY1 與 MYC。",
+    "summaryEn": "Juxtacrine cell-to-cell signaling activated by sequential ADAM10 (S2) and γ-secretase (S3) cleavage to release NICD into the nucleus.",
+    "source": "Curated from OmniPath & KEGG (hsa04330)",
+    "organ": {
+      "id": "canonical",
+      "nameZh": "通用細胞",
+      "nameEn": "Canonical Cell",
+      "cellTypeZh": "幹細胞／血管／免疫前驅",
+      "cellTypeEn": "Stem / Vascular / Progenitor"
+    },
+    "readouts": [
+      {
+        "id": "fate",
+        "labelZh": "命運決定與側向抑制 (HES1, HEY1)",
+        "labelEn": "Cell Fate & Lateral Inhibition",
+        "genes": [
+          "HES1",
+          "HEY1"
+        ]
+      },
+      {
+        "id": "notch_prolif",
+        "labelZh": "增生與週期推進 (MYC, CCND1)",
+        "labelEn": "Proliferation Output",
+        "genes": [
+          "MYC",
+          "CCND1"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "notch_dll1",
+        "nameZh": "DLL1 細胞接觸活化",
+        "descriptionZh": "觀察兩把剪刀（ADAM10 → PSEN1）釋放 NICD 開啟 HES1/HEY1/MYC。",
+        "perturbations": {
+          "DLL1": 1.8
+        }
+      },
+      {
+        "id": "notch_dapt",
+        "nameZh": "γ-Secretase 抑制劑 (DAPT)",
+        "descriptionZh": "實驗室常用小分子 DAPT 阻斷 PSEN1 膜內切割，全面關閉 Notch 下游！",
+        "perturbations": {
+          "DLL1": 1.8,
+          "PSEN1": -2.0
+        }
+      },
+      {
+        "id": "notch_fbxw7_ko",
+        "nameZh": "FBXW7 抑癌煞車缺失（T-ALL 白血病）",
+        "descriptionZh": "移除泛素降解煞車，NICD 無法清除導致 MYC 與 HES1 持續亢進。",
+        "perturbations": {
+          "DLL1": 1.5,
+          "FBXW7": -2.0
+        }
+      }
+    ],
+    "seedNodes": [
+      "DLL1"
+    ],
+    "ligand": "DLL1 (鄰近細胞)",
+    "receptor": "NOTCH1 / γ-Sec",
+    "cascadeLine1": "S2/S3 兩段切割",
+    "cascadeLine2": "釋放 NICD 入核",
+    "brakeSummary": "⊣ NUMB / FBXW7",
+    "outcomeSummary": "HES1 · 幹性 · MYC",
+    "tagline": "鄰近細胞膜接觸 → 兩把剪刀（ADAM10 / PSEN1）切出 NICD 直達細胞核",
+    "hasExtended": false
+  },
+  {
+    "id": "hippo_yap",
+    "legacyId": "canonical_hippo_yap",
+    "shortName": "Hippo / YAP-TAZ",
+    "nameZh": "Hippo / YAP-TAZ 機械力與器官大小路徑",
+    "nameEn": "Hippo / YAP-TAZ Mechanotransduction Pathway",
+    "themeColor": "#059669",
+    "summaryZh": "決定器官該長多大、何時停止分裂的經典「煞車型」路徑！細胞太擠（Hippo ON）時經 NF2 → MST1 → LATS1 磷酸化扣留 YAP/TAZ；反之若細胞骨架張力高（RhoA → ROCK1 抑制 LATS1），YAP/TAZ 便衝進細胞核與 TEAD1 開啟 CTGF (CCN2) 與 Survivin。",
+    "summaryEn": "Organ-size and mechanosensing kinase cascade where LATS1 sequesters YAP/TAZ in the cytoplasm until low density or RhoA/ROCK1 tension releases them to TEAD1.",
+    "source": "Curated from OmniPath & KEGG (hsa04390)",
+    "organ": {
+      "id": "canonical",
+      "nameZh": "通用細胞",
+      "nameEn": "Canonical Cell",
+      "cellTypeZh": "上皮／間質機械感測",
+      "cellTypeEn": "Mechanosensitive Epithelium"
+    },
+    "readouts": [
+      {
+        "id": "yap_readout",
+        "labelZh": "YAP/TAZ 金標準指標 (CTGF / CCN2)",
+        "labelEn": "YAP/TAZ Activity (CTGF)",
+        "genes": [
+          "CCN2"
+        ]
+      },
+      {
+        "id": "hippo_growth",
+        "labelZh": "組織擴張與存活 (BIRC5, MYC)",
+        "labelEn": "Growth & Survival",
+        "genes": [
+          "BIRC5",
+          "MYC"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "hippo_high_density",
+        "nameZh": "高細胞密度（Hippo ON，停止生長）",
+        "descriptionZh": "FAT4 接觸啟動 NF2→MST1→LATS1，把 YAP1/TAZ 扣在細胞質關閉 CTGF。",
+        "perturbations": {
+          "FAT4": 1.8
+        }
+      },
+      {
+        "id": "hippo_stiff_ecm",
+        "nameZh": "硬基質／高張力 (RhoA 關掉 LATS1 → YAP 入核)",
+        "descriptionZh": "體驗機械力交會：RhoA→ROCK1 抑制 LATS1 煞車，釋放 YAP1/TAZ 大幅開啟 CTGF！",
+        "perturbations": {
+          "RHOA": 1.9
+        }
+      },
+      {
+        "id": "hippo_nf2_ko",
+        "nameZh": "NF2 (Merlin) 抑癌基因缺失",
+        "descriptionZh": "移除膜下支架使 Hippo 煞車失效，YAP/TAZ 失控驅動組織過度增生。",
+        "perturbations": {
+          "NF2": -2.0,
+          "LATS1": -1.5
+        }
+      }
+    ],
+    "seedNodes": [
+      "FAT4",
+      "RHOA"
+    ],
+    "ligand": "FAT4 / 基質硬度",
+    "receptor": "NF2 / Merlin",
+    "cascadeLine1": "MST1 → +P LATS1",
+    "cascadeLine2": "⊣ +P 扣留 YAP/TAZ",
+    "brakeSummary": "RhoA/ROCK1 ⊣ LATS1",
+    "outcomeSummary": "CTGF · 器官大小 · 再生",
+    "tagline": "接觸抑制煞車（Hippo ON）vs. 細胞骨架機械張力（RhoA/ROCK1 → YAP 入核）",
+    "hasExtended": false
+  },
+  {
+    "id": "gpcr_camp",
+    "legacyId": "canonical_gpcr_camp",
+    "shortName": "GPCR / cAMP-PKA",
+    "nameZh": "GPCR / Gs-cAMP-PKA 第二傳訊者路徑",
+    "nameEn": "GPCR / Gs-cAMP-PKA-CREB Signaling Pathway",
+    "themeColor": "#db2777",
+    "summaryZh": "銜接生物化學與分子生物學的最經典橋樑！升糖素或腎上腺素結合七次穿膜 GPCR（ADRB2）後啟動 Gαs → 腺苷酸環化酶製造 cAMP → 釋放 PKA，一邊磷酸化關閉肝醣合成（GYS2）、一邊入核活化 CREB1 開啟產糖（PCK1）與 PGC-1α，並由 PDE4 與 β-Arrestin 負責煞車。",
+    "summaryEn": "Textbook seven-transmembrane GPCR cascade activating Gαs, adenylyl cyclase (cAMP), PKA, and nuclear CREB1 to drive gluconeogenesis and mitochondrial adaptation.",
+    "source": "Curated from OmniPath & KEGG (hsa04024)",
+    "organ": {
+      "id": "canonical",
+      "nameZh": "通用細胞",
+      "nameEn": "Canonical Cell",
+      "cellTypeZh": "肝臟／心肌／內分泌通用",
+      "cellTypeEn": "Metabolic & Endocrine GPCR"
+    },
+    "readouts": [
+      {
+        "id": "gpcr_gluco",
+        "labelZh": "糖質新生與能量動員 (PCK1, PGC-1α)",
+        "labelEn": "Gluconeogenesis & PGC-1α",
+        "genes": [
+          "PCK1",
+          "PPARGC1A"
+        ]
+      },
+      {
+        "id": "gpcr_glyco",
+        "labelZh": "肝醣合成酶活性 (GYS2，PKA 會關閉它)",
+        "labelEn": "Glycogen Synthase (GYS2)",
+        "genes": [
+          "GYS2"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "gpcr_stim",
+        "nameZh": "升糖素／腎上腺素刺激 (cAMP 爆衝)",
+        "descriptionZh": "完整重現生化經典：GPCR → Gαs → cAMP → PKA，同時關掉 GYS2 並點燃 PCK1 產糖！",
+        "perturbations": {
+          "GCG": 1.8
+        }
+      },
+      {
+        "id": "gpcr_pde4i",
+        "nameZh": "PDE4 抑制劑 (Rolipram / 咖啡因機制)",
+        "descriptionZh": "阻斷 PDE4 分解 cAMP，使 PKA 與 CREB1 訊號顯著放大。",
+        "perturbations": {
+          "GCG": 1.2,
+          "PDE4A": -2.0
+        }
+      },
+      {
+        "id": "gpcr_h89",
+        "nameZh": "PKA 抑制劑 (H-89)",
+        "descriptionZh": "實驗室常用 PKA 抑制劑：儘管上游 cAMP 上升，下游 CREB1 與 PCK1 仍被截斷。",
+        "perturbations": {
+          "GCG": 1.8,
+          "PRKACA": -2.0
+        }
+      }
+    ],
+    "seedNodes": [
+      "GCG"
+    ],
+    "ligand": "升糖素 / 腎上腺素",
+    "receptor": "ADRB2 (7-TM GPCR)",
+    "cascadeLine1": "Gαs → AC (cAMP)",
+    "cascadeLine2": "PKA → +P CREB1",
+    "brakeSummary": "⊣ PDE4 / β-Arrestin",
+    "outcomeSummary": "PCK1 產糖 · PGC-1α",
+    "tagline": "生化課本銜接分生的橋樑：7-TM GPCR → Gαs → cAMP → PKA → CREB1（與胰島素拮抗！）",
+    "hasExtended": false
+  },
+  {
+    "id": "apoptosis",
+    "legacyId": "canonical_apoptosis",
+    "shortName": "p53 / 細胞凋亡",
+    "nameZh": "p53 / 粒線體與外源性細胞凋亡路徑",
+    "nameEn": "p53 / Mitochondrial & Extrinsic Apoptosis Pathway",
+    "themeColor": "#e11d48",
+    "summaryZh": "實驗室做抗癌藥毒性、Flow Cytometry 與 Western Blot（Cleaved Caspase-3 / PARP）天天會看到的程式性死亡總圖！整合「外源性死亡受體（FAS → Caspase-8）」與「內源性 DNA 損傷（p53 → PUMA 瓦解 BCL-2 → BAX 在粒線體打洞放出細胞色素 c → Caspase-9 → Caspase-3）」。",
+    "summaryEn": "Integrated extrinsic (FAS/CASP8) and intrinsic mitochondrial apoptosis network (p53/PUMA/BCL2/BAX/Cytochrome c/CASP9/CASP3/PARP1) with AKT survival crosstalk.",
+    "source": "Curated from OmniPath & KEGG (hsa04210)",
+    "organ": {
+      "id": "canonical",
+      "nameZh": "通用細胞",
+      "nameEn": "Canonical Cell",
+      "cellTypeZh": "粒線體與基因組守護路徑",
+      "cellTypeEn": "Mitochondrial Cell Death"
+    },
+    "readouts": [
+      {
+        "id": "apop_exec",
+        "labelZh": "凋亡執行指標 (Cleaved Casp3 / PARP1)",
+        "labelEn": "Apoptosis Execution",
+        "genes": [
+          "CASP3",
+          "PARP1"
+        ]
+      },
+      {
+        "id": "apop_arrest",
+        "labelZh": "p53 細胞週期暫停 (p21 / CDKN1A)",
+        "labelEn": "Cell Cycle Arrest (p21)",
+        "genes": [
+          "CDKN1A"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "apop_dna_damage",
+        "nameZh": "DNA 損傷活化 p53 凋亡",
+        "descriptionZh": "觀察 p53 同時開啟 p21 暫停與 PUMA 瓦解 BCL-2，促使 BAX 打洞點燃 Caspase-3！",
+        "perturbations": {
+          "TP53": 1.9
+        }
+      },
+      {
+        "id": "apop_venetoclax",
+        "nameZh": "BCL-2 抑制劑 (Venetoclax 標靶藥)",
+        "descriptionZh": "臨床血癌神藥：直接關掉粒線體守門員 BCL-2，讓 BAX → Cytochrome c → Caspase-3 迅速引爆！",
+        "perturbations": {
+          "BCL2": -2.0,
+          "TP53": 0.8
+        }
+      },
+      {
+        "id": "apop_nutlin3",
+        "nameZh": "MDM2 抑制劑 (Nutlin-3) 喚醒 p53",
+        "descriptionZh": "阻斷 MDM2 降解煞車，讓內源性 p53 自然累積並殺死癌細胞。",
+        "perturbations": {
+          "MDM2": -2.0,
+          "TP53": 1.4
+        }
+      },
+      {
+        "id": "apop_akt_rescue",
+        "nameZh": "AKT 過度活化抗凋亡（完整模式）",
+        "descriptionZh": "切至「完整模式」看 PI3K/AKT 交會如何透過抑制 BAX 與穩定 MDM2 幫癌細胞逃避死亡！",
+        "perturbations": {
+          "TP53": 1.5,
+          "AKT1": 2.0
+        },
+        "recommendedDetail": "full"
+      }
+    ],
+    "seedNodes": [
+      "FASLG",
+      "TP53"
+    ],
+    "ligand": "FasL / DNA 損傷",
+    "receptor": "FAS / 粒線體 BAX",
+    "cascadeLine1": "PUMA ⊣ BCL-2 → BAX",
+    "cascadeLine2": "Cyt c → Casp9 → Casp3",
+    "brakeSummary": "⊣ BCL-2 / MDM2 / XIAP",
+    "outcomeSummary": "Cleaved Casp3 · PARP1",
+    "tagline": "整合外源性 FAS 與內源性 p53/BCL-2/粒線體凋亡（含 AKT 存活交會支線）",
+    "hasExtended": true
   }
 ]

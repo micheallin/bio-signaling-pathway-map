@@ -12,13 +12,13 @@ def test_health_and_unified_pool_stats():
     body = resp.json()
     assert body["status"] == "ok"
     assert body["architecture"] == "unified_knowledge_graph_pool_v2"
-    assert body["pathways_loaded"] == 6
-    assert body["pool"]["total_proteins"] >= 75
-    assert body["pool"]["shared_hub_proteins"] >= 15
+    assert body["pathways_loaded"] == 10
+    assert body["pool"]["total_proteins"] >= 120
+    assert body["pool"]["shared_hub_proteins"] >= 25
 
     stats_resp = client.get("/api/pool/stats")
     assert stats_resp.status_code == 200
-    assert stats_resp.json()["total_interactions"] >= 90
+    assert stats_resp.json()["total_interactions"] >= 150
 
 
 def test_tgfb_core_vs_full_non_smad_extraction_and_crosstalk():
@@ -106,3 +106,30 @@ def test_deg_csv_comparison_and_discordance():
     assert data["matched_genes"] == 13
     mtor_row = next(r for r in data["rows"] if r["gene"] == "MTOR")
     assert mtor_row["status"] == "discordant"
+
+
+def test_four_new_canonical_pathways():
+    # 1. Notch: DLL1 activates HES1/MYC; DAPT (PSEN1=-2) shuts it down
+    n_on = client.post("/api/simulate", json={"pathway_id": "notch", "perturbations": {"DLL1": 1.8}}).json()["nodes"]
+    assert n_on["HES1"]["predicted_activity"] > 0.4
+    assert n_on["MYC"]["predicted_activity"] > 0.35
+    n_dapt = client.post("/api/simulate", json={"pathway_id": "notch", "perturbations": {"DLL1": 1.8, "PSEN1": -2.0}}).json()["nodes"]
+    assert n_dapt["HES1"]["predicted_activity"] < -0.4
+
+    # 2. Hippo/YAP-TAZ: High RhoA tension inhibits LATS1 -> releases YAP1 -> activates CTGF (CCN2)
+    h_stiff = client.post("/api/simulate", json={"pathway_id": "hippo_yap", "perturbations": {"RHOA": 1.9}}).json()["nodes"]
+    assert h_stiff["LATS1"]["predicted_activity"] < -0.5
+    assert h_stiff["YAP1"]["predicted_activity"] > 0.4
+    assert h_stiff["CCN2"]["predicted_activity"] > 0.25
+
+    # 3. GPCR/cAMP-PKA: Glucagon stimulates PKA -> inhibits GYS2 and activates CREB1 -> PCK1
+    g_on = client.post("/api/simulate", json={"pathway_id": "gpcr_camp", "perturbations": {"GCG": 1.8}}).json()["nodes"]
+    assert g_on["PRKACA"]["predicted_activity"] > 0.4
+    assert g_on["GYS2"]["predicted_activity"] < -0.35
+    assert g_on["PCK1"]["predicted_activity"] > 0.3
+
+    # 4. p53 / Mitochondrial Apoptosis: Venetoclax (BCL2=-2) + TP53 triggers BAX -> CYCS -> CASP3 -> PARP1
+    a_on = client.post("/api/simulate", json={"pathway_id": "apoptosis", "perturbations": {"TP53": 1.5, "BCL2": -2.0}}).json()["nodes"]
+    assert a_on["BAX"]["predicted_activity"] > 0.7
+    assert a_on["CASP3"]["predicted_activity"] > 0.4
+    assert a_on["PARP1"]["predicted_activity"] > 0.35
