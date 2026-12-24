@@ -4,6 +4,19 @@
 
 ---
 
+## 2026-12-24 — v5.2：Google Drive 第三批（最終批）5 條核心路徑全數補齊（總計 27 條路徑 / 282 蛋白 / 429 交互作用）
+
+### 本次新增與變更
+- **完成 Google Drive `signaling-pathway-map` 資料夾全數 33 份路徑教材整合（22 → 27 條路徑、213 → 282 統一蛋白、315 → 429 條交互作用，跨路徑共用 28 個核心樞紐蛋白）**：
+  1. **`cell_cycle`（細胞週期檢查點 G1/S & G2/M）**：`CCND1/CDK4` 與 `CCNE1/CDK2` 解除 `pRB (RB1) ⊣ E2F1` 限制點，銜接 `WEE1 ⊣ CDK1/CCNB1 (MPF) ← CDC25C` → `PLK1` → `AURKA` → `APC/C (ANAPC2) ⊣ Securin (PTTG1) ⊣ Separase (ESPL1)` 染色體分離，並內建 Palbociclib 與 WEE1i 有絲分裂災難預設。
+  2. **`nuclear_receptor`（核受體與荷爾蒙訊號）**：涵蓋第 I 類類固醇受體（`ERα/ESR1 → CCND1/MYC/TFF1`、`AR → PSA/TMPRSS2`、`GR/NR3C1 → GILZ & ⊣ RELA` 反式抑制 NF-κB）與第 II 類 `PPARγ/RXRα → FABP4/ADIPOQ`，完整呈現 `HSP90` 胞質留置與 `SRC-1/p300` 共活化 vs. `NCoR1/HDAC1` 共抑制切換。
+  3. **`cytoskeleton`（細胞骨架動態：肌動蛋白與微管）**：`RhoA/ROCK1 → MLC2 & LIMK1 ⊣ Cofilin`、`RAC1/WAVE1` 與 `CDC42/WASP → ARP2/3 → F-Actin`，以及 `PAK1/CDK1 ⊣ Stathmin`、`GSK3β ⊣ Tau (MAPT)/MAP2 → Microtubule (TUBA1A) → Kinesin/Dynein` 雙向馬達運輸（內建阿茲海默症 Tau 過磷酸化預設）。
+  4. **`epigenetics`（表觀遺傳與染色質重塑）**：整合 DNA 甲基化（`DNMT1/3A` vs. `TET2` → `MeCP2/HDAC1`）、組蛋白乙醯化（`EP300 → H3K27ac → BRD4 → MYC/POLR2A` vs. `HDAC1/SIRT1`）、多梳沉默（`EZH2/PRC2 → RING1/PRC1 ⊣ p16/CDH1` vs. `KDM6A/KMT2A`）與 ATP 染色質重塑（`ARID1A/SMARCA4 SWI/SNF ⊣ EZH2` 合成致死）。
+  5. **`pluripotency`（胚胎幹細胞多能性與山中重編程）**：`LIF→gp130→JAK1→STAT3→KLF4`、`WNT3A ⊣ GSK3β ⊣ β-Catenin`、`BMP4→SMAD1→ID1 ⊣ PAX6`、`FGF2→FGFR1→ERK` 與核心網 `OCT4 (POU5F1) ↔ SOX2 ↔ NANOG → TERT`（互抑 `GATA6 / PAX6`），內建 `2i + LIF` 基態與山中四因子 `OSKM` 重編程預設。
+- **自動化測試與前端同步**：`pytest` 擴充至 **11/11 全數通過**，同步更新 SEO Metadata、`LegalModal` 27 條完整文獻來源表與免疫工作台返回按鈕標示。
+
+---
+
 ## 2026-12-24 — v5.1：Google Drive 第二批 4 條腫瘤微環境／基質路徑擴充（總計 22 條路徑 / 213 蛋白 / 315 交互作用）
 
 ### 本次新增與變更

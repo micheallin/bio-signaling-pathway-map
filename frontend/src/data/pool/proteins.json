@@ -39,7 +39,8 @@
     "category": "ligand",
     "compartment": "extracellular",
     "pathways": [
-      "ampk_autophagy"
+      "ampk_autophagy",
+      "nuclear_receptor"
     ],
     "roleZh": "脂肪組織分泌的「好荷爾蒙」，結合細胞膜 ADIPOR1 後啟動 LKB1 → AMPK 幫助燃脂與提升胰島素敏感度。",
     "roleEn": "Adipokine hormone that activates LKB1/AMPK signaling to promote catabolism, autophagy, and insulin sensitivity.",
@@ -359,7 +360,9 @@
       "wnt_betacatenin",
       "egfr_mapk",
       "notch",
-      "hedgehog"
+      "hedgehog",
+      "cell_cycle",
+      "nuclear_receptor"
     ],
     "roleZh": "推動細胞跨過 G1/S 檢查點開始複製 DNA 的最終執行蛋白。",
     "roleEn": "Core G1/S cell cycle progression target of β-Catenin/TCF.",
@@ -378,7 +381,9 @@
       "tgfb_smad",
       "apoptosis",
       "senescence",
-      "dna_damage"
+      "dna_damage",
+      "cell_cycle",
+      "epigenetics"
     ],
     "roleZh": "正常上皮細胞對 TGF-β 的經典反應：啟動 p21 暫停細胞分裂（抑癌保護機制）。",
     "roleEn": "CDK inhibitor (p21/WAF1) induced by SMAD complexes to enforce G1 cytostatic arrest.",
@@ -427,7 +432,8 @@
     "compartment": "cytoplasm",
     "pathways": [
       "wnt_betacatenin",
-      "adherens_junction"
+      "adherens_junction",
+      "pluripotency"
     ],
     "roleZh": "整條路徑的靈魂主角！逃過破壞複合物追殺後會在胞質累積並進入細胞核，把 TCF/LEF 從抑制者變成活化者。",
     "roleEn": "Central effector stabilized upon destruction-complex inhibition to enter the nucleus and activate TCF/LEF.",
@@ -869,7 +875,9 @@
     "compartment": "cytoplasm",
     "pathways": [
       "wnt_betacatenin",
-      "pi3k_akt"
+      "pi3k_akt",
+      "cytoskeleton",
+      "pluripotency"
     ],
     "roleZh": "負責在 β-Catenin N 端加上磷酸基團，貼上「送去泛素降解」標籤的執行激酶（可用 CHIR99021 藥物抑制）。",
     "roleEn": "Core destruction-complex kinase that phosphorylates β-Catenin at Ser33/37/Thr41 for degradation; target of CHIR99021.",
@@ -1113,7 +1121,8 @@
     "category": "kinase",
     "compartment": "membrane",
     "pathways": [
-      "jak_stat"
+      "jak_stat",
+      "pluripotency"
     ],
     "roleZh": "緊貼受體胞內側的激酶，與 JAK2 協同磷酸化受體並活化 STAT1，也是多種自體免疫藥物（JAKi）的標靶。",
     "roleEn": "Receptor-associated tyrosine kinase partnering with JAK2 to phosphorylate STAT1; major clinical drug target.",
@@ -1297,7 +1306,8 @@
       "tgfb_smad",
       "integrin_fak",
       "angiogenesis",
-      "emt"
+      "emt",
+      "pluripotency"
     ],
     "roleZh": "接力賽的終點執行長（MAPK），活化後進入細胞核啟動 c-FOS、c-MYC 等增生轉錄因子，同時誘發 DUSP6 負回饋。",
     "roleEn": "Terminal effector kinase (ERK2) that enters the nucleus to activate FOS/MYC and induce DUSP6 negative feedback.",
@@ -1386,7 +1396,10 @@
       "egfr_mapk",
       "notch",
       "hippo_yap",
-      "hedgehog"
+      "hedgehog",
+      "nuclear_receptor",
+      "epigenetics",
+      "pluripotency"
     ],
     "roleZh": "Wnt 路徑驅動細胞快速分裂與大腸腫瘤生成最關鍵的下游致癌基因之一。",
     "roleEn": "Major oncogenic transcriptional target of Wnt/β-Catenin driving proliferation.",
@@ -1738,7 +1751,8 @@
     "compartment": "cytoplasm",
     "pathways": [
       "integrin_fak",
-      "adherens_junction"
+      "adherens_junction",
+      "cytoskeleton"
     ],
     "roleZh": "細胞爬行的「前輪驅動引擎」：控制前端肌動蛋白網狀分枝伸出板狀偽足（Lamellipodia），與負責尾端收縮的 RhoA 互補！",
     "roleEn": "Rho-family GTPase driving branched actin polymerization and leading-edge lamellipodia during cell migration.",
@@ -1790,7 +1804,8 @@
       "tnf_nfkb",
       "tgfb_smad",
       "necroptosis",
-      "senescence"
+      "senescence",
+      "nuclear_receptor"
     ],
     "roleZh": "NF-κB 家族最核心的轉錄活化亞基，一旦掙脫 IκBα 立刻入核開啟上百個發炎與抗凋亡基因。",
     "roleEn": "Canonical p65 transcription factor subunit that translocates to the nucleus upon IκBα degradation.",
@@ -1811,7 +1826,8 @@
       "integrin_fak",
       "emt",
       "adherens_junction",
-      "fibrosis"
+      "fibrosis",
+      "cytoskeleton"
     ],
     "roleZh": "控制肌動蛋白壓力纖維與細胞收縮的小 G 蛋白，是 TGF-β 讓上皮細胞變形移動（EMT）的機械引擎。",
     "roleEn": "Small Rho-family GTPase activated by TGF-β receptors to drive actin stress fibers and EMT motility.",
@@ -1832,7 +1848,8 @@
       "integrin_fak",
       "emt",
       "adherens_junction",
-      "fibrosis"
+      "fibrosis",
+      "cytoskeleton"
     ],
     "roleZh": "RhoA 下游執行激酶，負責磷酸化肌球蛋白輕鏈產生壓力纖維並拆開細胞間緊密連接。",
     "roleEn": "Effector kinase downstream of RhoA promoting actomyosin contractility and tight-junction disassembly.",
@@ -1934,7 +1951,8 @@
     "pathways": [
       "tgfb_smad",
       "emt",
-      "fibrosis"
+      "fibrosis",
+      "pluripotency"
     ],
     "roleZh": "可直接結合 DNA 的核心 R-SMAD，是推動纖維化（SERPINE1）與 EMT（SNAI1）最關鍵的訊號傳遞者。",
     "roleEn": "DNA-binding R-SMAD phosphorylated by TGFBR1; primary driver of fibrotic and EMT transcription.",
@@ -2199,7 +2217,8 @@
     "pathways": [
       "tgfb_smad",
       "emt",
-      "fibrosis"
+      "fibrosis",
+      "pluripotency"
     ],
     "roleZh": "胞外多效性細胞激素，在正常上皮可抑制過度分裂，但在慢性發炎或晚期腫瘤則推動纖維化與轉移（EMT）。",
     "roleEn": "Extracellular cytokine ligand triggering TGF-β receptor complex assembly.",
@@ -2318,7 +2337,8 @@
     "pathways": [
       "apoptosis",
       "senescence",
-      "dna_damage"
+      "dna_damage",
+      "cell_cycle"
     ],
     "roleZh": "全人類癌症突變率最高（>50%）的抑癌基因！偵測 DNA 損傷後先開 p21 暫停分裂，修不好就開 PUMA/BAX 啟動自殺保護全身！",
     "roleEn": "Guardian of the genome; arrests the cell cycle via p21 (CDKN1A) or triggers mitochondrial apoptosis via PUMA/BAX upon DNA damage.",
@@ -2401,7 +2421,8 @@
     "category": "ligand",
     "compartment": "extracellular",
     "pathways": [
-      "wnt_betacatenin"
+      "wnt_betacatenin",
+      "pluripotency"
     ],
     "roleZh": "幹細胞微環境（Niche）分泌的脂化蛋白訊號，告訴細胞維持幹性與分裂能力。",
     "roleEn": "Canonical secreted Wnt ligand engaging Frizzled and LRP6 co-receptors.",
@@ -2835,7 +2856,8 @@
     "compartment": "nucleus",
     "pathways": [
       "senescence",
-      "dna_damage"
+      "dna_damage",
+      "cell_cycle"
     ],
     "roleZh": "感測 DNA 雙股斷裂（DSB）與端粒縮短的最上游總指揮激酶，同時連結 DNA 修復（DDR）與細胞衰老（Senescence）。",
     "roleEn": "Master apical kinase sensing DNA double-strand breaks (DSBs) and telomere shortening, coordinating both DDR and senescence.",
@@ -2851,7 +2873,9 @@
     "category": "inhibitor",
     "compartment": "nucleus",
     "pathways": [
-      "senescence"
+      "senescence",
+      "cell_cycle",
+      "epigenetics"
     ],
     "roleZh": "細胞衰老最經典的雙重抑癌鎖：p16 直接鎖死 CDK4/6 維持 pRB 活性、ARF 則抑制 MDM2 保護 p53。",
     "roleEn": "Hallmark senescence locus encoding p16INK4a (locks CDK4/6 to keep pRB active) and ARF (inhibits MDM2 to stabilize p53).",
@@ -2867,7 +2891,8 @@
     "category": "kinase",
     "compartment": "nucleus",
     "pathways": [
-      "senescence"
+      "senescence",
+      "cell_cycle"
     ],
     "roleZh": "推動 G1→S 期分裂的引擎激酶：透過磷酸化抑制 pRB 來釋放 E2F1；被 p16 與 p21 直接鎖死。",
     "roleEn": "G1/S progression kinase that phosphorylates and inactivates pRB to unleash E2F1; directly inhibited by p16 and p21.",
@@ -2883,7 +2908,8 @@
     "category": "inhibitor",
     "compartment": "nucleus",
     "pathways": [
-      "senescence"
+      "senescence",
+      "cell_cycle"
     ],
     "roleZh": "細胞週期與衰老異染色質（SAHF）的終極守門員：去磷酸化態直接扣住 E2F1 禁止 DNA 複製。",
     "roleEn": "Master G1/S gatekeeper & SAHF chromatin silencer: hypophosphorylated pRB sequesters E2F1 to enforce senescence arrest.",
@@ -2899,7 +2925,8 @@
     "category": "tf",
     "compartment": "nucleus",
     "pathways": [
-      "senescence"
+      "senescence",
+      "cell_cycle"
     ],
     "roleZh": "啟動 G1/S 期 DNA 複製基因群的轉錄引擎，是細胞增殖 vs. 衰老停滯的關鍵讀值。",
     "roleEn": "S-phase master transcription factor driving DNA replication genes; silenced by active pRB during cellular senescence.",
@@ -2931,7 +2958,8 @@
     "category": "kinase",
     "compartment": "nucleus",
     "pathways": [
-      "dna_damage"
+      "dna_damage",
+      "cell_cycle"
     ],
     "roleZh": "專責偵測單股 DNA（ssDNA）與複製叉卡頓（Replication Stress）的激酶，磷酸化 CHK1 保護複製叉不崩塌。",
     "roleEn": "Apical replication-stress kinase sensing RPA-coated ssDNA and activating CHK1 to stabilize stalled replication forks.",
@@ -2947,7 +2975,8 @@
     "category": "kinase",
     "compartment": "nucleus",
     "pathways": [
-      "dna_damage"
+      "dna_damage",
+      "cell_cycle"
     ],
     "roleZh": "ATM 的直屬執行激酶，負責磷酸化穩定 p53 並降解 CDC25A，強迫細胞暫停分裂先修 DNA。",
     "roleEn": "Direct effector kinase of ATM that phosphorylates and stabilizes p53 while halting cell-cycle progression for DSB repair.",
@@ -2963,7 +2992,8 @@
     "category": "kinase",
     "compartment": "nucleus",
     "pathways": [
-      "dna_damage"
+      "dna_damage",
+      "cell_cycle"
     ],
     "roleZh": "ATR 下游核心檢查點激酶，活化 WEE1 並抑制 CDK2，守住 S/G2 期最後防線。",
     "roleEn": "Primary ATR effector kinase activating WEE1 and restraining CDK2 to prevent mitotic catastrophe under replication stress.",
@@ -2979,7 +3009,8 @@
     "category": "kinase",
     "compartment": "nucleus",
     "pathways": [
-      "dna_damage"
+      "dna_damage",
+      "cell_cycle"
     ],
     "roleZh": "在 CDK1/CDK2 Tyr15 加上抑制性磷酸根的煞車激酶（Adavosertib 靶點），防止 DNA 還沒修好就分裂。",
     "roleEn": "Inhibitory kinase placing Tyr15 phosphorylation on CDK1/2 (target of Adavosertib) to enforce the G2/M DNA damage checkpoint.",
@@ -2995,7 +3026,8 @@
     "category": "kinase",
     "compartment": "nucleus",
     "pathways": [
-      "dna_damage"
+      "dna_damage",
+      "cell_cycle"
     ],
     "roleZh": "推動 DNA 複製起點開火與 S 期推進的核心激酶，同時受到 p21 與 WEE1 雙重煞車管束。",
     "roleEn": "Core S-phase progression kinase restrained by both p21 (ATM-p53 axis) and WEE1 (ATR-CHK1 axis) during DNA damage.",
@@ -3300,7 +3332,8 @@
     "compartment": "membrane",
     "pathways": [
       "emt",
-      "adherens_junction"
+      "adherens_junction",
+      "epigenetics"
     ],
     "roleZh": "上皮細胞間「黏附拉鍊」的核心蛋白：維持緊密上皮極性並把 β-catenin 固定在膜上；CDH1 丟失是 EMT 最經典的黃金指標！",
     "roleEn": "Hallmark epithelial adherens junction 'zipper' anchoring β-catenin at the membrane; CDH1 loss is the defining molecular marker of EMT.",
@@ -3396,7 +3429,8 @@
     "category": "effector",
     "compartment": "cytoplasm",
     "pathways": [
-      "adherens_junction"
+      "adherens_junction",
+      "cytoskeleton"
     ],
     "roleZh": "支撐黏附連接張力與上皮立體結構的核心微絲骨架，由 α-catenin、RAC1 與 ROCK1 共同塑形。",
     "roleEn": "Core filamentous actin network sustaining adherens junction tension and epithelial architecture under α-catenin/RAC1/ROCK1 control.",
@@ -3515,5 +3549,1114 @@
     "mechanismZh": "受 SMAD/STAT6 上調分泌至胞外，抑制膠原酶分解疤痕。",
     "upEffectZh": "基質分解受阻，纖維化疤痕持續累積。",
     "downEffectZh": "恢復基質重塑降解平衡，有助於纖維化消退。"
+  },
+  {
+    "id": "CCNE1",
+    "symbol": "CCNE1",
+    "nameZh": "週期素 E1 (Cyclin E1)",
+    "nameEn": "G1/S-Specific Cyclin-E1",
+    "category": "kinase",
+    "compartment": "nucleus",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "roleZh": "結合並活化 CDK2 的 G1/S 轉換引擎，將 pRB 徹底超磷酸化並啟動 DNA 複製；常見於卵巢癌與乳癌基因擴增。",
+    "roleEn": "G1/S cyclin partnering with CDK2 to hyperphosphorylate pRB and fire DNA replication origins; frequently amplified in cancers.",
+    "mechanismZh": "與 CDK2 組成複合體，推動細胞跨過限制點（Restriction point）進入 S 期。",
+    "upEffectZh": "加速進入 S 期並誘發複製壓力與基因體不穩定。",
+    "downEffectZh": "阻滯於 G1 期，抑制異常增殖。"
+  },
+  {
+    "id": "CDKN1B",
+    "symbol": "CDKN1B",
+    "nameZh": "週期素激酶抑制子 p27Kip1",
+    "nameEn": "Cyclin-Dependent Kinase Inhibitor 1B (p27Kip1)",
+    "category": "inhibitor",
+    "compartment": "nucleus",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "roleZh": "抑制 Cyclin E/CDK2 與 Cyclin A/CDK2 的經典 G1 煞車蛋白，維持靜止期（G0）與接觸抑制。",
+    "roleEn": "Canonical CDK2 inhibitor maintaining G0/G1 quiescence and contact inhibition.",
+    "mechanismZh": "直接結合並阻斷 Cyclin E-CDK2 活性中心。",
+    "upEffectZh": "強烈煞停 G1/S 轉換，抑制腫瘤增殖。",
+    "downEffectZh": "解除 CDK2 煞車，促使細胞失控進入 S 期。"
+  },
+  {
+    "id": "CCNA2",
+    "symbol": "CCNA2",
+    "nameZh": "週期素 A2 (Cyclin A2)",
+    "nameEn": "Cyclin-A2",
+    "category": "kinase",
+    "compartment": "nucleus",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "roleZh": "由 E2F1 誘導表現，依序活化 CDK2（推動 S 期複製）與 CDK1（銜接 G2/M 轉換）。",
+    "roleEn": "E2F1-induced cyclin activating CDK2 in S phase and CDK1 at the G2/M transition.",
+    "mechanismZh": "作為 S 期至 G2 期接力棒，確保每條染色體僅複製一次。",
+    "upEffectZh": "推動 S 期進程並為進入有絲分裂鋪路。",
+    "downEffectZh": "阻斷 DNA 複製與 G2 推進。"
+  },
+  {
+    "id": "CDC25A",
+    "symbol": "CDC25A",
+    "nameZh": "雙特異性磷酸酶 CDC25A",
+    "nameEn": "M-Phase Inducer Phosphatase 1 (CDC25A)",
+    "category": "enzyme",
+    "compartment": "nucleus",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "roleZh": "移除 CDK2 上的抑制性磷酸基（Thr14/Tyr15）以點燃 G1/S 轉換；DNA 損傷時會被 CHK1/CHK2 標記迅速降解。",
+    "roleEn": "Phosphatase removing inhibitory Thr14/Tyr15 phosphates from CDK2 to drive G1/S entry; degraded by CHK1/CHK2 upon DNA damage.",
+    "mechanismZh": "去磷酸化活化 CDK2，與 WEE1 形成正反拉鋸。",
+    "upEffectZh": "快速推進 G1/S 檢查點，縮短修復時間。",
+    "downEffectZh": "凍結 CDK2 活性，觸發 G1/S 檢查點停滯。"
+  },
+  {
+    "id": "CDC25C",
+    "symbol": "CDC25C",
+    "nameZh": "雙特異性磷酸酶 CDC25C",
+    "nameEn": "M-Phase Inducer Phosphatase 3 (CDC25C)",
+    "category": "enzyme",
+    "compartment": "nucleus",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "roleZh": "G2/M 轉換點火器：移除 CDK1 的 Tyr15 抑制性磷酸化，讓細胞正式衝入有絲分裂（M 期）。",
+    "roleEn": "G2/M trigger phosphatase removing inhibitory Tyr15 phosphorylation from CDK1 to launch mitosis.",
+    "mechanismZh": "受 PLK1 活化並受 CHK1/CHK2 磷酸化隔離至胞質（14-3-3）。",
+    "upEffectZh": "迅速開啟 CDK1，促使細胞進入有絲分裂。",
+    "downEffectZh": "維持 G2 期停滯，防止帶傷染色體分裂。"
+  },
+  {
+    "id": "CCNB1",
+    "symbol": "CCNB1",
+    "nameZh": "週期素 B1 (Cyclin B1)",
+    "nameEn": "G2/Mitotic-Specific Cyclin-B1",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "roleZh": "與 CDK1 組成有絲分裂促進因子（MPF），在 G2 末期湧入細胞核引發核膜破裂與染色體濃縮。",
+    "roleEn": "Mitotic cyclin pairing with CDK1 (MPF) to trigger nuclear envelope breakdown and chromosome condensation.",
+    "mechanismZh": "於 G2 期累積並結合 CDK1，進入後期（Anaphase）後由 APC/C 泛素化降解。",
+    "upEffectZh": "強力推升 MPF 活性啟動有絲分裂。",
+    "downEffectZh": "無法啟動有絲分裂或觸發分裂退出。"
+  },
+  {
+    "id": "CDK1",
+    "symbol": "CDK1",
+    "nameZh": "細胞週期依賴激酶 CDK1 (CDC2)",
+    "nameEn": "Cyclin-Dependent Kinase 1 (CDK1 / CDC2)",
+    "category": "kinase",
+    "compartment": "nucleus",
+    "pathways": [
+      "cell_cycle",
+      "cytoskeleton"
+    ],
+    "roleZh": "有絲分裂總司令！與 Cyclin B1 組成 MPF，受 WEE1 煞車與 CDC25C 油門精準控制，主導核膜解體、紡錘體組裝與微管重塑。",
+    "roleEn": "Master mitotic kinase (MPF catalytic subunit) controlled by WEE1 braking and CDC25C activation to drive mitosis and spindle assembly.",
+    "mechanismZh": "磷酸化數百個有絲分裂受質並活化 PLK1、抑制 Stathmin 重組紡錘體。",
+    "upEffectZh": "細胞進入 M 期；若帶 DNA 損傷強行開啟會引發有絲分裂災難（Mitotic catastrophe）。",
+    "downEffectZh": "細胞穩穩停滯於 G2/M 檢查點。"
+  },
+  {
+    "id": "PLK1",
+    "symbol": "PLK1",
+    "nameZh": "波羅樣激酶 PLK1",
+    "nameEn": "Polo-Like Kinase 1 (PLK1)",
+    "category": "kinase",
+    "compartment": "nucleus",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "roleZh": "G2/M 正回饋加速器：一方面活化 CDC25C、降解 WEE1，另一方面活化 Aurora A 與 APC/C 推動紡錘體成熟與分離。",
+    "roleEn": "Mitotic kinase driving a positive feedback loop via CDC25C activation, WEE1 degradation, Aurora A, and APC/C stimulation.",
+    "mechanismZh": "磷酸化中心體與動粒蛋白，協調染色體精準排列。",
+    "upEffectZh": "加速有絲分裂進入與紡錘體雙極化。",
+    "downEffectZh": "造成單極紡錘體與有絲分裂停滯凋亡（Volasertib 標靶）。"
+  },
+  {
+    "id": "AURKA",
+    "symbol": "AURKA",
+    "nameZh": "極光激酶 A (Aurora A)",
+    "nameEn": "Aurora Kinase A",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "roleZh": "中心體成熟與雙極紡錘體組裝的關鍵激酶（Alisertib 標靶），與 PLK1 互為正回饋放大 M 期訊號。",
+    "roleEn": "Centrosome maturation and bipolar spindle assembly kinase (Alisertib target) forming an activation loop with PLK1.",
+    "mechanismZh": "於中心體磷酸化 PLK1 與紡錘體微管穩定蛋白。",
+    "upEffectZh": "促進中心體擴增與快速有絲分裂。",
+    "downEffectZh": "引發紡錘體異常與分裂失敗。"
+  },
+  {
+    "id": "ANAPC2",
+    "symbol": "ANAPC2",
+    "nameZh": "後期促進複合體 APC/C (ANAPC2)",
+    "nameEn": "Anaphase-Promoting Complex / Cyclosome (APC/C)",
+    "category": "enzyme",
+    "compartment": "nucleus",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "roleZh": "掌管有絲分裂後期分離的巨型 E3 泛素連接酶：一旦所有染色體對齊赤道板，即刻降解 Securin 與 Cyclin B1。",
+    "roleEn": "Master mitotic E3 ubiquitin ligase that degrades Securin (PTTG1) and Cyclin B1 once spindle checkpoints are satisfied.",
+    "mechanismZh": "標記 PTTG1 (Securin) 降解，釋放 Separase 剪斷姊妹染色分體黏連蛋白。",
+    "upEffectZh": "啟動後期姊妹染色分體分離並退出有絲分裂。",
+    "downEffectZh": "細胞卡在中期（Metaphase arrest）。"
+  },
+  {
+    "id": "PTTG1",
+    "symbol": "PTTG1",
+    "nameZh": "分離抑制蛋白 Securin (PTTG1)",
+    "nameEn": "Securin (Pituitary Tumor-Transforming Gene 1)",
+    "category": "inhibitor",
+    "compartment": "nucleus",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "roleZh": "在染色體尚未排齊前牢牢鎖住 Separase 的安全插銷；被 APC/C 降解後，姊妹染色分體才同步拉開。",
+    "roleEn": "Safety latch inhibiting Separase (ESPL1) until APC/C degrades it at the metaphase-to-anaphase transition.",
+    "mechanismZh": "與 ESPL1 結合形成無活性複合體，防止過早染色體分離。",
+    "upEffectZh": "鎖住 Separase 並阻擋後期分離；過度表現易致染色體不均分。",
+    "downEffectZh": "釋放 Separase，立即啟動姊妹染色分體分離。"
+  },
+  {
+    "id": "ESPL1",
+    "symbol": "ESPL1",
+    "nameZh": "分離酶 Separase (ESPL1)",
+    "nameEn": "Separin / Separase",
+    "category": "enzyme",
+    "compartment": "nucleus",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "roleZh": "執行有絲分裂後期「剪斷黏連環（Cohesin）」的蛋白酶，讓兩套染色體精準移向兩極。",
+    "roleEn": "Cysteine protease that cleaves cohesin rings upon Securin degradation to separate sister chromatids in anaphase.",
+    "mechanismZh": "脫離 PTTG1 抑制後切割 SCC1/RAD21 黏連蛋白。",
+    "upEffectZh": "姊妹染色分體順利分離完成分裂。",
+    "downEffectZh": "染色體無法分離，形成多倍體或分裂災難。"
+  },
+  {
+    "id": "HSP90AA1",
+    "symbol": "HSP90AA1",
+    "nameZh": "熱休克伴護蛋白 HSP90",
+    "nameEn": "Heat Shock Protein 90-Alpha",
+    "category": "inhibitor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "roleZh": "在無荷爾蒙配體時於胞質中包覆並穩住類固醇受體（ER、AR、GR），防止其提前入核並維持高親和力構象。",
+    "roleEn": "Molecular chaperone sequestering unliganded steroid receptors (ER, AR, GR) in the cytoplasm in a ligand-ready conformation.",
+    "mechanismZh": "荷爾蒙結合後 HSP90 脫離，核受體二聚化並轉位入核。",
+    "upEffectZh": "將未結合配體的類固醇受體留置胞質待命。",
+    "downEffectZh": "破壞核受體折疊穩定性並促進降解（HSP90i 抗癌策略）。"
+  },
+  {
+    "id": "ESR1",
+    "symbol": "ESR1",
+    "nameZh": "雌激素受體 α (ERα / ESR1)",
+    "nameEn": "Estrogen Receptor Alpha (ERα)",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "roleZh": "乳癌（ER+）最重要的荷爾蒙受體轉錄因子（Tamoxifen / Fulvestrant 標靶）：結合雌激素後招募 SRC-1/p300 開啟 CCND1、MYC 與 TFF1。",
+    "roleEn": "Key hormone-activated nuclear receptor in ER+ breast cancer (Tamoxifen/Fulvestrant target) driving CCND1, MYC, and TFF1.",
+    "mechanismZh": "結合 ERE 反應元件並招募 NCOA1/EP300 共活化子啟動轉錄。",
+    "upEffectZh": "強烈驅動乳腺上皮增殖與荷爾蒙依賴性腫瘤生長。",
+    "downEffectZh": "阻斷雌激素促增殖訊號（SERM / SERD 內分泌治療核心）。"
+  },
+  {
+    "id": "AR",
+    "symbol": "AR",
+    "nameZh": "雄激素受體 (AR)",
+    "nameEn": "Androgen Receptor",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "roleZh": "攝護腺癌核心驅動核受體（Enzalutamide / Abiraterone 標靶）：結合 DHT 後入核開啟 PSA (KLK3) 與 TMPRSS2。",
+    "roleEn": "Lineage-defining steroid receptor in prostate cancer (Enzalutamide target) transactivating KLK3 (PSA) and TMPRSS2.",
+    "mechanismZh": "脫離 HSP90 後二聚化入核，結合 ARE 並招募共活化子。",
+    "upEffectZh": "推升 PSA/TMPRSS2 與攝護腺癌增殖生存。",
+    "downEffectZh": "抑制雄激素軸與腫瘤生長（ADT 雄激素剝奪療法）。"
+  },
+  {
+    "id": "NR3C1",
+    "symbol": "NR3C1",
+    "nameZh": "糖皮質激素受體 GR (NR3C1)",
+    "nameEn": "Glucocorticoid Receptor (GR)",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "roleZh": "類固醇（Dexamethasone / Cortisol）抗發炎核心受體：一方面轉錄抗發炎基因 GILZ (TSC22D3)，另一方面直接「反式抑制」NF-κB (RELA)。",
+    "roleEn": "Glucocorticoid receptor (Dexamethasone target) combining transactivation of anti-inflammatory GILZ with direct transrepression of NF-κB (RELA).",
+    "mechanismZh": "結合 GRE 活化抗發炎基因，同時以單體結合 RELA 壓制發炎風暴。",
+    "upEffectZh": "強力壓低 NF-κB 發炎反應並誘導免疫抑制。",
+    "downEffectZh": "類固醇抗藥性，發炎訊號難以受控。"
+  },
+  {
+    "id": "PPARG",
+    "symbol": "PPARG",
+    "nameZh": "過氧化體增殖物活化受體 γ (PPARγ)",
+    "nameEn": "Peroxisome Proliferator-Activated Receptor Gamma",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "roleZh": "脂肪分化與胰島素增敏總開關（Thiazolidinediones / Pioglitazone 標靶），必須與 RXRα 形成異二聚體才能開啟 FABP4 與脂聯素 ADIPOQ。",
+    "roleEn": "Master regulator of adipogenesis and insulin sensitization (TZD target) heterodimerizing with RXRα to induce FABP4 and ADIPOQ.",
+    "mechanismZh": "與 RXRA 結合 PPRE 元件並切換 NCOR1/HDAC1 為 NCOA1/EP300。",
+    "upEffectZh": "促進脂肪儲存、脂聯素分泌與胰島素敏感度上升。",
+    "downEffectZh": "脂肪分化受阻並引發胰島素阻抗。"
+  },
+  {
+    "id": "RXRA",
+    "symbol": "RXRA",
+    "nameZh": "類視黃醇 X 受體 α (RXRα)",
+    "nameEn": "Retinoid X Receptor Alpha",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "roleZh": "第 II 類核受體（PPAR、LXR、FXR、VDR、RAR）的共通必備異二聚體搭檔，協同控制代謝與分化基因。",
+    "roleEn": "Obligate heterodimerization partner for Class II nuclear receptors (PPAR, LXR, FXR, VDR, RAR) governing metabolism.",
+    "mechanismZh": "與 PPARG 形成異二聚體穩定結合 DNA 反應元件。",
+    "upEffectZh": "放大 PPARγ 等代謝型核受體的轉錄輸出。",
+    "downEffectZh": "削弱多條第 II 類核受體訊號軸。"
+  },
+  {
+    "id": "NCOA1",
+    "symbol": "NCOA1",
+    "nameZh": "核受體共活化子 SRC-1 (NCOA1)",
+    "nameEn": "Nuclear Receptor Coactivator 1 (SRC-1)",
+    "category": "adaptor",
+    "compartment": "nucleus",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "roleZh": "荷爾蒙結合核受體後招募的橋接共活化子，負責把組蛋白乙醯轉移酶 EP300 帶到啟動子打開染色質。",
+    "roleEn": "Ligand-recruited steroid receptor coactivator bridging nuclear receptors to EP300 HAT to open chromatin.",
+    "mechanismZh": "透過 LXXLL 基序結合活化態核受體並招募 EP300。",
+    "upEffectZh": "大幅放大 ER、AR、PPARγ 的下游轉錄活性。",
+    "downEffectZh": "荷爾蒙受體無法有效啟動目標基因。"
+  },
+  {
+    "id": "NCOR1",
+    "symbol": "NCOR1",
+    "nameZh": "核受體共抑制子 NCoR1",
+    "nameEn": "Nuclear Receptor Corepressor 1",
+    "category": "inhibitor",
+    "compartment": "nucleus",
+    "pathways": [
+      "nuclear_receptor",
+      "epigenetics"
+    ],
+    "roleZh": "無配體或結合拮抗劑（如 Tamoxifen）時進駐核受體並招募 HDAC1 壓緊染色質的轉錄煞車。",
+    "roleEn": "Corepressor bound to unliganded or antagonist-bound nuclear receptors, recruiting HDAC1 to compact chromatin.",
+    "mechanismZh": "招募 HDAC1 去除組蛋白乙醯化，使核受體目標基因沉默。",
+    "upEffectZh": "強化核受體基因沉默與內分泌拮抗藥效。",
+    "downEffectZh": "解除共抑制煞車，易導致荷爾蒙拮抗劑抗藥性。"
+  },
+  {
+    "id": "EP300",
+    "symbol": "EP300",
+    "nameZh": "組蛋白乙醯轉移酶 p300 (EP300)",
+    "nameEn": "Histone Acetyltransferase p300 (EP300)",
+    "category": "enzyme",
+    "compartment": "nucleus",
+    "pathways": [
+      "nuclear_receptor",
+      "epigenetics"
+    ],
+    "roleZh": "全基因體超級增強子（Super-enhancer）的關鍵 HAT 寫入酶：在 H3K27 加上乙醯基（H3K27ac）打開染色質並吸引 BRD4。",
+    "roleEn": "Principal histone acetyltransferase (HAT) writing H3K27ac at active enhancers to open chromatin and recruit BRD4.",
+    "mechanismZh": "催化組蛋白賴胺酸乙醯化，中和正電鬆開核小體。",
+    "upEffectZh": "H3K27ac 飆升，全面打開核受體與癌基因轉錄。",
+    "downEffectZh": "增強子失活，壓抑 MYC 與核受體驅動表現。"
+  },
+  {
+    "id": "HDAC1",
+    "symbol": "HDAC1",
+    "nameZh": "組蛋白去乙醯酶 HDAC1",
+    "nameEn": "Histone Deacetylase 1",
+    "category": "enzyme",
+    "compartment": "nucleus",
+    "pathways": [
+      "nuclear_receptor",
+      "epigenetics"
+    ],
+    "roleZh": "經典第一類去乙醯化「擦除酶」（Vorinostat / Panobinostat 標靶）：移除組蛋白乙醯基、收緊染色質並協助 NCoR1 / MeCP2 關閉基因。",
+    "roleEn": "Class I histone deacetylase eraser (Vorinostat/Panobinostat target) compacting chromatin in NCoR1 and MeCP2 silencing complexes.",
+    "mechanismZh": "去除 H3/H4 乙醯基使染色質緻密化並抑制轉錄。",
+    "upEffectZh": "關閉抑癌基因（如 p21/CDKN1A）與核受體標的。",
+    "downEffectZh": "組蛋白超乙醯化，重新喚醒抑癌基因（HDACi 機制）。"
+  },
+  {
+    "id": "TFF1",
+    "symbol": "TFF1",
+    "nameZh": "三葉因子 1 (TFF1 / pS2)",
+    "nameEn": "Trefoil Factor 1 (pS2)",
+    "category": "target",
+    "compartment": "extracellular",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "roleZh": "最經典的雌激素受體 ERα 下游報告基因，常用於實驗室評估乳癌細胞雌激素路徑是否活化。",
+    "roleEn": "Gold-standard estrogen receptor (ERα) target gene used as a transcriptional readout of estrogenic signaling.",
+    "mechanismZh": "啟動子帶有典型 ERE 元件，對 ERα 活性極為靈敏。",
+    "upEffectZh": "標誌 ERα 荷爾蒙轉錄軸高度活化。",
+    "downEffectZh": "顯示內分泌抑制劑（如 Tamoxifen）成功阻斷 ERα。"
+  },
+  {
+    "id": "KLK3",
+    "symbol": "KLK3",
+    "nameZh": "攝護腺特異抗原 PSA (KLK3)",
+    "nameEn": "Prostate-Specific Antigen (PSA / KLK3)",
+    "category": "target",
+    "compartment": "extracellular",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "roleZh": "雄激素受體 AR 最具代表性的臨床生物標記與下游分泌蛋白酶，廣泛用於攝護腺癌追蹤。",
+    "roleEn": "Canonical androgen receptor (AR) target gene and clinical biomarker for prostate cancer activity.",
+    "mechanismZh": "受 AR 結合 ARE 增強子強烈誘導表現。",
+    "upEffectZh": "反映 AR 訊號亢進或攝護腺腫瘤負荷上升。",
+    "downEffectZh": "顯示雄激素剝奪或 Enzalutamide 治療有效。"
+  },
+  {
+    "id": "TMPRSS2",
+    "symbol": "TMPRSS2",
+    "nameZh": "跨膜絲胺酸蛋白酶 TMPRSS2",
+    "nameEn": "Transmembrane Protease Serine 2",
+    "category": "target",
+    "compartment": "membrane",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "roleZh": "雄激素直接誘導之跨膜蛋白酶，在攝護腺癌常發生 TMPRSS2-ERG 基因融合，亦為冠狀病毒棘蛋白切割宿主因子。",
+    "roleEn": "Androgen-regulated transmembrane serine protease recurrently fused to ERG in prostate cancer and exploited for viral entry.",
+    "mechanismZh": "由 AR 直接轉錄激活於上皮細胞膜表現。",
+    "upEffectZh": "促進腫瘤侵襲重塑與雄激素反應表型。",
+    "downEffectZh": "降低雄激素驅動之蛋白酶活性。"
+  },
+  {
+    "id": "TSC22D3",
+    "symbol": "TSC22D3",
+    "nameZh": "糖皮質激素誘導亮胺酸拉鍊 GILZ",
+    "nameEn": "Glucocorticoid-Induced Leucine Zipper (GILZ)",
+    "category": "target",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "roleZh": "類固醇（GR）抗發炎效應的核心執行蛋白，能直接結合並攔截 NF-κB 與 AP-1 入核。",
+    "roleEn": "Key anti-inflammatory effector induced by glucocorticoid receptor (GR) that sequesters NF-κB and AP-1.",
+    "mechanismZh": "由 NR3C1 轉錄誘導，負向調控發炎細胞激素風暴。",
+    "upEffectZh": "強效抗發炎與免疫耐受表型。",
+    "downEffectZh": "削弱類固醇抗發炎保護力。"
+  },
+  {
+    "id": "FABP4",
+    "symbol": "FABP4",
+    "nameZh": "脂肪酸結合蛋白 4 (aP2 / FABP4)",
+    "nameEn": "Fatty Acid-Binding Protein 4 (aP2)",
+    "category": "target",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "roleZh": "PPARγ/RXRα 最經典的脂肪細胞分化下游標的，負責胞內長鏈脂肪酸運輸與代謝。",
+    "roleEn": "Canonical PPARγ/RXRα target gene mediating intracellular fatty acid trafficking in mature adipocytes.",
+    "mechanismZh": "受 PPARG-RXRA 異二聚體於脂肪細胞分化期大量誘導。",
+    "upEffectZh": "標誌脂肪分化與 PPARγ 代謝軸開啟。",
+    "downEffectZh": "脂肪細胞脂質處理與分化標記下降。"
+  },
+  {
+    "id": "CDC42",
+    "symbol": "CDC42",
+    "nameZh": "小 G 蛋白 CDC42",
+    "nameEn": "Cell Division Control Protein 42 Homolog",
+    "category": "gtpase",
+    "compartment": "membrane",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "roleZh": "Rho 家族三大核心 GTPase 之一：透過 N-WASP (WAS) 活化 ARP2/3，專司細胞極性與前緣絲狀偽足（Filopodia）探索。",
+    "roleEn": "Rho-family GTPase controlling cell polarity and filopodia extension via N-WASP (WAS) and ARP2/3 actin nucleation.",
+    "mechanismZh": "GTP 結合態解除 WAS 自抑制並活化 PAK1。",
+    "upEffectZh": "長出大量絲狀偽足（Filopodia）並建立定向遷移極性。",
+    "downEffectZh": "喪失方向感與細胞極性建立能力。"
+  },
+  {
+    "id": "PAK1",
+    "symbol": "PAK1",
+    "nameZh": "p21 活化激酶 PAK1",
+    "nameEn": "Serine/Threonine-Protein Kinase PAK 1",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "roleZh": "RAC1 與 CDC42 的共同下游激酶樞紐：一面活化 LIMK1 穩住微絲，一面磷酸化抑制 Stathmin 穩定前緣微管。",
+    "roleEn": "Shared effector kinase of RAC1 and CDC42 that activates LIMK1 for actin stability and inhibits Stathmin to stabilize microtubules.",
+    "mechanismZh": "磷酸化 LIMK1 (Thr508) 與 STMN1 (Ser16)，協調肌動蛋白與微管跨骨架對話。",
+    "upEffectZh": "同步穩定前緣微絲與微管，大幅提升細胞遷移速度。",
+    "downEffectZh": "減緩細胞移動與腫瘤侵襲。"
+  },
+  {
+    "id": "LIMK1",
+    "symbol": "LIMK1",
+    "nameZh": "LIM 結構域激酶 1 (LIMK1)",
+    "nameEn": "LIM Domain Kinase 1",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "roleZh": "ROCK1 與 PAK1 的匯流點：透過磷酸化 Ser3 關閉 Cofilin 的剪斷活性，讓 F-Actin 得以穩定延伸。",
+    "roleEn": "Convergence kinase of ROCK1 and PAK1 that phosphorylates and inactivates Cofilin (CFL1), stabilizing F-actin filaments.",
+    "mechanismZh": "磷酸化 CFL1 Ser3 使其無法結合並切割肌動蛋白絲。",
+    "upEffectZh": "F-Actin 大量堆積並穩定成束。",
+    "downEffectZh": "Cofilin 活躍切割微絲，加速肌動蛋白動態翻轉。"
+  },
+  {
+    "id": "CFL1",
+    "symbol": "CFL1",
+    "nameZh": "肌動蛋白切割蛋白 Cofilin (CFL1)",
+    "nameEn": "Cofilin-1",
+    "category": "inhibitor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "roleZh": "負責切割與解聚老化 F-Actin 的微絲剪刀；被 LIMK1 磷酸化後即失去切割功能。",
+    "roleEn": "Actin-depolymerizing factor severing F-actin filaments to recycle G-actin monomers; inactivated by LIMK1 phosphorylation.",
+    "mechanismZh": "結合 ADP-actin 絲並扭轉切斷微絲。",
+    "upEffectZh": "加速舊 F-Actin 拆解並產生新聚合自由端。",
+    "downEffectZh": "F-Actin 過度穩定成厚重應力纖維，降低翻轉彈性。"
+  },
+  {
+    "id": "MYL2",
+    "symbol": "MYL2",
+    "nameZh": "肌球蛋白調節輕鏈 MLC2 (MYL2)",
+    "nameEn": "Myosin Regulatory Light Chain 2 (MLC2)",
+    "category": "target",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "roleZh": "ROCK1 磷酸化後驅動非肌肉肌球蛋白 II 與 F-Actin 滑動收縮的馬達開關，產生細胞牽引力與尾部回縮。",
+    "roleEn": "Myosin II regulatory light chain phosphorylated by ROCK1 to generate actomyosin contractile force and stress fibers.",
+    "mechanismZh": "Ser19/Thr18 磷酸化啟動肌球蛋白 ATPase 收縮張力。",
+    "upEffectZh": "強烈應力纖維收縮與高機械張力。",
+    "downEffectZh": "細胞骨架放鬆，牽引力顯著下降。"
+  },
+  {
+    "id": "WASF1",
+    "symbol": "WASF1",
+    "nameZh": "肌動蛋白成核促進因子 WAVE1 (WASF1)",
+    "nameEn": "WASP Family Verprolin-Homologous Protein 1 (WAVE1)",
+    "category": "adaptor",
+    "compartment": "membrane",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "roleZh": "RAC1 專屬下游複合體，於細胞最前緣招募 ARP2/3 建構樹枝狀微絲網，推出寬闊的片狀偽足（Lamellipodia）。",
+    "roleEn": "RAC1 effector activating ARP2/3 at the leading edge to build branched actin networks for lamellipodia protrusion.",
+    "mechanismZh": "VCA 結構域將 G-actin 遞交給 ARP2/3 複合體成核。",
+    "upEffectZh": "前緣片狀偽足大面積延展推進。",
+    "downEffectZh": "片狀偽足消失，平面爬行受阻。"
+  },
+  {
+    "id": "WAS",
+    "symbol": "WAS",
+    "nameZh": "Wiskott-Aldrich 症候群蛋白 WASP / N-WASP",
+    "nameEn": "Actin Nucleation-Promoting Factor WASP",
+    "category": "adaptor",
+    "compartment": "membrane",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "roleZh": "CDC42 下游肌動蛋白成核開關（突變會導致免疫缺陷 Wiskott-Aldrich 症候群），驅動絲狀偽足與免疫突觸重塑。",
+    "roleEn": "CDC42-activated nucleation-promoting factor triggering ARP2/3 for filopodia, invadopodia, and immune synapse remodeling.",
+    "mechanismZh": "結合 CDC42-GTP 打開摺疊構象並活化 ARP2/3。",
+    "upEffectZh": "絲狀偽足與侵襲偽足（Invadopodia）生成增加。",
+    "downEffectZh": "細胞極性突起與免疫細胞遷移缺陷。"
+  },
+  {
+    "id": "ACTR2",
+    "symbol": "ACTR2",
+    "nameZh": "肌動蛋白分枝成核複合體 ARP2/3 (ACTR2)",
+    "nameEn": "Actin-Related Protein 2 (ARP2/3 Complex)",
+    "category": "enzyme",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "roleZh": "在既有 F-Actin 側面以精準 70 度角長出新分枝的微絲工匠，是片狀偽足推進力的核心結構引擎。",
+    "roleEn": "Seven-subunit actin nucleator initiating 70-degree branched F-actin daughter filaments at the migrating leading edge.",
+    "mechanismZh": "受 WAVE1 與 WASP 活化，啟動樹枝狀微絲聚合。",
+    "upEffectZh": "密集分枝 F-Actin 推擠細胞膜向前移動。",
+    "downEffectZh": "失去分枝微絲網與前緣推進力。"
+  },
+  {
+    "id": "STMN1",
+    "symbol": "STMN1",
+    "nameZh": "微管去穩定蛋白 Stathmin (OP18)",
+    "nameEn": "Stathmin 1 (Oncoprotein 18)",
+    "category": "inhibitor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "roleZh": "直接綁架游離 α/β-微管蛋白二聚體並促使微管崩解（Catastrophe）的拆解蛋白；被 PAK1 或 CDK1 磷酸化後即失活。",
+    "roleEn": "Microtubule-destabilizing protein sequestering tubulin dimers and promoting catastrophe; inactivated by PAK1 or CDK1 phosphorylation.",
+    "mechanismZh": "以 1:2 比例扣留微管蛋白阻斷聚合；磷酸化後釋放微管蛋白。",
+    "upEffectZh": "微管網路加速解聚崩塌，降低微管穩定度。",
+    "downEffectZh": "微管顯著延長穩定，有助極性運輸與紡錘體形成。"
+  },
+  {
+    "id": "MAPT",
+    "symbol": "MAPT",
+    "nameZh": "微管相關蛋白 Tau (MAPT)",
+    "nameEn": "Microtubule-Associated Protein Tau",
+    "category": "adaptor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "roleZh": "神經元軸突最關鍵的微管軌道穩定夾！若被 GSK3β 過度磷酸化會從微管脫落並糾纏成阿茲海默症神經纖維纏結（NFT）。",
+    "roleEn": "Axonal microtubule-stabilizing protein; hyperphosphorylation by GSK3β detaches Tau from microtubules, causing Alzheimer's neurofibrillary tangles.",
+    "mechanismZh": "沿微管外壁結合防止解聚；GSK3β 磷酸化削弱其親和力。",
+    "upEffectZh": "穩固軸突微管軌道與長距離胞器運輸。",
+    "downEffectZh": "微管崩解脫軌，神經軸突運輸受損退化。"
+  },
+  {
+    "id": "MAP2",
+    "symbol": "MAP2",
+    "nameZh": "微管相關蛋白 MAP2",
+    "nameEn": "Microtubule-Associated Protein 2",
+    "category": "adaptor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "roleZh": "樹突與細胞體中交聯並穩定微管間距的結構蛋白（神經元樹突經典染色標記），同樣受 GSK3β 負向調控。",
+    "roleEn": "Dendritic microtubule-stabilizing and crosslinking protein (classic neuronal marker) negatively regulated by GSK3β.",
+    "mechanismZh": "穩定微管束並橋接微管與微絲骨架。",
+    "upEffectZh": "強化微管穩定度與樹突骨架支撐。",
+    "downEffectZh": "微管剛性下降、樹突結構萎縮。"
+  },
+  {
+    "id": "TUBA1A",
+    "symbol": "TUBA1A",
+    "nameZh": "α-微管蛋白 (Microtubule / TUBA1A)",
+    "nameEn": "Tubulin Alpha-1A Chain (Microtubules)",
+    "category": "target",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "roleZh": "構成細胞內高速公路與有絲分裂紡錘體的微管核心次單元（紫杉醇 Paclitaxel 穩定標靶、長春花鹼 Vincristine 解聚標靶）。",
+    "roleEn": "Core α-tubulin subunit forming polarized intracellular microtubule highways and mitotic spindles (Paclitaxel / Vincristine target).",
+    "mechanismZh": "與 β-tubulin 聚合為極性中空管，支撐驅動蛋白與動力蛋白雙向運輸。",
+    "upEffectZh": "微管高速公路完整穩定（紫杉醇過度穩定則鎖死分裂）。",
+    "downEffectZh": "微管解聚斷裂，囊泡運輸與紡錘體崩解。"
+  },
+  {
+    "id": "KIF5B",
+    "symbol": "KIF5B",
+    "nameZh": "順向驅動蛋白 Kinesin-1 (KIF5B)",
+    "nameEn": "Kinesin-1 Heavy Chain (KIF5B)",
+    "category": "target",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "roleZh": "沿微管從細胞中心走向細胞邊緣（Minus → Plus 端）的順向分子馬達，負責運送粒線體、分泌囊泡與 mRNA。",
+    "roleEn": "Plus-end-directed anterograde microtubule motor transporting mitochondria, secretory vesicles, and cargos toward the cell periphery.",
+    "mechanismZh": "水解 ATP 沿穩定微管軌道向正端步行。",
+    "upEffectZh": "順向囊泡與粒線體外送運輸活絡。",
+    "downEffectZh": "貨物滯留核周，細胞外圍補給中斷。"
+  },
+  {
+    "id": "DYNC1H1",
+    "symbol": "DYNC1H1",
+    "nameZh": "逆向動力蛋白 Dynein (DYNC1H1)",
+    "nameEn": "Cytoplasmic Dynein 1 Heavy Chain 1",
+    "category": "target",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "roleZh": "沿微管從細胞邊緣運回核周（Plus → Minus 端）的逆向分子馬達，負責自噬體／內體回收與紡錘體定位。",
+    "roleEn": "Minus-end-directed retrograde microtubule motor hauling autophagosomes, endosomes, and signaling cargos toward the nucleus.",
+    "mechanismZh": "依賴完整微管軌道進行逆向 ATP 驅動運輸。",
+    "upEffectZh": "逆向內吞回收與高基氏體核周定位順暢。",
+    "downEffectZh": "逆向運輸障礙與自噬清除受阻。"
+  },
+  {
+    "id": "DNMT1",
+    "symbol": "DNMT1",
+    "nameZh": "維持型 DNA 甲基轉移酶 DNMT1",
+    "nameEn": "DNA (Cytosine-5)-Methyltransferase 1",
+    "category": "enzyme",
+    "compartment": "nucleus",
+    "pathways": [
+      "epigenetics"
+    ],
+    "roleZh": "DNA 複製後負責將母股 CpG 甲基化（5mC）忠實拷貝至子股的表觀記憶守門員（Azacitidine / Decitabine 去甲基化藥物標靶）。",
+    "roleEn": "Maintenance DNA methyltransferase copying CpG 5mC marks during DNA replication (Azacitidine/Decitabine target).",
+    "mechanismZh": "辨識半甲基化 DNA 並加上 5-甲基胞嘧啶，招募 MeCP2 維持沉默。",
+    "upEffectZh": "鎖死抑癌基因啟動子超甲基化沉默。",
+    "downEffectZh": "全基因體被動去甲基化，喚醒沉默基因與內源性反轉錄病毒。"
+  },
+  {
+    "id": "DNMT3A",
+    "symbol": "DNMT3A",
+    "nameZh": "從頭 DNA 甲基轉移酶 DNMT3A",
+    "nameEn": "DNA (Cytosine-5)-Methyltransferase 3A",
+    "category": "enzyme",
+    "compartment": "nucleus",
+    "pathways": [
+      "epigenetics",
+      "pluripotency"
+    ],
+    "roleZh": "在胚胎發育與幹細胞分化時寫入全新 DNA 甲基化印記的從頭（De novo）寫入酶，為急性骨髓性白血病（AML）高頻突變基因。",
+    "roleEn": "De novo DNA methyltransferase establishing new 5mC methylation patterns during development and differentiation; frequently mutated in AML.",
+    "mechanismZh": "於未甲基化 CpG 島寫入 5mC，固定細胞命運。",
+    "upEffectZh": "建立新表觀沉默區，推動幹細胞退出多能性。",
+    "downEffectZh": "阻礙新甲基化寫入，造成造血前驅細胞異常自我更新。"
+  },
+  {
+    "id": "TET2",
+    "symbol": "TET2",
+    "nameZh": "主動去甲基化雙加氧酶 TET2",
+    "nameEn": "Methylcytosine Dioxygenase TET2",
+    "category": "enzyme",
+    "compartment": "nucleus",
+    "pathways": [
+      "epigenetics"
+    ],
+    "roleZh": "對抗 DNMT 的主動去甲基化擦除酶：將 5mC 氧化為 5hmC 開啟基因表現；在 IDH1/2 突變（產生 2-HG）或 AML 中常失活。",
+    "roleEn": "Active DNA demethylase oxidizing 5mC to 5hmC to antagonize DNMT silencing; inhibited by oncometabolite 2-HG in IDH-mutant tumors.",
+    "mechanismZh": "依賴 α-KG 與 Fe²⁺ 清除啟動子 5mC，阻止 MeCP2 結合。",
+    "upEffectZh": "清除異常甲基化，重啟分化與抑癌基因。",
+    "downEffectZh": "DNA 超甲基化累積，分化受阻（骨髓惡性腫瘤驅動因子）。"
+  },
+  {
+    "id": "MECP2",
+    "symbol": "MECP2",
+    "nameZh": "甲基化 CpG 結合閱讀蛋白 MeCP2",
+    "nameEn": "Methyl-CpG-Binding Protein 2",
+    "category": "adaptor",
+    "compartment": "nucleus",
+    "pathways": [
+      "epigenetics"
+    ],
+    "roleZh": "專職閱讀 DNA 5mC 標記並招募 HDAC1 壓緊異染色質的經典「閱讀器」（突變導致雷特氏症 Rett Syndrome）。",
+    "roleEn": "Canonical 5mC reader recruiting HDAC1 corepressor complexes to silence methylated promoters (mutated in Rett syndrome).",
+    "mechanismZh": "MBD 結構域辨識 5mC 並橋接 HDAC1 去除組蛋白乙醯化。",
+    "upEffectZh": "強化甲基化基因座的異染色質鎖死。",
+    "downEffectZh": "切斷 DNA 甲基化與 HDAC 沉默間的橋樑。"
+  },
+  {
+    "id": "BRD4",
+    "symbol": "BRD4",
+    "nameZh": "溴結構域閱讀蛋白 BRD4 (BET)",
+    "nameEn": "Bromodomain-Containing Protein 4",
+    "category": "adaptor",
+    "compartment": "nucleus",
+    "pathways": [
+      "epigenetics"
+    ],
+    "roleZh": "閱讀 EP300 寫下的 H3K27ac 乙醯標記，招募 P-TEFb 解放 RNA 聚合酶 II 狂飆轉錄 MYC（JQ1 / BET 抑制劑標靶）。",
+    "roleEn": "BET-family acetyl-lysine reader (JQ1 target) docking on H3K27ac super-enhancers to recruit P-TEFb and drive POLR2A/MYC elongation.",
+    "mechanismZh": "雙溴結構域結合乙醯化組蛋白並推動轉錄延伸。",
+    "upEffectZh": "超級增強子火力全開，MYC 等癌基因暴增。",
+    "downEffectZh": "將 BRD4 逐出超級增強子，精準壓垮 MYC 表現。"
+  },
+  {
+    "id": "SIRT1",
+    "symbol": "SIRT1",
+    "nameZh": "NAD⁺ 依賴去乙醯酶 SIRT1",
+    "nameEn": "NAD-Dependent Protein Deacetylase Sirtuin-1",
+    "category": "enzyme",
+    "compartment": "nucleus",
+    "pathways": [
+      "epigenetics"
+    ],
+    "roleZh": "感測細胞能量 NAD⁺/NADH 的第三類組蛋白與蛋白去乙醯酶（白藜蘆醇活化標的），調節異染色質、代謝長壽與壓力防禦。",
+    "roleEn": "NAD⁺-dependent Class III deacetylase linking cellular energy status to histone deacetylation, chromatin compaction, and stress response.",
+    "mechanismZh": "消耗 NAD⁺ 去除 H3K9ac / H4K16ac 及 p53/FOXO 乙醯化修飾。",
+    "upEffectZh": "收緊特定染色質並調控長壽／抗氧化程式。",
+    "downEffectZh": "組蛋白與轉錄因子乙醯化上升。"
+  },
+  {
+    "id": "EZH2",
+    "symbol": "EZH2",
+    "nameZh": "多梳抑制複合體 2 核心酶 EZH2 (PRC2)",
+    "nameEn": "Enhancer of Zeste Homolog 2 (PRC2)",
+    "category": "enzyme",
+    "compartment": "nucleus",
+    "pathways": [
+      "epigenetics"
+    ],
+    "roleZh": "在組蛋白 H3K27 寫入三甲基化（H3K27me3）沉默標記的核心甲基轉移酶（Tazemetostat 標靶），可招募 PRC1 並關閉 CDKN2A (p16) 與 CDH1。",
+    "roleEn": "Catalytic subunit of PRC2 writing repressive H3K27me3 marks (Tazemetostat target) to recruit PRC1 and silence CDKN2A and CDH1.",
+    "mechanismZh": "催化 H3K27me3，與 SWI/SNF 染色質重塑複合體形成經典拮抗。",
+    "upEffectZh": "強力沉默抑癌基因 p16 與上皮標記 E-cadherin，促進幹性與惡化。",
+    "downEffectZh": "清除 H3K27me3 煞車，重啟抑癌基因（對 ARID1A/SMARCA4 缺失腫瘤具合成致死效應）。"
+  },
+  {
+    "id": "RING1",
+    "symbol": "RING1",
+    "nameZh": "多梳抑制複合體 1 核心酶 RING1B (PRC1)",
+    "nameEn": "E3 Ubiquitin-Protein Ligase RING1 (PRC1)",
+    "category": "enzyme",
+    "compartment": "nucleus",
+    "pathways": [
+      "epigenetics"
+    ],
+    "roleZh": "接力 PRC2 的表觀鎖鏈：閱讀 H3K27me3 後在組蛋白 H2A Lys119 加上單泛素化（H2AK119ub），徹底壓實染色質鎖住轉錄。",
+    "roleEn": "PRC1 catalytic E3 ligase depositing H2AK119ub downstream of PRC2 H3K27me3 to compact chromatin and halt POLR2A.",
+    "mechanismZh": "單泛素化 H2AK119 阻擋 RNA 聚合酶 II 啟動延伸。",
+    "upEffectZh": "徹底鎖死多梳靶基因（發育基因與抑癌基因）。",
+    "downEffectZh": "鬆開 H2AK119ub 枷鎖，恢復基因可及性。"
+  },
+  {
+    "id": "KMT2A",
+    "symbol": "KMT2A",
+    "nameZh": "組蛋白 H3K4 甲基轉移酶 MLL1 (KMT2A)",
+    "nameEn": "Histone-Lysine N-Methyltransferase 2A (MLL1)",
+    "category": "enzyme",
+    "compartment": "nucleus",
+    "pathways": [
+      "epigenetics"
+    ],
+    "roleZh": "Trithorax 活化陣營主力：於啟動子寫入活性標記 H3K4me3 以開啟 RNA 聚合酶 II 轉錄（白血病常見 MLL 重排）。",
+    "roleEn": "Trithorax-group H3K4me3 methyltransferase activating promoter transcription and opposing Polycomb silencing.",
+    "mechanismZh": "催化啟動子 H3K4 三甲基化，建立開放轉錄平台。",
+    "upEffectZh": "推升啟動子活性與 POLR2A 轉錄起始。",
+    "downEffectZh": "H3K4me3 下降，基因表現減弱。"
+  },
+  {
+    "id": "KDM6A",
+    "symbol": "KDM6A",
+    "nameZh": "H3K27me3 去甲基酶 UTX (KDM6A)",
+    "nameEn": "Lysine-Specific Demethylase 6A (UTX)",
+    "category": "enzyme",
+    "compartment": "nucleus",
+    "pathways": [
+      "epigenetics"
+    ],
+    "roleZh": "專職擦除 EZH2 所寫 H3K27me3 沉默標記的抑癌去甲基酶，幫助染色質從靜默切換為開放活化態。",
+    "roleEn": "Tumor-suppressive H3K27me3 demethylase opposing EZH2/PRC2 to reactivate silenced differentiation and tumor-suppressor genes.",
+    "mechanismZh": "移除 H3K27me3 並協同 MLL/EP300 開啟增強子。",
+    "upEffectZh": "解除 PRC2 壓制，喚醒 CDKN2A 與分化基因。",
+    "downEffectZh": "H3K27me3 難以清除，腫瘤高度依賴 EZH2 沉默程式。"
+  },
+  {
+    "id": "SMARCA4",
+    "symbol": "SMARCA4",
+    "nameZh": "SWI/SNF 染色質重塑馬達 BRG1 (SMARCA4)",
+    "nameEn": "SWI/SNF ATPase Subunit BRG1 (SMARCA4)",
+    "category": "enzyme",
+    "compartment": "nucleus",
+    "pathways": [
+      "epigenetics"
+    ],
+    "roleZh": "消耗 ATP 滑動並驅離核小體的 BAF (SWI/SNF) 核心馬達，直接把 EZH2/PRC2 趕出染色質並開啟 CDKN1A 與轉錄可及性。",
+    "roleEn": "ATP-dependent chromatin remodeling motor of the SWI/SNF (BAF) complex that slides nucleosomes, evicts PRC2/EZH2, and opens promoters.",
+    "mechanismZh": "以 ATP 水解推開核小體暴露 DNA 給轉錄因子與 POLR2A。",
+    "upEffectZh": "大幅提升染色質開放度並壓制 EZH2 過度沉默。",
+    "downEffectZh": "增強子塌陷且 EZH2 失控接管（肺癌與卵巢癌常見失活突變）。"
+  },
+  {
+    "id": "ARID1A",
+    "symbol": "ARID1A",
+    "nameZh": "SWI/SNF DNA 導航次單元 ARID1A",
+    "nameEn": "AT-Rich Interactive Domain-Containing Protein 1A",
+    "category": "adaptor",
+    "compartment": "nucleus",
+    "pathways": [
+      "epigenetics"
+    ],
+    "roleZh": "人類癌症最常突變的表觀抑癌基因之一（超過 50% 卵巢亮細胞癌缺失）：負責引導 SWI/SNF (SMARCA4) 停靠正確增強子並對抗 EZH2。",
+    "roleEn": "Most frequently mutated SWI/SNF targeting subunit in human cancer; guides SMARCA4 to enhancers and antagonizes EZH2.",
+    "mechanismZh": "穩定組裝 cBAF 複合體並招募 SMARCA4 開啟抑癌與分化基因。",
+    "upEffectZh": "維持染色質開放與正常分化煞車。",
+    "downEffectZh": "SWI/SNF 導航失效、EZH2 趁虛而入（對 EZH2 抑制劑產生合成致死）。"
+  },
+  {
+    "id": "POLR2A",
+    "symbol": "POLR2A",
+    "nameZh": "RNA 聚合酶 II 核心次單元 (POLR2A)",
+    "nameEn": "DNA-Directed RNA Polymerase II Subunit RPB1",
+    "category": "target",
+    "compartment": "nucleus",
+    "pathways": [
+      "epigenetics"
+    ],
+    "roleZh": "所有蛋白質編碼基因轉錄的最終執行引擎：整合 H3K4me3、H3K27ac/BRD4 與 SWI/SNF 開放訊號，同時受 PRC1/HDAC 壓制。",
+    "roleEn": "Catalytic core of RNA Polymerase II integrating open chromatin marks (H3K4me3, H3K27ac/BRD4, SWI/SNF) vs. repressive silencing.",
+    "mechanismZh": "於開放啟動子起始並延伸 mRNA 轉錄。",
+    "upEffectZh": "常染色質目標基因全面活躍轉錄。",
+    "downEffectZh": "異染色質緊鎖，轉錄全面靜默。"
+  },
+  {
+    "id": "LIF",
+    "symbol": "LIF",
+    "nameZh": "白血病抑制因子 LIF",
+    "nameEn": "Leukemia Inhibitory Factor (LIF)",
+    "category": "ligand",
+    "compartment": "extracellular",
+    "pathways": [
+      "pluripotency"
+    ],
+    "roleZh": "維持小鼠胚胎幹細胞（mESC）未分化自我更新的經典培養基核心配體，透過 gp130 → JAK1 → STAT3 啟動多能性網。",
+    "roleEn": "Canonical self-renewal cytokine maintaining naive ESC pluripotency through IL6ST (gp130) → JAK1 → STAT3.",
+    "mechanismZh": "結合 LIFR/IL6ST (gp130) 二聚體啟動 JAK1 磷酸化。",
+    "upEffectZh": "維持高度未分化多能性與快速自我更新。",
+    "downEffectZh": "STAT3 訊號撤除，幹細胞退出原始多能態。"
+  },
+  {
+    "id": "IL6ST",
+    "symbol": "IL6ST",
+    "nameZh": "訊息傳導受體次單元 gp130 (IL6ST)",
+    "nameEn": "Interleukin-6 Receptor Subunit Beta (gp130)",
+    "category": "receptor",
+    "compartment": "membrane",
+    "pathways": [
+      "pluripotency"
+    ],
+    "roleZh": "LIF 與 IL-6 家族共用的關鍵跨膜訊號傳導次單元，負責將胞外 LIF 訊號轉交給胞內 JAK1。",
+    "roleEn": "Shared signal-transducing receptor subunit for LIF/IL-6 family cytokines activating intracellular JAK1.",
+    "mechanismZh": "配體誘導二聚化並活化胞內結合之 JAK1。",
+    "upEffectZh": "高效驅動 STAT3 多能性維持軸。",
+    "downEffectZh": "阻斷 LIF 自我更新輸入。"
+  },
+  {
+    "id": "STAT3",
+    "symbol": "STAT3",
+    "nameZh": "訊號轉導與轉錄活化子 STAT3",
+    "nameEn": "Signal Transducer and Activator of Transcription 3",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "pluripotency"
+    ],
+    "roleZh": "LIF/JAK1 下游核心轉錄因子，直接開啟 KLF4、MYC 與 NANOG 鞏固幹細胞自我更新（亦為腫瘤免疫抑制關鍵 hub）。",
+    "roleEn": "Core transcription factor downstream of LIF/JAK1 that directly transactivates KLF4, MYC, and NANOG for ESC self-renewal.",
+    "mechanismZh": "Tyr705 磷酸化二聚化入核，開啟原始多能性基因。",
+    "upEffectZh": "強力推升 KLF4 與 NANOG，鎖住幹細胞多能狀態。",
+    "downEffectZh": "自我更新失穩，啟動譜系分化。"
+  },
+  {
+    "id": "FGF2",
+    "symbol": "FGF2",
+    "nameZh": "鹼性纖維母細胞生長因子 bFGF (FGF2)",
+    "nameEn": "Fibroblast Growth Factor 2 (bFGF)",
+    "category": "ligand",
+    "compartment": "extracellular",
+    "pathways": [
+      "pluripotency"
+    ],
+    "roleZh": "調控幹細胞「原始態（Naive）vs. 始發態（Primed）」轉換的關鍵因子：經 FGFR1/ERK 推動 Primed ESC 進入譜系準備；2i 培養法以 MEKi 阻斷此軸鎖住原始態。",
+    "roleEn": "Key growth factor activating FGFR1→ERK to transition naive ESCs toward primed/differentiation competence (blocked by MEKi in 2i medium).",
+    "mechanismZh": "結合 FGFR1 活化 MAPK/ERK 級聯。",
+    "upEffectZh": "活化 ERK 促使原始幹細胞離開基態準備分化。",
+    "downEffectZh": "配合 GSK3i（2i 條件）將幹細胞鎖在最純粹的原始多能基態。"
+  },
+  {
+    "id": "FGFR1",
+    "symbol": "FGFR1",
+    "nameZh": "纖維母細胞生長因子受體 1 (FGFR1)",
+    "nameEn": "Fibroblast Growth Factor Receptor 1",
+    "category": "receptor",
+    "compartment": "membrane",
+    "pathways": [
+      "pluripotency"
+    ],
+    "roleZh": "接收 FGF2 並活化 ERK1/2 的受體酪胺酸激酶，調控幹細胞退出原始態與中胚層／神經分化。",
+    "roleEn": "Receptor tyrosine kinase transducing FGF2 into MAPK1/ERK signaling that primes ESCs for lineage exit.",
+    "mechanismZh": "自磷酸化招募 FRS2/GRB2 啟動 RAS-MAPK。",
+    "upEffectZh": "拉高 ERK 活性，削弱 NANOG 推動譜系分化。",
+    "downEffectZh": "壓低 ERK 訊號，保護多能性核心網不被破壞。"
+  },
+  {
+    "id": "BMP4",
+    "symbol": "BMP4",
+    "nameZh": "骨形態發生蛋白 BMP4",
+    "nameEn": "Bone Morphogenetic Protein 4",
+    "category": "ligand",
+    "compartment": "extracellular",
+    "pathways": [
+      "pluripotency"
+    ],
+    "roleZh": "TGF-β 超家族經典配體：透過 SMAD1/5 → ID1 強效阻止胚胎幹細胞自發分化成神經外胚層（PAX6），與 LIF 協同維持無血清培養多能性。",
+    "roleEn": "BMP ligand signaling via SMAD1→ID1 to block default neural (PAX6) differentiation, synergizing with LIF in serum-free ESC culture.",
+    "mechanismZh": "結合 BMPR 磷酸化 SMAD1/5/8 誘導 ID1。",
+    "upEffectZh": "透過 ID1 封鎖神經分化路線。",
+    "downEffectZh": "解除神經分化煞車，幹細胞易轉向神經外胚層（Dual-SMAD inhibition 原理）。"
+  },
+  {
+    "id": "SMAD1",
+    "symbol": "SMAD1",
+    "nameZh": "BMP 路徑轉導蛋白 SMAD1",
+    "nameEn": "Mothers Against Decapentaplegic Homolog 1",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "pluripotency"
+    ],
+    "roleZh": "BMP4 專屬 R-SMAD，磷酸化入核後直接誘導 ID1 表現以抑制神經分化因子。",
+    "roleEn": "BMP-responsive R-SMAD that enters the nucleus to transactivate ID1 and restrain neuroectodermal commitment.",
+    "mechanismZh": "C 端磷酸化後與 SMAD4 入核開啟 ID 家族基因。",
+    "upEffectZh": "推升 ID1 阻斷 PAX6 神經分化。",
+    "downEffectZh": "促進神經外胚層誘導。"
+  },
+  {
+    "id": "ID1",
+    "symbol": "ID1",
+    "nameZh": "分化抑制蛋白 ID1",
+    "nameEn": "DNA-Binding Protein Inhibitor ID-1",
+    "category": "inhibitor",
+    "compartment": "nucleus",
+    "pathways": [
+      "pluripotency"
+    ],
+    "roleZh": "BMP4/SMAD1 的關鍵下游煞車，直接干擾 bHLH 轉錄因子以阻擋幹細胞走向神經分化（PAX6）。",
+    "roleEn": "BMP4/SMAD1 target blocking bHLH lineage transcription factors to suppress neural (PAX6) commitment.",
+    "mechanismZh": "形成無 DNA 結合力的異二聚體，抑制神經譜系啟動。",
+    "upEffectZh": "有效擋住神經分化，協助維持幹細胞狀態。",
+    "downEffectZh": "神經分化大門打開，PAX6 上升。"
+  },
+  {
+    "id": "POU5F1",
+    "symbol": "POU5F1",
+    "nameZh": "多能性主宰因子 OCT4 (POU5F1)",
+    "nameEn": "POU Domain Class 5 Transcription Factor 1 (OCT4)",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "pluripotency"
+    ],
+    "roleZh": "山中伸彌 4 因子（OSKM）之首！與 SOX2 組成異二聚體共同維持 NANOG、TERT 並壓制內胚層/滋養層分化；劑量失衡即刻觸發分化。",
+    "roleEn": "Master Yamanaka reprogramming factor (OSKM) forming the OCT4-SOX2 heterodimer to sustain NANOG/TERT and repress lineage commitment.",
+    "mechanismZh": "與 SOX2 協同結合多能性超級增強子，構成自我強化核心迴路。",
+    "upEffectZh": "與 SOX2/KLF4/MYC 共同將體細胞重編程為 iPSC。",
+    "downEffectZh": "核心多能網瞬間瓦解，GATA6 等分化基因迅速崛起。"
+  },
+  {
+    "id": "SOX2",
+    "symbol": "SOX2",
+    "nameZh": "幹細胞轉錄因子 SOX2",
+    "nameEn": "Transcription Factor SOX-2",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "pluripotency"
+    ],
+    "roleZh": "山中因子（OSKM）核心搭檔：與 OCT4 緊密合作鎖住多能性核心網，抑制中內胚層分化（GATA6）並開啟 NANOG。",
+    "roleEn": "Core Yamanaka factor partnering with OCT4 to sustain NANOG and pluripotency while suppressing endodermal (GATA6) differentiation.",
+    "mechanismZh": "結合 OCT4-SOX2 複合元件維持幹細胞自我更新。",
+    "upEffectZh": "鞏固多能性與重編程效率。",
+    "downEffectZh": "多能性崩塌，誘導分化表現。"
+  },
+  {
+    "id": "NANOG",
+    "symbol": "NANOG",
+    "nameZh": "多能性門神轉錄因子 NANOG",
+    "nameEn": "Homeobox Protein NANOG",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "pluripotency"
+    ],
+    "roleZh": "「青春永駐」多能性守門員：整合 STAT3、β-Catenin、SMAD3 與 OCT4/SOX2 輸入，強硬壓制 GATA6 原始內胚層分化。",
+    "roleEn": "Gatekeeper of naive pluripotency integrating STAT3, β-Catenin, SMAD3, and OCT4/SOX2 to block GATA6 endodermal differentiation.",
+    "mechanismZh": "直接結合並抑制 GATA6 啟動子，同時回饋穩定 OCT4/SOX2。",
+    "upEffectZh": "即便在不利條件下仍能強力鎖住未分化多能基態。",
+    "downEffectZh": "GATA6 解除壓抑，幹細胞迅速分化為原始內胚層。"
+  },
+  {
+    "id": "KLF4",
+    "symbol": "KLF4",
+    "nameZh": "山中重編程因子 KLF4",
+    "nameEn": "Krueppel-Like Factor 4",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "pluripotency"
+    ],
+    "roleZh": "山中因子（OSKM）之一，受 LIF/STAT3 直接誘導，負責在重編程早期打開多能性染色質並上調 NANOG 與端粒酶 TERT。",
+    "roleEn": "Yamanaka reprogramming factor directly induced by LIF/STAT3 to activate NANOG, TERT, and naive pluripotency enhancers.",
+    "mechanismZh": "先鋒轉錄因子，協同 OCT4/SOX2 啟動多能性基因網。",
+    "upEffectZh": "顯著強化原始多能性與 iPSC 重編程成功率。",
+    "downEffectZh": "削弱 LIF/STAT3 對核心多能網的支撐。"
+  },
+  {
+    "id": "TERT",
+    "symbol": "TERT",
+    "nameZh": "端粒酶反轉錄酶 TERT",
+    "nameEn": "Telomerase Reverse Transcriptase",
+    "category": "target",
+    "compartment": "nucleus",
+    "pathways": [
+      "pluripotency"
+    ],
+    "roleZh": "賦予胚胎幹細胞與 iPSC 無限分裂潛能（不衰老）的端粒延長引擎，受 MYC、KLF4 與 OCT4 直接活化。",
+    "roleEn": "Telomere-extending enzyme activated by MYC, KLF4, and OCT4 to endow ESCs and iPSCs with unlimited self-renewal.",
+    "mechanismZh": "反轉錄延長染色體端粒重複序列，避免複製衰老。",
+    "upEffectZh": "維持端粒長度與幹細胞無限自我更新能力。",
+    "downEffectZh": "端粒隨分裂縮短，觸發衰老或分化。"
+  },
+  {
+    "id": "GATA6",
+    "symbol": "GATA6",
+    "nameZh": "內胚層分化主控因子 GATA6",
+    "nameEn": "Transcription Factor GATA-6",
+    "category": "target",
+    "compartment": "nucleus",
+    "pathways": [
+      "pluripotency"
+    ],
+    "roleZh": "原始內胚層（Primitive Endoderm）命運開關：與 NANOG 形成經典雙穩態互抑（Toggle Switch），只要 NANOG/OCT4 下降即刻接管啟動分化。",
+    "roleEn": "Primitive endoderm master transcription factor locked in a classic mutual-antagonism toggle switch with NANOG.",
+    "mechanismZh": "受 NANOG 強硬抑制；當 ERK 活化或 NANOG 缺失時迅速爆發。",
+    "upEffectZh": "退出多能性，啟動內胚層分化程式。",
+    "downEffectZh": "維持純淨未分化幹細胞群。"
+  },
+  {
+    "id": "PAX6",
+    "symbol": "PAX6",
+    "nameZh": "神經外胚層主控因子 PAX6",
+    "nameEn": "Paired Box Protein Pax-6",
+    "category": "target",
+    "compartment": "nucleus",
+    "pathways": [
+      "pluripotency"
+    ],
+    "roleZh": "人類幹細胞預設神經分化（Neuroectoderm）的首席標記：被 OCT4 與 BMP4/ID1 雙重壓制，在雙重 SMAD 抑制誘導神經元時率先飆升。",
+    "roleEn": "Master neuroectoderm determinant repressed by OCT4 and BMP4/ID1; surges rapidly during neural induction.",
+    "mechanismZh": "啟動神經前驅細胞轉錄程式。",
+    "upEffectZh": "幹細胞走向神經外胚層與大腦前驅分化。",
+    "downEffectZh": "阻斷神經預設分化，維持多能狀態。"
   }
 ]

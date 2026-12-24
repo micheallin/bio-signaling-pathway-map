@@ -150,6 +150,33 @@ const PATHWAY_REFERENCES: Array<{
     extraLabel: "TGF-β hsa04350",
     extraUrl: "https://www.genome.jp/pathway/hsa04350",
   },
+  {
+    pathway: "細胞週期檢查點 (Cell Cycle G1/S & G2/M)",
+    primaryRef: "KEGG Cell cycle (hsa04110) / CST G1/S & G2/M",
+    url: "https://www.genome.jp/pathway/hsa04110",
+  },
+  {
+    pathway: "核受體與荷爾蒙訊號 (Nuclear Receptor)",
+    primaryRef: "KEGG Estrogen / PPAR signaling (hsa04915 / hsa03320) / CST Nuclear Receptor",
+    url: "https://www.genome.jp/pathway/hsa04915",
+    extraLabel: "PPAR hsa03320",
+    extraUrl: "https://www.genome.jp/pathway/hsa03320",
+  },
+  {
+    pathway: "細胞骨架動態 (Actin & Microtubule Cytoskeleton)",
+    primaryRef: "KEGG Regulation of actin cytoskeleton (hsa04810) / CST Cytoskeleton",
+    url: "https://www.genome.jp/pathway/hsa04810",
+  },
+  {
+    pathway: "表觀遺傳與染色質重塑 (Epigenetics & Chromatin)",
+    primaryRef: "Reactome Chromatin organization (R-HSA-4839726) / CST Epigenetics",
+    url: "https://reactome.org/content/detail/R-HSA-4839726",
+  },
+  {
+    pathway: "胚胎幹細胞多能性與重編程 (ESC Pluripotency)",
+    primaryRef: "KEGG Signaling pathways regulating pluripotency of stem cells (hsa04550)",
+    url: "https://www.genome.jp/pathway/hsa04550",
+  },
 ];
 
 const INFRA_REFERENCES = [
@@ -303,7 +330,7 @@ export function LegalModal({
                 </strong>
                 <p>
                   {pick(
-                    "本平台內建之 2D 有機細胞插圖、免疫細胞圖與 22 條動態訊號路徑圖，均由本專案程式碼以向量 SVG 與 React Flow 即時動態生成，未直接複製、擷取或散佈任何受著作權保護之 KEGG 原始靜態圖檔或資料庫打包檔。下表為整理各路徑生物學拓撲、磷酸化與調控關係時參考之公開同行評審文獻與標準生物資料庫頁面。",
+                    "本平台內建之 2D 有機細胞插圖、免疫細胞圖與 27 條動態訊號路徑圖，均由本專案程式碼以向量 SVG 與 React Flow 即時動態生成，未直接複製、擷取或散佈任何受著作權保護之 KEGG 原始靜態圖檔或資料庫打包檔。下表為整理各路徑生物學拓撲、磷酸化與調控關係時參考之公開同行評審文獻與標準生物資料庫頁面。",
                     "All 2D cell illustrations, immune cell glyphs, and dynamic pathway diagrams are programmatically rendered via original SVG and React Flow code—no copyrighted KEGG static images or bundled proprietary databases are copied or redistributed. External references below are linked for academic attribution."
                   )}
                 </p>
@@ -311,7 +338,7 @@ export function LegalModal({
 
               <div>
                 <h3 className="legal-h3">
-                  {pick("一、22 條訊號路徑參考來源", "1. Canonical Pathway References (22 Pathways)")}
+                  {pick("一、27 條訊號路徑參考來源", "1. Canonical Pathway References (27 Pathways)")}
                 </h3>
                 <div className="legal-ref-list">
                   {PATHWAY_REFERENCES.map((ref) => (
@@ -426,7 +453,7 @@ export function LegalModal({
                 <h3 className="legal-h3">1. 模型簡化與生物學限制</h3>
                 <ul>
                   <li>
-                    內建的 2D 有機細胞與 22 條路徑為「通用真核細胞教學模型」，未依真實奈米尺度繪製，亦尚未完整納入不同器官組織之特異性表現量、異構體（Isoforms）、翻譯後修飾動力學與表觀遺傳調控。
+                    內建的 2D 有機細胞與 27 條路徑為「通用真核細胞教學模型」，未依真實奈米尺度繪製，亦尚未完整納入不同器官組織之特異性表現量、異構體（Isoforms）、翻譯後修飾動力學與表觀遺傳調控。
                   </li>
                   <li>
                     擾動模擬採用有向正負號網路之阻尼鬆弛近似演算法，旨在建立上下游因果與雙重負調控之定性直覺，無法取代定量動力學 ODE 模型或真實濕實驗驗證（如 Western Blot、qPCR、RNA-seq、CRISPR 驗證）。

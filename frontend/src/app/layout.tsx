@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: "%s | SignalingMap",
   },
   description:
-    "專為生物醫學實驗室與分生新手打造的免費互動式細胞訊息傳遞與免疫研究平台：涵蓋 22 條經典訊號路徑（TGF-β/SMAD、EGFR/MAPK、PI3K/AKT/mTOR、Wnt、JAK/STAT、NF-κB、鐵死亡 Ferroptosis、壞死性凋亡／焦亡、細胞衰老 Senescence、DDR、腫瘤血管新生、EMT、黏附連接、器官纖維化等）、213 個統一蛋白池、12 種免疫細胞誰抓誰／誰找誰戰場、細胞治療與 PD-L1 全機制圖解。",
+    "專為生物醫學實驗室與分生新手打造的免費互動式細胞訊息傳遞與免疫研究平台：涵蓋 27 條經典訊號路徑（TGF-β/SMAD、EGFR/MAPK、PI3K/AKT/mTOR、Wnt、JAK/STAT、NF-κB、鐵死亡、壞死性凋亡／焦亡、衰老、DDR、血管新生、EMT、黏附連接、纖維化、細胞週期、核受體、細胞骨架、表觀遺傳、幹細胞多能性等）、282 個統一蛋白池、12 種免疫細胞誰抓誰／誰找誰戰場、細胞治療與 PD-L1 全機制圖解。",
   keywords: [
     "SignalingMap",
     "細胞訊息傳遞",
@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     "TGF-beta SMAD pathway",
     "Ferroptosis Necroptosis Senescence DDR",
     "Tumor Angiogenesis EMT Adherens Junction Fibrosis",
+    "Cell Cycle Nuclear Receptor Cytoskeleton Epigenetics ESC Pluripotency",
     "EGFR MAPK PI3K AKT mTOR",
     "immunology cell-cell interaction",
     "FACS markers",
@@ -64,9 +65,9 @@ export const metadata: Metadata = {
     locale: "zh_TW",
     alternateLocale: ["en_US"],
     title:
-      "SignalingMap — Interactive Cell Signaling & Immunology Atlas (22 Pathways · 12 Immune Cells)",
+      "SignalingMap — Interactive Cell Signaling & Immunology Atlas (27 Pathways · 12 Immune Cells)",
     description:
-      "Explore 22 canonical cell signaling pathways, 213 unified proteins, and a 12-cell immunology interaction battlefield. Simulate KO/OE perturbations and compare with real DEG / single-cell data — Bilingual ZH/EN.",
+      "Explore 27 canonical cell signaling pathways, 282 unified proteins, and a 12-cell immunology interaction battlefield. Simulate KO/OE perturbations and compare with real DEG / single-cell data — Bilingual ZH/EN.",
     images: [
       {
         url: "og-image.png",
@@ -80,7 +81,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "SignalingMap — Interactive Cell Signaling & Immunology Atlas",
     description:
-      "22 cell signaling pathways, 213 unified proteins, 12-cell immunology battlefield, live KO/OE perturbation simulator & DEG overlay (ZH/EN).",
+      "27 cell signaling pathways, 282 unified proteins, 12-cell immunology battlefield, live KO/OE perturbation simulator & DEG overlay (ZH/EN).",
     images: ["og-image.png"],
   },
 };
@@ -108,10 +109,10 @@ const STRUCTURED_DATA = {
     priceCurrency: "USD",
   },
   description:
-    "Interactive web platform for exploring 22 canonical cell signaling pathways, 213 unified proteins, 12-cell immune interaction networks, in-silico KO/OE perturbation propagation, and DEG / single-cell RNA-seq overlay comparison.",
+    "Interactive web platform for exploring 27 canonical cell signaling pathways, 282 unified proteins, 12-cell immune interaction networks, in-silico KO/OE perturbation propagation, and DEG / single-cell RNA-seq overlay comparison.",
   featureList: [
     "Interactive 2D organic cell with clickable organelles and transmembrane receptors",
-    "22 canonical intracellular signaling pathways with core/full crosstalk extraction",
+    "27 canonical intracellular signaling pathways with core/full crosstalk extraction",
     "12-cell Immunology Branch with 28 directional interactions, 7 playbooks, 7 live interventions, Cell Therapy & PD-L1 deep dive",
     "Real-time gene KO/OE perturbation propagation and DEG/ArchMap experimental overlay",
     "Instant Traditional Chinese / English bilingual toggle",

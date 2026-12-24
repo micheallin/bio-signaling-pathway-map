@@ -2070,5 +2070,481 @@
     "hasExtended": false,
     "referenceUrl": "https://www.cellsignal.com/pathways/by-research-area",
     "referenceLabel": "CST Fibrosis Signaling"
+  },
+  {
+    "id": "cell_cycle",
+    "legacyId": "cell_cycle",
+    "shortName": "細胞週期 (G1/S & G2/M)",
+    "shortNameEn": "Cell Cycle (G1/S & G2/M)",
+    "nameZh": "細胞週期檢查點：G1/S 限制點與 G2/M 有絲分裂控制",
+    "nameEn": "Cell Cycle Control: G1/S Restriction Point & G2/M Mitosis",
+    "themeColor": "#7c3aed",
+    "summaryZh": "整合細胞分裂兩大關卡：G1/S 期由 Cyclin D-CDK4/6 與 Cyclin E-CDK2 解除 pRB 煞車釋放 E2F1；G2/M 期由 WEE1 煞車與 CDC25C 油門精控 Cyclin B-CDK1 (MPF)，再經 PLK1 → Aurora A → APC/C 降解 Securin 釋放 Separase 完成染色體分離。",
+    "summaryEn": "Unifies G1/S restriction control (Cyclin D/CDK4 & Cyclin E/CDK2 ⊣ pRB ⊣ E2F1) with G2/M mitotic entry (WEE1 vs. CDC25C on Cyclin B-CDK1 → PLK1 → APC/C ⊣ Securin ⊣ Separase).",
+    "source": "CST Cell Cycle G1/S & G2/M",
+    "organ": "增殖細胞核",
+    "readouts": [
+      {
+        "id": "cc_g1s",
+        "labelZh": "G1/S 進入與複製啟動 (E2F1 / CDK2)",
+        "labelEn": "G1/S Entry (E2F1 / CDK2)",
+        "genes": [
+          "E2F1",
+          "CDK2"
+        ]
+      },
+      {
+        "id": "cc_g2m",
+        "labelZh": "M 期進入與紡錘體 (CDK1 / PLK1 / AURKA)",
+        "labelEn": "Mitotic Entry (CDK1 / PLK1 / AURKA)",
+        "genes": [
+          "CDK1",
+          "PLK1",
+          "AURKA"
+        ]
+      },
+      {
+        "id": "cc_sep",
+        "labelZh": "後期染色體分離 (Separase / ESPL1)",
+        "labelEn": "Anaphase Separation (ESPL1)",
+        "genes": [
+          "ESPL1"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "cc_mitogen",
+        "nameZh": "正常有絲分裂推進（Cyclin D1 + Cyclin B1 ↑）",
+        "nameEn": "Mitogenic Progression (CCND1 + CCNB1 ↑)",
+        "descriptionZh": "跨過 pRB/E2F1 限制點並啟動 MPF (CDK1) → APC/C → Separase 完成分裂。",
+        "descriptionEn": "Clears pRB/E2F1 restriction and fires CDK1→PLK1→APC/C→Separase.",
+        "perturbations": {
+          "CCND1": 1.8,
+          "CCNB1": 1.6
+        }
+      },
+      {
+        "id": "cc_palbociclib",
+        "nameZh": "CDK4/6 抑制劑 Palbociclib（G1 期精準停滯）",
+        "nameEn": "Palbociclib (CDK4i) G1 Arrest",
+        "descriptionZh": "抑制 CDK4 維持 pRB 低磷酸化鎖死 E2F1，壓下 Cyclin E/A 與 S 期推進。",
+        "descriptionEn": "Blocks CDK4 to keep pRB active and lock E2F1 in G1 arrest.",
+        "perturbations": {
+          "CCND1": 1.5,
+          "CDK4": -2.0
+        }
+      },
+      {
+        "id": "cc_wee1_catastrophe",
+        "nameZh": "WEE1 抑制劑（Adavosertib）＋ DNA 損傷有絲分裂災難",
+        "nameEn": "WEE1i (Adavosertib) + DDR Mitotic Catastrophe",
+        "descriptionZh": "DNA 損傷（ATR↑）下強行敲除 WEE1 煞車，逼迫帶傷細胞衝入 CDK1/PLK1 有絲分裂災難。",
+        "descriptionEn": "Abrogates WEE1 G2 brake during ATR stress, forcing premature CDK1 entry and mitotic catastrophe.",
+        "perturbations": {
+          "ATR": 1.6,
+          "WEE1": -2.0,
+          "CCNB1": 1.5
+        }
+      }
+    ],
+    "seedNodes": [
+      "CCND1",
+      "CDK4",
+      "RB1",
+      "E2F1",
+      "CDK1",
+      "WEE1",
+      "ESPL1"
+    ],
+    "ligand": "Mitogens / DNA Damage Checkpoints",
+    "receptor": "CDK4/6 · CDK2 · CDK1 (MPF)",
+    "cascadeLine1": "CCND1/CDK4 ⊣ pRB ⊣ E2F1 → CCNE1/CDK2 · CCNA2",
+    "cascadeLine2": "WEE1 ⊣ CDK1/CCNB1 → PLK1 → AURKA · APC/C ⊣ Securin ⊣ Separase",
+    "brakeSummary": "p16 / p21 / p27 守 G1/S；ATR-CHK1-WEE1 守 G2/M 檢查點",
+    "outcomeSummary": "精準 DNA 複製與姊妹染色分體均分 vs. 週期停滯",
+    "tagline": "G1/S pRB 開關 × G2/M MPF 紡錘體分離",
+    "hasExtended": false,
+    "referenceUrl": "https://www.genome.jp/pathway/hsa04110",
+    "referenceLabel": "KEGG Cell cycle (hsa04110) / CST G1/S & G2/M"
+  },
+  {
+    "id": "nuclear_receptor",
+    "legacyId": "nuclear_receptor",
+    "shortName": "核受體與荷爾蒙 (Nuclear Receptor)",
+    "shortNameEn": "Nuclear Receptor Signaling",
+    "nameZh": "核受體與荷爾蒙轉錄調控（ERα / AR / GR / PPARγ-RXR）",
+    "nameEn": "Nuclear Receptor & Hormone Signaling (ERα / AR / GR / PPARγ-RXR)",
+    "themeColor": "#db2777",
+    "summaryZh": "親脂性荷爾蒙與藥物直接穿透細胞膜結合核受體！涵蓋第 I 類類固醇受體（ERα 乳癌、AR 攝護腺癌、GR 類固醇抗發炎反式抑制 NF-κB）與第 II 類代謝受體（PPARγ/RXRα），完整呈現 HSP90 留置與 SRC-1/p300 共活化 vs. NCoR1/HDAC1 共抑制切換。",
+    "summaryEn": "Lipophilic hormones directly activate intracellular transcription factors: Class I steroid receptors (ERα, AR, anti-inflammatory GR ⊣ NF-κB) and Class II PPARγ/RXRα switching between NCoR1/HDAC1 repression and SRC-1/p300 activation.",
+    "source": "CST Nuclear Receptor Signaling",
+    "organ": "乳腺 / 攝護腺 / 脂肪與免疫細胞核",
+    "readouts": [
+      {
+        "id": "nr_er",
+        "labelZh": "雌激素促增殖軸 (CCND1 / MYC / TFF1)",
+        "labelEn": "Estrogen Axis (CCND1 / MYC / TFF1)",
+        "genes": [
+          "CCND1",
+          "MYC",
+          "TFF1"
+        ]
+      },
+      {
+        "id": "nr_ar",
+        "labelZh": "雄激素臨床標記 (PSA / TMPRSS2)",
+        "labelEn": "Androgen Readout (KLK3 / TMPRSS2)",
+        "genes": [
+          "KLK3",
+          "TMPRSS2"
+        ]
+      },
+      {
+        "id": "nr_gr_ppar",
+        "labelZh": "抗發炎 GILZ / 代謝 FABP4-脂聯素",
+        "labelEn": "Anti-Inflam GILZ / Metabolic PPARγ",
+        "genes": [
+          "TSC22D3",
+          "FABP4",
+          "ADIPOQ"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "nr_tamoxifen",
+        "nameZh": "ER+ 乳癌內分泌阻斷（Tamoxifen: ERα 抑制 + NCoR1↑）",
+        "nameEn": "ER+ Breast Cancer Blockade (Tamoxifen)",
+        "descriptionZh": "拮抗 ERα 並招募 NCoR1/HDAC1，顯著壓低 CCND1、MYC 與 pS2 (TFF1)。",
+        "descriptionEn": "Antagonizes ERα and recruits NCoR1/HDAC1 to suppress CCND1, MYC, and TFF1.",
+        "perturbations": {
+          "ESR1": -1.8,
+          "NCOR1": 1.4
+        }
+      },
+      {
+        "id": "nr_enzalutamide",
+        "nameZh": "攝護腺癌雄激素軸阻斷（Enzalutamide: AR↓）",
+        "nameEn": "Prostate Cancer AR Blockade (Enzalutamide)",
+        "descriptionZh": "阻斷雄激素受體入核與轉錄，讓 PSA (KLK3) 與 TMPRSS2 同步大幅下降。",
+        "descriptionEn": "Inhibits AR signaling to drop KLK3 (PSA) and TMPRSS2 expression.",
+        "perturbations": {
+          "AR": -1.8
+        }
+      },
+      {
+        "id": "nr_dexamethasone",
+        "nameZh": "類固醇抗發炎（Dexamethasone: GR 活化 ⊣ NF-κB）",
+        "nameEn": "Dexamethasone Anti-Inflammatory (GR ⊣ NF-κB)",
+        "descriptionZh": "活化 GR (NR3C1) 同步誘導 GILZ 並直接反式抑制發炎核心 RELA (NF-κB)。",
+        "descriptionEn": "Activates GR to induce GILZ (TSC22D3) and transrepress NF-κB (RELA).",
+        "perturbations": {
+          "NR3C1": 1.9
+        }
+      }
+    ],
+    "seedNodes": [
+      "ESR1",
+      "AR",
+      "NR3C1",
+      "PPARG",
+      "NCOA1",
+      "NCOR1",
+      "RELA"
+    ],
+    "ligand": "Estrogen / DHT / Glucocorticoids / Fatty Acids",
+    "receptor": "ERα · AR · GR · PPARγ/RXRα（胞內核受體）",
+    "cascadeLine1": "ERα → CCND1/MYC/TFF1 ｜ AR → PSA/TMPRSS2 ｜ PPARγ/RXR → FABP4/ADIPOQ",
+    "cascadeLine2": "GR (NR3C1) → GILZ ＆ ⊣ RELA (NF-κB) ｜ SRC-1/p300 共活化 vs. NCoR1/HDAC1",
+    "brakeSummary": "HSP90 胞質留置未活化受體；NCoR1/HDAC1 執行拮抗沉默",
+    "outcomeSummary": "荷爾蒙增殖、類固醇抗發炎與脂質胰島素代謝",
+    "tagline": "ER / AR / GR / PPARγ × 共活化／共抑制切換",
+    "hasExtended": false,
+    "referenceUrl": "https://www.cellsignal.com/pathways/by-research-area",
+    "referenceLabel": "CST Nuclear Receptor Signaling"
+  },
+  {
+    "id": "cytoskeleton",
+    "legacyId": "cytoskeleton",
+    "shortName": "細胞骨架 (Actin & Microtubule)",
+    "shortNameEn": "Actin & Microtubule Cytoskeleton",
+    "nameZh": "細胞骨架動態調控：肌動蛋白偽足與微管運輸軌道",
+    "nameEn": "Cytoskeleton Dynamics: Actin Protrusion & Microtubule Highways",
+    "themeColor": "#0284c7",
+    "summaryZh": "決定細胞形狀、爬行遷移與胞內物流的雙重骨架引擎！上游 RhoA→ROCK1→MLC2/LIMK1（應力纖維收縮）、RAC1→WAVE1→ARP2/3（片狀偽足）與 CDC42→WASP→ARP2/3（絲狀偽足）主導肌動蛋白；另一側 Stathmin 與 GSK3β ⊣ Tau/MAP2 精控微管穩定與 Kinesin/Dynein 雙向馬達運輸。",
+    "summaryEn": "Dual mechanical engine: RhoA/ROCK1 (stress fibers), RAC1/WAVE1 (lamellipodia), and CDC42/WASP (filopodia) govern F-actin via ARP2/3 & Cofilin, while PAK1/CDK1 ⊣ Stathmin and GSK3β ⊣ Tau/MAP2 control microtubules and Kinesin/Dynein transport.",
+    "source": "CST Actin & Microtubule Dynamics",
+    "organ": "遷移細胞前緣 / 神經元軸突",
+    "readouts": [
+      {
+        "id": "cy_actin",
+        "labelZh": "F-Actin 聚合與偽足推進 (ACTB)",
+        "labelEn": "F-Actin Polymerization (ACTB)",
+        "genes": [
+          "ACTB"
+        ]
+      },
+      {
+        "id": "cy_contract",
+        "labelZh": "肌球蛋白收縮張力 (MLC2 / MYL2)",
+        "labelEn": "Actomyosin Contractility (MYL2)",
+        "genes": [
+          "MYL2"
+        ]
+      },
+      {
+        "id": "cy_mt",
+        "labelZh": "微管穩定與雙向運輸 (TUBA1A / KIF5B / DYNC1H1)",
+        "labelEn": "Microtubule Transport (TUBA1A / Motors)",
+        "genes": [
+          "TUBA1A",
+          "KIF5B",
+          "DYNC1H1"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "cy_migration",
+        "nameZh": "前緣遷移爬行（RAC1 + CDC42 活化偽足與微管）",
+        "nameEn": "Leading-Edge Migration (RAC1 + CDC42 ↑)",
+        "descriptionZh": "同步啟動 WAVE1/WASP→ARP2/3 長出偽足，並經 PAK1 關閉 Stathmin 穩定前緣微管。",
+        "descriptionEn": "Drives ARP2/3 branched actin protrusions and PAK1-mediated Stathmin inhibition for microtubule advance.",
+        "perturbations": {
+          "RAC1": 1.8,
+          "CDC42": 1.6
+        }
+      },
+      {
+        "id": "cy_rhoa_rock",
+        "nameZh": "RhoA/ROCK1 應力纖維收縮（vs. Y-27632 放鬆）",
+        "nameEn": "RhoA/ROCK1 Stress Fiber Contraction",
+        "descriptionZh": "RhoA→ROCK1 推升 MLC2 收縮並經 LIMK1 鎖住 Cofilin，穩定厚重應力纖維。",
+        "descriptionEn": "RhoA→ROCK1 drives MLC2 contractility and LIMK1-mediated Cofilin inactivation.",
+        "perturbations": {
+          "RHOA": 1.9
+        }
+      },
+      {
+        "id": "cy_tau_ad",
+        "nameZh": "阿茲海默症 Tau 過度磷酸化（GSK3β↑ → 微管崩解）",
+        "nameEn": "Alzheimer's Tau Hyperphosphorylation (GSK3β ↑)",
+        "descriptionZh": "GSK3β 過度磷酸化讓 Tau/MAP2 脫離微管，造成微管軌道瓦解與 Kinesin/Dynein 運輸中斷。",
+        "descriptionEn": "GSK3β hyperphosphorylates Tau and MAP2, destabilizing axonal microtubules and halting motor transport.",
+        "perturbations": {
+          "GSK3B": 1.9
+        }
+      }
+    ],
+    "seedNodes": [
+      "RHOA",
+      "RAC1",
+      "CDC42",
+      "ACTR2",
+      "ACTB",
+      "MAPT",
+      "TUBA1A"
+    ],
+    "ligand": "Chemotactic Cues / Mechanical Tension",
+    "receptor": "RhoA · RAC1 · CDC42 GTPases",
+    "cascadeLine1": "RhoA→ROCK1→MLC2 / LIMK1 ⊣ Cofilin ｜ RAC1/CDC42→WAVE/WASP→ARP2/3→F-Actin",
+    "cascadeLine2": "PAK1/CDK1 ⊣ Stathmin ⊣ Microtubule ← Tau/MAP2 (⊣ GSK3β) → Kinesin / Dynein",
+    "brakeSummary": "Cofilin 切割舊微絲；Stathmin 與 GSK3β 負向拆解微管",
+    "outcomeSummary": "偽足爬行、收縮張力與軸突雙向馬達物流",
+    "tagline": "Rho/Rac/Cdc42 微絲 × Tau/Stathmin 微管軌道",
+    "hasExtended": false,
+    "referenceUrl": "https://www.genome.jp/pathway/hsa04810",
+    "referenceLabel": "KEGG Actin cytoskeleton (hsa04810) / CST Cytoskeleton"
+  },
+  {
+    "id": "epigenetics",
+    "legacyId": "epigenetics",
+    "shortName": "表觀遺傳與染色質重塑 (Epigenetics)",
+    "shortNameEn": "Epigenetics & Chromatin",
+    "nameZh": "表觀遺傳與染色質重塑（DNA 甲基化 / 組蛋白修飾 / SWI-SNF）",
+    "nameEn": "Epigenetics & Chromatin Remodeling (DNAm / Histones / SWI-SNF)",
+    "themeColor": "#9333ea",
+    "summaryZh": "不改 DNA 序列卻決定基因開關的四大表觀系統總覽！包含 DNA 甲基化（DNMT1/3A vs. TET2 → MeCP2/HDAC1）、組蛋白乙醯化（EP300 → H3K27ac → BRD4 → MYC/POLR2A vs. HDAC1/SIRT1）、多梳沉默（EZH2/PRC2 → RING1/PRC1 ⊣ p16/CDH1 vs. KDM6A/MLL1），以及與 EZH2 經典拮抗的 ATP 依賴染色質重塑（ARID1A/SMARCA4 SWI/SNF）。",
+    "summaryEn": "Integrates all four epigenetic layers: DNA methylation (DNMT1/3A vs. TET2 → MeCP2/HDAC1), histone acetylation (EP300→BRD4→MYC/POLR2A vs. HDAC1/SIRT1), Polycomb vs. Trithorax (EZH2→RING1 vs. KDM6A/KMT2A), and SWI/SNF (ARID1A/SMARCA4 ⊣ EZH2).",
+    "source": "CST Epigenetics & Chromatin Remodeling",
+    "organ": "細胞核染色質",
+    "readouts": [
+      {
+        "id": "ep_pol",
+        "labelZh": "開放轉錄與超級增強子 (POLR2A / MYC)",
+        "labelEn": "Active Transcription (POLR2A / MYC)",
+        "genes": [
+          "POLR2A",
+          "MYC"
+        ]
+      },
+      {
+        "id": "ep_tsg",
+        "labelZh": "抑癌基因重新喚醒 (p21 / p16 / CDH1)",
+        "labelEn": "Tumor Suppressor Reactivation (CDKN1A/2A/CDH1)",
+        "genes": [
+          "CDKN1A",
+          "CDKN2A",
+          "CDH1"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "ep_bet_hdac",
+        "nameZh": "表觀標靶藥物：BET 抑制劑 (JQ1) + HDACi (Vorinostat)",
+        "nameEn": "Epigenetic Therapy: BETi (JQ1) + HDACi",
+        "descriptionZh": "阻斷 BRD4 壓垮超級增強子癌基因 MYC，同時抑制 HDAC1 重新喚醒抑癌基因 p21 (CDKN1A)。",
+        "descriptionEn": "Blocks BRD4 to collapse MYC super-enhancers while inhibiting HDAC1 to derepress p21 (CDKN1A).",
+        "perturbations": {
+          "BRD4": -1.9,
+          "HDAC1": -1.7
+        }
+      },
+      {
+        "id": "ep_arid1a_ezh2",
+        "nameZh": "ARID1A 缺失腫瘤 × EZH2 抑制劑（Tazemetostat 合成致死）",
+        "nameEn": "ARID1A-Loss × EZH2i (Tazemetostat) Synthetic Lethality",
+        "descriptionZh": "ARID1A 突變使 SWI/SNF 失去對 EZH2 的壓制；加上 EZH2 抑制劑可重新喚醒 p16 與 E-cadherin。",
+        "descriptionEn": "Tazemetostat (EZH2i) rescues p16 (CDKN2A) and CDH1 silencing in ARID1A-deficient tumors.",
+        "perturbations": {
+          "ARID1A": -1.6,
+          "EZH2": -2.0
+        }
+      },
+      {
+        "id": "ep_dnmt_silencing",
+        "nameZh": "DNA 超甲基化與多梳雙重沉默（DNMT1 + EZH2 ↑）",
+        "nameEn": "Hypermethylation + Polycomb Silencing (DNMT1 + EZH2 ↑)",
+        "descriptionZh": "模擬腫瘤表觀沉默：MeCP2/HDAC1 與 EZH2/RING1 聯手鎖死 p21、p16、CDH1 與 POLR2A。",
+        "descriptionEn": "DNMT1→MeCP2→HDAC1 and EZH2→RING1 cooperate to lock down tumor suppressors and POLR2A.",
+        "perturbations": {
+          "DNMT1": 1.8,
+          "EZH2": 1.8
+        }
+      }
+    ],
+    "seedNodes": [
+      "DNMT1",
+      "TET2",
+      "EP300",
+      "BRD4",
+      "HDAC1",
+      "EZH2",
+      "SMARCA4",
+      "POLR2A"
+    ],
+    "ligand": "Chromatin Writers / Readers / Erasers / Remodelers",
+    "receptor": "Nucleosome (DNA 5mC · H3K27ac · H3K27me3 · H3K4me3)",
+    "cascadeLine1": "EP300 → BRD4 → MYC / POLR2A ｜ KMT2A (H3K4me3) · SWI/SNF (ARID1A/BRG1) ⊣ EZH2",
+    "cascadeLine2": "DNMT1/3A (vs. TET2) → MeCP2 → HDAC1 ⊣ p21 ｜ EZH2 → RING1 (PRC1) ⊣ p16 / CDH1",
+    "brakeSummary": "TET2 / KDM6A / SWI-SNF 對抗 DNMT / HDAC / PRC2 沉默",
+    "outcomeSummary": "常染色質開放轉錄 vs. 異染色質表觀靜默",
+    "tagline": "DNAm × H3K27ac/BRD4 × PRC2 vs. SWI/SNF",
+    "hasExtended": false,
+    "referenceUrl": "https://www.cellsignal.com/pathways/by-research-area",
+    "referenceLabel": "CST Epigenetics & Chromatin Remodeling"
+  },
+  {
+    "id": "pluripotency",
+    "legacyId": "pluripotency",
+    "shortName": "幹細胞多能性 (ESC Pluripotency)",
+    "shortNameEn": "ESC Pluripotency & iPSC",
+    "nameZh": "胚胎幹細胞多能性與山中重編程（OCT4 / SOX2 / NANOG / 2i+LIF）",
+    "nameEn": "ESC Pluripotency & Reprogramming (OCT4 / SOX2 / NANOG / 2i+LIF)",
+    "themeColor": "#0891b2",
+    "summaryZh": "解開胚胎幹細胞與 iPSC「青春永駐」的分子密碼！LIF→JAK1→STAT3、WNT3A ⊣ GSK3β ⊣ β-Catenin 與 Activin/SMAD3 匯聚啟動核心多能網 OCT4 (POU5F1) ↔ SOX2 ↔ NANOG + KLF4/MYC，開啟端粒酶 TERT 並強硬壓制內胚層 GATA6 與神經外胚層 PAX6（BMP4→SMAD1→ID1 協助封鎖神經分化，FGF2→ERK 則推動退出原始態）。",
+    "summaryEn": "Decodes ESC/iPSC self-renewal: LIF/STAT3, WNT/β-Catenin (2i GSK3i), and SMAD3 converge on the OCT4-SOX2-NANOG + KLF4/MYC core to drive TERT and repress GATA6 (endoderm) & PAX6 (neuroectoderm, also blocked by BMP4/ID1), while FGF2/ERK primes exit.",
+    "source": "CST ESC Pluripotency & Differentiation",
+    "organ": "胚胎幹細胞 / iPSC 細胞核",
+    "readouts": [
+      {
+        "id": "pl_core",
+        "labelZh": "多能性核心網 (NANOG / OCT4 / SOX2)",
+        "labelEn": "Core Pluripotency (NANOG / OCT4 / SOX2)",
+        "genes": [
+          "NANOG",
+          "POU5F1",
+          "SOX2"
+        ]
+      },
+      {
+        "id": "pl_immortal",
+        "labelZh": "無限自我更新端粒酶 (TERT)",
+        "labelEn": "Self-Renewal Telomerase (TERT)",
+        "genes": [
+          "TERT"
+        ]
+      },
+      {
+        "id": "pl_diff",
+        "labelZh": "譜系分化啟動 (GATA6 內胚 / PAX6 神經)",
+        "labelEn": "Lineage Exit (GATA6 / PAX6)",
+        "genes": [
+          "GATA6",
+          "PAX6"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "pl_2i_lif",
+        "nameZh": "2i + LIF 原始多能基態（GSK3β↓ + ERK↓ + LIF↑）",
+        "nameEn": "2i + LIF Naive Ground State",
+        "descriptionZh": "經典幹細胞無血清基態配方：以 LIF 推升 STAT3/KLF4、抑制 GSK3β 釋放 β-Catenin、抑制 ERK 護住 NANOG。",
+        "descriptionEn": "Classic naive ESC medium: LIF→STAT3/KLF4 + GSK3i→β-Catenin + MEKi blocking ERK→GATA6.",
+        "perturbations": {
+          "LIF": 1.8,
+          "GSK3B": -1.8,
+          "MAPK1": -1.8
+        }
+      },
+      {
+        "id": "pl_oskm",
+        "nameZh": "山中四因子 OSKM 體細胞重編程（iPSC）",
+        "nameEn": "Yamanaka OSKM Reprogramming (iPSC)",
+        "descriptionZh": "同時過表現 OCT4、SOX2、KLF4 與 MYC，全面喚醒 NANOG 與端粒酶 TERT 並壓低分化基因。",
+        "descriptionEn": "Co-expresses OCT4, SOX2, KLF4, and MYC to ignite NANOG & TERT while silencing lineage markers.",
+        "perturbations": {
+          "POU5F1": 1.8,
+          "SOX2": 1.6,
+          "KLF4": 1.6,
+          "MYC": 1.5
+        }
+      },
+      {
+        "id": "pl_diff_exit",
+        "nameZh": "退出多能性分化（OCT4↓ + FGF2/ERK↑ + BMP4↓）",
+        "nameEn": "Pluripotency Exit & Differentiation",
+        "descriptionZh": "撤除 OCT4 與 BMP4/ID1 並啟動 FGF2/ERK，同時釋放內胚層 GATA6 與神經外胚層 PAX6。",
+        "descriptionEn": "Depleting OCT4 & BMP4 while activating FGF2/ERK unleashes GATA6 endoderm and PAX6 neural programs.",
+        "perturbations": {
+          "POU5F1": -1.8,
+          "FGF2": 1.6,
+          "BMP4": -1.6
+        }
+      }
+    ],
+    "seedNodes": [
+      "LIF",
+      "STAT3",
+      "POU5F1",
+      "SOX2",
+      "NANOG",
+      "KLF4",
+      "GATA6",
+      "PAX6"
+    ],
+    "ligand": "LIF / WNT3A / BMP4 / FGF2 / Activin",
+    "receptor": "gp130 (IL6ST) · FGFR1 · BMPR",
+    "cascadeLine1": "LIF→JAK1→STAT3→KLF4 ＋ WNT/β-cat → OCT4 ↔ SOX2 ↔ NANOG → TERT",
+    "cascadeLine2": "NANOG ⊣ GATA6 ｜ OCT4 & BMP4/SMAD1/ID1 ⊣ PAX6 ｜ FGF2/ERK 推動退出原始態",
+    "brakeSummary": "2i 抑制 GSK3β + MEK/ERK 鎖定最純粹原始多能態",
+    "outcomeSummary": "無限自我更新（iPSC / ESC）vs. 三胚層譜系分化",
+    "tagline": "OSKM 山中重編程 × 2i+LIF 原始多能基態",
+    "hasExtended": false,
+    "referenceUrl": "https://www.genome.jp/pathway/hsa04550",
+    "referenceLabel": "KEGG Pluripotency of stem cells (hsa04550) / CST ESC"
   }
 ]

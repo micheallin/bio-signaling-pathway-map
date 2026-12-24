@@ -5090,5 +5090,1829 @@
     "tier": "core",
     "branch": "mechano",
     "isFeedback": false
+  },
+  {
+    "id": "cc_ccnd1_cdk4",
+    "source": "CCND1",
+    "target": "CDK4",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "Cyclin D1 activates CDK4/6",
+    "edgeTag": "組裝活化 CDK4",
+    "edgeTagEn": "Activate CDK4",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "tier": "core",
+    "branch": "g1_s",
+    "isFeedback": false
+  },
+  {
+    "id": "cc_cdkn2a_cdk4",
+    "source": "CDKN2A",
+    "target": "CDK4",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "p16INK4a inhibits CDK4/6",
+    "edgeTag": "⊣ p16 煞車 CDK4",
+    "edgeTagEn": "⊣ p16 Blocks CDK4",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "tier": "core",
+    "branch": "g1_s",
+    "isFeedback": false
+  },
+  {
+    "id": "cc_cdk4_rb1",
+    "source": "CDK4",
+    "target": "RB1",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "CDK4 phosphorylates/inactivates pRB",
+    "edgeTag": "⊣ +P 解除 pRB",
+    "edgeTagEn": "⊣ +P Inactivate RB1",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "tier": "core",
+    "branch": "g1_s",
+    "isFeedback": false
+  },
+  {
+    "id": "cc_rb1_e2f1",
+    "source": "RB1",
+    "target": "E2F1",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "Hypophosphorylated pRB sequesters E2F1",
+    "edgeTag": "⊣ 鎖住 E2F1",
+    "edgeTagEn": "⊣ Sequester E2F1",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "tier": "core",
+    "branch": "g1_s",
+    "isFeedback": false
+  },
+  {
+    "id": "cc_e2f1_ccne1",
+    "source": "E2F1",
+    "target": "CCNE1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "E2F1 transcribes Cyclin E1",
+    "edgeTag": "轉錄 Cyclin E1",
+    "edgeTagEn": "Transcribe CCNE1",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "tier": "core",
+    "branch": "g1_s",
+    "isFeedback": false
+  },
+  {
+    "id": "cc_e2f1_ccna2",
+    "source": "E2F1",
+    "target": "CCNA2",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "E2F1 transcribes Cyclin A2",
+    "edgeTag": "轉錄 Cyclin A2",
+    "edgeTagEn": "Transcribe CCNA2",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "tier": "core",
+    "branch": "g1_s",
+    "isFeedback": false
+  },
+  {
+    "id": "cc_e2f1_cdc25a",
+    "source": "E2F1",
+    "target": "CDC25A",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "E2F1 transcribes CDC25A",
+    "edgeTag": "轉錄 CDC25A",
+    "edgeTagEn": "Transcribe CDC25A",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "tier": "core",
+    "branch": "g1_s",
+    "isFeedback": false
+  },
+  {
+    "id": "cc_ccne1_cdk2",
+    "source": "CCNE1",
+    "target": "CDK2",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "Cyclin E1 activates CDK2",
+    "edgeTag": "活化 CDK2 (G1/S)",
+    "edgeTagEn": "Activate CDK2",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "tier": "core",
+    "branch": "g1_s",
+    "isFeedback": false
+  },
+  {
+    "id": "cc_cdc25a_cdk2",
+    "source": "CDC25A",
+    "target": "CDK2",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "CDC25A dephosphorylates/activates CDK2",
+    "edgeTag": "-P 解除抑制活化",
+    "edgeTagEn": "-P Activate CDK2",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "tier": "core",
+    "branch": "g1_s",
+    "isFeedback": false
+  },
+  {
+    "id": "cc_cdk2_rb1",
+    "source": "CDK2",
+    "target": "RB1",
+    "sign": -1,
+    "weight": 0.85,
+    "mechanism": "CDK2 hyperphosphorylates pRB (positive feedback)",
+    "edgeTag": "⊣ 超磷酸化 pRB",
+    "edgeTagEn": "⊣ Hyper-P RB1",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "tier": "core",
+    "branch": "g1_s",
+    "isFeedback": true
+  },
+  {
+    "id": "cc_cdkn1a_cdk2",
+    "source": "CDKN1A",
+    "target": "CDK2",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "p21 inhibits CDK2",
+    "edgeTag": "⊣ p21 煞車 CDK2",
+    "edgeTagEn": "⊣ p21 Blocks CDK2",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "tier": "core",
+    "branch": "checkpoint",
+    "isFeedback": false
+  },
+  {
+    "id": "cc_cdkn1b_cdk2",
+    "source": "CDKN1B",
+    "target": "CDK2",
+    "sign": -1,
+    "weight": 0.9,
+    "mechanism": "p27Kip1 inhibits CDK2",
+    "edgeTag": "⊣ p27 煞車 CDK2",
+    "edgeTagEn": "⊣ p27 Blocks CDK2",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "tier": "core",
+    "branch": "checkpoint",
+    "isFeedback": false
+  },
+  {
+    "id": "cc_atm_chek2",
+    "source": "ATM",
+    "target": "CHEK2",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "ATM activates CHK2",
+    "edgeTag": "+P 活化 CHK2",
+    "edgeTagEn": "+P Activate CHK2",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "tier": "core",
+    "branch": "checkpoint",
+    "isFeedback": false
+  },
+  {
+    "id": "cc_chek2_tp53",
+    "source": "CHEK2",
+    "target": "TP53",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "CHK2 stabilizes p53",
+    "edgeTag": "+P 穩定 p53",
+    "edgeTagEn": "+P Stabilize p53",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "tier": "core",
+    "branch": "checkpoint",
+    "isFeedback": false
+  },
+  {
+    "id": "cc_tp53_cdkn1a",
+    "source": "TP53",
+    "target": "CDKN1A",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "p53 induces p21",
+    "edgeTag": "轉錄 p21",
+    "edgeTagEn": "Induce p21",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "tier": "core",
+    "branch": "checkpoint",
+    "isFeedback": false
+  },
+  {
+    "id": "cc_atr_chek1",
+    "source": "ATR",
+    "target": "CHEK1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "ATR activates CHK1",
+    "edgeTag": "+P 活化 CHK1",
+    "edgeTagEn": "+P Activate CHK1",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "tier": "core",
+    "branch": "checkpoint",
+    "isFeedback": false
+  },
+  {
+    "id": "cc_chek1_cdc25a",
+    "source": "CHEK1",
+    "target": "CDC25A",
+    "sign": -1,
+    "weight": 0.9,
+    "mechanism": "CHK1 degrades CDC25A",
+    "edgeTag": "⊣ 降解 CDC25A",
+    "edgeTagEn": "⊣ Degrade CDC25A",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "tier": "core",
+    "branch": "checkpoint",
+    "isFeedback": false
+  },
+  {
+    "id": "cc_chek1_cdc25c",
+    "source": "CHEK1",
+    "target": "CDC25C",
+    "sign": -1,
+    "weight": 0.9,
+    "mechanism": "CHK1 inhibits CDC25C (14-3-3)",
+    "edgeTag": "⊣ 隔離 CDC25C",
+    "edgeTagEn": "⊣ Inhibit CDC25C",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "tier": "core",
+    "branch": "checkpoint",
+    "isFeedback": false
+  },
+  {
+    "id": "cc_chek1_wee1",
+    "source": "CHEK1",
+    "target": "WEE1",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "CHK1 activates WEE1 G2 brake",
+    "edgeTag": "活化 WEE1 煞車",
+    "edgeTagEn": "Activate WEE1",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "tier": "core",
+    "branch": "checkpoint",
+    "isFeedback": false
+  },
+  {
+    "id": "cc_ccna2_cdk1",
+    "source": "CCNA2",
+    "target": "CDK1",
+    "sign": 1,
+    "weight": 0.8,
+    "mechanism": "Cyclin A2 primes CDK1",
+    "edgeTag": "預熱 CDK1",
+    "edgeTagEn": "Prime CDK1",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "tier": "core",
+    "branch": "g2_m",
+    "isFeedback": false
+  },
+  {
+    "id": "cc_ccnb1_cdk1",
+    "source": "CCNB1",
+    "target": "CDK1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "Cyclin B1 forms MPF with CDK1",
+    "edgeTag": "組成 MPF 啟動 M 期",
+    "edgeTagEn": "Form MPF (M-Phase)",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "tier": "core",
+    "branch": "g2_m",
+    "isFeedback": false
+  },
+  {
+    "id": "cc_cdc25c_cdk1",
+    "source": "CDC25C",
+    "target": "CDK1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "CDC25C removes Y15 phosphate activating CDK1",
+    "edgeTag": "-P Y15 點火 CDK1",
+    "edgeTagEn": "-P Y15 Fire CDK1",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "tier": "core",
+    "branch": "g2_m",
+    "isFeedback": false
+  },
+  {
+    "id": "cc_wee1_cdk1",
+    "source": "WEE1",
+    "target": "CDK1",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "WEE1 phosphorylates Y15 braking CDK1",
+    "edgeTag": "⊣ +P Y15 鎖住 G2",
+    "edgeTagEn": "⊣ +P Y15 G2 Brake",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "tier": "core",
+    "branch": "g2_m",
+    "isFeedback": false
+  },
+  {
+    "id": "cc_cdk1_plk1",
+    "source": "CDK1",
+    "target": "PLK1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "CDK1 primes PLK1 mitotic kinase",
+    "edgeTag": "活化 PLK1",
+    "edgeTagEn": "Activate PLK1",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "tier": "core",
+    "branch": "g2_m",
+    "isFeedback": false
+  },
+  {
+    "id": "cc_plk1_aurka",
+    "source": "PLK1",
+    "target": "AURKA",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "PLK1 drives Aurora A spindle assembly",
+    "edgeTag": "驅動極光激酶紡錘體",
+    "edgeTagEn": "Spindle Assembly",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "tier": "core",
+    "branch": "g2_m",
+    "isFeedback": false
+  },
+  {
+    "id": "cc_plk1_anapc2",
+    "source": "PLK1",
+    "target": "ANAPC2",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "PLK1/CDK1 activates APC/C",
+    "edgeTag": "啟動 APC/C 降解",
+    "edgeTagEn": "Activate APC/C",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "tier": "core",
+    "branch": "g2_m",
+    "isFeedback": false
+  },
+  {
+    "id": "cc_anapc2_pttg1",
+    "source": "ANAPC2",
+    "target": "PTTG1",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "APC/C ubiquitinates and degrades Securin",
+    "edgeTag": "⊣ 泛素降解 Securin",
+    "edgeTagEn": "⊣ Degrade Securin",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "tier": "core",
+    "branch": "g2_m",
+    "isFeedback": false
+  },
+  {
+    "id": "cc_pttg1_espl1",
+    "source": "PTTG1",
+    "target": "ESPL1",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "Securin inhibits Separase until degraded",
+    "edgeTag": "⊣ 鎖住分離酶",
+    "edgeTagEn": "⊣ Lock Separase",
+    "pathways": [
+      "cell_cycle"
+    ],
+    "tier": "core",
+    "branch": "g2_m",
+    "isFeedback": false
+  },
+  {
+    "id": "nr_hsp90_esr1",
+    "source": "HSP90AA1",
+    "target": "ESR1",
+    "sign": -1,
+    "weight": 0.8,
+    "mechanism": "HSP90 sequesters unliganded ERα in cytoplasm",
+    "edgeTag": "⊣ 胞質留置 ERα",
+    "edgeTagEn": "⊣ Sequester ERα",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "tier": "core",
+    "branch": "steroid_er",
+    "isFeedback": false
+  },
+  {
+    "id": "nr_hsp90_ar",
+    "source": "HSP90AA1",
+    "target": "AR",
+    "sign": -1,
+    "weight": 0.8,
+    "mechanism": "HSP90 sequesters unliganded AR in cytoplasm",
+    "edgeTag": "⊣ 胞質留置 AR",
+    "edgeTagEn": "⊣ Sequester AR",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "tier": "core",
+    "branch": "steroid_ar",
+    "isFeedback": false
+  },
+  {
+    "id": "nr_hsp90_nr3c1",
+    "source": "HSP90AA1",
+    "target": "NR3C1",
+    "sign": -1,
+    "weight": 0.8,
+    "mechanism": "HSP90 sequesters unliganded GR in cytoplasm",
+    "edgeTag": "⊣ 胞質留置 GR",
+    "edgeTagEn": "⊣ Sequester GR",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "tier": "core",
+    "branch": "steroid_gr",
+    "isFeedback": false
+  },
+  {
+    "id": "nr_esr1_ncoa1",
+    "source": "ESR1",
+    "target": "NCOA1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "ERα recruits SRC-1 coactivator",
+    "edgeTag": "招募 SRC-1",
+    "edgeTagEn": "Recruit SRC-1",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "tier": "core",
+    "branch": "steroid_er",
+    "isFeedback": false
+  },
+  {
+    "id": "nr_ar_ncoa1",
+    "source": "AR",
+    "target": "NCOA1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "AR recruits SRC-1 coactivator",
+    "edgeTag": "招募 SRC-1",
+    "edgeTagEn": "Recruit SRC-1",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "tier": "core",
+    "branch": "steroid_ar",
+    "isFeedback": false
+  },
+  {
+    "id": "nr_ncoa1_ep300",
+    "source": "NCOA1",
+    "target": "EP300",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "SRC-1 recruits p300 HAT to open chromatin",
+    "edgeTag": "招募 p300 開啟染色質",
+    "edgeTagEn": "Recruit p300 HAT",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "tier": "core",
+    "branch": "coreg",
+    "isFeedback": false
+  },
+  {
+    "id": "nr_ncor1_hdac1",
+    "source": "NCOR1",
+    "target": "HDAC1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "NCoR1 recruits HDAC1 corepressor",
+    "edgeTag": "招募 HDAC1 壓緊",
+    "edgeTagEn": "Recruit HDAC1",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "tier": "core",
+    "branch": "coreg",
+    "isFeedback": false
+  },
+  {
+    "id": "nr_hdac1_esr1",
+    "source": "HDAC1",
+    "target": "ESR1",
+    "sign": -1,
+    "weight": 0.85,
+    "mechanism": "HDAC1 represses ERα target transcription",
+    "edgeTag": "⊣ 抑制 ER 轉錄",
+    "edgeTagEn": "⊣ Repress ERα",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "tier": "core",
+    "branch": "coreg",
+    "isFeedback": false
+  },
+  {
+    "id": "nr_esr1_ccnd1",
+    "source": "ESR1",
+    "target": "CCND1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "ERα transactivates Cyclin D1",
+    "edgeTag": "ERE 誘導 CCND1",
+    "edgeTagEn": "ERE Induce CCND1",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "tier": "core",
+    "branch": "steroid_er",
+    "isFeedback": false
+  },
+  {
+    "id": "nr_esr1_myc",
+    "source": "ESR1",
+    "target": "MYC",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "ERα transactivates MYC",
+    "edgeTag": "ERE 誘導 MYC",
+    "edgeTagEn": "ERE Induce MYC",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "tier": "core",
+    "branch": "steroid_er",
+    "isFeedback": false
+  },
+  {
+    "id": "nr_esr1_tff1",
+    "source": "ESR1",
+    "target": "TFF1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "ERα transactivates TFF1 (pS2)",
+    "edgeTag": "ERE 誘導 pS2",
+    "edgeTagEn": "ERE Induce TFF1",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "tier": "core",
+    "branch": "steroid_er",
+    "isFeedback": false
+  },
+  {
+    "id": "nr_ep300_tff1",
+    "source": "EP300",
+    "target": "TFF1",
+    "sign": 1,
+    "weight": 0.8,
+    "mechanism": "p300 H3K27ac amplifies ERα transcription",
+    "edgeTag": "H3K27ac 放大轉錄",
+    "edgeTagEn": "H3K27ac Amplify",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "tier": "core",
+    "branch": "steroid_er",
+    "isFeedback": false
+  },
+  {
+    "id": "nr_ar_klk3",
+    "source": "AR",
+    "target": "KLK3",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "AR transactivates PSA (KLK3)",
+    "edgeTag": "ARE 誘導 PSA",
+    "edgeTagEn": "ARE Induce PSA",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "tier": "core",
+    "branch": "steroid_ar",
+    "isFeedback": false
+  },
+  {
+    "id": "nr_ar_tmprss2",
+    "source": "AR",
+    "target": "TMPRSS2",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "AR transactivates TMPRSS2",
+    "edgeTag": "ARE 誘導 TMPRSS2",
+    "edgeTagEn": "ARE Induce TMPRSS2",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "tier": "core",
+    "branch": "steroid_ar",
+    "isFeedback": false
+  },
+  {
+    "id": "nr_nr3c1_tsc22d3",
+    "source": "NR3C1",
+    "target": "TSC22D3",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "GR induces anti-inflammatory GILZ",
+    "edgeTag": "GRE 誘導 GILZ",
+    "edgeTagEn": "GRE Induce GILZ",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "tier": "core",
+    "branch": "steroid_gr",
+    "isFeedback": false
+  },
+  {
+    "id": "nr_nr3c1_rela",
+    "source": "NR3C1",
+    "target": "RELA",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "GR transrepresses NF-κB (RELA)",
+    "edgeTag": "⊣ 反式抑制 NF-κB",
+    "edgeTagEn": "⊣ Transrepress NF-κB",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "tier": "core",
+    "branch": "steroid_gr",
+    "isFeedback": false
+  },
+  {
+    "id": "nr_tsc22d3_rela",
+    "source": "TSC22D3",
+    "target": "RELA",
+    "sign": -1,
+    "weight": 0.85,
+    "mechanism": "GILZ sequesters NF-κB",
+    "edgeTag": "⊣ 攔截 RELA",
+    "edgeTagEn": "⊣ Block RELA",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "tier": "core",
+    "branch": "steroid_gr",
+    "isFeedback": false
+  },
+  {
+    "id": "nr_rxra_pparg",
+    "source": "RXRA",
+    "target": "PPARG",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "RXRα heterodimerizes with PPARγ",
+    "edgeTag": "異二聚體協同",
+    "edgeTagEn": "Heterodimerize",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "tier": "core",
+    "branch": "class2_ppar",
+    "isFeedback": false
+  },
+  {
+    "id": "nr_pparg_fabp4",
+    "source": "PPARG",
+    "target": "FABP4",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "PPARγ/RXRα induces FABP4",
+    "edgeTag": "PPRE 誘導 FABP4",
+    "edgeTagEn": "PPRE Induce FABP4",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "tier": "core",
+    "branch": "class2_ppar",
+    "isFeedback": false
+  },
+  {
+    "id": "nr_pparg_adipoq",
+    "source": "PPARG",
+    "target": "ADIPOQ",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "PPARγ/RXRα induces Adiponectin",
+    "edgeTag": "PPRE 誘導脂聯素",
+    "edgeTagEn": "PPRE Induce ADIPOQ",
+    "pathways": [
+      "nuclear_receptor"
+    ],
+    "tier": "core",
+    "branch": "class2_ppar",
+    "isFeedback": false
+  },
+  {
+    "id": "cy_rhoa_rock1",
+    "source": "RHOA",
+    "target": "ROCK1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "RhoA activates ROCK1",
+    "edgeTag": "活化 ROCK1",
+    "edgeTagEn": "Activate ROCK1",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "tier": "core",
+    "branch": "actin_rhoa",
+    "isFeedback": false
+  },
+  {
+    "id": "cy_rock1_limk1",
+    "source": "ROCK1",
+    "target": "LIMK1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "ROCK1 phosphorylates LIMK1",
+    "edgeTag": "+P 活化 LIMK1",
+    "edgeTagEn": "+P Activate LIMK1",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "tier": "core",
+    "branch": "actin_rhoa",
+    "isFeedback": false
+  },
+  {
+    "id": "cy_rock1_myl2",
+    "source": "ROCK1",
+    "target": "MYL2",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "ROCK1 phosphorylates MLC2 driving contraction",
+    "edgeTag": "+P MLC2 收縮力",
+    "edgeTagEn": "+P MLC2 Contract",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "tier": "core",
+    "branch": "actin_rhoa",
+    "isFeedback": false
+  },
+  {
+    "id": "cy_limk1_cfl1",
+    "source": "LIMK1",
+    "target": "CFL1",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "LIMK1 phosphorylates/inactivates Cofilin",
+    "edgeTag": "⊣ +P S3 關閉剪刀",
+    "edgeTagEn": "⊣ +P Inhibit Cofilin",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "tier": "core",
+    "branch": "actin_rhoa",
+    "isFeedback": false
+  },
+  {
+    "id": "cy_cfl1_actb",
+    "source": "CFL1",
+    "target": "ACTB",
+    "sign": -1,
+    "weight": 0.9,
+    "mechanism": "Cofilin severs and depolymerizes F-actin",
+    "edgeTag": "⊣ 切割解聚微絲",
+    "edgeTagEn": "⊣ Sever F-Actin",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "tier": "core",
+    "branch": "actin_rhoa",
+    "isFeedback": false
+  },
+  {
+    "id": "cy_rac1_pak1",
+    "source": "RAC1",
+    "target": "PAK1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "RAC1 activates PAK1",
+    "edgeTag": "活化 PAK1",
+    "edgeTagEn": "Activate PAK1",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "tier": "core",
+    "branch": "actin_rac",
+    "isFeedback": false
+  },
+  {
+    "id": "cy_cdc42_pak1",
+    "source": "CDC42",
+    "target": "PAK1",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "CDC42 activates PAK1",
+    "edgeTag": "活化 PAK1",
+    "edgeTagEn": "Activate PAK1",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "tier": "core",
+    "branch": "actin_cdc42",
+    "isFeedback": false
+  },
+  {
+    "id": "cy_pak1_limk1",
+    "source": "PAK1",
+    "target": "LIMK1",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "PAK1 phosphorylates LIMK1",
+    "edgeTag": "+P 活化 LIMK1",
+    "edgeTagEn": "+P Activate LIMK1",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "tier": "core",
+    "branch": "actin_rac",
+    "isFeedback": false
+  },
+  {
+    "id": "cy_rac1_wasf1",
+    "source": "RAC1",
+    "target": "WASF1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "RAC1 activates WAVE1 complex",
+    "edgeTag": "活化 WAVE1",
+    "edgeTagEn": "Activate WAVE1",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "tier": "core",
+    "branch": "actin_rac",
+    "isFeedback": false
+  },
+  {
+    "id": "cy_wasf1_actr2",
+    "source": "WASF1",
+    "target": "ACTR2",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "WAVE1 activates ARP2/3 lamellipodia",
+    "edgeTag": "片狀偽足成核",
+    "edgeTagEn": "Lamellipodia ARP2/3",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "tier": "core",
+    "branch": "actin_rac",
+    "isFeedback": false
+  },
+  {
+    "id": "cy_cdc42_was",
+    "source": "CDC42",
+    "target": "WAS",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "CDC42 activates N-WASP/WASP",
+    "edgeTag": "打開 WASP",
+    "edgeTagEn": "Activate WASP",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "tier": "core",
+    "branch": "actin_cdc42",
+    "isFeedback": false
+  },
+  {
+    "id": "cy_was_actr2",
+    "source": "WAS",
+    "target": "ACTR2",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "WASP activates ARP2/3 filopodia",
+    "edgeTag": "絲狀偽足成核",
+    "edgeTagEn": "Filopodia ARP2/3",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "tier": "core",
+    "branch": "actin_cdc42",
+    "isFeedback": false
+  },
+  {
+    "id": "cy_actr2_actb",
+    "source": "ACTR2",
+    "target": "ACTB",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "ARP2/3 polymerizes branched F-actin",
+    "edgeTag": "70° 分枝微絲聚合",
+    "edgeTagEn": "Branched F-Actin",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "tier": "core",
+    "branch": "actin_rac",
+    "isFeedback": false
+  },
+  {
+    "id": "cy_pak1_stmn1",
+    "source": "PAK1",
+    "target": "STMN1",
+    "sign": -1,
+    "weight": 0.9,
+    "mechanism": "PAK1 phosphorylates/inhibits Stathmin",
+    "edgeTag": "⊣ +P 關閉 Stathmin",
+    "edgeTagEn": "⊣ +P Inhibit Stathmin",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "tier": "core",
+    "branch": "microtubule",
+    "isFeedback": false
+  },
+  {
+    "id": "cy_cdk1_stmn1",
+    "source": "CDK1",
+    "target": "STMN1",
+    "sign": -1,
+    "weight": 0.85,
+    "mechanism": "CDK1 inactivates Stathmin for spindle assembly",
+    "edgeTag": "⊣ +P 紡錘體組裝",
+    "edgeTagEn": "⊣ +P Spindle Mode",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "tier": "core",
+    "branch": "microtubule",
+    "isFeedback": false
+  },
+  {
+    "id": "cy_stmn1_tuba1a",
+    "source": "STMN1",
+    "target": "TUBA1A",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "Stathmin destabilizes microtubules",
+    "edgeTag": "⊣ 拆解微管",
+    "edgeTagEn": "⊣ Destabilize MT",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "tier": "core",
+    "branch": "microtubule",
+    "isFeedback": false
+  },
+  {
+    "id": "cy_gsk3b_mapt",
+    "source": "GSK3B",
+    "target": "MAPT",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "GSK3β hyperphosphorylates Tau detaching it from MT",
+    "edgeTag": "⊣ 過磷酸化 Tau 脫落",
+    "edgeTagEn": "⊣ Hyper-P Tau",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "tier": "core",
+    "branch": "microtubule",
+    "isFeedback": false
+  },
+  {
+    "id": "cy_gsk3b_map2",
+    "source": "GSK3B",
+    "target": "MAP2",
+    "sign": -1,
+    "weight": 0.85,
+    "mechanism": "GSK3β phosphorylates/inhibits MAP2",
+    "edgeTag": "⊣ 抑制 MAP2",
+    "edgeTagEn": "⊣ Inhibit MAP2",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "tier": "core",
+    "branch": "microtubule",
+    "isFeedback": false
+  },
+  {
+    "id": "cy_mapt_tuba1a",
+    "source": "MAPT",
+    "target": "TUBA1A",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "Tau stabilizes axonal microtubules",
+    "edgeTag": "穩定軸突微管",
+    "edgeTagEn": "Stabilize MT",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "tier": "core",
+    "branch": "microtubule",
+    "isFeedback": false
+  },
+  {
+    "id": "cy_map2_tuba1a",
+    "source": "MAP2",
+    "target": "TUBA1A",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "MAP2 stabilizes dendritic microtubules",
+    "edgeTag": "交聯穩定微管",
+    "edgeTagEn": "Crosslink MT",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "tier": "core",
+    "branch": "microtubule",
+    "isFeedback": false
+  },
+  {
+    "id": "cy_tuba1a_kif5b",
+    "source": "TUBA1A",
+    "target": "KIF5B",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "Intact microtubules support Kinesin anterograde transport",
+    "edgeTag": "順向運輸 (+端)",
+    "edgeTagEn": "Anterograde (+End)",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "tier": "core",
+    "branch": "microtubule",
+    "isFeedback": false
+  },
+  {
+    "id": "cy_tuba1a_dync1h1",
+    "source": "TUBA1A",
+    "target": "DYNC1H1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "Intact microtubules support Dynein retrograde transport",
+    "edgeTag": "逆向運輸 (-端)",
+    "edgeTagEn": "Retrograde (-End)",
+    "pathways": [
+      "cytoskeleton"
+    ],
+    "tier": "core",
+    "branch": "microtubule",
+    "isFeedback": false
+  },
+  {
+    "id": "ep_dnmt1_mecp2",
+    "source": "DNMT1",
+    "target": "MECP2",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "DNMT1 5mC marks recruit MeCP2",
+    "edgeTag": "5mC 招募 MeCP2",
+    "edgeTagEn": "5mC Recruits MeCP2",
+    "pathways": [
+      "epigenetics"
+    ],
+    "tier": "core",
+    "branch": "dna_meth",
+    "isFeedback": false
+  },
+  {
+    "id": "ep_dnmt3a_mecp2",
+    "source": "DNMT3A",
+    "target": "MECP2",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "De novo 5mC recruits MeCP2",
+    "edgeTag": "從頭 5mC → MeCP2",
+    "edgeTagEn": "De Novo 5mC",
+    "pathways": [
+      "epigenetics"
+    ],
+    "tier": "core",
+    "branch": "dna_meth",
+    "isFeedback": false
+  },
+  {
+    "id": "ep_tet2_mecp2",
+    "source": "TET2",
+    "target": "MECP2",
+    "sign": -1,
+    "weight": 0.9,
+    "mechanism": "TET2 oxidizes 5mC to 5hmC evicting MeCP2",
+    "edgeTag": "⊣ 5hmC 去甲基化",
+    "edgeTagEn": "⊣ 5hmC Demethylate",
+    "pathways": [
+      "epigenetics"
+    ],
+    "tier": "core",
+    "branch": "dna_meth",
+    "isFeedback": false
+  },
+  {
+    "id": "ep_mecp2_hdac1",
+    "source": "MECP2",
+    "target": "HDAC1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "MeCP2 recruits HDAC1 silencing complex",
+    "edgeTag": "招募 HDAC1 鎖死",
+    "edgeTagEn": "Recruit HDAC1",
+    "pathways": [
+      "epigenetics"
+    ],
+    "tier": "core",
+    "branch": "dna_meth",
+    "isFeedback": false
+  },
+  {
+    "id": "ep_ep300_brd4",
+    "source": "EP300",
+    "target": "BRD4",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "p300 H3K27ac docks BRD4 BET reader",
+    "edgeTag": "H3K27ac 招募 BRD4",
+    "edgeTagEn": "H3K27ac Docks BRD4",
+    "pathways": [
+      "epigenetics"
+    ],
+    "tier": "core",
+    "branch": "histone_ac",
+    "isFeedback": false
+  },
+  {
+    "id": "ep_hdac1_brd4",
+    "source": "HDAC1",
+    "target": "BRD4",
+    "sign": -1,
+    "weight": 0.9,
+    "mechanism": "HDAC1 erases H3K27ac evicting BRD4",
+    "edgeTag": "⊣ 去乙醯驅離 BRD4",
+    "edgeTagEn": "⊣ Erase H3K27ac",
+    "pathways": [
+      "epigenetics"
+    ],
+    "tier": "core",
+    "branch": "histone_ac",
+    "isFeedback": false
+  },
+  {
+    "id": "ep_sirt1_brd4",
+    "source": "SIRT1",
+    "target": "BRD4",
+    "sign": -1,
+    "weight": 0.8,
+    "mechanism": "SIRT1 NAD+ deacetylation compacts chromatin",
+    "edgeTag": "⊣ NAD+ 去乙醯化",
+    "edgeTagEn": "⊣ NAD+ Deacetylate",
+    "pathways": [
+      "epigenetics"
+    ],
+    "tier": "core",
+    "branch": "histone_ac",
+    "isFeedback": false
+  },
+  {
+    "id": "ep_brd4_myc",
+    "source": "BRD4",
+    "target": "MYC",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "BRD4 super-enhancer drives MYC",
+    "edgeTag": "超級增強子 → MYC",
+    "edgeTagEn": "Super-Enhancer MYC",
+    "pathways": [
+      "epigenetics"
+    ],
+    "tier": "core",
+    "branch": "histone_ac",
+    "isFeedback": false
+  },
+  {
+    "id": "ep_brd4_polr2a",
+    "source": "BRD4",
+    "target": "POLR2A",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "BRD4 recruits P-TEFb releasing POLR2A",
+    "edgeTag": "P-TEFb 啟動轉錄延伸",
+    "edgeTagEn": "Release POLR2A",
+    "pathways": [
+      "epigenetics"
+    ],
+    "tier": "core",
+    "branch": "histone_ac",
+    "isFeedback": false
+  },
+  {
+    "id": "ep_ezh2_ring1",
+    "source": "EZH2",
+    "target": "RING1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "PRC2 H3K27me3 recruits PRC1 (RING1)",
+    "edgeTag": "H3K27me3 招募 PRC1",
+    "edgeTagEn": "Recruit PRC1",
+    "pathways": [
+      "epigenetics"
+    ],
+    "tier": "core",
+    "branch": "polycomb",
+    "isFeedback": false
+  },
+  {
+    "id": "ep_ring1_polr2a",
+    "source": "RING1",
+    "target": "POLR2A",
+    "sign": -1,
+    "weight": 0.9,
+    "mechanism": "PRC1 H2AK119ub halts POLR2A",
+    "edgeTag": "⊣ H2AK119ub 鎖死",
+    "edgeTagEn": "⊣ H2AK119ub Halt",
+    "pathways": [
+      "epigenetics"
+    ],
+    "tier": "core",
+    "branch": "polycomb",
+    "isFeedback": false
+  },
+  {
+    "id": "ep_ezh2_cdkn2a",
+    "source": "EZH2",
+    "target": "CDKN2A",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "EZH2 silences p16INK4a (CDKN2A)",
+    "edgeTag": "⊣ 沉默抑癌 p16",
+    "edgeTagEn": "⊣ Silence CDKN2A",
+    "pathways": [
+      "epigenetics"
+    ],
+    "tier": "core",
+    "branch": "polycomb",
+    "isFeedback": false
+  },
+  {
+    "id": "ep_ezh2_cdh1",
+    "source": "EZH2",
+    "target": "CDH1",
+    "sign": -1,
+    "weight": 0.9,
+    "mechanism": "EZH2 silences E-cadherin (CDH1)",
+    "edgeTag": "⊣ 沉默 E-cadherin",
+    "edgeTagEn": "⊣ Silence CDH1",
+    "pathways": [
+      "epigenetics"
+    ],
+    "tier": "core",
+    "branch": "polycomb",
+    "isFeedback": false
+  },
+  {
+    "id": "ep_kdm6a_ezh2",
+    "source": "KDM6A",
+    "target": "EZH2",
+    "sign": -1,
+    "weight": 0.85,
+    "mechanism": "UTX (KDM6A) demethylates H3K27me3 opposing EZH2",
+    "edgeTag": "⊣ 擦除 H3K27me3",
+    "edgeTagEn": "⊣ Erase H3K27me3",
+    "pathways": [
+      "epigenetics"
+    ],
+    "tier": "core",
+    "branch": "trithorax",
+    "isFeedback": false
+  },
+  {
+    "id": "ep_kmt2a_polr2a",
+    "source": "KMT2A",
+    "target": "POLR2A",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "MLL1 H3K4me3 activates promoter POLR2A",
+    "edgeTag": "H3K4me3 活化啟動子",
+    "edgeTagEn": "H3K4me3 Activate",
+    "pathways": [
+      "epigenetics"
+    ],
+    "tier": "core",
+    "branch": "trithorax",
+    "isFeedback": false
+  },
+  {
+    "id": "ep_arid1a_smarca4",
+    "source": "ARID1A",
+    "target": "SMARCA4",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "ARID1A guides SMARCA4 (SWI/SNF) to enhancers",
+    "edgeTag": "導航 SWI/SNF 停靠",
+    "edgeTagEn": "Guide SWI/SNF",
+    "pathways": [
+      "epigenetics"
+    ],
+    "tier": "core",
+    "branch": "swi_snf",
+    "isFeedback": false
+  },
+  {
+    "id": "ep_smarca4_ezh2",
+    "source": "SMARCA4",
+    "target": "EZH2",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "SWI/SNF directly evicts PRC2/EZH2 from chromatin",
+    "edgeTag": "⊣ 驅離 PRC2/EZH2",
+    "edgeTagEn": "⊣ Evict EZH2/PRC2",
+    "pathways": [
+      "epigenetics"
+    ],
+    "tier": "core",
+    "branch": "swi_snf",
+    "isFeedback": false
+  },
+  {
+    "id": "ep_smarca4_cdkn1a",
+    "source": "SMARCA4",
+    "target": "CDKN1A",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "SWI/SNF opens CDKN1A (p21) promoter",
+    "edgeTag": "打開 p21 染色質",
+    "edgeTagEn": "Open CDKN1A",
+    "pathways": [
+      "epigenetics"
+    ],
+    "tier": "core",
+    "branch": "swi_snf",
+    "isFeedback": false
+  },
+  {
+    "id": "ep_hdac1_cdkn1a",
+    "source": "HDAC1",
+    "target": "CDKN1A",
+    "sign": -1,
+    "weight": 0.9,
+    "mechanism": "HDAC1 represses p21 (CDKN1A)",
+    "edgeTag": "⊣ 關閉 p21",
+    "edgeTagEn": "⊣ Repress p21",
+    "pathways": [
+      "epigenetics"
+    ],
+    "tier": "core",
+    "branch": "histone_ac",
+    "isFeedback": false
+  },
+  {
+    "id": "pl_lif_il6st",
+    "source": "LIF",
+    "target": "IL6ST",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "LIF binds gp130/LIFR",
+    "edgeTag": "配體結合 gp130",
+    "edgeTagEn": "Bind gp130",
+    "pathways": [
+      "pluripotency"
+    ],
+    "tier": "core",
+    "branch": "lif_stat3",
+    "isFeedback": false
+  },
+  {
+    "id": "pl_il6st_jak1",
+    "source": "IL6ST",
+    "target": "JAK1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "gp130 activates JAK1",
+    "edgeTag": "活化 JAK1",
+    "edgeTagEn": "Activate JAK1",
+    "pathways": [
+      "pluripotency"
+    ],
+    "tier": "core",
+    "branch": "lif_stat3",
+    "isFeedback": false
+  },
+  {
+    "id": "pl_jak1_stat3",
+    "source": "JAK1",
+    "target": "STAT3",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "JAK1 phosphorylates STAT3 Y705",
+    "edgeTag": "+P Y705 STAT3",
+    "edgeTagEn": "+P Activate STAT3",
+    "pathways": [
+      "pluripotency"
+    ],
+    "tier": "core",
+    "branch": "lif_stat3",
+    "isFeedback": false
+  },
+  {
+    "id": "pl_stat3_klf4",
+    "source": "STAT3",
+    "target": "KLF4",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "STAT3 directly induces KLF4",
+    "edgeTag": "轉錄誘導 KLF4",
+    "edgeTagEn": "Induce KLF4",
+    "pathways": [
+      "pluripotency"
+    ],
+    "tier": "core",
+    "branch": "lif_stat3",
+    "isFeedback": false
+  },
+  {
+    "id": "pl_stat3_myc",
+    "source": "STAT3",
+    "target": "MYC",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "STAT3 induces MYC self-renewal",
+    "edgeTag": "誘導 MYC",
+    "edgeTagEn": "Induce MYC",
+    "pathways": [
+      "pluripotency"
+    ],
+    "tier": "core",
+    "branch": "lif_stat3",
+    "isFeedback": false
+  },
+  {
+    "id": "pl_wnt3a_gsk3b",
+    "source": "WNT3A",
+    "target": "GSK3B",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "WNT3A inhibits GSK3β",
+    "edgeTag": "⊣ 抑制 GSK3β",
+    "edgeTagEn": "⊣ Inhibit GSK3β",
+    "pathways": [
+      "pluripotency"
+    ],
+    "tier": "core",
+    "branch": "wnt_2i",
+    "isFeedback": false
+  },
+  {
+    "id": "pl_gsk3b_ctnnb1",
+    "source": "GSK3B",
+    "target": "CTNNB1",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "GSK3β degrades β-catenin",
+    "edgeTag": "⊣ 降解 β-Catenin",
+    "edgeTagEn": "⊣ Degrade β-Cat",
+    "pathways": [
+      "pluripotency"
+    ],
+    "tier": "core",
+    "branch": "wnt_2i",
+    "isFeedback": false
+  },
+  {
+    "id": "pl_ctnnb1_nanog",
+    "source": "CTNNB1",
+    "target": "NANOG",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "β-catenin derepresses TCF3 activating NANOG",
+    "edgeTag": "解除 TCF3 → NANOG",
+    "edgeTagEn": "Activate NANOG",
+    "pathways": [
+      "pluripotency"
+    ],
+    "tier": "core",
+    "branch": "wnt_2i",
+    "isFeedback": false
+  },
+  {
+    "id": "pl_fgf2_fgfr1",
+    "source": "FGF2",
+    "target": "FGFR1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "FGF2 activates FGFR1",
+    "edgeTag": "配體活化 FGFR1",
+    "edgeTagEn": "Activate FGFR1",
+    "pathways": [
+      "pluripotency"
+    ],
+    "tier": "core",
+    "branch": "fgf_erk",
+    "isFeedback": false
+  },
+  {
+    "id": "pl_fgfr1_mapk1",
+    "source": "FGFR1",
+    "target": "MAPK1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "FGFR1 activates ERK1/2 priming lineage exit",
+    "edgeTag": "活化 ERK (退出原始態)",
+    "edgeTagEn": "ERK Lineage Priming",
+    "pathways": [
+      "pluripotency"
+    ],
+    "tier": "core",
+    "branch": "fgf_erk",
+    "isFeedback": false
+  },
+  {
+    "id": "pl_mapk1_nanog",
+    "source": "MAPK1",
+    "target": "NANOG",
+    "sign": -1,
+    "weight": 0.85,
+    "mechanism": "ERK represses NANOG triggering naive exit",
+    "edgeTag": "⊣ 壓低 NANOG",
+    "edgeTagEn": "⊣ Repress NANOG",
+    "pathways": [
+      "pluripotency"
+    ],
+    "tier": "core",
+    "branch": "fgf_erk",
+    "isFeedback": false
+  },
+  {
+    "id": "pl_mapk1_gata6",
+    "source": "MAPK1",
+    "target": "GATA6",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "ERK promotes GATA6 endoderm priming",
+    "edgeTag": "推動 GATA6 分化",
+    "edgeTagEn": "Prime GATA6",
+    "pathways": [
+      "pluripotency"
+    ],
+    "tier": "core",
+    "branch": "fgf_erk",
+    "isFeedback": false
+  },
+  {
+    "id": "pl_bmp4_smad1",
+    "source": "BMP4",
+    "target": "SMAD1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "BMP4 phosphorylates SMAD1",
+    "edgeTag": "+P 活化 SMAD1",
+    "edgeTagEn": "+P Activate SMAD1",
+    "pathways": [
+      "pluripotency"
+    ],
+    "tier": "core",
+    "branch": "bmp_id1",
+    "isFeedback": false
+  },
+  {
+    "id": "pl_smad1_id1",
+    "source": "SMAD1",
+    "target": "ID1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "SMAD1 induces ID1 neural brake",
+    "edgeTag": "誘導 ID1 擋神經分化",
+    "edgeTagEn": "Induce ID1",
+    "pathways": [
+      "pluripotency"
+    ],
+    "tier": "core",
+    "branch": "bmp_id1",
+    "isFeedback": false
+  },
+  {
+    "id": "pl_id1_pax6",
+    "source": "ID1",
+    "target": "PAX6",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "ID1 blocks PAX6 neuroectoderm commitment",
+    "edgeTag": "⊣ 阻斷神經分化",
+    "edgeTagEn": "⊣ Block Neural Fate",
+    "pathways": [
+      "pluripotency"
+    ],
+    "tier": "core",
+    "branch": "bmp_id1",
+    "isFeedback": false
+  },
+  {
+    "id": "pl_tgfb1_smad3",
+    "source": "TGFB1",
+    "target": "SMAD3",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "Activin/TGF-β activates SMAD2/3",
+    "edgeTag": "+P SMAD2/3",
+    "edgeTagEn": "+P SMAD2/3",
+    "pathways": [
+      "pluripotency"
+    ],
+    "tier": "core",
+    "branch": "core_osn",
+    "isFeedback": false
+  },
+  {
+    "id": "pl_smad3_nanog",
+    "source": "SMAD3",
+    "target": "NANOG",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "SMAD3 supports NANOG expression",
+    "edgeTag": "維持 NANOG",
+    "edgeTagEn": "Support NANOG",
+    "pathways": [
+      "pluripotency"
+    ],
+    "tier": "core",
+    "branch": "core_osn",
+    "isFeedback": false
+  },
+  {
+    "id": "pl_pou5f1_sox2",
+    "source": "POU5F1",
+    "target": "SOX2",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "OCT4 and SOX2 co-activate each other",
+    "edgeTag": "OS 異二聚體互助",
+    "edgeTagEn": "OCT4-SOX2 Loop",
+    "pathways": [
+      "pluripotency"
+    ],
+    "tier": "core",
+    "branch": "core_osn",
+    "isFeedback": true
+  },
+  {
+    "id": "pl_pou5f1_nanog",
+    "source": "POU5F1",
+    "target": "NANOG",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "OCT4/SOX2 activates NANOG",
+    "edgeTag": "活化核心 NANOG",
+    "edgeTagEn": "Activate NANOG",
+    "pathways": [
+      "pluripotency"
+    ],
+    "tier": "core",
+    "branch": "core_osn",
+    "isFeedback": false
+  },
+  {
+    "id": "pl_sox2_nanog",
+    "source": "SOX2",
+    "target": "NANOG",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "SOX2 co-activates NANOG",
+    "edgeTag": "協同活化 NANOG",
+    "edgeTagEn": "Co-activate NANOG",
+    "pathways": [
+      "pluripotency"
+    ],
+    "tier": "core",
+    "branch": "core_osn",
+    "isFeedback": false
+  },
+  {
+    "id": "pl_klf4_nanog",
+    "source": "KLF4",
+    "target": "NANOG",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "KLF4 activates NANOG enhancer",
+    "edgeTag": "開啟 NANOG",
+    "edgeTagEn": "Activate NANOG",
+    "pathways": [
+      "pluripotency"
+    ],
+    "tier": "core",
+    "branch": "core_osn",
+    "isFeedback": false
+  },
+  {
+    "id": "pl_nanog_gata6",
+    "source": "NANOG",
+    "target": "GATA6",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "NANOG represses GATA6 endoderm fate",
+    "edgeTag": "⊣ 壓制內胚層 GATA6",
+    "edgeTagEn": "⊣ Repress GATA6",
+    "pathways": [
+      "pluripotency"
+    ],
+    "tier": "core",
+    "branch": "fate_out",
+    "isFeedback": false
+  },
+  {
+    "id": "pl_pou5f1_pax6",
+    "source": "POU5F1",
+    "target": "PAX6",
+    "sign": -1,
+    "weight": 0.9,
+    "mechanism": "OCT4 represses PAX6 neuroectoderm",
+    "edgeTag": "⊣ 壓制神經 PAX6",
+    "edgeTagEn": "⊣ Repress PAX6",
+    "pathways": [
+      "pluripotency"
+    ],
+    "tier": "core",
+    "branch": "fate_out",
+    "isFeedback": false
+  },
+  {
+    "id": "pl_myc_tert",
+    "source": "MYC",
+    "target": "TERT",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "MYC activates Telomerase (TERT)",
+    "edgeTag": "開啟端粒酶 TERT",
+    "edgeTagEn": "Activate TERT",
+    "pathways": [
+      "pluripotency"
+    ],
+    "tier": "core",
+    "branch": "fate_out",
+    "isFeedback": false
+  },
+  {
+    "id": "pl_klf4_tert",
+    "source": "KLF4",
+    "target": "TERT",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "KLF4 supports TERT immortality",
+    "edgeTag": "維持端粒酶",
+    "edgeTagEn": "Support TERT",
+    "pathways": [
+      "pluripotency"
+    ],
+    "tier": "core",
+    "branch": "fate_out",
+    "isFeedback": false
   }
 ]

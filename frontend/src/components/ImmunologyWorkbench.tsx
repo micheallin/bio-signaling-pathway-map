@@ -261,7 +261,7 @@ export function ImmunologyWorkbench({
             <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
               <ArrowLeft size={13} />
               <span>
-                {pick("切回通用細胞（22 胞內路徑）", "Back to Generic Cell (22 Pathways)")}
+                {pick("切回通用細胞（27 胞內路徑）", "Back to Generic Cell (27 Pathways)")}
               </span>
             </span>
           </button>

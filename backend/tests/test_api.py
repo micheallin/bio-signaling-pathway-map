@@ -12,13 +12,13 @@ def test_health_and_unified_pool_stats():
     body = resp.json()
     assert body["status"] == "ok"
     assert body["architecture"] == "unified_knowledge_graph_pool_v2"
-    assert body["pathways_loaded"] == 22
-    assert body["pool"]["total_proteins"] >= 210
-    assert body["pool"]["shared_hub_proteins"] >= 45
+    assert body["pathways_loaded"] == 27
+    assert body["pool"]["total_proteins"] >= 280
+    assert body["pool"]["shared_hub_proteins"] >= 55
 
     stats_resp = client.get("/api/pool/stats")
     assert stats_resp.status_code == 200
-    assert stats_resp.json()["total_interactions"] >= 310
+    assert stats_resp.json()["total_interactions"] >= 420
 
 
 def test_tgfb_core_vs_full_non_smad_extraction_and_crosstalk():
@@ -276,5 +276,47 @@ def test_batch2_drive_pathways_v51():
     assert fib["ACTA2"]["predicted_activity"] > 0.5
     assert fib["COL1A1"]["predicted_activity"] > 0.5
     assert fib["CCN2"]["predicted_activity"] > 0.4
+
+
+def test_batch3_drive_pathways_v52():
+    # 1. Cell Cycle: CCND1 + CCNB1 drives E2F1, CDK1, PLK1, and Separase (ESPL1); Palbociclib (CDK4 KO) arrests E2F1
+    cc_on = client.post("/api/simulate", json={"pathway_id": "cell_cycle", "perturbations": {"CCND1": 1.8, "CCNB1": 1.6}}).json()["nodes"]
+    assert cc_on["E2F1"]["predicted_activity"] > 0.45
+    assert cc_on["CDK1"]["predicted_activity"] > 0.35
+    assert cc_on["ESPL1"]["predicted_activity"] > 0.25
+    cc_palbo = client.post("/api/simulate", json={"pathway_id": "cell_cycle", "perturbations": {"CCND1": 1.5, "CDK4": -2.0}}).json()["nodes"]
+    assert cc_palbo["E2F1"]["predicted_activity"] < -0.45
+
+    # 2. Nuclear Receptor: Dexamethasone (NR3C1 OE) induces GILZ & transrepresses NF-kB (RELA); Enzalutamide (AR KO) drops PSA (KLK3)
+    nr_dex = client.post("/api/simulate", json={"pathway_id": "nuclear_receptor", "perturbations": {"NR3C1": 1.9}}).json()["nodes"]
+    assert nr_dex["TSC22D3"]["predicted_activity"] > 0.6
+    assert nr_dex["RELA"]["predicted_activity"] < -0.6
+    nr_enz = client.post("/api/simulate", json={"pathway_id": "nuclear_receptor", "perturbations": {"AR": -1.8}}).json()["nodes"]
+    assert nr_enz["KLK3"]["predicted_activity"] < -0.6
+
+    # 3. Cytoskeleton: RAC1 + CDC42 drives ARP2/3 -> ACTB & suppresses STMN1; GSK3B OE collapses MAPT -> TUBA1A -> KIF5B
+    cy_mig = client.post("/api/simulate", json={"pathway_id": "cytoskeleton", "perturbations": {"RAC1": 1.8, "CDC42": 1.6}}).json()["nodes"]
+    assert cy_mig["ACTR2"]["predicted_activity"] > 0.6
+    assert cy_mig["ACTB"]["predicted_activity"] > 0.5
+    cy_tau = client.post("/api/simulate", json={"pathway_id": "cytoskeleton", "perturbations": {"GSK3B": 1.9}}).json()["nodes"]
+    assert cy_tau["MAPT"]["predicted_activity"] < -0.6
+    assert cy_tau["TUBA1A"]["predicted_activity"] < -0.4
+    assert cy_tau["KIF5B"]["predicted_activity"] < -0.3
+
+    # 4. Epigenetics: BETi (BRD4 KO) + HDACi (HDAC1 KO) drops MYC and reactivates CDKN1A; EZH2i reactivates CDKN2A
+    ep_tx = client.post("/api/simulate", json={"pathway_id": "epigenetics", "perturbations": {"BRD4": -1.9, "HDAC1": -1.7}}).json()["nodes"]
+    assert ep_tx["MYC"]["predicted_activity"] < -0.6
+    assert ep_tx["CDKN1A"]["predicted_activity"] > 0.4
+    ep_ezh = client.post("/api/simulate", json={"pathway_id": "epigenetics", "perturbations": {"EZH2": -2.0}}).json()["nodes"]
+    assert ep_ezh["CDKN2A"]["predicted_activity"] > 0.6
+
+    # 5. ESC Pluripotency: 2i+LIF boosts NANOG & represses GATA6; OCT4 KO + FGF2 + BMP4 KO unleashes GATA6 & PAX6
+    pl_2i = client.post("/api/simulate", json={"pathway_id": "pluripotency", "perturbations": {"LIF": 1.8, "GSK3B": -1.8, "MAPK1": -1.8}}).json()["nodes"]
+    assert pl_2i["NANOG"]["predicted_activity"] > 0.45
+    assert pl_2i["GATA6"]["predicted_activity"] < -0.5
+    pl_diff = client.post("/api/simulate", json={"pathway_id": "pluripotency", "perturbations": {"POU5F1": -1.8, "FGF2": 1.6, "BMP4": -1.6}}).json()["nodes"]
+    assert pl_diff["GATA6"]["predicted_activity"] > 0.4
+    assert pl_diff["PAX6"]["predicted_activity"] > 0.5
+
 
 
