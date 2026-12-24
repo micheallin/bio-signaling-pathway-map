@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Activity, Database, Dna, RotateCcw, Server } from "lucide-react";
+import { Activity, Database, Dna, RotateCcw, Scale, Server } from "lucide-react";
 import { BackendHealth } from "@/lib/types";
 
 interface HeaderProps {
@@ -13,6 +13,7 @@ interface HeaderProps {
   backendHealth: BackendHealth | null;
   engineUrl: string;
   onOpenEngineTab: () => void;
+  onOpenLegal: () => void;
   activePerturbationCount: number;
   onResetPerturbations: () => void;
 }
@@ -26,6 +27,7 @@ export function Header({
   backendHealth,
   engineUrl,
   onOpenEngineTab,
+  onOpenLegal,
   activePerturbationCount,
   onResetPerturbations,
 }: HeaderProps) {
@@ -95,6 +97,18 @@ export function Header({
         )}
 
         <button
+          id="btn-legal-info"
+          type="button"
+          className="btn btn-sm legal-header-btn"
+          onClick={onOpenLegal}
+          title="檢視路徑資料來源、隱私權政策與研究免責聲明"
+        >
+          <Scale size={13} />
+          <span className="legal-btn-full">來源與聲明</span>
+          <span className="legal-btn-short">聲明</span>
+        </button>
+
+        <button
           id="btn-engine-status"
           type="button"
           className={`engine-chip ${isRemote ? "connected" : ""}`}
@@ -103,12 +117,12 @@ export function Header({
         >
           <span className={`status-dot ${isRemote ? "remote" : ""}`} />
           <Server size={13} />
-          <span>
+          <span className="engine-chip-text">
             {isRemote
               ? backendHealth?.ready_for_h5ad
                 ? "Colab / FastAPI"
                 : "FastAPI 已連線"
-              : "內建圖譜引擎"}
+              : "內建引擎"}
           </span>
         </button>
       </div>

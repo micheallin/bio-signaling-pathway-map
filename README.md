@@ -17,7 +17,8 @@
 | **[系統架構與開發手冊 (`docs/ARCHITECTURE.md`)](docs/ARCHITECTURE.md)** | 開發者、生資人員、AI | 統一蛋白池 Schema、動態子圖擷取、自動排版、擾動公式與新增路徑 SOP |
 | **[互動式架構與檔案相依圖 (`docs/architecture-map.html`)](docs/architecture-map.html)** | 開發者、AI、教學展示 | 用瀏覽器開啟即可點擊各檔案，追蹤上下游相依與 4 條核心資料流 |
 | **[工具與免費平台說明 (`docs/TOOLS_AND_STACK.md`)](docs/TOOLS_AND_STACK.md)** | 開發者、部署維護者 | Next.js / React Flow / FastAPI / Colab / MyGene 與免費上架比較 |
-| **[開發紀錄檔 (`docs/DEVLOG.md`)](docs/DEVLOG.md)** | 團隊與追蹤歷史 | v0.1 → v3.5 完整版本演進、設計轉向與除錯紀錄 |
+| **[來源聲明、隱私權與法律條款 (`docs/LEGAL_AND_SOURCES.md`)](docs/LEGAL_AND_SOURCES.md)** | 所有使用者、法務與審查者 | 14 條路徑官方參考網頁（Nature / KEGG / OmniPath）、零蒐集隱私權政策與非醫療免責聲明 |
+| **[開發紀錄檔 (`docs/DEVLOG.md`)](docs/DEVLOG.md)** | 團隊與追蹤歷史 | v0.1 → v3.6 完整版本演進、設計轉向與除錯紀錄 |
 | **[待辦事項與路線圖 (`docs/TODO.md`)](docs/TODO.md)** | 專案規劃者 | 已完成清單與 P0～P3 後續擴充規劃 |
 
 ---

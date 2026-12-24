@@ -18,6 +18,7 @@ import {
   SimulationResult,
 } from "@/lib/types";
 import { OrganelleId } from "./InteractiveCellStage";
+import { LegalTab } from "./LegalModal";
 
 interface LeftNavigatorProps {
   centerMode: "cell" | "pathway" | "pool";
@@ -42,6 +43,7 @@ interface LeftNavigatorProps {
   onChangePerturbation: (geneId: string, value: number) => void;
   onResetPerturbations: () => void;
   onSelectNode: (nodeId: string) => void;
+  onOpenLegal?: (tab: LegalTab) => void;
   // Mobile collapsible state (used on <= 1024px viewports)
   mobileOpen?: boolean;
   onToggleMobile?: () => void;
@@ -97,6 +99,7 @@ export function LeftNavigator({
   onChangePerturbation,
   onResetPerturbations,
   onSelectNode,
+  onOpenLegal,
   mobileOpen = false,
   onToggleMobile,
   mobileSummary,
@@ -367,8 +370,35 @@ export function LeftNavigator({
           <span>搜尋全部蛋白池 ({totalPoolProteins})</span>
         </button>
         <p className="pedagogical-note">
-          通用細胞教學模型（非真實比例）；可隨時於右側比對真實實驗數據。
+          通用細胞教學模型（非真實比例）；僅供學術教學與研究輔助，非醫療用途。
         </p>
+        {onOpenLegal && (
+          <div className="rail-legal-links" aria-label="法律與來源連結">
+            <button
+              type="button"
+              className="rail-legal-link"
+              onClick={() => onOpenLegal("sources")}
+            >
+              參考來源
+            </button>
+            <span>·</span>
+            <button
+              type="button"
+              className="rail-legal-link"
+              onClick={() => onOpenLegal("privacy")}
+            >
+              隱私權政策
+            </button>
+            <span>·</span>
+            <button
+              type="button"
+              className="rail-legal-link"
+              onClick={() => onOpenLegal("disclaimer")}
+            >
+              免責聲明
+            </button>
+          </div>
+        )}
       </section>
       </div>
     </aside>

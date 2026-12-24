@@ -38,6 +38,7 @@ import {
 import { ProteinPoolExplorer } from "@/components/ProteinPoolExplorer";
 import { PathwayCanvas } from "@/components/PathwayCanvas";
 import { InspectorPanel, InspectorTab } from "@/components/InspectorPanel";
+import { LegalModal, LegalTab } from "@/components/LegalModal";
 
 type CenterMode = "cell" | "pathway" | "pool";
 
@@ -124,6 +125,13 @@ export default function HomePage() {
   const [savedScenarios, setSavedScenarios] = useState<SavedScenario[]>([]);
   const [mobileTopOpen, setMobileTopOpen] = useState(false);
   const [mobileBottomOpen, setMobileBottomOpen] = useState(false);
+  const [legalOpen, setLegalOpen] = useState(false);
+  const [legalTab, setLegalTab] = useState<LegalTab>("sources");
+
+  const handleOpenLegal = (tab: LegalTab = "sources") => {
+    setLegalTab(tab);
+    setLegalOpen(true);
+  };
 
   useEffect(() => {
     let active = true;
@@ -459,6 +467,7 @@ export default function HomePage() {
           setMobileTopOpen(false);
           setMobileBottomOpen(true);
         }}
+        onOpenLegal={() => handleOpenLegal("sources")}
         activePerturbationCount={Object.keys(perturbations).length}
         onResetPerturbations={handleResetPerturbations}
       />
@@ -496,6 +505,7 @@ export default function HomePage() {
             setMobileTopOpen(false);
             setMobileBottomOpen(true);
           }}
+          onOpenLegal={handleOpenLegal}
           mobileOpen={mobileTopOpen}
           onToggleMobile={() => {
             setMobileTopOpen((prev) => {
@@ -595,6 +605,13 @@ export default function HomePage() {
           />
         )}
       </div>
+
+      <LegalModal
+        open={legalOpen}
+        activeTab={legalTab}
+        onChangeTab={setLegalTab}
+        onClose={() => setLegalOpen(false)}
+      />
     </div>
   );
 }
