@@ -3068,6 +3068,7 @@ button {
 }
 
 .imm-scenario-compact {
+  flex-shrink: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -3232,11 +3233,12 @@ button {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  flex: 1;
+  flex: 1 0 auto;
   min-height: 0;
 }
 
 .imm-scenario-banner {
+  flex-shrink: 0;
   background: rgba(255, 255, 255, 0.92);
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
@@ -3300,22 +3302,26 @@ button {
 }
 
 .imm-svg-card {
-  flex: 1;
-  min-height: 400px;
+  flex: 1 0 auto;
+  min-height: 440px;
   background: rgba(255, 255, 255, 0.86);
   border: 1px solid var(--border-subtle);
   border-radius: 14px;
-  padding: 8px;
+  padding: 10px;
   box-shadow: var(--shadow-sm);
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
 }
 
 .imm-svg {
   width: 100%;
   height: auto;
-  max-height: 620px;
+  max-width: 100%;
+  max-height: 600px;
+  aspect-ratio: 980 / 680;
+  display: block;
   user-select: none;
 }
 

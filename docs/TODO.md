@@ -11,14 +11,20 @@
 - [x] 擴充至 10 條經典路徑（加入 Notch、Hippo/YAP-TAZ、GPCR/cAMP-PKA、p53/細胞凋亡）
 - [x] 建立完整專案文件體系（`PROJECT_OVERVIEW.md`、`ARCHITECTURE.md`、`DEVLOG.md`、`TODO.md`、`TOOLS_AND_STACK.md`、`architecture-map.html`）
 - [x] 擴充至 **14 條經典路徑**（加入 Hedgehog/GLI、AMPK/自噬、Integrin/FAK 黏附、ER Stress/UPR）並新增「內質網 (ER)」獨立可點胞器
-- [x] 加入 GitHub Pages 免費公開靜態網站自動部署流程（`.github/workflows/deploy-pages.yml`）
+- [x] 加入 GitHub Pages 免費公開靜態網站自動部署流程（`.github/workflows/deploy-pages.yml`，已上線 `https://micheallin.github.io/bio-signaling-pathway-map/`）
+- [x] 建立獨立「免疫研究支線」（12 種核心免疫細胞圖鑑 ＋ 28 條誰抓誰／誰找誰互動戰場 ＋ 6 劇本 ＋ 5 干預開關）
+- [x] 完成全站中英雙語一鍵切換（`中文 / EN`）與頂部精簡懸停展開列
 
 ---
 
-## 近期優先（P0 / P1 — 短期可做）
+## 近期優先（P0 / P1 — 下個大改版重點）
 
-- [ ] **開啟 GitHub Pages 公開網址**  
-  使用者到 GitHub Repo `Settings → Pages` 將 Source 設為 `GitHub Actions`，確認 `https://micheallin.github.io/bio-signaling-pathway-map/` 公開上線。
+- [ ] **視覺大改版：導入 NIH NIAID BioArt 公領域生醫向量插畫（下個大改版核心）**  
+  參考來源：[NIH NIAID BioArt — Immunology & Cells (`bioartCategory=500047`)](https://bioart.niaid.nih.gov/discover?bioartCategory=500047)（美國國衛院 NIAID 釋出的公領域生醫插畫資源，無商用／學術版權疑慮）。  
+  規劃將目前的手繪幾何 SVG 全面升級為接近期刊級（BioRender 風格）的高質感生醫向量圖：
+  - **12 種免疫細胞圖示**：巨噬細胞、樹突細胞、嗜中性球、單核球、肥大細胞、NK、CD4+/CD8+ T、B/漿細胞、Treg、MDSC、腫瘤細胞。
+  - **2D 通用細胞與胞器／受體**：雙層磷脂膜、內質網、粒線體、高基氏體、細胞核、各型跨膜受體（RTK / GPCR / Integrin / Notch / TGFBR）。
+  - 同步在「來源與聲明」彈窗中正式標註 NIH NIAID BioArt 來源致謝。
 - [ ] **跨路徑「全細胞擾動連動」模式**  
   目前擾動是在單一抽出的路徑子圖內計算；下一步可支援「全池模擬模式」，點一顆交會樞紐（如 `AKT1` 或 `RHOA`）同時回報全細胞 14 條路徑受影響程度排行榜。
 - [ ] **新手互動教學導覽（Guided Walkthrough）**  
