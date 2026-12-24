@@ -6,6 +6,8 @@ import {
   Bookmark,
   BookOpen,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Database,
   ExternalLink,
   FileSpreadsheet,
@@ -71,6 +73,8 @@ interface InspectorPanelProps {
   onSaveCurrentScenario: (title: string, notes: string) => void;
   onLoadScenario: (scenario: SavedScenario) => void;
   onDeleteScenario: (id: string) => void;
+  mobileOpen?: boolean;
+  onToggleMobile?: () => void;
 }
 
 const QUICK_PERTS = [
@@ -123,6 +127,8 @@ export function InspectorPanel({
   onSaveCurrentScenario,
   onLoadScenario,
   onDeleteScenario,
+  mobileOpen = false,
+  onToggleMobile,
 }: InspectorPanelProps) {
   const [myGeneState, setMyGeneState] = useState<{
     symbol: string | null;
@@ -237,7 +243,37 @@ export function InspectorPanel({
     comparison?.rows.filter((r) => r.status === "discordant") ?? [];
 
   return (
-    <aside className="right-panel" aria-label="基因註解、實驗比對與引擎設定面板">
+    <aside
+      className={`right-panel ${mobileOpen ? "mobile-open" : "mobile-collapsed"}`}
+      aria-label="基因註解、實驗比對與引擎設定面板"
+    >
+      {/* Mobile-only collapsible bottom drawer bar */}
+      <div className="mobile-panel-bar mobile-bottom-bar">
+        <button
+          id="mobile-toggle-bottom"
+          type="button"
+          className="mobile-panel-trigger"
+          aria-expanded={mobileOpen}
+          onClick={onToggleMobile}
+        >
+          <span className="mobile-panel-left">
+            <BookOpen size={14} className="mobile-bar-icon" />
+            <span className="mobile-panel-title">
+              參與蛋白 ({participatingProteins.length})
+            </span>
+            {selectedNode && (
+              <span className="mobile-panel-badge mono">
+                {selectedNode.symbol}
+              </span>
+            )}
+          </span>
+          <span className="mobile-panel-action">
+            <span>{mobileOpen ? "收合" : "展開詳解"}</span>
+            {mobileOpen ? <ChevronDown size={15} /> : <ChevronUp size={15} />}
+          </span>
+        </button>
+      </div>
+
       <div className="inspector-tabs" role="tablist">
         <button
           id="tab-gene"

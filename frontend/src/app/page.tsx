@@ -122,6 +122,8 @@ export default function HomePage() {
   );
   const [isCheckingEngine, setIsCheckingEngine] = useState(false);
   const [savedScenarios, setSavedScenarios] = useState<SavedScenario[]>([]);
+  const [mobileTopOpen, setMobileTopOpen] = useState(false);
+  const [mobileBottomOpen, setMobileBottomOpen] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -223,6 +225,7 @@ export default function HomePage() {
       setSelectedNodeId(list[0].id);
     }
     setActiveTab("gene");
+    setMobileTopOpen(false);
   };
 
   const handleOpenPathway = (
@@ -245,6 +248,8 @@ export default function HomePage() {
     setUploadError(null);
     setViewMode("simulation");
     setActiveTab("gene");
+    setMobileTopOpen(false);
+    setMobileBottomOpen(false);
   };
 
   const handleExploreFromProtein = (symbol: string) => {
@@ -258,6 +263,8 @@ export default function HomePage() {
     setUploadError(null);
     setViewMode("simulation");
     setActiveTab("gene");
+    setMobileTopOpen(false);
+    setMobileBottomOpen(false);
   };
 
   const handleChangeDetailLevel = (nextDetail: DetailLevel) => {
@@ -422,18 +429,35 @@ export default function HomePage() {
     setSavedScenarios(deleteScenario(id));
   };
 
+  const mobileTopSummary =
+    centerMode === "pathway"
+      ? pathway.shortName
+      : centerMode === "pool"
+        ? `蛋白池 (${POOL_PROTEINS.length})`
+        : selectedOrganelle
+          ? ORGANELLE_LABELS_ZH[selectedOrganelle].split("（")[0]
+          : "互動細胞";
+
   return (
     <div className="app-shell">
       <Header
         centerMode={centerMode}
         contextBreadcrumb={contextBreadcrumb}
-        onGoCell={() => setCenterMode("cell")}
-        onGoPool={() => setCenterMode("pool")}
+        onGoCell={() => {
+          setCenterMode("cell");
+          setMobileTopOpen(false);
+        }}
+        onGoPool={() => {
+          setCenterMode("pool");
+          setMobileTopOpen(false);
+        }}
         totalPoolProteins={POOL_PROTEINS.length}
         backendHealth={backendHealth}
         engineUrl={engineUrl}
         onOpenEngineTab={() => {
           setActiveTab("engine");
+          setMobileTopOpen(false);
+          setMobileBottomOpen(true);
         }}
         activePerturbationCount={Object.keys(perturbations).length}
         onResetPerturbations={handleResetPerturbations}
@@ -447,20 +471,40 @@ export default function HomePage() {
           entries={POOL_ENTRIES}
           activePathwayId={query.kind === "pathway" ? query.pathwayId : null}
           onOpenPathway={handleOpenPathway}
-          onBackToCell={() => setCenterMode("cell")}
-          onOpenPool={() => setCenterMode("pool")}
+          onBackToCell={() => {
+            setCenterMode("cell");
+            setMobileTopOpen(false);
+          }}
+          onOpenPool={() => {
+            setCenterMode("pool");
+            setMobileTopOpen(false);
+          }}
           totalPoolProteins={POOL_PROTEINS.length}
           activePathway={centerMode === "pathway" ? pathway : null}
           perturbations={perturbations}
           simulation={centerMode === "pathway" ? simulation : null}
           activePresetId={activePresetId}
-          onApplyPreset={handleApplyPreset}
+          onApplyPreset={(pid, perts, recDetail) => {
+            handleApplyPreset(pid, perts, recDetail);
+            setMobileTopOpen(false);
+          }}
           onChangePerturbation={handleChangePerturbation}
           onResetPerturbations={handleResetPerturbations}
           onSelectNode={(nid) => {
             setSelectedNodeId(nid);
             setActiveTab("gene");
+            setMobileTopOpen(false);
+            setMobileBottomOpen(true);
           }}
+          mobileOpen={mobileTopOpen}
+          onToggleMobile={() => {
+            setMobileTopOpen((prev) => {
+              const next = !prev;
+              if (next) setMobileBottomOpen(false);
+              return next;
+            });
+          }}
+          mobileSummary={mobileTopSummary}
         />
 
         {centerMode === "cell" && (
@@ -471,6 +515,8 @@ export default function HomePage() {
             onSelectProtein={(sym) => {
               setSelectedNodeId(sym);
               setActiveTab("gene");
+              setMobileTopOpen(false);
+              setMobileBottomOpen(true);
             }}
             selectedProteinSymbol={selectedNode?.symbol ?? null}
           />
@@ -489,6 +535,8 @@ export default function HomePage() {
             onSelectNode={(nid) => {
               setSelectedNodeId(nid);
               setActiveTab("gene");
+              setMobileTopOpen(false);
+              setMobileBottomOpen(true);
             }}
           />
         )}
@@ -536,6 +584,14 @@ export default function HomePage() {
             onSaveCurrentScenario={handleSaveCurrentScenario}
             onLoadScenario={handleLoadScenario}
             onDeleteScenario={handleDeleteScenario}
+            mobileOpen={mobileBottomOpen}
+            onToggleMobile={() => {
+              setMobileBottomOpen((prev) => {
+                const next = !prev;
+                if (next) setMobileTopOpen(false);
+                return next;
+              });
+            }}
           />
         )}
       </div>

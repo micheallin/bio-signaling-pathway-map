@@ -1,7 +1,16 @@
 "use client";
 
 import React from "react";
-import { ArrowLeft, Database, RotateCcw, Sparkles, X } from "lucide-react";
+import {
+  ArrowLeft,
+  ChevronDown,
+  ChevronUp,
+  Database,
+  Layers,
+  RotateCcw,
+  Sparkles,
+  X,
+} from "lucide-react";
 import {
   DetailLevel,
   PathwayDefinition,
@@ -33,6 +42,10 @@ interface LeftNavigatorProps {
   onChangePerturbation: (geneId: string, value: number) => void;
   onResetPerturbations: () => void;
   onSelectNode: (nodeId: string) => void;
+  // Mobile collapsible state (used on <= 1024px viewports)
+  mobileOpen?: boolean;
+  onToggleMobile?: () => void;
+  mobileSummary?: string;
 }
 
 const ORGANELLE_ITEMS: Array<{
@@ -84,13 +97,54 @@ export function LeftNavigator({
   onChangePerturbation,
   onResetPerturbations,
   onSelectNode,
+  mobileOpen = false,
+  onToggleMobile,
+  mobileSummary,
 }: LeftNavigatorProps) {
   const activeEntries = Object.entries(perturbations).filter(
     ([, val]) => Math.abs(val) > 0.01
   );
 
   return (
-    <aside className="left-rail" aria-label="胞器與訊息傳遞路徑導覽欄">
+    <aside
+      className={`left-rail ${mobileOpen ? "mobile-open" : "mobile-collapsed"}`}
+      aria-label="胞器與訊息傳遞路徑導覽欄"
+    >
+      {/* Mobile-only collapsible header bar */}
+      <div className="mobile-panel-bar mobile-top-bar">
+        <button
+          id="mobile-toggle-top"
+          type="button"
+          className="mobile-panel-trigger"
+          aria-expanded={mobileOpen}
+          onClick={onToggleMobile}
+        >
+          <span className="mobile-panel-left">
+            <Layers size={14} className="mobile-bar-icon" />
+            <span className="mobile-panel-title">胞器 / {entries.length} 條路徑</span>
+            {mobileSummary && (
+              <span className="mobile-panel-badge">{mobileSummary}</span>
+            )}
+          </span>
+          <span className="mobile-panel-action">
+            <span>{mobileOpen ? "收合" : "展開"}</span>
+            {mobileOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+          </span>
+        </button>
+        {centerMode !== "cell" && (
+          <button
+            type="button"
+            className="mobile-mini-back"
+            onClick={onBackToCell}
+            title="回到互動細胞本體"
+          >
+            <ArrowLeft size={13} />
+            <span>細胞</span>
+          </button>
+        )}
+      </div>
+
+      <div className="left-rail-body">
       {centerMode !== "cell" && (
         <button
           id="btn-back-to-cell"
@@ -316,6 +370,7 @@ export function LeftNavigator({
           通用細胞教學模型（非真實比例）；可隨時於右側比對真實實驗數據。
         </p>
       </section>
+      </div>
     </aside>
   );
 }

@@ -4,6 +4,16 @@
 
 ---
 
+## 2026-12-24 — v3.6：手機版上下可摺疊面板與中欄最大化優化
+
+### 本次修正
+- **手機版 (`<= 1024px`) 上下雙折疊面板**：
+  - 上方導覽欄（[`LeftNavigator`](../frontend/src/components/LeftNavigator.tsx)）與下方蛋白詳解欄（[`InspectorPanel`](../frontend/src/components/InspectorPanel.tsx)）預設收合為緊湊膠囊列，並採互斥展開（`max-height: 44–48dvh`），讓中間的互動細胞與訊息傳遞路徑畫布立刻佔滿 **~75–82%** 手機螢幕高度。
+  - 點選任一路徑或胞器後自動收合上方選單；點選畫布上任一蛋白節點自動展開下方詳解，再點一鍵即可收合。
+  - 同步更新獨立互動預覽檔 `SignalingMap_Preview.html`。
+
+---
+
 ## 2026-12-23 — v3.5：完整專案文件體系、擴充至 14 條路徑（涵蓋 ER 胞器）與 GitHub Pages 免費公開部署
 
 ### 本次新增與變更
