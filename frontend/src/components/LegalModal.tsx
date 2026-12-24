@@ -134,6 +134,16 @@ const INFRA_REFERENCES = [
     desc: "Colab 單細胞參考圖譜映射與路徑活性推估開源管線（Theis Lab）",
     url: "https://github.com/theislab/archmap_data",
   },
+  {
+    name: "Cell Signaling Technology — Overview of Immunology",
+    desc: "免疫系統造血分化譜系（骨髓系／淋巴系）與經典受體分類教學參考（本平台所有圖表皆為原創重繪向量 SVG，未使用外部著作權圖片）",
+    url: "https://www.cellsignal.com/science-resources/overview-of-immunology",
+  },
+  {
+    name: "Cusabio — NK Cell Receptors (KAR / KIR)",
+    desc: "NK 細胞激活性受體（ITAM）與抑制性受體（ITIM）分類與分子清單參考（本平台圖解皆為原創重繪向量 SVG）",
+    url: "https://www.cusabio.cn/receptor/NK-cell-Receptor.html",
+  },
 ];
 
 export function LegalModal({

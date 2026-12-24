@@ -4,6 +4,18 @@
 
 ---
 
+## 2026-12-24 — v4.3：補齊免疫圖鑑經典視覺圖解（12 細胞表面受體結構圖 ＋ 造血分化譜系圖）
+
+### 本次新增與變更
+- **原創互動向量圖解元件（[`ImmunologyDiagrams.tsx`](../frontend/src/components/ImmunologyDiagrams.tsx)）**：
+  - **`CellReceptorBlueprint`（12 細胞全覆蓋表面受體結構圖）**：繪製跨膜磷脂雙層、胞外配體結合介面與胞內 ITAM / ITIM 下游訊號圖解，涵蓋經典 **NK 細胞激活性 (KAR: CD16 / NKG2D / NKp30-44-46 / DNAM-1) vs. 抑制性 (KIR / NKG2A / TIGIT / PD-1) 平衡圖**、CD8+ TCR 免疫突觸 vs. 檢查點、CD4+ MHC-II 與 CD40L、B 細胞 BCR + CD19/CD21、DC 交叉呈遞、巨噬細胞 CD47-SIRPα、Treg 多重煞車、嗜中性球 NETs、肥大細胞 IgE-FcεRI、MDSC 與腫瘤逃脫護盾。
+  - **`HematopoiesisTreeDiagram`（經典造血分化譜系圖）**：完整呈現 `骨髓幹細胞 (HSC) → 共同骨髓系前驅 (CMP) vs. 共同淋巴系前驅 (CLP) → 先天／後天免疫細胞` 分化架構，支援點擊任一細胞直接切換右欄詳解。
+- **整合至免疫工作台與來源聲明**：
+  - 在「12 種免疫細胞圖鑑」頂部新增互動式圖解展示板（可於「經典表面受體圖解」與「造血分化譜系圖」間切換），右欄詳解同步內嵌精簡受體結構圖與「放大圖解」按鈕。
+  - 於 [`LegalModal.tsx`](../frontend/src/components/LegalModal.tsx) 補上 CST Overview of Immunology 與 Cusabio NK Cell Receptors 教學參考來源聲明，並標明全站圖表皆為原創重繪向量 SVG。
+
+---
+
 ## 2026-12-24 — v4.2：免疫支線補完「細胞治療與辨認」（7 大主力療法 ＋ 實戰劇本 ＋ 干預模擬）
 
 ### 本次新增與變更

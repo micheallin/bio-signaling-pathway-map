@@ -3995,6 +3995,99 @@ button {
   margin-bottom: 4px;
 }
 
+/* ==================== Classic Immunology Visual Diagrams ==================== */
+
+.imm-diagram-showcase {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.imm-diagram-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.imm-diagram-mode-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.imm-diagram-cell-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.imm-diag-cell-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-inset);
+  color: var(--ink-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  transition: all 0.14s ease;
+}
+
+.imm-diag-cell-chip:hover {
+  border-color: var(--brand-border);
+  background: var(--brand-soft);
+  color: var(--ink-primary);
+}
+
+.imm-diag-cell-chip.active {
+  background: #14202b;
+  border-color: #14202b;
+  color: #ffffff;
+}
+
+.imm-blueprint-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.imm-blueprint-card.compact {
+  margin-top: 2px;
+}
+
+.imm-blueprint-head {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.imm-blueprint-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.imm-blueprint-sub {
+  font-size: 11.8px;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.imm-blueprint-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+}
+
 @media (max-width: 1024px) {
   .imm-stage-viewport {
     flex: 1 1 auto;

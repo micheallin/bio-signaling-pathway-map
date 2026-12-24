@@ -34,6 +34,10 @@ import { POOL_ENTRIES } from "@/lib/graphPool";
 import { DetailLevel } from "@/lib/types";
 import { useLanguage } from "@/lib/i18n";
 import { LegalTab } from "./LegalModal";
+import {
+  CellReceptorBlueprint,
+  HematopoiesisTreeDiagram,
+} from "./ImmunologyDiagrams";
 
 interface ImmunologyWorkbenchProps {
   onBackToGenericCell: () => void;
@@ -216,6 +220,9 @@ export function ImmunologyWorkbench({
   const [therapyCatFilter, setTherapyCatFilter] = useState<
     CellTherapyCategory | "all"
   >("all");
+  const [atlasDiagramMode, setAtlasDiagramMode] = useState<
+    "receptors" | "lineage"
+  >("receptors");
 
   // Mobile collapsible panels
   const [mobileTopOpen, setMobileTopOpen] = useState(false);
@@ -1008,6 +1015,76 @@ export function ImmunologyWorkbench({
               </div>
             </div>
 
+            {/* Interactive Classic Immunology Visual Showcase (Receptor Blueprints & Lineage Tree) */}
+            <section
+              className="imm-diagram-showcase"
+              aria-label={pick("經典免疫圖解展示板", "Classic Immunology Visual Diagrams")}
+            >
+              <div className="imm-diagram-bar">
+                <div className="imm-diagram-mode-pills" role="tablist">
+                  <button
+                    id="imm-diag-receptors"
+                    type="button"
+                    role="tab"
+                    aria-selected={atlasDiagramMode === "receptors"}
+                    className={`imm-kind-pill ${atlasDiagramMode === "receptors" ? "active" : ""}`}
+                    onClick={() => setAtlasDiagramMode("receptors")}
+                  >
+                    <span>
+                      {pick(
+                        "經典表面受體圖解（NK / TCR / BCR / APC）",
+                        "Classic Surface Receptor Diagrams (NK / TCR / BCR)"
+                      )}
+                    </span>
+                  </button>
+                  <button
+                    id="imm-diag-lineage"
+                    type="button"
+                    role="tab"
+                    aria-selected={atlasDiagramMode === "lineage"}
+                    className={`imm-kind-pill ${atlasDiagramMode === "lineage" ? "active" : ""}`}
+                    onClick={() => setAtlasDiagramMode("lineage")}
+                  >
+                    <span>
+                      {pick(
+                        "造血分化譜系圖（骨髓系 vs. 淋巴系）",
+                        "Hematopoiesis Lineage Tree (Myeloid vs. Lymphoid)"
+                      )}
+                    </span>
+                  </button>
+                </div>
+
+                {atlasDiagramMode === "receptors" && (
+                  <div className="imm-diagram-cell-strip">
+                    {IMMUNE_ATLAS.cells.map((c) => (
+                      <button
+                        key={c.id}
+                        id={`imm-diag-pick-${c.id}`}
+                        type="button"
+                        className={`imm-diag-cell-chip ${c.id === selectedCell.id ? "active" : ""}`}
+                        onClick={() => handleSelectCell(c.id, false)}
+                      >
+                        <span
+                          className="imm-matrix-dot"
+                          style={{ background: c.color, marginRight: 4 }}
+                        />
+                        <span>{cellShort(c)}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {atlasDiagramMode === "receptors" ? (
+                <CellReceptorBlueprint cellId={selectedCell.id} />
+              ) : (
+                <HematopoiesisTreeDiagram
+                  selectedCellId={selectedCell.id}
+                  onSelectCell={(cid) => handleSelectCell(cid, true)}
+                />
+              )}
+            </section>
+
             <div className="imm-atlas-grid">
               {filteredAtlasCells.map((cell) => {
                 const outCount = IMMUNE_ATLAS.interactions.filter(
@@ -1541,6 +1618,28 @@ export function ImmunologyWorkbench({
               <div className="imm-atlas-analogy">
                 <strong>{pick("💡 新手白話比喻：", "💡 Intuition / Analogy: ")}</strong>
                 {isEn ? selectedCell.beginnerAnalogyEn : selectedCell.beginnerAnalogyZh}
+              </div>
+
+              <div className="info-card">
+                <div
+                  className="info-card-title"
+                  style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6 }}
+                >
+                  <span>
+                    {pick("經典表面受體結構圖", "Surface Receptor Schematic")}
+                  </span>
+                  <button
+                    type="button"
+                    className="imm-inline-jump"
+                    onClick={() => {
+                      setAtlasDiagramMode("receptors");
+                      setCenterView("atlas");
+                    }}
+                  >
+                    {pick("放大圖解 →", "Expand →")}
+                  </button>
+                </div>
+                <CellReceptorBlueprint cellId={selectedCell.id} compact />
               </div>
 
               <div className="info-card">
