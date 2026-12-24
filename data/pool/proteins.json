@@ -90,7 +90,10 @@
       "pi3k_akt",
       "tgfb_smad",
       "apoptosis",
-      "integrin_fak"
+      "integrin_fak",
+      "angiogenesis",
+      "emt",
+      "fibrosis"
     ],
     "roleZh": "整條路徑的「中央總控樞紐」，同時透過抑制三個下游煞車（GSK3B、TSC2、FOXO1）來協調代謝與生長。",
     "roleEn": "Central signaling hub that inhibits GSK3B, TSC2, and FOXO1 to drive glycogen storage, growth, and glucose suppression.",
@@ -336,7 +339,8 @@
     "category": "effector",
     "compartment": "nucleus",
     "pathways": [
-      "hippo_yap"
+      "hippo_yap",
+      "fibrosis"
     ],
     "roleZh": "實驗室跑 qPCR 驗證 YAP/TAZ 有沒有活化的「第一金標準 Readout 基因」！",
     "roleEn": "Gold-standard transcriptional readout of YAP/TAZ-TEAD activation promoting matrix remodeling and proliferation.",
@@ -422,7 +426,8 @@
     "category": "tf",
     "compartment": "cytoplasm",
     "pathways": [
-      "wnt_betacatenin"
+      "wnt_betacatenin",
+      "adherens_junction"
     ],
     "roleZh": "整條路徑的靈魂主角！逃過破壞複合物追殺後會在胞質累積並進入細胞核，把 TCF/LEF 從抑制者變成活化者。",
     "roleEn": "Central effector stabilized upon destruction-complex inhibition to enter the nucleus and activate TCF/LEF.",
@@ -551,7 +556,8 @@
     "category": "ligand",
     "compartment": "extracellular",
     "pathways": [
-      "egfr_mapk"
+      "egfr_mapk",
+      "emt"
     ],
     "roleZh": "促進上皮組織修復與細胞分裂的胞外生長因子配體。",
     "roleEn": "Extracellular mitogenic ligand that stimulates epithelial cell proliferation and wound healing.",
@@ -567,7 +573,9 @@
     "category": "receptor",
     "compartment": "membrane",
     "pathways": [
-      "egfr_mapk"
+      "egfr_mapk",
+      "emt",
+      "adherens_junction"
     ],
     "roleZh": "經典受體酪胺酸激酶（RTK），是肺癌與大腸癌標靶藥物（如 Osimertinib）的重要靶點。",
     "roleEn": "Prototypical receptor tyrosine kinase (ERBB1); frequently mutated or amplified in epithelial cancers.",
@@ -695,7 +703,9 @@
     "category": "ligand",
     "compartment": "extracellular",
     "pathways": [
-      "integrin_fak"
+      "integrin_fak",
+      "emt",
+      "fibrosis"
     ],
     "roleZh": "細胞外基質（ECM）最重要的黏膠蛋白之一！細胞靠抓住 FN1 才知道自己有貼牢、可以放心存活與爬行。",
     "roleEn": "Major extracellular matrix glycoprotein that engages integrins (ITGB1/ITGAV) to anchor cells.",
@@ -1285,7 +1295,9 @@
     "pathways": [
       "egfr_mapk",
       "tgfb_smad",
-      "integrin_fak"
+      "integrin_fak",
+      "angiogenesis",
+      "emt"
     ],
     "roleZh": "接力賽的終點執行長（MAPK），活化後進入細胞核啟動 c-FOS、c-MYC 等增生轉錄因子，同時誘發 DUSP6 負回饋。",
     "roleEn": "Terminal effector kinase (ERK2) that enters the nucleus to activate FOS/MYC and induce DUSP6 negative feedback.",
@@ -1456,7 +1468,8 @@
     "category": "receptor",
     "compartment": "membrane",
     "pathways": [
-      "notch"
+      "notch",
+      "angiogenesis"
     ],
     "roleZh": "最特別的受體：它自己沒有激酶，而是被剪刀（ADAM10 與 γ-Secretase）剪斷後，把尾巴 NICD 直接送進細胞核當轉錄開關！",
     "roleEn": "Single-pass transmembrane receptor activated by proteolytic cleavage to release its intracellular domain (NICD).",
@@ -1557,7 +1570,9 @@
     "pathways": [
       "pi3k_akt",
       "tgfb_smad",
-      "integrin_fak"
+      "integrin_fak",
+      "angiogenesis",
+      "fibrosis"
     ],
     "roleZh": "脂質激酶，將細胞膜上的 PIP2 磷酸化成 PIP3，替下游激酶搭建啟動平台。",
     "roleEn": "Class I PI3K catalytic subunit that converts membrane PIP2 into the second messenger PIP3.",
@@ -1671,7 +1686,10 @@
     "category": "kinase",
     "compartment": "membrane",
     "pathways": [
-      "integrin_fak"
+      "integrin_fak",
+      "angiogenesis",
+      "emt",
+      "fibrosis"
     ],
     "roleZh": "黏附斑上的核心酪胺酸激酶（臨床抗轉移藥 **Defactinib** 的靶點）！整合貼附、遷移（RhoA/Rac1）與存活（PI3K/AKT）三大交會。",
     "roleEn": "Focal adhesion tyrosine kinase activated by integrin clustering; master hub for migration and anoikis resistance (Defactinib target).",
@@ -1719,7 +1737,8 @@
     "category": "gtpase",
     "compartment": "cytoplasm",
     "pathways": [
-      "integrin_fak"
+      "integrin_fak",
+      "adherens_junction"
     ],
     "roleZh": "細胞爬行的「前輪驅動引擎」：控制前端肌動蛋白網狀分枝伸出板狀偽足（Lamellipodia），與負責尾端收縮的 RhoA 互補！",
     "roleEn": "Rho-family GTPase driving branched actin polymerization and leading-edge lamellipodia during cell migration.",
@@ -1789,7 +1808,10 @@
     "pathways": [
       "tgfb_smad",
       "hippo_yap",
-      "integrin_fak"
+      "integrin_fak",
+      "emt",
+      "adherens_junction",
+      "fibrosis"
     ],
     "roleZh": "控制肌動蛋白壓力纖維與細胞收縮的小 G 蛋白，是 TGF-β 讓上皮細胞變形移動（EMT）的機械引擎。",
     "roleEn": "Small Rho-family GTPase activated by TGF-β receptors to drive actin stress fibers and EMT motility.",
@@ -1807,7 +1829,10 @@
     "pathways": [
       "tgfb_smad",
       "hippo_yap",
-      "integrin_fak"
+      "integrin_fak",
+      "emt",
+      "adherens_junction",
+      "fibrosis"
     ],
     "roleZh": "RhoA 下游執行激酶，負責磷酸化肌球蛋白輕鏈產生壓力纖維並拆開細胞間緊密連接。",
     "roleEn": "Effector kinase downstream of RhoA promoting actomyosin contractility and tight-junction disassembly.",
@@ -1823,7 +1848,8 @@
     "category": "effector",
     "compartment": "nucleus",
     "pathways": [
-      "tgfb_smad"
+      "tgfb_smad",
+      "fibrosis"
     ],
     "roleZh": "實驗室檢測「TGF-β 路徑到底有沒有開起來」最常用的黃金標準 Readout 基因，也推動細胞外基質堆積（纖維化）。",
     "roleEn": "Canonical direct SMAD3/4 transcriptional readout gene driving extracellular matrix accumulation and fibrosis.",
@@ -1888,7 +1914,9 @@
     "category": "tf",
     "compartment": "cytoplasm",
     "pathways": [
-      "tgfb_smad"
+      "tgfb_smad",
+      "emt",
+      "fibrosis"
     ],
     "roleZh": "受體調控型 SMAD（R-SMAD），在細胞質被 TGFBR1 磷酸化後與 SMAD3/SMAD4 組隊進核。",
     "roleEn": "Receptor-regulated SMAD phosphorylated at its C-terminal SSXS motif by TGFBR1.",
@@ -1904,7 +1932,9 @@
     "category": "tf",
     "compartment": "cytoplasm",
     "pathways": [
-      "tgfb_smad"
+      "tgfb_smad",
+      "emt",
+      "fibrosis"
     ],
     "roleZh": "可直接結合 DNA 的核心 R-SMAD，是推動纖維化（SERPINE1）與 EMT（SNAI1）最關鍵的訊號傳遞者。",
     "roleEn": "DNA-binding R-SMAD phosphorylated by TGFBR1; primary driver of fibrotic and EMT transcription.",
@@ -1920,7 +1950,9 @@
     "category": "adaptor",
     "compartment": "cytoplasm",
     "pathways": [
-      "tgfb_smad"
+      "tgfb_smad",
+      "emt",
+      "fibrosis"
     ],
     "roleZh": "所有 R-SMAD 進核前必搭的「共通載具蛋白」（也是胰臟癌著名的抑癌基因 DPC4）。沒有 SMAD4，訊號就難以穩定轉錄。",
     "roleEn": "Common-mediator SMAD (Co-SMAD) that complexes with p-SMAD2/3 for nuclear accumulation and transcription.",
@@ -1984,7 +2016,9 @@
     "category": "effector",
     "compartment": "nucleus",
     "pathways": [
-      "tgfb_smad"
+      "tgfb_smad",
+      "emt",
+      "adherens_junction"
     ],
     "roleZh": "驅動上皮細胞轉變成具移動力間質細胞（EMT）的主開關，會關掉 E-cadherin 讓細胞鬆脫移動。",
     "roleEn": "Master EMT transcription factor induced by SMAD3/4 to repress E-cadherin and enable migration.",
@@ -2049,7 +2083,9 @@
     "category": "kinase",
     "compartment": "membrane",
     "pathways": [
-      "integrin_fak"
+      "integrin_fak",
+      "angiogenesis",
+      "adherens_junction"
     ],
     "roleZh": "人類史上第一個被發現的原癌基因！與 FAK 互相磷酸化放大訊號，進而活化 Paxillin 爬行與 GRB2-MAPK 增生（Dasatinib 靶點）。",
     "roleEn": "Prototypical non-receptor tyrosine kinase that partners with FAK to phosphorylate Paxillin and couple to GRB2/MAPK.",
@@ -2161,7 +2197,9 @@
     "category": "ligand",
     "compartment": "extracellular",
     "pathways": [
-      "tgfb_smad"
+      "tgfb_smad",
+      "emt",
+      "fibrosis"
     ],
     "roleZh": "胞外多效性細胞激素，在正常上皮可抑制過度分裂，但在慢性發炎或晚期腫瘤則推動纖維化與轉移（EMT）。",
     "roleEn": "Extracellular cytokine ligand triggering TGF-β receptor complex assembly.",
@@ -2177,7 +2215,9 @@
     "category": "receptor",
     "compartment": "membrane",
     "pathways": [
-      "tgfb_smad"
+      "tgfb_smad",
+      "emt",
+      "fibrosis"
     ],
     "roleZh": "真正動手磷酸化 SMAD2/3 的關鍵受體激酶，也是常見實驗室小分子抑制劑（SB431542）的作用標靶。",
     "roleEn": "Type I Ser/Thr kinase receptor (ALK5) activated by TGFBR2 to phosphorylate R-SMADs; target of SB431542.",
@@ -2425,7 +2465,8 @@
     "category": "tf",
     "compartment": "cytoplasm",
     "pathways": [
-      "hippo_yap"
+      "hippo_yap",
+      "fibrosis"
     ],
     "roleZh": "現代機械生物學大明星！基質硬、細胞不擠（Hippo OFF）時會衝進細胞核跟 TEAD1 合體推動再生與腫瘤生長。",
     "roleEn": "Master mechanosensitive transcriptional coactivator of the Hippo pathway; enters nucleus when Hippo is OFF.",
@@ -3025,5 +3066,454 @@
     "mechanismZh": "結合 Ku70/80 斷端複合物並招募 Artemis / XRCC4 / LIG4 直接接合斷口。",
     "upEffectZh": "加速 NHEJ 應急接合（即使在 G1 期無模板也能修補）。",
     "downEffectZh": "阻斷 NHEJ 修復，大幅增強放療與化療殺傷力。"
+  },
+  {
+    "id": "VHL",
+    "symbol": "VHL",
+    "nameZh": "缺氧降解泛素連接酶 VHL",
+    "nameEn": "Von Hippel-Lindau E3 Ubiquitin Ligase",
+    "category": "inhibitor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "angiogenesis"
+    ],
+    "roleZh": "常氧條件下負責標記並降解 HIF-1α 的抑癌 E3 連接酶；腎細胞癌（ccRCC）常見 VHL 缺失導致假性缺氧與瘋狂血管新生。",
+    "roleEn": "Normoxic E3 ubiquitin ligase targeting hydroxylated HIF-1α for degradation; VHL loss in ccRCC drives pseudohypoxic VEGF hyper-angiogenesis.",
+    "mechanismZh": "辨認經 PHD 羥化的 HIF-1α 並泛素化送進蛋白酶體降解。",
+    "upEffectZh": "迅速清除 HIF-1α，壓低 VEGF-A 與異常血管新生。",
+    "downEffectZh": "HIF-1α 穩定堆積入核，大量開啟 VEGF-A 血管新生程式。"
+  },
+  {
+    "id": "HIF1A",
+    "symbol": "HIF1A",
+    "nameZh": "缺氧誘導轉錄因子 HIF-1α",
+    "nameEn": "Hypoxia-Inducible Factor 1-Alpha",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "angiogenesis"
+    ],
+    "roleZh": "腫瘤缺氧總開關：低氧下逃脫 VHL 降解並入核開啟 VEGF-A、ANGPT2 與糖解基因，驅動腫瘤長出新血管。",
+    "roleEn": "Master hypoxia transcription factor escaping VHL degradation under low O₂ to transactivate VEGFA, ANGPT2, and glycolytic genes.",
+    "mechanismZh": "與 ARNT (HIF-1β) 結合 HRE 啟動子，引爆腫瘤血管新生開關（Angiogenic Switch）。",
+    "upEffectZh": "大幅分泌 VEGF-A 與 ANGPT2，誘發新生血管與免疫抑制微環境。",
+    "downEffectZh": "切斷缺氧驅動的血管新生上游訊號。"
+  },
+  {
+    "id": "VEGFA",
+    "symbol": "VEGFA",
+    "nameZh": "血管內皮生長因子 VEGF-A",
+    "nameEn": "Vascular Endothelial Growth Factor A",
+    "category": "ligand",
+    "compartment": "extracellular",
+    "pathways": [
+      "angiogenesis"
+    ],
+    "roleZh": "血管新生最強驅動配體（Bevacizumab 標靶）：結合內皮細胞 VEGFR2 推動增殖、遷移、出芽與血管通透性上升。",
+    "roleEn": "Primary pro-angiogenic growth factor (Bevacizumab target) binding endothelial VEGFR2 to drive sprouting, proliferation, and permeability.",
+    "mechanismZh": "以二聚體結合 KDR (VEGFR2) 觸發受體自磷酸化。",
+    "upEffectZh": "強烈刺激腫瘤血管出芽與異常滲漏。",
+    "downEffectZh": "阻斷新生血管供應，使腫瘤血管正常化（Vessel normalization）。"
+  },
+  {
+    "id": "KDR",
+    "symbol": "KDR",
+    "nameZh": "VEGF 第二型受體 VEGFR2",
+    "nameEn": "VEGF Receptor 2 (VEGFR2 / KDR)",
+    "category": "receptor",
+    "compartment": "membrane",
+    "pathways": [
+      "angiogenesis"
+    ],
+    "roleZh": "內皮細胞膜上主導血管新生的核心受體酪胺酸激酶（Ramucirumab / 多靶點 TKI 標靶），同步啟動 PLCγ-ERK、PI3K-AKT-eNOS 與 SRC-FAK。",
+    "roleEn": "Principal endothelial RTK mediating VEGF-A angiogenesis (targeted by Ramucirumab / anti-angiogenic TKIs) via PLCγ-ERK, PI3K-AKT-eNOS, and SRC-FAK.",
+    "mechanismZh": "磷酸化 Tyr1175 / Tyr951 招募 PLCγ1、PI3K 與 SRC 驅動血管生成。",
+    "upEffectZh": "內皮細胞分裂、遷移與血管出芽全面啟動。",
+    "downEffectZh": "有效抑制腫瘤血管新生與轉移通道。"
+  },
+  {
+    "id": "PLCG1",
+    "symbol": "PLCG1",
+    "nameZh": "磷脂酶 C-γ1 (PLCγ1)",
+    "nameEn": "Phospholipase C Gamma 1",
+    "category": "enzyme",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "angiogenesis"
+    ],
+    "roleZh": "VEGFR2 下游關鍵分支酵素，透過 IP3/Ca²⁺ 與 DAG/PKC 活化 ERK1/2 推動內皮細胞增殖。",
+    "roleEn": "Key VEGFR2 effector enzyme hydrolyzing PIP2 to IP3/DAG, driving PKC→ERK1/2 endothelial proliferation.",
+    "mechanismZh": "結合磷酸化 KDR Tyr1175，活化 PKC-RAF-MEK-ERK 級聯。",
+    "upEffectZh": "促進血管內皮細胞快速分裂。",
+    "downEffectZh": "抑制 VEGF 誘導之內皮增殖。"
+  },
+  {
+    "id": "NOS3",
+    "symbol": "NOS3",
+    "nameZh": "內皮型一氧化氮合成酶 eNOS",
+    "nameEn": "Endothelial Nitric Oxide Synthase (eNOS)",
+    "category": "enzyme",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "angiogenesis"
+    ],
+    "roleZh": "受 AKT1 磷酸化 Ser1177 活化並產生一氧化氮（NO），負責血管擴張、增加血管通透性與內皮存活。",
+    "roleEn": "Phosphorylated at Ser1177 by AKT1 to produce nitric oxide (NO), driving vasodilation, vascular permeability, and endothelial survival.",
+    "mechanismZh": "催化 L-精胺酸產生 NO，調節內皮細胞間隙與血流灌注。",
+    "upEffectZh": "血管擴張與通透性升高，助於血漿外滲與新生血管重塑。",
+    "downEffectZh": "降低血管滲漏與異常灌注。"
+  },
+  {
+    "id": "DLL4",
+    "symbol": "DLL4",
+    "nameZh": "血管出芽尖端配體 DLL4",
+    "nameEn": "Delta-Like Canonical Notch Ligand 4",
+    "category": "ligand",
+    "compartment": "membrane",
+    "pathways": [
+      "angiogenesis"
+    ],
+    "roleZh": "受 VEGFR2 誘導表現於血管出芽「尖端細胞（Tip cell）」，藉由活化鄰居 NOTCH1 維持正常分支間距。",
+    "roleEn": "VEGFR2-induced ligand on angiogenic tip cells that activates NOTCH1 on neighboring stalk cells to pattern productive vessel branching.",
+    "mechanismZh": "側向抑制（Lateral inhibition）鄰近內皮細胞的 VEGFR2 表現，避免雜亂無效的血管網。",
+    "upEffectZh": "協調有序的血管出芽與成熟分支。",
+    "downEffectZh": "造成過度分叉但無血流灌注的非功能性血管（Non-productive angiogenesis）。"
+  },
+  {
+    "id": "ANGPT2",
+    "symbol": "ANGPT2",
+    "nameZh": "血管生成素-2 (ANGPT2)",
+    "nameEn": "Angiopoietin-2",
+    "category": "ligand",
+    "compartment": "extracellular",
+    "pathways": [
+      "angiogenesis"
+    ],
+    "roleZh": "缺氧腫瘤分泌的血管不穩定因子：拮抗 TIE2 (TEK) 讓周細胞脫落，使血管變得鬆散滲漏並利於 VEGF 誘發新芽。",
+    "roleEn": "Hypoxia-induced vessel destabilizer antagonizing TIE2 (TEK) to detach pericytes, creating leaky tumor vessels primed for VEGF sprouting.",
+    "mechanismZh": "競爭性抑制 ANGPT1/TEK 穩定訊號，促成腫瘤血管異常滲漏。",
+    "upEffectZh": "周細胞脫落、血管通透性與腫瘤轉移風險上升。",
+    "downEffectZh": "恢復周細胞覆蓋與腫瘤血管正常化。"
+  },
+  {
+    "id": "TEK",
+    "symbol": "TEK",
+    "nameZh": "內皮穩定受體 TIE2 (TEK)",
+    "nameEn": "TEK Receptor Tyrosine Kinase (TIE2)",
+    "category": "receptor",
+    "compartment": "membrane",
+    "pathways": [
+      "angiogenesis"
+    ],
+    "roleZh": "維持成熟血管緊密屏障與周細胞貼附的受體激酶；受 ANGPT2 拮抗後即導致腫瘤血管鬆動滲漏。",
+    "roleEn": "Endothelial receptor kinase maintaining vessel maturation and pericyte adhesion; antagonized by ANGPT2 in tumor angiogenesis.",
+    "mechanismZh": "穩定血管內皮連接與基底膜完整性，抑制發炎性滲漏。",
+    "upEffectZh": "促進血管成熟穩定、減少水腫與腫瘤滲漏。",
+    "downEffectZh": "血管結構失穩、周細胞脫離並易於出芽與癌細胞外滲。"
+  },
+  {
+    "id": "HGF",
+    "symbol": "HGF",
+    "nameZh": "肝細胞生長因子 HGF",
+    "nameEn": "Hepatocyte Growth Factor (Scatter Factor)",
+    "category": "ligand",
+    "compartment": "extracellular",
+    "pathways": [
+      "emt"
+    ],
+    "roleZh": "腫瘤基質分泌的經典「散射因子」，結合 c-MET 受體迅速拆解上皮連接並驅動 EMT 與侵襲遷移。",
+    "roleEn": "Stromal 'scatter factor' activating c-MET to disrupt epithelial junctions and trigger rapid EMT and invasive motility.",
+    "mechanismZh": "活化 MET 受體激酶，啟動 MAPK/ERK 與 PI3K/AKT 推升 EMT 轉錄因子。",
+    "upEffectZh": "強烈誘導細胞分散、EMT 與遠端轉移。",
+    "downEffectZh": "減緩基質驅動的腫瘤侵襲。"
+  },
+  {
+    "id": "MET",
+    "symbol": "MET",
+    "nameZh": "肝細胞生長因子受體 c-MET",
+    "nameEn": "MET Proto-Oncogene Receptor Tyrosine Kinase",
+    "category": "receptor",
+    "compartment": "membrane",
+    "pathways": [
+      "emt"
+    ],
+    "roleZh": "驅動侵襲性生長與 EMT 的經典 RTK（Capmatinib / Tepotinib 標靶），亦是 EGFR-TKI 常見的旁路抗藥兇手。",
+    "roleEn": "Canonical invasive-growth RTK (targeted by Capmatinib) driving EMT and mediating bypass resistance to EGFR inhibitors.",
+    "mechanismZh": "經 HGF 活化後啟動 MAPK 與 AKT，放大 TWIST1 / SNAI1 轉錄程式。",
+    "upEffectZh": "加速上皮細胞間質化與侵襲轉移。",
+    "downEffectZh": "抑制 HGF 驅動的 EMT 與抗藥訊號。"
+  },
+  {
+    "id": "SNAI2",
+    "symbol": "SNAI2",
+    "nameZh": "EMT 轉錄因子 SLUG (SNAI2)",
+    "nameEn": "Snail Family Transcriptional Repressor 2 (SLUG)",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "emt"
+    ],
+    "roleZh": "與 SNAI1 並肩作戰的核心 EMT 抑制因子，直接關閉 E-cadherin (CDH1) 轉錄並促進抗凋亡與遷移。",
+    "roleEn": "Core EMT transcription factor partnering with SNAI1 to repress E-cadherin (CDH1) and promote invasive survival.",
+    "mechanismZh": "結合 CDH1 啟動子 E-box 抑制上皮基因，同步開啟間質標記。",
+    "upEffectZh": "E-cadherin 下降、細胞獲得間質遷移能力。",
+    "downEffectZh": "有助於恢復上皮極性並抑制轉移。"
+  },
+  {
+    "id": "ZEB1",
+    "symbol": "ZEB1",
+    "nameZh": "EMT 主鎖轉錄因子 ZEB1",
+    "nameEn": "Zinc Finger E-Box Binding Homeobox 1",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "emt"
+    ],
+    "roleZh": "鎖定穩定間質表型與腫瘤幹細胞特性（幹性／抗藥）的關鍵 EMT 轉錄因子，強力壓制 CDH1 並推升 VIM / CDH2。",
+    "roleEn": "Master EMT transcription factor locking mesenchymal plasticity, stemness, and drug resistance by repressing CDH1 and inducing VIM/CDH2.",
+    "mechanismZh": "與 miR-200 形成雙穩態回饋迴路，徹底關閉上皮表型。",
+    "upEffectZh": "深度 EMT 轉化、化療與免疫治療抗藥性上升。",
+    "downEffectZh": "誘導間質上皮轉化（MET），恢復藥物敏感度。"
+  },
+  {
+    "id": "TWIST1",
+    "symbol": "TWIST1",
+    "nameZh": "EMT 轉錄因子 TWIST1",
+    "nameEn": "Twist Family BHLH Transcription Factor 1",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "emt"
+    ],
+    "roleZh": "受 MAPK / HIF-1α 誘導的 bHLH 轉錄因子，直接推動 N-cadherin (CDH2)、Vimentin 與 MMP9 侵襲程式。",
+    "roleEn": "bHLH EMT transcription factor induced by MAPK/hypoxia to drive N-cadherin (CDH2), Vimentin, and MMP9 invasion.",
+    "mechanismZh": "同步壓抑 CDH1 並開啟間質移動與基質降解基因。",
+    "upEffectZh": "強化腫瘤浸潤與血液內滲轉移。",
+    "downEffectZh": "大幅降低遠端轉移能力。"
+  },
+  {
+    "id": "CDH1",
+    "symbol": "CDH1",
+    "nameZh": "上皮鈣黏蛋白 E-cadherin",
+    "nameEn": "E-Cadherin (Epithelial Adherens Junction)",
+    "category": "receptor",
+    "compartment": "membrane",
+    "pathways": [
+      "emt",
+      "adherens_junction"
+    ],
+    "roleZh": "上皮細胞間「黏附拉鍊」的核心蛋白：維持緊密上皮極性並把 β-catenin 固定在膜上；CDH1 丟失是 EMT 最經典的黃金指標！",
+    "roleEn": "Hallmark epithelial adherens junction 'zipper' anchoring β-catenin at the membrane; CDH1 loss is the defining molecular marker of EMT.",
+    "mechanismZh": "胞外區同源結合鄰近細胞、胞內區結合 p120-catenin 與 β/α-catenin 連結肌動蛋白骨架。",
+    "upEffectZh": "穩固上皮屏障與接觸抑制，強力阻擋癌細胞脫落轉移。",
+    "downEffectZh": "細胞間連結瓦解、β-catenin 釋放並啟動 EMT 侵襲。"
+  },
+  {
+    "id": "CDH2",
+    "symbol": "CDH2",
+    "nameZh": "間質鈣黏蛋白 N-cadherin",
+    "nameEn": "N-Cadherin (Mesenchymal Marker)",
+    "category": "receptor",
+    "compartment": "membrane",
+    "pathways": [
+      "emt"
+    ],
+    "roleZh": "EMT「鈣黏蛋白轉換（Cadherin Switch：E→N）」的核心間質標記，賦予癌細胞動態遷移與穿透血管內皮的能力。",
+    "roleEn": "Defining mesenchymal marker of the EMT cadherin switch (E→N), enabling dynamic collective motility and transendothelial migration.",
+    "mechanismZh": "取代 E-cadherin 形成較鬆散的動態接觸，並協同 FGFR 促進遷移。",
+    "upEffectZh": "癌細胞獲得高移動性與侵襲力。",
+    "downEffectZh": "降低間質遷移表型。"
+  },
+  {
+    "id": "VIM",
+    "symbol": "VIM",
+    "nameZh": "間質中間絲蛋白 Vimentin",
+    "nameEn": "Vimentin (Mesenchymal Cytoskeleton)",
+    "category": "effector",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "emt"
+    ],
+    "roleZh": "EMT 細胞骨架重塑的黃金標記蛋白，提供細胞變形、擠過緊密基質與遠端轉移所需的機械韌性。",
+    "roleEn": "Canonical EMT intermediate filament protein imparting mechanical resilience and deformability for 3D matrix invasion.",
+    "mechanismZh": "重組胞質中間絲網路並支撐偽足前緣推進。",
+    "upEffectZh": "細胞形態拉長為紡錘狀，侵襲遷移力大增。",
+    "downEffectZh": "減弱間質形態與機械變形能力。"
+  },
+  {
+    "id": "MMP9",
+    "symbol": "MMP9",
+    "nameZh": "基質金屬蛋白酶 MMP9",
+    "nameEn": "Matrix Metalloproteinase 9",
+    "category": "enzyme",
+    "compartment": "extracellular",
+    "pathways": [
+      "emt"
+    ],
+    "roleZh": "分解基底膜第四型膠原蛋白的「開路推土機」，讓完成 EMT 的癌細胞得以衝破基底膜進入血管。",
+    "roleEn": "Type-IV collagenase cleaving basement membranes to clear invasive tracks for EMT tumor cells and release matrix-bound VEGF.",
+    "mechanismZh": "分泌至胞外降解細胞外基質並釋放被封存的生長因子。",
+    "upEffectZh": "基底膜崩解、腫瘤局部侵襲與轉移加速。",
+    "downEffectZh": "限制癌細胞突破基底膜。"
+  },
+  {
+    "id": "CTNNA1",
+    "symbol": "CTNNA1",
+    "nameZh": "α-連環蛋白 α-Catenin",
+    "nameEn": "Catenin Alpha 1 (α-Catenin)",
+    "category": "adaptor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "adherens_junction"
+    ],
+    "roleZh": "把膜上的 E-cadherin/β-catenin 複合物直接錨定到肌動蛋白骨架（F-actin）的機械張力感測橋梁。",
+    "roleEn": "Mechanosensitive bridge linking the E-cadherin/β-catenin complex directly to the cortical F-actin cytoskeleton.",
+    "mechanismZh": "在張力下展開構型招募 Vinculin 強化黏附連接抗拉強度。",
+    "upEffectZh": "強化細胞間黏附連接與上皮完整性。",
+    "downEffectZh": "黏附連接與細胞骨架脫鉤，導致極性喪失。"
+  },
+  {
+    "id": "CTNND1",
+    "symbol": "CTNND1",
+    "nameZh": "p120-連環蛋白 (p120-Catenin)",
+    "nameEn": "Catenin Delta 1 (p120-Catenin)",
+    "category": "adaptor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "adherens_junction"
+    ],
+    "roleZh": "保護 E-cadherin 不被內吞降解的膜上守護神，並透過活化 RAC1 協調皮質肌動蛋白組裝。",
+    "roleEn": "Juxtamembrane guardian preventing E-cadherin endocytosis while activating RAC1 to organize cortical actin.",
+    "mechanismZh": "結合 E-cadherin 近膜端遮蔽內吞訊號，並調控 Rho/Rac 平衡。",
+    "upEffectZh": "延長 E-cadherin 膜上壽命並穩定黏附連接。",
+    "downEffectZh": "E-cadherin 迅速內吞降解，黏附連接瓦解。"
+  },
+  {
+    "id": "ACTB",
+    "symbol": "ACTB",
+    "nameZh": "皮質肌動蛋白骨架 F-Actin",
+    "nameEn": "Beta-Actin (Cortical F-Actin)",
+    "category": "effector",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "adherens_junction"
+    ],
+    "roleZh": "支撐黏附連接張力與上皮立體結構的核心微絲骨架，由 α-catenin、RAC1 與 ROCK1 共同塑形。",
+    "roleEn": "Core filamentous actin network sustaining adherens junction tension and epithelial architecture under α-catenin/RAC1/ROCK1 control.",
+    "mechanismZh": "聚合形成環狀皮質微絲帶穩固細胞間隙。",
+    "upEffectZh": "皮質骨架緊密支撐上皮屏障。",
+    "downEffectZh": "骨架解聚、細胞失去極性與機械穩定性。"
+  },
+  {
+    "id": "PDGFB",
+    "symbol": "PDGFB",
+    "nameZh": "血小板衍生生長因子 PDGF-B",
+    "nameEn": "Platelet-Derived Growth Factor Subunit B",
+    "category": "ligand",
+    "compartment": "extracellular",
+    "pathways": [
+      "fibrosis"
+    ],
+    "roleZh": "纖維化組織內最強的纖維母細胞「增殖油門」，結合 PDGFRB 讓肌纖維母細胞大量擴張（Nintedanib 標靶軸之一）。",
+    "roleEn": "Potent mitogen driving myofibroblast expansion via PDGFRB in pulmonary, hepatic, and renal fibrosis (targeted by Nintedanib).",
+    "mechanismZh": "活化 PDGFRB 啟動 PI3K/AKT 推動肌纖維母細胞增殖與存活。",
+    "upEffectZh": "肌纖維母細胞數量暴增，加速器官疤痕硬化。",
+    "downEffectZh": "抑制纖維母細胞異常增生。"
+  },
+  {
+    "id": "PDGFRB",
+    "symbol": "PDGFRB",
+    "nameZh": "PDGF 受體 β (PDGFRβ)",
+    "nameEn": "Platelet-Derived Growth Factor Receptor Beta",
+    "category": "receptor",
+    "compartment": "membrane",
+    "pathways": [
+      "fibrosis"
+    ],
+    "roleZh": "纖維母細胞與肝星狀細胞表面的核心促增殖受體激酶，與 TGF-β1 協同放大器官纖維化。",
+    "roleEn": "Primary pro-proliferative RTK on fibroblasts and hepatic stellate cells synergizing with TGF-β1 in organ fibrosis.",
+    "mechanismZh": "經 PDGF-B 活化後磷酸化並招募 PI3K/AKT。",
+    "upEffectZh": "纖維母細胞旺盛增殖並抗凋亡。",
+    "downEffectZh": "減緩纖維化進程（抗纖維化 TKI 作用機制）。"
+  },
+  {
+    "id": "IL13",
+    "symbol": "IL13",
+    "nameZh": "第二型促纖維化激素 IL-13",
+    "nameEn": "Interleukin-13 (Type-2 Profibrotic Cytokine)",
+    "category": "ligand",
+    "compartment": "extracellular",
+    "pathways": [
+      "fibrosis"
+    ],
+    "roleZh": "由 Th2 細胞與 M2 巨噬細胞分泌的慢性發炎促纖維化激素，經 STAT6 直接刺激膠原蛋白合成與 TGF-β 活化。",
+    "roleEn": "Th2/M2-derived profibrotic cytokine activating STAT6 to directly stimulate collagen deposition and TGF-β1 production.",
+    "mechanismZh": "結合 IL-13R 啟動 JAK/STAT6，串聯慢性過敏發炎與器官纖維化。",
+    "upEffectZh": "推動發炎性纖維化與組織重塑。",
+    "downEffectZh": "阻斷 Th2 驅動的膠原累積。"
+  },
+  {
+    "id": "STAT6",
+    "symbol": "STAT6",
+    "nameZh": "Th2 纖維化轉錄因子 STAT6",
+    "nameEn": "Signal Transducer and Activator of Transcription 6",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "fibrosis"
+    ],
+    "roleZh": "IL-13 / IL-4 下游核心轉錄因子，同時推動巨噬細胞 M2 極化與纖維母細胞分泌膠原蛋白（COL1A1）。",
+    "roleEn": "Key IL-13/IL-4 transcription factor driving both M2 macrophage polarization and fibroblast COL1A1/TGFB1 transcription.",
+    "mechanismZh": "磷酸化二聚化入核，直接開啟促纖維化與組織修復基因。",
+    "upEffectZh": "加速膠原沉積與 M2 促纖維化微環境。",
+    "downEffectZh": "顯著減輕 IL-13 相關器官纖維化。"
+  },
+  {
+    "id": "ACTA2",
+    "symbol": "ACTA2",
+    "nameZh": "肌纖維母細胞標記 α-SMA",
+    "nameEn": "Alpha-Smooth Muscle Actin (α-SMA)",
+    "category": "effector",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "fibrosis"
+    ],
+    "roleZh": "纖維母細胞轉化為「收縮型肌纖維母細胞（Myofibroblast）」的黃金分子標記，使疤痕組織硬化攣縮。",
+    "roleEn": "Gold-standard molecular marker of fibroblast-to-myofibroblast activation, generating contractile stress fibers that stiffen fibrotic tissue.",
+    "mechanismZh": "受 SMAD2/3 與機械力 YAP1 共同轉錄誘導，組裝成強張力應力纖維。",
+    "upEffectZh": "肌纖維母細胞大量活化、組織彈性喪失。",
+    "downEffectZh": "肌纖維母細胞去活化，組織硬化改善。"
+  },
+  {
+    "id": "COL1A1",
+    "symbol": "COL1A1",
+    "nameZh": "第一型膠原蛋白 COL1A1",
+    "nameEn": "Collagen Type I Alpha 1 Chain",
+    "category": "effector",
+    "compartment": "extracellular",
+    "pathways": [
+      "fibrosis"
+    ],
+    "roleZh": "纖維化疤痕最主要的細胞外基質成分，長期過度沉積會取代正常肺／肝／腎實質組織並導致器官衰竭。",
+    "roleEn": "Principal fibrillar collagen of fibrotic scars; excessive deposition replaces functional lung, liver, or kidney parenchyma.",
+    "mechanismZh": "由活化的肌纖維母細胞大量分泌並交聯堆積成堅硬基質。",
+    "upEffectZh": "膠原疤痕嚴重累積、器官纖維化惡化。",
+    "downEffectZh": "減少異常基質沉積，保護器官功能。"
+  },
+  {
+    "id": "TIMP1",
+    "symbol": "TIMP1",
+    "nameZh": "基質金屬蛋白酶抑制劑 TIMP1",
+    "nameEn": "TIMP Metallopeptidase Inhibitor 1",
+    "category": "inhibitor",
+    "compartment": "extracellular",
+    "pathways": [
+      "fibrosis"
+    ],
+    "roleZh": "封鎖基質降解酵素（MMPs）的煞車蛋白，讓已經堆積的膠原疤痕無法被自然分解清除，是纖維化難以逆轉的幫兇。",
+    "roleEn": "Endogenous MMP inhibitor blocking extracellular matrix breakdown, locking deposited collagen scars in place.",
+    "mechanismZh": "受 SMAD/STAT6 上調分泌至胞外，抑制膠原酶分解疤痕。",
+    "upEffectZh": "基質分解受阻，纖維化疤痕持續累積。",
+    "downEffectZh": "恢復基質重塑降解平衡，有助於纖維化消退。"
   }
 ]

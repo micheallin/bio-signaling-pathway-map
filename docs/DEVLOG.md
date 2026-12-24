@@ -4,6 +4,18 @@
 
 ---
 
+## 2026-12-24 — v5.1：Google Drive 第二批 4 條腫瘤微環境／基質路徑擴充（總計 22 條路徑 / 213 蛋白 / 315 交互作用）
+
+### 本次新增與變更
+- **依 Google Drive `signaling-pathway-map` 資料夾第二批順序擴充 4 條核心路徑（18 → 22 條路徑、185 → 213 統一蛋白、250 → 315 條交互作用，共用 22 個跨路徑樞紐蛋白）**：
+  1. **`angiogenesis`（腫瘤血管新生 Tumor Angiogenesis）**：`VHL ⊣ HIF1A → VEGFA → VEGFR2 (KDR)` 驅動 `PLCγ1/ERK`、`PI3K/AKT/eNOS (NOS3)`、`SRC/FAK (PTK2)`、`DLL4 → NOTCH1` Tip/Stalk 分化，以及 `ANGPT2 ⊣ TIE2 (TEK)` 血管不穩定；內建缺氧/VHL 缺失、Bevacizumab + Anti-ANGPT2 雙重抗血管新生、DLL4-Notch 阻斷預設。
+  2. **`emt`（上皮-間質轉化 EMT）**：整合 `TGF-β/SMAD3-4`、`HGF/MET/ERK` 與 `EGF/EGFR/AKT` 共同活化 `SNAI1 / SNAI2 (Slug) / ZEB1 / TWIST1` 核心轉錄抑制子，抑制 `E-Cadherin (CDH1)` 並推動 `N-Cadherin (CDH2) / Vimentin (VIM) / Fibronectin (FN1) / MMP9` 侵襲轉移表型。
+  3. **`adherens_junction`（黏附連接動態 Adherens Junction）**：呈現 `CDH1 → β-Catenin (CTNNB1) → α-Catenin (CTNNA1) → F-Actin (ACTB)` 與 `p120-Catenin (CTNND1) → RAC1` 錨定骨架，對照 `EGFR → SRC` 磷酸化解離、`SNAI1` 轉錄抑制與 `RHOA/ROCK1` 肌動蛋白張力重塑。
+  4. **`fibrosis`（器官纖維化與肌纖維母細胞活化 Fibrosis）**：整合 `TGF-β/SMAD3-4`、`IL-13/STAT6`、`PDGFB/PDGFRB/PI3K-AKT` 與硬基質機械力 `FN1/FAK/RHOA/ROCK1/YAP1` 四大纖維化軸線，推動 `α-SMA (ACTA2) / COL1A1 / CTGF (CCN2) / PAI-1 (SERPINE1) / TIMP1`；內建抗纖維化藥物 Nintedanib/Pirfenidone 模擬預設。
+- **自動化測試與前端同步**：`pytest` 擴充至 **10/10 全數通過**，同步更新 SEO Metadata、`LegalModal` 22 條文獻來源表與免疫工作台返回按鈕標示。
+
+---
+
 ## 2026-12-24 — v5.0：BioArt 質感 12 種免疫細胞插畫升級 ＋ Google Drive 第一批 4 條經典路徑擴充（總計 18 條路徑 / 185 蛋白）
 
 ### 本次新增與變更

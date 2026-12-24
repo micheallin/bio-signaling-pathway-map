@@ -12,13 +12,13 @@ def test_health_and_unified_pool_stats():
     body = resp.json()
     assert body["status"] == "ok"
     assert body["architecture"] == "unified_knowledge_graph_pool_v2"
-    assert body["pathways_loaded"] == 18
-    assert body["pool"]["total_proteins"] >= 180
-    assert body["pool"]["shared_hub_proteins"] >= 35
+    assert body["pathways_loaded"] == 22
+    assert body["pool"]["total_proteins"] >= 210
+    assert body["pool"]["shared_hub_proteins"] >= 45
 
     stats_resp = client.get("/api/pool/stats")
     assert stats_resp.status_code == 200
-    assert stats_resp.json()["total_interactions"] >= 245
+    assert stats_resp.json()["total_interactions"] >= 310
 
 
 def test_tgfb_core_vs_full_non_smad_extraction_and_crosstalk():
@@ -249,4 +249,32 @@ def test_batch1_drive_pathways_v5():
     ddr = client.post("/api/simulate", json={"pathway_id": "dna_damage", "perturbations": {"ATM": 1.8}}).json()["nodes"]
     assert ddr["RAD51"]["predicted_activity"] > 0.4
     assert ddr["CDK2"]["predicted_activity"] < -0.25
+
+
+def test_batch2_drive_pathways_v51():
+    # 1. Tumor Angiogenesis: VHL loss drives HIF1A -> VEGFA -> KDR -> NOS3 & MAPK1
+    ang = client.post("/api/simulate", json={"pathway_id": "angiogenesis", "perturbations": {"VHL": -1.8}}).json()["nodes"]
+    assert ang["HIF1A"]["predicted_activity"] > 0.7
+    assert ang["VEGFA"]["predicted_activity"] > 0.5
+    assert ang["KDR"]["predicted_activity"] > 0.4
+    assert ang["NOS3"]["predicted_activity"] > 0.25
+
+    # 2. EMT: TGFB1 + HGF activates SNAI1/ZEB1, represses CDH1, and elevates VIM + MMP9
+    emt = client.post("/api/simulate", json={"pathway_id": "emt", "perturbations": {"TGFB1": 1.8, "HGF": 1.5}}).json()["nodes"]
+    assert emt["SNAI1"]["predicted_activity"] > 0.5
+    assert emt["CDH1"]["predicted_activity"] < -0.5
+    assert emt["VIM"]["predicted_activity"] > 0.45
+    assert emt["MMP9"]["predicted_activity"] > 0.35
+
+    # 3. Adherens Junction: EGFR/SRC activation disrupts CDH1 & CTNNB1 junctional complex
+    aj = client.post("/api/simulate", json={"pathway_id": "adherens_junction", "perturbations": {"EGFR": 1.8, "SRC": 1.6}}).json()["nodes"]
+    assert aj["CDH1"]["predicted_activity"] < -0.4
+    assert aj["CTNNA1"]["predicted_activity"] < -0.3
+
+    # 4. Fibrosis: TGFB1 + PDGFB drives myofibroblast ACTA2, COL1A1, and CCN2
+    fib = client.post("/api/simulate", json={"pathway_id": "fibrosis", "perturbations": {"TGFB1": 1.8, "PDGFB": 1.5}}).json()["nodes"]
+    assert fib["ACTA2"]["predicted_activity"] > 0.5
+    assert fib["COL1A1"]["predicted_activity"] > 0.5
+    assert fib["CCN2"]["predicted_activity"] > 0.4
+
 

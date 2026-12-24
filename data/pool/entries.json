@@ -1699,5 +1699,376 @@
     "hasExtended": false,
     "referenceUrl": "https://www.genome.jp/pathway/hsa03440",
     "referenceLabel": "KEGG Homologous recombination (hsa03440) / CST DDR"
+  },
+  {
+    "id": "angiogenesis",
+    "legacyId": "angiogenesis",
+    "shortName": "血管新生 (Angiogenesis)",
+    "shortNameEn": "Tumor Angiogenesis",
+    "nameZh": "腫瘤血管新生（HIF-1α / VEGF-A / VEGFR2 / eNOS / DLL4-Notch）",
+    "nameEn": "Tumor Angiogenesis (HIF-1α / VEGF-A / VEGFR2 / eNOS / ANGPT2-TIE2)",
+    "themeColor": "#dc2626",
+    "summaryZh": "缺氧或 VHL 缺失穩定 HIF-1α 後大量分泌 VEGF-A 與 ANGPT2：VEGF-A 透過 VEGFR2 (KDR) 同步推動 PLCγ1→ERK 增殖、PI3K→AKT→eNOS 血管擴張通透、SRC→FAK 遷移與 DLL4→Notch 出芽分枝；ANGPT2 拮抗 TIE2 使腫瘤血管鬆動滲漏。",
+    "summaryEn": "Hypoxia or VHL loss stabilizes HIF-1α to secrete VEGF-A and ANGPT2: VEGFR2 (KDR) drives PLCγ1→ERK proliferation, PI3K→AKT→eNOS permeability, SRC→FAK migration, and DLL4→Notch sprouting while ANGPT2 antagonizes TIE2.",
+    "source": "CST Tumor Angiogenesis / KEGG hsa04370",
+    "organ": "血管內皮 / 腫瘤微環境",
+    "readouts": [
+      {
+        "id": "endo_prolif",
+        "labelZh": "內皮增殖 (ERK1/2)",
+        "labelEn": "Endothelial Proliferation (MAPK1)",
+        "genes": [
+          "MAPK1"
+        ]
+      },
+      {
+        "id": "vaso_perm",
+        "labelZh": "血管擴張與通透 (eNOS)",
+        "labelEn": "Permeability & NO (NOS3)",
+        "genes": [
+          "NOS3"
+        ]
+      },
+      {
+        "id": "vessel_stab",
+        "labelZh": "血管穩定度 (TIE2 / TEK)",
+        "labelEn": "Vessel Stability (TEK)",
+        "genes": [
+          "TEK"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "ang_hypoxia",
+        "nameZh": "腫瘤缺氧 / VHL 缺失（HIF-1α↑ → VEGF-A）",
+        "nameEn": "Tumor Hypoxia / VHL Loss (HIF-1α↑ → VEGFA)",
+        "descriptionZh": "VHL 失能加上低氧穩定 HIF-1α，全面啟動 VEGF-A/VEGFR2 血管出芽與 ANGPT2 血管滲漏。",
+        "descriptionEn": "VHL loss & hypoxia stabilize HIF-1α, firing VEGFA/VEGFR2 sprouting and ANGPT2 vessel leakiness.",
+        "perturbations": {
+          "VHL": -1.8,
+          "HIF1A": 1.5
+        }
+      },
+      {
+        "id": "ang_anti_vegfr2",
+        "nameZh": "抗血管新生標靶（阻斷 VEGFR2 / KDR）",
+        "nameEn": "Anti-Angiogenic Blockade (VEGFR2 / KDRi)",
+        "descriptionZh": "模擬 Ramucirumab / Bevacizumab 阻斷 VEGFR2，壓制內皮增殖、eNOS 與 FAK 遷移。",
+        "descriptionEn": "Blocks VEGFR2 signaling to suppress endothelial proliferation, eNOS permeability, and FAK migration.",
+        "perturbations": {
+          "HIF1A": 1.5,
+          "KDR": -1.8
+        }
+      },
+      {
+        "id": "ang_angpt2",
+        "nameZh": "ANGPT2 過高造成腫瘤血管滲漏",
+        "nameEn": "ANGPT2-Driven Vessel Destabilization",
+        "descriptionZh": "ANGPT2 拮抗 TIE2 (TEK)，使周細胞脫落、血管通透性異常升高。",
+        "descriptionEn": "ANGPT2 antagonizes TIE2 (TEK), causing pericyte detachment and leaky tumor vasculature.",
+        "perturbations": {
+          "ANGPT2": 1.8
+        }
+      }
+    ],
+    "seedNodes": [
+      "VHL",
+      "HIF1A",
+      "VEGFA",
+      "KDR",
+      "NOS3",
+      "TEK"
+    ],
+    "ligand": "VEGF-A / ANGPT2",
+    "receptor": "VEGFR2 (KDR) / TIE2 (TEK)",
+    "cascadeLine1": "VHL ⊣ HIF-1α → VEGF-A → VEGFR2 → PLCγ/ERK · AKT/eNOS · SRC/FAK",
+    "cascadeLine2": "VEGFR2 → DLL4 → NOTCH1（分枝）｜ ANGPT2 ⊣ TIE2（滲漏）",
+    "brakeSummary": "VHL 降解 HIF-1α；Bevacizumab / Ramucirumab / 多靶點 TKI 阻斷 VEGF 軸",
+    "outcomeSummary": "腫瘤血管出芽、通透滲漏與缺氧循環",
+    "tagline": "缺氧 HIF-1α × VEGF-A/VEGFR2 × 血管滲漏",
+    "hasExtended": false,
+    "referenceUrl": "https://www.genome.jp/pathway/hsa04370",
+    "referenceLabel": "KEGG VEGF signaling (hsa04370) / CST Tumor Angiogenesis"
+  },
+  {
+    "id": "emt",
+    "legacyId": "emt",
+    "shortName": "上皮間質轉化 (EMT)",
+    "shortNameEn": "EMT & Invasion",
+    "nameZh": "上皮間質轉化與腫瘤侵襲（TGF-β / HGF-MET / SNAI1·ZEB1·TWIST1）",
+    "nameEn": "Epithelial-Mesenchymal Transition (TGF-β / HGF-MET / Cadherin Switch)",
+    "themeColor": "#0d9488",
+    "summaryZh": "腫瘤轉移的第一步！TGF-β/SMAD、HGF/c-MET 與 EGF/EGFR 聯手喚醒四大 EMT 轉錄因子（SNAI1、SLUG、ZEB1、TWIST1），關閉上皮拉鍊 E-cadherin (CDH1) 並切換為間質標記 N-cadherin (CDH2)、Vimentin、Fibronectin 與破膜酵素 MMP9。",
+    "summaryEn": "First step of metastasis: TGF-β/SMAD, HGF/c-MET, and EGF/EGFR converge on SNAI1, SLUG, ZEB1, and TWIST1 to repress E-cadherin (CDH1) and switch on N-cadherin (CDH2), Vimentin, FN1, and MMP9.",
+    "source": "CST Soluble Factors & ECM to EMT",
+    "organ": "上皮腫瘤 / 侵襲前緣",
+    "readouts": [
+      {
+        "id": "ecad_loss",
+        "labelZh": "上皮標記 E-cadherin (CDH1 負值＝EMT)",
+        "labelEn": "E-Cadherin Loss (CDH1)",
+        "genes": [
+          "CDH1"
+        ]
+      },
+      {
+        "id": "mes_switch",
+        "labelZh": "間質標記 (N-cadherin / Vimentin)",
+        "labelEn": "Mesenchymal Switch (CDH2/VIM)",
+        "genes": [
+          "CDH2",
+          "VIM"
+        ]
+      },
+      {
+        "id": "ecm_inv",
+        "labelZh": "基底膜侵襲 (MMP9 / FN1)",
+        "labelEn": "Basement Invasion (MMP9/FN1)",
+        "genes": [
+          "MMP9",
+          "FN1"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "emt_tgfb",
+        "nameZh": "TGF-β1 經典誘導 EMT（CDH1↓ / VIM↑）",
+        "nameEn": "Canonical TGF-β1 EMT Induction",
+        "descriptionZh": "TGF-β1 經 SMAD3/4 開啟 SNAI1/SLUG/ZEB1，關閉 CDH1 並拉高 Vimentin 與 FN1。",
+        "descriptionEn": "TGF-β1→SMAD3/4 activates SNAI1/SLUG/ZEB1 to repress CDH1 and induce Vimentin & FN1.",
+        "perturbations": {
+          "TGFB1": 1.8
+        }
+      },
+      {
+        "id": "emt_hgf_egf",
+        "nameZh": "HGF/c-MET ＋ EGF 協同侵襲（TWIST1/MMP9↑）",
+        "nameEn": "HGF/c-MET + EGF Invasive Synergy",
+        "descriptionZh": "RTK 雙路活化 ERK→TWIST1 與 AKT→SNAI1，強力推升 N-cadherin 與 MMP9 破膜侵襲。",
+        "descriptionEn": "Dual RTK signaling drives ERK→TWIST1 and AKT→SNAI1, surging N-cadherin and MMP9 invasion.",
+        "perturbations": {
+          "HGF": 1.6,
+          "EGF": 1.5
+        }
+      },
+      {
+        "id": "emt_reverse_met",
+        "nameZh": "逆轉 EMT（關閉 SNAI1 + ZEB1 恢復 CDH1）",
+        "nameEn": "Reverse EMT / MET (SNAI1 + ZEB1 KO)",
+        "descriptionZh": "抑制核心轉錄因子 SNAI1 與 ZEB1，重新開啟 E-cadherin (CDH1) 恢復上皮極性。",
+        "descriptionEn": "Suppressing SNAI1 and ZEB1 restores E-cadherin (CDH1) and epithelial polarity.",
+        "perturbations": {
+          "SNAI1": -1.8,
+          "ZEB1": -1.8
+        }
+      }
+    ],
+    "seedNodes": [
+      "TGFB1",
+      "HGF",
+      "SNAI1",
+      "ZEB1",
+      "CDH1",
+      "VIM"
+    ],
+    "ligand": "TGF-β1 / HGF / EGF",
+    "receptor": "TGFBR1 / c-MET / EGFR",
+    "cascadeLine1": "TGF-β/SMAD ＋ HGF/MET ＋ EGF/EGFR → SNAI1 · SLUG · ZEB1 · TWIST1",
+    "cascadeLine2": "⊣ E-cadherin (CDH1) ｜ → N-cadherin (CDH2) · Vimentin · FN1 · MMP9",
+    "brakeSummary": "抑制 SNAI1/ZEB1 可誘導 MET 逆轉；c-MET / TGFBR1 抑制劑阻斷上游",
+    "outcomeSummary": "鈣黏蛋白轉換（E→N）與基底膜侵襲轉移",
+    "tagline": "E-cad↓ → N-cad·Vim·MMP9↑ 轉移開關",
+    "hasExtended": false,
+    "referenceUrl": "https://www.cellsignal.com/pathways/by-research-area",
+    "referenceLabel": "CST EMT Signaling (Soluble Factors & ECM)"
+  },
+  {
+    "id": "adherens_junction",
+    "legacyId": "adherens_junction",
+    "shortName": "黏附連接 (Adherens)",
+    "shortNameEn": "Adherens Junction",
+    "nameZh": "細胞黏附連接與極性屏障（E-cadherin / Catenins / SRC / Actin）",
+    "nameEn": "Adherens Junction & Polarity (E-Cadherin / α·β·p120-Catenin / SRC / Actin)",
+    "themeColor": "#0284c7",
+    "summaryZh": "上皮組織維持緊密排列與接觸抑制的物理結構：膜上 E-cadherin (CDH1) 透過 β-catenin 與 α-catenin 牢牢拉住皮質 F-actin 骨架，並由 p120-catenin 保護不被內吞；EGFR→SRC 磷酸化或 SNAI1 會拆解此結構導致細胞脫落。",
+    "summaryEn": "Physical architecture of epithelial cohesion: E-cadherin (CDH1) anchors cortical F-actin via β- and α-catenin while p120-catenin prevents endocytosis; EGFR→SRC phosphorylation or SNAI1 disassembles the junction.",
+    "source": "CST Adherens Junction / KEGG hsa04520",
+    "organ": "上皮細胞膜 / 細胞骨架",
+    "readouts": [
+      {
+        "id": "aj_ecad",
+        "labelZh": "黏附核心 E-cadherin (CDH1)",
+        "labelEn": "E-Cadherin Integrity (CDH1)",
+        "genes": [
+          "CDH1"
+        ]
+      },
+      {
+        "id": "aj_actin",
+        "labelZh": "皮質骨架錨定 (F-Actin / α-cat)",
+        "labelEn": "Cortical Actin Tether (ACTB/CTNNA1)",
+        "genes": [
+          "ACTB",
+          "CTNNA1"
+        ]
+      },
+      {
+        "id": "aj_bcat",
+        "labelZh": "膜上 β-Catenin 固定",
+        "labelEn": "Junctional β-Catenin (CTNNB1)",
+        "genes": [
+          "CTNNB1"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "aj_src_break",
+        "nameZh": "EGFR → SRC 活化拆解黏附連接",
+        "nameEn": "EGFR → SRC Junction Disassembly",
+        "descriptionZh": "SRC 磷酸化 E-cadherin 與 β-catenin 促使連接鬆脫與內吞，瓦解上皮屏障。",
+        "descriptionEn": "SRC phosphorylation loosens β-catenin and triggers E-cadherin endocytosis.",
+        "perturbations": {
+          "EGFR": 1.6,
+          "SRC": 1.8
+        }
+      },
+      {
+        "id": "aj_stabilize",
+        "nameZh": "穩固上皮屏障（CDH1↑ + p120-cat↑）",
+        "nameEn": "Strengthen Epithelial Barrier (CDH1↑ + p120↑)",
+        "descriptionZh": "強化 E-cadherin 與 p120-catenin 阻止內吞，帶動 α-catenin/RAC1 穩固皮質 F-actin。",
+        "descriptionEn": "Upregulating CDH1 and p120-catenin stabilizes junctional β/α-catenin and cortical F-actin.",
+        "perturbations": {
+          "CDH1": 1.6,
+          "CTNND1": 1.5
+        }
+      },
+      {
+        "id": "aj_rhoa_tension",
+        "nameZh": "RhoA → ROCK1 骨架收縮張力",
+        "nameEn": "RhoA → ROCK1 Actomyosin Tension",
+        "descriptionZh": "活化 RhoA/ROCK1 改變皮質應力纖維張力，重塑細胞間連接。",
+        "descriptionEn": "RhoA→ROCK1 increases actomyosin contractility remodeling junctional actin.",
+        "perturbations": {
+          "RHOA": 1.8
+        }
+      }
+    ],
+    "seedNodes": [
+      "CDH1",
+      "CTNNB1",
+      "CTNNA1",
+      "CTNND1",
+      "SRC",
+      "ACTB"
+    ],
+    "ligand": "Homophilic E-Cadherin / EGF",
+    "receptor": "E-Cadherin (CDH1) / EGFR",
+    "cascadeLine1": "CDH1 → β-Catenin → α-Catenin → F-Actin ＋ p120-cat → RAC1",
+    "cascadeLine2": "EGFR → SRC ⊣ CDH1 / β-Catenin（拆解內吞）｜ RhoA → ROCK1 張力",
+    "brakeSummary": "p120-catenin 阻止 CDH1 內吞；SRC / SNAI1 則破壞黏附連接",
+    "outcomeSummary": "上皮緊密屏障與接觸抑制 vs. 鬆脫分離",
+    "tagline": "E-cad / Catenin 機械拉鍊 × SRC 拆解",
+    "hasExtended": false,
+    "referenceUrl": "https://www.genome.jp/pathway/hsa04520",
+    "referenceLabel": "KEGG Adherens junction (hsa04520) / CST Adherens Junction"
+  },
+  {
+    "id": "fibrosis",
+    "legacyId": "fibrosis",
+    "shortName": "器官纖維化 (Fibrosis)",
+    "shortNameEn": "Fibrosis Signaling",
+    "nameZh": "器官纖維化與肌纖維母細胞活化（TGF-β / PDGF / IL-13 / YAP1）",
+    "nameEn": "Organ Fibrosis & Myofibroblast Activation (TGF-β / PDGF / IL-13 / YAP1)",
+    "themeColor": "#059669",
+    "summaryZh": "肺（IPF）、肝硬化與腎纖維化的共同核心引擎！TGF-β1/SMAD、PDGF-B/PI3K-AKT 與 Th2 IL-13/STAT6 三路會師，再結合硬基質觸發的 FAK→RhoA→ROCK1→YAP1 機械正回饋，鎖定 α-SMA (ACTA2) 肌纖維母細胞並大量堆疊 COL1A1、CTGF 與 TIMP1 疤痕。",
+    "summaryEn": "Shared engine of IPF, liver cirrhosis, and renal fibrosis: TGF-β1/SMAD, PDGF-B/AKT, and IL-13/STAT6 converge with stiff-ECM FAK→RhoA→ROCK1→YAP1 mechanotransduction to lock α-SMA myofibroblasts and deposit COL1A1/CTGF/TIMP1.",
+    "source": "CST Fibrosis Signaling",
+    "organ": "肺 / 肝 / 腎纖維母細胞",
+    "readouts": [
+      {
+        "id": "fib_asma",
+        "labelZh": "肌纖維母細胞活化 (α-SMA / ACTA2)",
+        "labelEn": "Myofibroblast Activation (ACTA2)",
+        "genes": [
+          "ACTA2"
+        ]
+      },
+      {
+        "id": "fib_col",
+        "labelZh": "膠原疤痕沉積 (COL1A1 / CTGF)",
+        "labelEn": "Collagen & CTGF Scar (COL1A1/CCN2)",
+        "genes": [
+          "COL1A1",
+          "CCN2"
+        ]
+      },
+      {
+        "id": "fib_lock",
+        "labelZh": "疤痕分解受阻 (TIMP1 / PAI-1)",
+        "labelEn": "Scar Lock-in (TIMP1/SERPINE1)",
+        "genes": [
+          "TIMP1",
+          "SERPINE1"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "fib_tgfb_yap",
+        "nameZh": "TGF-β1 ＋ 基質硬化 YAP1 雙引擎纖維化",
+        "nameEn": "TGF-β1 + Stiff-ECM YAP1 Dual Fibrosis",
+        "descriptionZh": "SMAD3/4 與機械力 YAP1 同時衝高 α-SMA、COL1A1、CTGF 與 TIMP1，鎖死器官硬化。",
+        "descriptionEn": "SMAD3/4 and mechanosensitive YAP1 synergize to surge α-SMA, COL1A1, CTGF, and TIMP1.",
+        "perturbations": {
+          "TGFB1": 1.8,
+          "YAP1": 1.5
+        }
+      },
+      {
+        "id": "fib_il13_pdgf",
+        "nameZh": "Th2 IL-13 / STAT6 ＋ PDGF-B 慢性發炎纖維化",
+        "nameEn": "Th2 IL-13/STAT6 + PDGF-B Chronic Fibrosis",
+        "descriptionZh": "模擬慢性發炎環境下 IL-13→STAT6 推升膠原、PDGF-B→AKT1 擴增肌纖維母細胞。",
+        "descriptionEn": "IL-13→STAT6 drives collagen while PDGF-B→PI3K/AKT1 expands myofibroblast populations.",
+        "perturbations": {
+          "IL13": 1.8,
+          "PDGFB": 1.5
+        }
+      },
+      {
+        "id": "fib_anti_combo",
+        "nameZh": "抗纖維化雙重阻斷（TGFBR1i + ROCK1i）",
+        "nameEn": "Dual Antifibrotic Blockade (TGFBR1i + ROCK1i)",
+        "descriptionZh": "同步阻斷 TGF-β 受體與 ROCK1 機械力軸，顯著壓低 α-SMA、COL1A1 與 CTGF。",
+        "descriptionEn": "Simultaneously blocks TGFBR1 and ROCK1→YAP1 mechanotransduction to reduce α-SMA and COL1A1.",
+        "perturbations": {
+          "TGFB1": 1.4,
+          "TGFBR1": -1.8,
+          "ROCK1": -1.6
+        }
+      }
+    ],
+    "seedNodes": [
+      "TGFB1",
+      "PDGFB",
+      "IL13",
+      "YAP1",
+      "ACTA2",
+      "COL1A1"
+    ],
+    "ligand": "TGF-β1 / PDGF-B / IL-13 / Stiff ECM",
+    "receptor": "TGFBR1 / PDGFRβ / FAK",
+    "cascadeLine1": "TGF-β/SMAD3-4 ＋ IL-13/STAT6 → COL1A1 · α-SMA · CTGF · TIMP1",
+    "cascadeLine2": "Stiff ECM → FAK → RhoA → ROCK1 → YAP1（機械正回饋）｜ PDGF → AKT",
+    "brakeSummary": "TGFBR1 / PDGFR (Nintedanib) / ROCK1 抑制劑可打斷疤痕正回饋",
+    "outcomeSummary": "肌纖維母細胞活化（α-SMA+）與膠原疤痕硬化",
+    "tagline": "SMAD × IL-13 × YAP1 機械硬化正回饋",
+    "hasExtended": false,
+    "referenceUrl": "https://www.cellsignal.com/pathways/by-research-area",
+    "referenceLabel": "CST Fibrosis Signaling"
   }
 ]

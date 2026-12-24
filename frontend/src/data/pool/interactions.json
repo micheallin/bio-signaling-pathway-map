@@ -4050,5 +4050,1045 @@
     "tier": "core",
     "branch": "hr_repair",
     "isFeedback": false
+  },
+  {
+    "id": "ang_vhl_hif1a",
+    "source": "VHL",
+    "target": "HIF1A",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "Normoxic VHL ubiquitinates HIF-1α",
+    "edgeTag": "⊣ 常氧 Ub 降解",
+    "edgeTagEn": "⊣ Normoxic Ub Degrade",
+    "pathways": [
+      "angiogenesis"
+    ],
+    "tier": "core",
+    "branch": "hypoxia",
+    "isFeedback": false
+  },
+  {
+    "id": "ang_hif1a_vegfa",
+    "source": "HIF1A",
+    "target": "VEGFA",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "HIF-1α transcribes VEGFA",
+    "edgeTag": "缺氧轉錄 VEGF-A",
+    "edgeTagEn": "Hypoxia → VEGFA",
+    "pathways": [
+      "angiogenesis"
+    ],
+    "tier": "core",
+    "branch": "hypoxia",
+    "isFeedback": false
+  },
+  {
+    "id": "ang_hif1a_angpt2",
+    "source": "HIF1A",
+    "target": "ANGPT2",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "HIF-1α induces ANGPT2",
+    "edgeTag": "誘導 ANGPT2",
+    "edgeTagEn": "Induce ANGPT2",
+    "pathways": [
+      "angiogenesis"
+    ],
+    "tier": "core",
+    "branch": "remodeling",
+    "isFeedback": false
+  },
+  {
+    "id": "ang_vegfa_kdr",
+    "source": "VEGFA",
+    "target": "KDR",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "VEGF-A binds VEGFR2",
+    "edgeTag": "配體活化 VEGFR2",
+    "edgeTagEn": "Activate VEGFR2",
+    "pathways": [
+      "angiogenesis"
+    ],
+    "tier": "core",
+    "branch": "vegf_core",
+    "isFeedback": false
+  },
+  {
+    "id": "ang_kdr_plcg1",
+    "source": "KDR",
+    "target": "PLCG1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "VEGFR2 activates PLCγ1",
+    "edgeTag": "+P Y1175 → PLCγ1",
+    "edgeTagEn": "+P Activate PLCγ1",
+    "pathways": [
+      "angiogenesis"
+    ],
+    "tier": "core",
+    "branch": "vegf_core",
+    "isFeedback": false
+  },
+  {
+    "id": "ang_plcg1_mapk1",
+    "source": "PLCG1",
+    "target": "MAPK1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "PLCγ1-PKC activates ERK proliferation",
+    "edgeTag": "PKC → ERK 增殖",
+    "edgeTagEn": "PKC → ERK Prolif.",
+    "pathways": [
+      "angiogenesis"
+    ],
+    "tier": "core",
+    "branch": "vegf_core",
+    "isFeedback": false
+  },
+  {
+    "id": "ang_kdr_pik3ca",
+    "source": "KDR",
+    "target": "PIK3CA",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "VEGFR2 activates PI3K",
+    "edgeTag": "活化 PI3K",
+    "edgeTagEn": "Activate PI3K",
+    "pathways": [
+      "angiogenesis"
+    ],
+    "tier": "core",
+    "branch": "survival",
+    "isFeedback": false
+  },
+  {
+    "id": "ang_pik3ca_akt1",
+    "source": "PIK3CA",
+    "target": "AKT1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "PI3K activates AKT1",
+    "edgeTag": "PIP3 → AKT1",
+    "edgeTagEn": "PIP3 → AKT1",
+    "pathways": [
+      "angiogenesis"
+    ],
+    "tier": "core",
+    "branch": "survival",
+    "isFeedback": false
+  },
+  {
+    "id": "ang_akt1_nos3",
+    "source": "AKT1",
+    "target": "NOS3",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "AKT1 phosphorylates eNOS S1177",
+    "edgeTag": "+P S1177 產 NO 擴張",
+    "edgeTagEn": "+P eNOS → NO",
+    "pathways": [
+      "angiogenesis"
+    ],
+    "tier": "core",
+    "branch": "survival",
+    "isFeedback": false
+  },
+  {
+    "id": "ang_kdr_src",
+    "source": "KDR",
+    "target": "SRC",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "VEGFR2 activates SRC permeability/migration",
+    "edgeTag": "活化 SRC 通透",
+    "edgeTagEn": "Activate SRC",
+    "pathways": [
+      "angiogenesis"
+    ],
+    "tier": "core",
+    "branch": "migration",
+    "isFeedback": false
+  },
+  {
+    "id": "ang_src_ptk2",
+    "source": "SRC",
+    "target": "PTK2",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "SRC-FAK drives endothelial migration",
+    "edgeTag": "+P FAK 內皮遷移",
+    "edgeTagEn": "+P FAK Migration",
+    "pathways": [
+      "angiogenesis"
+    ],
+    "tier": "core",
+    "branch": "migration",
+    "isFeedback": false
+  },
+  {
+    "id": "ang_kdr_dll4",
+    "source": "KDR",
+    "target": "DLL4",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "VEGFR2 induces tip-cell DLL4",
+    "edgeTag": "尖端誘導 DLL4",
+    "edgeTagEn": "Tip-Cell DLL4",
+    "pathways": [
+      "angiogenesis"
+    ],
+    "tier": "core",
+    "branch": "remodeling",
+    "isFeedback": false
+  },
+  {
+    "id": "ang_dll4_notch1",
+    "source": "DLL4",
+    "target": "NOTCH1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "DLL4 activates stalk-cell NOTCH1",
+    "edgeTag": "側向調控分支",
+    "edgeTagEn": "Pattern Branching",
+    "pathways": [
+      "angiogenesis"
+    ],
+    "tier": "core",
+    "branch": "remodeling",
+    "isFeedback": false
+  },
+  {
+    "id": "ang_angpt2_tek",
+    "source": "ANGPT2",
+    "target": "TEK",
+    "sign": -1,
+    "weight": 0.9,
+    "mechanism": "ANGPT2 antagonizes TIE2 destabilizing vessels",
+    "edgeTag": "⊣ 拮抗 TIE2 鬆動滲漏",
+    "edgeTagEn": "⊣ Antagonize TIE2",
+    "pathways": [
+      "angiogenesis"
+    ],
+    "tier": "core",
+    "branch": "remodeling",
+    "isFeedback": false
+  },
+  {
+    "id": "emt_tgfb_tgfbr1",
+    "source": "TGFB1",
+    "target": "TGFBR1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "TGF-β1 activates TGFBR1",
+    "edgeTag": "配體結合",
+    "edgeTagEn": "Ligand Binding",
+    "pathways": [
+      "emt"
+    ],
+    "tier": "core",
+    "branch": "tgfb_emt",
+    "isFeedback": false
+  },
+  {
+    "id": "emt_tgfbr1_smad3",
+    "source": "TGFBR1",
+    "target": "SMAD3",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "TGFBR1 phosphorylates SMAD2/3",
+    "edgeTag": "+P SMAD2/3",
+    "edgeTagEn": "+P SMAD2/3",
+    "pathways": [
+      "emt"
+    ],
+    "tier": "core",
+    "branch": "tgfb_emt",
+    "isFeedback": false
+  },
+  {
+    "id": "emt_smad3_smad4",
+    "source": "SMAD3",
+    "target": "SMAD4",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "SMAD3/4 nuclear complex",
+    "edgeTag": "複合體入核",
+    "edgeTagEn": "Nuclear Complex",
+    "pathways": [
+      "emt"
+    ],
+    "tier": "core",
+    "branch": "tgfb_emt",
+    "isFeedback": false
+  },
+  {
+    "id": "emt_smad4_snai1",
+    "source": "SMAD4",
+    "target": "SNAI1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "SMAD4 transcribes SNAI1",
+    "edgeTag": "轉錄 SNAI1",
+    "edgeTagEn": "Transcribe SNAI1",
+    "pathways": [
+      "emt"
+    ],
+    "tier": "core",
+    "branch": "tgfb_emt",
+    "isFeedback": false
+  },
+  {
+    "id": "emt_smad4_snai2",
+    "source": "SMAD4",
+    "target": "SNAI2",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "SMAD4 transcribes SLUG",
+    "edgeTag": "轉錄 SLUG",
+    "edgeTagEn": "Transcribe SLUG",
+    "pathways": [
+      "emt"
+    ],
+    "tier": "core",
+    "branch": "tgfb_emt",
+    "isFeedback": false
+  },
+  {
+    "id": "emt_hgf_met",
+    "source": "HGF",
+    "target": "MET",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "HGF activates c-MET",
+    "edgeTag": "散射因子結合",
+    "edgeTagEn": "Activate c-MET",
+    "pathways": [
+      "emt"
+    ],
+    "tier": "core",
+    "branch": "rtk_emt",
+    "isFeedback": false
+  },
+  {
+    "id": "emt_met_mapk1",
+    "source": "MET",
+    "target": "MAPK1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "c-MET activates ERK",
+    "edgeTag": "活化 ERK",
+    "edgeTagEn": "Activate ERK",
+    "pathways": [
+      "emt"
+    ],
+    "tier": "core",
+    "branch": "rtk_emt",
+    "isFeedback": false
+  },
+  {
+    "id": "emt_egf_egfr",
+    "source": "EGF",
+    "target": "EGFR",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "EGF activates EGFR",
+    "edgeTag": "配體結合",
+    "edgeTagEn": "Ligand Binding",
+    "pathways": [
+      "emt"
+    ],
+    "tier": "core",
+    "branch": "rtk_emt",
+    "isFeedback": false
+  },
+  {
+    "id": "emt_egfr_akt1",
+    "source": "EGFR",
+    "target": "AKT1",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "EGFR activates AKT1",
+    "edgeTag": "活化 AKT1",
+    "edgeTagEn": "Activate AKT1",
+    "pathways": [
+      "emt"
+    ],
+    "tier": "core",
+    "branch": "rtk_emt",
+    "isFeedback": false
+  },
+  {
+    "id": "emt_akt1_snai1",
+    "source": "AKT1",
+    "target": "SNAI1",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "AKT stabilizes SNAI1",
+    "edgeTag": "穩定 SNAI1",
+    "edgeTagEn": "Stabilize SNAI1",
+    "pathways": [
+      "emt"
+    ],
+    "tier": "core",
+    "branch": "rtk_emt",
+    "isFeedback": false
+  },
+  {
+    "id": "emt_mapk1_twist1",
+    "source": "MAPK1",
+    "target": "TWIST1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "ERK stabilizes TWIST1",
+    "edgeTag": "+P 穩定 TWIST1",
+    "edgeTagEn": "+P Stabilize TWIST1",
+    "pathways": [
+      "emt"
+    ],
+    "tier": "core",
+    "branch": "rtk_emt",
+    "isFeedback": false
+  },
+  {
+    "id": "emt_snai1_zeb1",
+    "source": "SNAI1",
+    "target": "ZEB1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "SNAI1 induces ZEB1",
+    "edgeTag": "放大誘導 ZEB1",
+    "edgeTagEn": "Induce ZEB1",
+    "pathways": [
+      "emt"
+    ],
+    "tier": "core",
+    "branch": "emt_tf",
+    "isFeedback": false
+  },
+  {
+    "id": "emt_snai1_cdh1",
+    "source": "SNAI1",
+    "target": "CDH1",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "SNAI1 represses E-cadherin",
+    "edgeTag": "⊣ 關閉 E-cadherin",
+    "edgeTagEn": "⊣ Repress CDH1",
+    "pathways": [
+      "emt"
+    ],
+    "tier": "core",
+    "branch": "emt_tf",
+    "isFeedback": false
+  },
+  {
+    "id": "emt_zeb1_cdh1",
+    "source": "ZEB1",
+    "target": "CDH1",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "ZEB1 silences E-cadherin",
+    "edgeTag": "⊣ 鎖死關閉 CDH1",
+    "edgeTagEn": "⊣ Silence CDH1",
+    "pathways": [
+      "emt"
+    ],
+    "tier": "core",
+    "branch": "emt_tf",
+    "isFeedback": false
+  },
+  {
+    "id": "emt_snai2_cdh1",
+    "source": "SNAI2",
+    "target": "CDH1",
+    "sign": -1,
+    "weight": 0.85,
+    "mechanism": "SLUG represses CDH1",
+    "edgeTag": "⊣ 抑制 CDH1",
+    "edgeTagEn": "⊣ Repress CDH1",
+    "pathways": [
+      "emt"
+    ],
+    "tier": "core",
+    "branch": "emt_tf",
+    "isFeedback": false
+  },
+  {
+    "id": "emt_twist1_cdh2",
+    "source": "TWIST1",
+    "target": "CDH2",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "TWIST1 induces N-cadherin",
+    "edgeTag": "轉換 N-cadherin ↑",
+    "edgeTagEn": "Switch CDH2 ↑",
+    "pathways": [
+      "emt"
+    ],
+    "tier": "core",
+    "branch": "emt_out",
+    "isFeedback": false
+  },
+  {
+    "id": "emt_zeb1_vim",
+    "source": "ZEB1",
+    "target": "VIM",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "ZEB1 induces Vimentin",
+    "edgeTag": "上調 Vimentin ↑",
+    "edgeTagEn": "Induce VIM ↑",
+    "pathways": [
+      "emt"
+    ],
+    "tier": "core",
+    "branch": "emt_out",
+    "isFeedback": false
+  },
+  {
+    "id": "emt_snai1_fn1",
+    "source": "SNAI1",
+    "target": "FN1",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "SNAI1 induces Fibronectin",
+    "edgeTag": "分泌 FN1 ↑",
+    "edgeTagEn": "Induce FN1 ↑",
+    "pathways": [
+      "emt"
+    ],
+    "tier": "core",
+    "branch": "emt_out",
+    "isFeedback": false
+  },
+  {
+    "id": "emt_twist1_mmp9",
+    "source": "TWIST1",
+    "target": "MMP9",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "TWIST1 induces MMP9 invasion",
+    "edgeTag": "分泌 MMP9 破膜",
+    "edgeTagEn": "Induce MMP9 ↑",
+    "pathways": [
+      "emt"
+    ],
+    "tier": "core",
+    "branch": "emt_out",
+    "isFeedback": false
+  },
+  {
+    "id": "aj_cdh1_ctnnb1",
+    "source": "CDH1",
+    "target": "CTNNB1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "E-cadherin anchors β-catenin at junction",
+    "edgeTag": "膜上錨定 β-cat",
+    "edgeTagEn": "Anchor β-Catenin",
+    "pathways": [
+      "adherens_junction"
+    ],
+    "tier": "core",
+    "branch": "core_aj",
+    "isFeedback": false
+  },
+  {
+    "id": "aj_ctnnb1_ctnna1",
+    "source": "CTNNB1",
+    "target": "CTNNA1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "β-catenin links to α-catenin",
+    "edgeTag": "橋接 α-Catenin",
+    "edgeTagEn": "Bind α-Catenin",
+    "pathways": [
+      "adherens_junction"
+    ],
+    "tier": "core",
+    "branch": "core_aj",
+    "isFeedback": false
+  },
+  {
+    "id": "aj_ctnna1_actb",
+    "source": "CTNNA1",
+    "target": "ACTB",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "α-catenin tethers cortical F-actin",
+    "edgeTag": "連結 F-Actin 骨架",
+    "edgeTagEn": "Tether F-Actin",
+    "pathways": [
+      "adherens_junction"
+    ],
+    "tier": "core",
+    "branch": "core_aj",
+    "isFeedback": false
+  },
+  {
+    "id": "aj_cdh1_ctnnd1",
+    "source": "CDH1",
+    "target": "CTNND1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "E-cadherin binds p120-catenin",
+    "edgeTag": "結合 p120-cat",
+    "edgeTagEn": "Bind p120-cat",
+    "pathways": [
+      "adherens_junction"
+    ],
+    "tier": "core",
+    "branch": "stabilizer",
+    "isFeedback": false
+  },
+  {
+    "id": "aj_ctnnd1_cdh1",
+    "source": "CTNND1",
+    "target": "CDH1",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "p120-catenin prevents E-cadherin endocytosis",
+    "edgeTag": "阻止內吞降解",
+    "edgeTagEn": "Block Endocytosis",
+    "pathways": [
+      "adherens_junction"
+    ],
+    "tier": "core",
+    "branch": "stabilizer",
+    "isFeedback": true
+  },
+  {
+    "id": "aj_ctnnd1_rac1",
+    "source": "CTNND1",
+    "target": "RAC1",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "p120-catenin activates RAC1",
+    "edgeTag": "活化 RAC1",
+    "edgeTagEn": "Activate RAC1",
+    "pathways": [
+      "adherens_junction"
+    ],
+    "tier": "core",
+    "branch": "stabilizer",
+    "isFeedback": false
+  },
+  {
+    "id": "aj_rac1_actb",
+    "source": "RAC1",
+    "target": "ACTB",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "RAC1 organizes cortical actin belt",
+    "edgeTag": "組裝皮質微絲",
+    "edgeTagEn": "Cortical Actin",
+    "pathways": [
+      "adherens_junction"
+    ],
+    "tier": "core",
+    "branch": "stabilizer",
+    "isFeedback": false
+  },
+  {
+    "id": "aj_egfr_src",
+    "source": "EGFR",
+    "target": "SRC",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "EGFR activates SRC kinase",
+    "edgeTag": "活化 SRC",
+    "edgeTagEn": "Activate SRC",
+    "pathways": [
+      "adherens_junction"
+    ],
+    "tier": "core",
+    "branch": "disassembly",
+    "isFeedback": false
+  },
+  {
+    "id": "aj_src_cdh1",
+    "source": "SRC",
+    "target": "CDH1",
+    "sign": -1,
+    "weight": 0.9,
+    "mechanism": "SRC phosphorylates E-cadherin triggering endocytosis",
+    "edgeTag": "⊣ +P 拆解內吞",
+    "edgeTagEn": "⊣ +P Endocytosis",
+    "pathways": [
+      "adherens_junction"
+    ],
+    "tier": "core",
+    "branch": "disassembly",
+    "isFeedback": false
+  },
+  {
+    "id": "aj_src_ctnnb1",
+    "source": "SRC",
+    "target": "CTNNB1",
+    "sign": -1,
+    "weight": 0.85,
+    "mechanism": "SRC dissociates β-catenin from junction",
+    "edgeTag": "⊣ 鬆脫 β-cat",
+    "edgeTagEn": "⊣ Dissociate β-cat",
+    "pathways": [
+      "adherens_junction"
+    ],
+    "tier": "core",
+    "branch": "disassembly",
+    "isFeedback": false
+  },
+  {
+    "id": "aj_snai1_cdh1",
+    "source": "SNAI1",
+    "target": "CDH1",
+    "sign": -1,
+    "weight": 0.9,
+    "mechanism": "SNAI1 represses CDH1 transcription",
+    "edgeTag": "⊣ 轉錄關閉",
+    "edgeTagEn": "⊣ Repress CDH1",
+    "pathways": [
+      "adherens_junction"
+    ],
+    "tier": "core",
+    "branch": "disassembly",
+    "isFeedback": false
+  },
+  {
+    "id": "aj_rhoa_rock1",
+    "source": "RHOA",
+    "target": "ROCK1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "RhoA activates ROCK1 contractility",
+    "edgeTag": "活化 ROCK1 張力",
+    "edgeTagEn": "ROCK1 Tension",
+    "pathways": [
+      "adherens_junction"
+    ],
+    "tier": "core",
+    "branch": "tension",
+    "isFeedback": false
+  },
+  {
+    "id": "aj_rock1_actb",
+    "source": "ROCK1",
+    "target": "ACTB",
+    "sign": 1,
+    "weight": 0.8,
+    "mechanism": "ROCK1 remodels stress fibers",
+    "edgeTag": "肌動蛋白收縮張力",
+    "edgeTagEn": "Stress Fibers",
+    "pathways": [
+      "adherens_junction"
+    ],
+    "tier": "core",
+    "branch": "tension",
+    "isFeedback": false
+  },
+  {
+    "id": "fib_tgfb_tgfbr1",
+    "source": "TGFB1",
+    "target": "TGFBR1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "TGF-β1 activates TGFBR1",
+    "edgeTag": "配體結合",
+    "edgeTagEn": "Ligand Binding",
+    "pathways": [
+      "fibrosis"
+    ],
+    "tier": "core",
+    "branch": "tgfb_smad",
+    "isFeedback": false
+  },
+  {
+    "id": "fib_tgfbr1_smad3",
+    "source": "TGFBR1",
+    "target": "SMAD3",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "TGFBR1 phosphorylates SMAD2/3",
+    "edgeTag": "+P SMAD2/3",
+    "edgeTagEn": "+P SMAD2/3",
+    "pathways": [
+      "fibrosis"
+    ],
+    "tier": "core",
+    "branch": "tgfb_smad",
+    "isFeedback": false
+  },
+  {
+    "id": "fib_smad3_smad4",
+    "source": "SMAD3",
+    "target": "SMAD4",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "SMAD3/4 nuclear translocation",
+    "edgeTag": "複合體入核",
+    "edgeTagEn": "Nuclear Complex",
+    "pathways": [
+      "fibrosis"
+    ],
+    "tier": "core",
+    "branch": "tgfb_smad",
+    "isFeedback": false
+  },
+  {
+    "id": "fib_smad4_ccn2",
+    "source": "SMAD4",
+    "target": "CCN2",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "SMAD4 transcribes CTGF (CCN2)",
+    "edgeTag": "轉錄 CTGF",
+    "edgeTagEn": "Transcribe CTGF",
+    "pathways": [
+      "fibrosis"
+    ],
+    "tier": "core",
+    "branch": "tgfb_smad",
+    "isFeedback": false
+  },
+  {
+    "id": "fib_smad4_col1a1",
+    "source": "SMAD4",
+    "target": "COL1A1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "SMAD4 drives Type-I collagen deposition",
+    "edgeTag": "大量沉積膠原 ↑",
+    "edgeTagEn": "Deposit COL1A1 ↑",
+    "pathways": [
+      "fibrosis"
+    ],
+    "tier": "core",
+    "branch": "tgfb_smad",
+    "isFeedback": false
+  },
+  {
+    "id": "fib_smad4_acta2",
+    "source": "SMAD4",
+    "target": "ACTA2",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "SMAD4 activates α-SMA myofibroblast program",
+    "edgeTag": "活化 α-SMA 肌纖維",
+    "edgeTagEn": "Induce α-SMA ↑",
+    "pathways": [
+      "fibrosis"
+    ],
+    "tier": "core",
+    "branch": "tgfb_smad",
+    "isFeedback": false
+  },
+  {
+    "id": "fib_smad4_serpine1",
+    "source": "SMAD4",
+    "target": "SERPINE1",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "SMAD4 induces PAI-1",
+    "edgeTag": "轉錄 PAI-1",
+    "edgeTagEn": "Induce PAI-1",
+    "pathways": [
+      "fibrosis"
+    ],
+    "tier": "core",
+    "branch": "tgfb_smad",
+    "isFeedback": false
+  },
+  {
+    "id": "fib_smad4_timp1",
+    "source": "SMAD4",
+    "target": "TIMP1",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "SMAD4 induces TIMP1 blocking ECM degradation",
+    "edgeTag": "阻斷疤痕分解",
+    "edgeTagEn": "Block ECM Decay",
+    "pathways": [
+      "fibrosis"
+    ],
+    "tier": "core",
+    "branch": "tgfb_smad",
+    "isFeedback": false
+  },
+  {
+    "id": "fib_pdgfb_pdgfrb",
+    "source": "PDGFB",
+    "target": "PDGFRB",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "PDGF-B activates PDGFRβ",
+    "edgeTag": "配體結合",
+    "edgeTagEn": "Activate PDGFRβ",
+    "pathways": [
+      "fibrosis"
+    ],
+    "tier": "core",
+    "branch": "pdgf_prolif",
+    "isFeedback": false
+  },
+  {
+    "id": "fib_pdgfrb_pik3ca",
+    "source": "PDGFRB",
+    "target": "PIK3CA",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "PDGFRβ activates PI3K",
+    "edgeTag": "活化 PI3K",
+    "edgeTagEn": "Activate PI3K",
+    "pathways": [
+      "fibrosis"
+    ],
+    "tier": "core",
+    "branch": "pdgf_prolif",
+    "isFeedback": false
+  },
+  {
+    "id": "fib_pik3ca_akt1",
+    "source": "PIK3CA",
+    "target": "AKT1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "AKT1 promotes myofibroblast survival",
+    "edgeTag": "肌纖維母細胞存活",
+    "edgeTagEn": "Survival / Prolif.",
+    "pathways": [
+      "fibrosis"
+    ],
+    "tier": "core",
+    "branch": "pdgf_prolif",
+    "isFeedback": false
+  },
+  {
+    "id": "fib_il13_stat6",
+    "source": "IL13",
+    "target": "STAT6",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "IL-13 activates STAT6",
+    "edgeTag": "JAK → STAT6",
+    "edgeTagEn": "JAK → STAT6",
+    "pathways": [
+      "fibrosis"
+    ],
+    "tier": "core",
+    "branch": "th2_fibrosis",
+    "isFeedback": false
+  },
+  {
+    "id": "fib_stat6_col1a1",
+    "source": "STAT6",
+    "target": "COL1A1",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "STAT6 induces collagen expression",
+    "edgeTag": "促膠原合成",
+    "edgeTagEn": "Induce COL1A1",
+    "pathways": [
+      "fibrosis"
+    ],
+    "tier": "core",
+    "branch": "th2_fibrosis",
+    "isFeedback": false
+  },
+  {
+    "id": "fib_fn1_ptk2",
+    "source": "FN1",
+    "target": "PTK2",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "Stiff ECM activates FAK mechanosensing",
+    "edgeTag": "基質硬度 → FAK",
+    "edgeTagEn": "Stiff ECM → FAK",
+    "pathways": [
+      "fibrosis"
+    ],
+    "tier": "core",
+    "branch": "mechano",
+    "isFeedback": false
+  },
+  {
+    "id": "fib_ptk2_rhoa",
+    "source": "PTK2",
+    "target": "RHOA",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "FAK activates RhoA",
+    "edgeTag": "活化 RhoA",
+    "edgeTagEn": "Activate RhoA",
+    "pathways": [
+      "fibrosis"
+    ],
+    "tier": "core",
+    "branch": "mechano",
+    "isFeedback": false
+  },
+  {
+    "id": "fib_rhoa_rock1",
+    "source": "RHOA",
+    "target": "ROCK1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "RhoA activates ROCK1",
+    "edgeTag": "活化 ROCK1",
+    "edgeTagEn": "Activate ROCK1",
+    "pathways": [
+      "fibrosis"
+    ],
+    "tier": "core",
+    "branch": "mechano",
+    "isFeedback": false
+  },
+  {
+    "id": "fib_rock1_yap1",
+    "source": "ROCK1",
+    "target": "YAP1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "Cytoskeletal tension drives YAP1 nuclear entry",
+    "edgeTag": "張力送 YAP1 入核",
+    "edgeTagEn": "Tension → YAP1",
+    "pathways": [
+      "fibrosis"
+    ],
+    "tier": "core",
+    "branch": "mechano",
+    "isFeedback": false
+  },
+  {
+    "id": "fib_yap1_ccn2",
+    "source": "YAP1",
+    "target": "CCN2",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "YAP1 transcribes CTGF",
+    "edgeTag": "正回饋 CTGF ↑",
+    "edgeTagEn": "Feedforward CTGF",
+    "pathways": [
+      "fibrosis"
+    ],
+    "tier": "core",
+    "branch": "mechano",
+    "isFeedback": false
+  },
+  {
+    "id": "fib_yap1_acta2",
+    "source": "YAP1",
+    "target": "ACTA2",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "YAP1 locks α-SMA myofibroblast state",
+    "edgeTag": "鎖定 α-SMA 硬化",
+    "edgeTagEn": "Lock α-SMA ↑",
+    "pathways": [
+      "fibrosis"
+    ],
+    "tier": "core",
+    "branch": "mechano",
+    "isFeedback": false
   }
 ]
