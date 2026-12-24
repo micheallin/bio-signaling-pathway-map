@@ -12,7 +12,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Ligand Binding"
   },
   {
     "id": "t_r2_r1",
@@ -27,7 +28,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "+P Phosphorylation"
   },
   {
     "id": "t_r1_smad2",
@@ -42,7 +44,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "+P Phosphorylation"
   },
   {
     "id": "t_r1_smad3",
@@ -57,7 +60,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "+P Phosphorylation"
   },
   {
     "id": "t_smad7_smurf2",
@@ -72,7 +76,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Recruit E3"
   },
   {
     "id": "t_smurf2_r1",
@@ -87,7 +92,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": true
+    "isFeedback": true,
+    "edgeTagEn": "⊣ Ub Degradation"
   },
   {
     "id": "t_smad7_r1",
@@ -102,7 +108,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": true
+    "isFeedback": true,
+    "edgeTagEn": "⊣ Neg. Feedback"
   },
   {
     "id": "t_smad2_smad4",
@@ -117,7 +124,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Complex Assembly"
   },
   {
     "id": "t_smad3_smad4",
@@ -132,7 +140,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Complex Assembly"
   },
   {
     "id": "t_smad4_smad7",
@@ -147,7 +156,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Induce Brake"
   },
   {
     "id": "t_smad4_p21",
@@ -162,7 +172,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Nuclear Transcr."
   },
   {
     "id": "t_smad4_pai1",
@@ -177,7 +188,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Nuclear Transcr."
   },
   {
     "id": "t_smad4_snai1",
@@ -192,7 +204,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Nuclear Transcr."
   },
   {
     "id": "n_tnf_r1",
@@ -207,7 +220,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Ligand Binding"
   },
   {
     "id": "n_r1_traf2",
@@ -222,7 +236,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Complex Assembly"
   },
   {
     "id": "n_traf2_ikk",
@@ -237,7 +252,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "K63-Ub / +P"
   },
   {
     "id": "n_a20_ikk",
@@ -252,7 +268,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": true
+    "isFeedback": true,
+    "edgeTagEn": "⊣ Deubiquitination"
   },
   {
     "id": "n_ikk_ikba",
@@ -270,7 +287,8 @@
     "isFeedback": false,
     "crosstalkPathways": [
       "tgfb_smad"
-    ]
+    ],
+    "edgeTagEn": "⊣ +P → Ub Degrade"
   },
   {
     "id": "n_ikba_rela",
@@ -288,7 +306,8 @@
     "isFeedback": false,
     "crosstalkPathways": [
       "tgfb_smad"
-    ]
+    ],
+    "edgeTagEn": "⊣ Cytosol Retention"
   },
   {
     "id": "n_rela_a20",
@@ -303,7 +322,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Induce Brake"
   },
   {
     "id": "n_rela_il6",
@@ -318,7 +338,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Nuclear Transcr."
   },
   {
     "id": "n_rela_bcl2",
@@ -333,7 +354,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Nuclear Transcr."
   },
   {
     "id": "n_rela_il8",
@@ -348,7 +370,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Nuclear Transcr."
   },
   {
     "id": "w_wnt_fzd",
@@ -363,7 +386,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Ligand Binding"
   },
   {
     "id": "w_wnt_lrp",
@@ -378,7 +402,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Co-Receptor Bridge"
   },
   {
     "id": "w_fzd_dvl",
@@ -393,7 +418,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Recruit & Act."
   },
   {
     "id": "w_lrp_dvl",
@@ -408,7 +434,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "+P Signalosome"
   },
   {
     "id": "w_dvl_gsk",
@@ -423,7 +450,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ Break Complex"
   },
   {
     "id": "w_apc_gsk",
@@ -438,7 +466,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Scaffold Assist"
   },
   {
     "id": "w_axin2_gsk",
@@ -453,7 +482,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": true
+    "isFeedback": true,
+    "edgeTagEn": "Feedback Assist"
   },
   {
     "id": "w_gsk_ctnnb",
@@ -468,7 +498,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ +P → Ub Degrade"
   },
   {
     "id": "w_ctnnb_tcf",
@@ -483,7 +514,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Nuclear Complex"
   },
   {
     "id": "w_tcf_axin2",
@@ -498,7 +530,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Induce Brake"
   },
   {
     "id": "w_tcf_lgr5",
@@ -513,7 +546,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Nuclear Transcr."
   },
   {
     "id": "w_tcf_myc",
@@ -528,7 +562,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Nuclear Transcr."
   },
   {
     "id": "w_tcf_ccnd1",
@@ -543,7 +578,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Nuclear Transcr."
   },
   {
     "id": "e_egf_egfr",
@@ -558,7 +594,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Ligand Dimerize"
   },
   {
     "id": "e_egfr_grb2",
@@ -573,7 +610,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "+P SH2 Docking"
   },
   {
     "id": "e_grb2_sos1",
@@ -592,7 +630,8 @@
     "crosstalkPathways": [
       "tgfb_smad",
       "integrin_fak"
-    ]
+    ],
+    "edgeTagEn": "Membrane Recruit"
   },
   {
     "id": "e_sos1_kras",
@@ -611,7 +650,8 @@
     "crosstalkPathways": [
       "tgfb_smad",
       "integrin_fak"
-    ]
+    ],
+    "edgeTagEn": "GDP→GTP Switch ON"
   },
   {
     "id": "e_nf1_kras",
@@ -626,7 +666,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ GTP Hydrolysis"
   },
   {
     "id": "e_kras_raf1",
@@ -645,7 +686,8 @@
     "crosstalkPathways": [
       "tgfb_smad",
       "integrin_fak"
-    ]
+    ],
+    "edgeTagEn": "Membrane Act."
   },
   {
     "id": "e_raf1_map2k1",
@@ -664,7 +706,8 @@
     "crosstalkPathways": [
       "tgfb_smad",
       "integrin_fak"
-    ]
+    ],
+    "edgeTagEn": "+P Kinase Phos"
   },
   {
     "id": "e_map2k1_mapk1",
@@ -683,7 +726,8 @@
     "crosstalkPathways": [
       "tgfb_smad",
       "integrin_fak"
-    ]
+    ],
+    "edgeTagEn": "+P Dual Phos"
   },
   {
     "id": "e_mapk1_dusp6",
@@ -698,7 +742,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Induce Brake"
   },
   {
     "id": "e_dusp6_mapk1",
@@ -713,7 +758,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": true
+    "isFeedback": true,
+    "edgeTagEn": "⊣ -P Dephos."
   },
   {
     "id": "e_mapk1_fos",
@@ -728,7 +774,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "+P Nuclear Act."
   },
   {
     "id": "e_mapk1_myc",
@@ -743,7 +790,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "+P Stabilization"
   },
   {
     "id": "e_fos_ccnd1",
@@ -758,7 +806,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Transcr. Act."
   },
   {
     "id": "e_myc_ccnd1",
@@ -773,7 +822,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Transcr. Act."
   },
   {
     "id": "e_ins_insr",
@@ -788,7 +838,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Ligand Binding"
   },
   {
     "id": "e_insr_irs1",
@@ -803,7 +854,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "+P Tyr Phos"
   },
   {
     "id": "e_irs1_pik3ca",
@@ -818,7 +870,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "SH2 Recruitment"
   },
   {
     "id": "e_pten_pik3ca",
@@ -833,7 +886,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ PIP3 Dephos."
   },
   {
     "id": "e_pik3ca_pdpk1",
@@ -852,7 +906,8 @@
     "crosstalkPathways": [
       "tgfb_smad",
       "integrin_fak"
-    ]
+    ],
+    "edgeTagEn": "PIP3 Membrane Dock"
   },
   {
     "id": "e_pdpk1_akt1",
@@ -871,7 +926,8 @@
     "crosstalkPathways": [
       "tgfb_smad",
       "integrin_fak"
-    ]
+    ],
+    "edgeTagEn": "+P Thr308 Phos"
   },
   {
     "id": "e_akt1_gsk3b",
@@ -886,7 +942,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ +P Inhib. Phos"
   },
   {
     "id": "e_gsk3b_gys2",
@@ -901,7 +958,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ +P Enzyme Inhib."
   },
   {
     "id": "e_akt1_tsc2",
@@ -919,7 +977,8 @@
     "isFeedback": false,
     "crosstalkPathways": [
       "tgfb_smad"
-    ]
+    ],
+    "edgeTagEn": "⊣ +P Inhibition"
   },
   {
     "id": "e_tsc2_mtor",
@@ -938,7 +997,8 @@
     "isFeedback": false,
     "crosstalkPathways": [
       "tgfb_smad"
-    ]
+    ],
+    "edgeTagEn": "⊣ GAP Inhibition"
   },
   {
     "id": "e_akt1_foxo1",
@@ -953,7 +1013,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ +P Nuclear Export"
   },
   {
     "id": "e_foxo1_pck1",
@@ -968,7 +1029,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Nuclear Transcr."
   },
   {
     "id": "e_mtor_irs1",
@@ -983,7 +1045,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": true
+    "isFeedback": true,
+    "edgeTagEn": "⊣ S6K1 Feedback"
   },
   {
     "id": "e_ifng_ifngr1",
@@ -998,7 +1061,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Dimerization"
   },
   {
     "id": "e_ifngr1_jak1",
@@ -1013,7 +1077,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "+P Trans-Phos"
   },
   {
     "id": "e_ifngr1_jak2",
@@ -1028,7 +1093,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "+P Trans-Phos"
   },
   {
     "id": "e_jak1_stat1",
@@ -1043,7 +1109,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "+P Tyr701 Phos"
   },
   {
     "id": "e_jak2_stat1",
@@ -1058,7 +1125,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "+P Tyr701 Phos"
   },
   {
     "id": "e_ptpn2_stat1",
@@ -1073,7 +1141,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ -P Dephos."
   },
   {
     "id": "e_socs1_jak1",
@@ -1088,7 +1157,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": true
+    "isFeedback": true,
+    "edgeTagEn": "⊣ Feedback Inhib."
   },
   {
     "id": "e_socs1_jak2",
@@ -1103,7 +1173,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": true
+    "isFeedback": true,
+    "edgeTagEn": "⊣ Feedback Inhib."
   },
   {
     "id": "e_stat1_socs1",
@@ -1118,7 +1189,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Induce Brake"
   },
   {
     "id": "e_stat1_irf1",
@@ -1133,7 +1205,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Nuclear Transcr."
   },
   {
     "id": "e_stat1_cxcl10",
@@ -1148,7 +1221,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Nuclear Transcr."
   },
   {
     "id": "e_irf1_gbp1",
@@ -1163,7 +1237,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Transcr. Act."
   },
   {
     "id": "e_irf1_nos2",
@@ -1178,7 +1253,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Transcr. Act."
   },
   {
     "id": "e_irf1_ciita",
@@ -1193,7 +1269,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Transcr. Act."
   },
   {
     "id": "tg_itgav_ltbp",
@@ -1208,7 +1285,8 @@
     ],
     "tier": "extended",
     "branch": "Latent Activation",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Mechanical Pull"
   },
   {
     "id": "tg_ltbp_tgfb1",
@@ -1223,7 +1301,8 @@
     ],
     "tier": "extended",
     "branch": "Latent Activation",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Release & Act."
   },
   {
     "id": "tg_r3_r2",
@@ -1238,7 +1317,8 @@
     ],
     "tier": "extended",
     "branch": "Co-Receptor",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Present Ligand"
   },
   {
     "id": "tg_bambi_r1",
@@ -1253,7 +1333,8 @@
     ],
     "tier": "extended",
     "branch": "Receptor Brake",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ Decoy Block"
   },
   {
     "id": "tg_sara_s2",
@@ -1268,7 +1349,8 @@
     ],
     "tier": "extended",
     "branch": "Canonical SMAD",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "SARA Delivery"
   },
   {
     "id": "tg_sara_s3",
@@ -1283,7 +1365,8 @@
     ],
     "tier": "extended",
     "branch": "Canonical SMAD",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "SARA Delivery"
   },
   {
     "id": "tg_ski_s4",
@@ -1298,7 +1381,8 @@
     ],
     "tier": "extended",
     "branch": "Nuclear Brake",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ HDAC Repression"
   },
   {
     "id": "tg_r1_traf6",
@@ -1313,7 +1397,8 @@
     ],
     "tier": "extended",
     "branch": "Non-SMAD TAK1",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Non-SMAD Recruit"
   },
   {
     "id": "tg_traf6_tak1",
@@ -1329,7 +1414,8 @@
     ],
     "tier": "extended",
     "branch": "Non-SMAD TAK1",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "K63-Ub / +P"
   },
   {
     "id": "tg_tak1_p38",
@@ -1344,7 +1430,8 @@
     ],
     "tier": "extended",
     "branch": "Non-SMAD TAK1",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "+P (MKK3/6)"
   },
   {
     "id": "tg_tak1_jnk",
@@ -1359,7 +1446,8 @@
     ],
     "tier": "extended",
     "branch": "Non-SMAD TAK1",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "+P (MKK4/7)"
   },
   {
     "id": "tg_tak1_ikk",
@@ -1375,7 +1463,8 @@
     ],
     "tier": "extended",
     "branch": "Crosstalk NF-κB",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "+P NF-κB Crosstalk"
   },
   {
     "id": "tg_p38_snai1",
@@ -1390,7 +1479,8 @@
     ],
     "tier": "extended",
     "branch": "Non-SMAD TAK1",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "EMT Synergy"
   },
   {
     "id": "tg_jnk_pai1",
@@ -1405,7 +1495,8 @@
     ],
     "tier": "extended",
     "branch": "Non-SMAD TAK1",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "AP-1 Synergy"
   },
   {
     "id": "tg_r1_pi3k",
@@ -1420,7 +1511,8 @@
     ],
     "tier": "extended",
     "branch": "Crosstalk PI3K-AKT",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "PI3K Crosstalk"
   },
   {
     "id": "tg_r1_shc1",
@@ -1435,7 +1527,8 @@
     ],
     "tier": "extended",
     "branch": "Crosstalk MAPK",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "+P ERK Crosstalk"
   },
   {
     "id": "tg_shc1_grb2",
@@ -1451,7 +1544,8 @@
     ],
     "tier": "extended",
     "branch": "Crosstalk MAPK",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Recruit GRB2"
   },
   {
     "id": "tg_r1_rhoa",
@@ -1466,7 +1560,8 @@
     ],
     "tier": "extended",
     "branch": "Non-SMAD RhoA",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "GDP→GTP"
   },
   {
     "id": "tg_rhoa_rock1",
@@ -1482,7 +1577,8 @@
     ],
     "tier": "extended",
     "branch": "Non-SMAD RhoA",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "+P Actin Remodel"
   },
   {
     "id": "tg_rock1_snai1",
@@ -1497,7 +1593,8 @@
     ],
     "tier": "extended",
     "branch": "Non-SMAD RhoA",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Tension EMT"
   },
   {
     "id": "nt_dll1_n1",
@@ -1512,7 +1609,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Cell Contact"
   },
   {
     "id": "nt_adam_n1",
@@ -1527,7 +1625,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "S2 Cleavage"
   },
   {
     "id": "nt_numb_n1",
@@ -1542,7 +1641,8 @@
     ],
     "tier": "core",
     "branch": "Brake",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ Endocytosis"
   },
   {
     "id": "nt_n1_psen",
@@ -1557,7 +1657,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Expose Substrate"
   },
   {
     "id": "nt_psen_rbpj",
@@ -1572,7 +1673,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "S3 NICD Release"
   },
   {
     "id": "nt_fbxw_rbpj",
@@ -1587,7 +1689,8 @@
     ],
     "tier": "core",
     "branch": "Brake",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ Ub Degradation"
   },
   {
     "id": "nt_maml_rbpj",
@@ -1602,7 +1705,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Co-Activation"
   },
   {
     "id": "nt_rbpj_hes1",
@@ -1617,7 +1721,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Nuclear Transcr."
   },
   {
     "id": "nt_rbpj_hey1",
@@ -1632,7 +1737,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Nuclear Transcr."
   },
   {
     "id": "nt_rbpj_myc",
@@ -1647,7 +1753,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Transcr. Act."
   },
   {
     "id": "nt_rbpj_ccnd1",
@@ -1662,7 +1769,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Transcr. Act."
   },
   {
     "id": "nt_hes1_dll1",
@@ -1677,7 +1785,8 @@
     ],
     "tier": "core",
     "branch": "Feedback",
-    "isFeedback": true
+    "isFeedback": true,
+    "edgeTagEn": "⊣ Lateral Inhib."
   },
   {
     "id": "hp_fat4_nf2",
@@ -1692,7 +1801,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Juxtacrine"
   },
   {
     "id": "hp_nf2_stk4",
@@ -1707,7 +1817,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Recruit & Act."
   },
   {
     "id": "hp_stk4_lats1",
@@ -1722,7 +1833,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "+P Phosphorylation"
   },
   {
     "id": "hp_rhoa_rock1",
@@ -1738,7 +1850,8 @@
     ],
     "tier": "core",
     "branch": "Mechanotransduction",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Tension Act."
   },
   {
     "id": "hp_rock1_lats1",
@@ -1753,7 +1866,8 @@
     ],
     "tier": "core",
     "branch": "Mechanotransduction",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ Mechano-Inhib."
   },
   {
     "id": "hp_lats1_yap1",
@@ -1768,7 +1882,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ +P Sequestration"
   },
   {
     "id": "hp_lats1_wwtr1",
@@ -1783,7 +1898,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ +P Degrade"
   },
   {
     "id": "hp_1433_yap1",
@@ -1798,7 +1914,8 @@
     ],
     "tier": "core",
     "branch": "Brake",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ Cytosol Trap"
   },
   {
     "id": "hp_yap1_tead1",
@@ -1813,7 +1930,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Nuclear Complex"
   },
   {
     "id": "hp_wwtr1_tead1",
@@ -1828,7 +1946,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Nuclear Complex"
   },
   {
     "id": "hp_tead1_ccn2",
@@ -1843,7 +1962,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Nuclear Transcr."
   },
   {
     "id": "hp_tead1_birc5",
@@ -1858,7 +1978,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Nuclear Transcr."
   },
   {
     "id": "hp_tead1_myc",
@@ -1873,7 +1994,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Nuclear Transcr."
   },
   {
     "id": "hp_tead1_nf2",
@@ -1888,7 +2010,8 @@
     ],
     "tier": "core",
     "branch": "Feedback",
-    "isFeedback": true
+    "isFeedback": true,
+    "edgeTagEn": "Induce Feedback"
   },
   {
     "id": "gp_gcg_adrb2",
@@ -1903,7 +2026,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Ligand Binding"
   },
   {
     "id": "gp_adrb2_gnas",
@@ -1918,7 +2042,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "GDP→GTP"
   },
   {
     "id": "gp_adrb2_arrb2",
@@ -1933,7 +2058,8 @@
     ],
     "tier": "core",
     "branch": "Feedback",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Recruit Brake"
   },
   {
     "id": "gp_arrb2_adrb2",
@@ -1948,7 +2074,8 @@
     ],
     "tier": "core",
     "branch": "Feedback",
-    "isFeedback": true
+    "isFeedback": true,
+    "edgeTagEn": "⊣ Desensitization"
   },
   {
     "id": "gp_gnas_adcy6",
@@ -1963,7 +2090,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Generate cAMP"
   },
   {
     "id": "gp_adcy6_pka",
@@ -1978,7 +2106,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "cAMP Activation"
   },
   {
     "id": "gp_pde4_pka",
@@ -1993,7 +2122,8 @@
     ],
     "tier": "core",
     "branch": "Brake",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ Hydrolyze cAMP"
   },
   {
     "id": "gp_pka_gys2",
@@ -2008,7 +2138,8 @@
     ],
     "tier": "core",
     "branch": "Metabolism",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ +P Halt Glycogen"
   },
   {
     "id": "gp_pka_creb1",
@@ -2023,7 +2154,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "+P Ser133"
   },
   {
     "id": "gp_creb1_pgc1a",
@@ -2038,7 +2170,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Nuclear Transcr."
   },
   {
     "id": "gp_creb1_pck1",
@@ -2053,7 +2186,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Gluconeogenesis"
   },
   {
     "id": "gp_creb1_fos",
@@ -2068,7 +2202,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Nuclear Transcr."
   },
   {
     "id": "ap_faslg_fas",
@@ -2083,7 +2218,8 @@
     ],
     "tier": "core",
     "branch": "Extrinsic",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Death Ligand"
   },
   {
     "id": "ap_fas_casp8",
@@ -2098,7 +2234,8 @@
     ],
     "tier": "core",
     "branch": "Extrinsic",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "DISC Cleavage"
   },
   {
     "id": "ap_casp8_bax",
@@ -2113,7 +2250,8 @@
     ],
     "tier": "core",
     "branch": "Extrinsic",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "tBID Amplification"
   },
   {
     "id": "ap_casp8_casp3",
@@ -2128,7 +2266,8 @@
     ],
     "tier": "core",
     "branch": "Extrinsic",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Direct Cleavage"
   },
   {
     "id": "ap_tp53_bbc3",
@@ -2143,7 +2282,8 @@
     ],
     "tier": "core",
     "branch": "Intrinsic",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Induce PUMA"
   },
   {
     "id": "ap_tp53_bax",
@@ -2158,7 +2298,8 @@
     ],
     "tier": "core",
     "branch": "Intrinsic",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Activate BAX"
   },
   {
     "id": "ap_tp53_p21",
@@ -2173,7 +2314,8 @@
     ],
     "tier": "core",
     "branch": "Intrinsic",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Induce p21"
   },
   {
     "id": "ap_tp53_mdm2",
@@ -2188,7 +2330,8 @@
     ],
     "tier": "core",
     "branch": "Feedback",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Induce Brake"
   },
   {
     "id": "ap_mdm2_tp53",
@@ -2203,7 +2346,8 @@
     ],
     "tier": "core",
     "branch": "Feedback",
-    "isFeedback": true
+    "isFeedback": true,
+    "edgeTagEn": "⊣ Ub Degradation"
   },
   {
     "id": "ap_bbc3_bcl2",
@@ -2218,7 +2362,8 @@
     ],
     "tier": "core",
     "branch": "Intrinsic",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ Neutralize BCL2"
   },
   {
     "id": "ap_bcl2_bax",
@@ -2233,7 +2378,8 @@
     ],
     "tier": "core",
     "branch": "Brake",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ Guard MOMP"
   },
   {
     "id": "ap_bax_cycs",
@@ -2248,7 +2394,8 @@
     ],
     "tier": "core",
     "branch": "Intrinsic",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "MOMP Release"
   },
   {
     "id": "ap_cycs_casp9",
@@ -2263,7 +2410,8 @@
     ],
     "tier": "core",
     "branch": "Intrinsic",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Apoptosome Act."
   },
   {
     "id": "ap_casp9_casp3",
@@ -2278,7 +2426,8 @@
     ],
     "tier": "core",
     "branch": "Intrinsic",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Cleavage Act."
   },
   {
     "id": "ap_xiap_casp3",
@@ -2293,7 +2442,8 @@
     ],
     "tier": "core",
     "branch": "Brake",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ Block Execution"
   },
   {
     "id": "ap_casp3_parp1",
@@ -2308,7 +2458,8 @@
     ],
     "tier": "core",
     "branch": "Intrinsic",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Cleave PARP1"
   },
   {
     "id": "apx_akt_bax",
@@ -2326,7 +2477,8 @@
     ],
     "tier": "extended",
     "branch": "AKT Survival Crosstalk",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ AKT Survival"
   },
   {
     "id": "apx_akt_mdm2",
@@ -2344,7 +2496,8 @@
     ],
     "tier": "extended",
     "branch": "AKT Survival Crosstalk",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "+P Stabilize MDM2"
   },
   {
     "id": "hh_shh_ptch1",
@@ -2359,7 +2512,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ Relieve Brake"
   },
   {
     "id": "hh_ptch1_smo",
@@ -2374,7 +2528,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ Block SMO"
   },
   {
     "id": "hh_smo_sufu",
@@ -2389,7 +2544,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ Dissociate SUFU"
   },
   {
     "id": "hh_sufu_gli2",
@@ -2404,7 +2560,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ Cytosol Trap"
   },
   {
     "id": "hh_sufu_gli1",
@@ -2419,7 +2576,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ Sequestration"
   },
   {
     "id": "hh_gli2_gli1",
@@ -2434,7 +2592,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Transcr. Boost"
   },
   {
     "id": "hh_gli1_ptch1",
@@ -2449,7 +2608,8 @@
     ],
     "tier": "core",
     "branch": "Feedback",
-    "isFeedback": true
+    "isFeedback": true,
+    "edgeTagEn": "Induce Feedback"
   },
   {
     "id": "hh_gli1_myc",
@@ -2464,7 +2624,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Nuclear Transcr."
   },
   {
     "id": "hh_gli1_ccnd1",
@@ -2479,7 +2640,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Nuclear Transcr."
   },
   {
     "id": "hh_gli1_bcl2",
@@ -2494,7 +2656,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Survival Transcr."
   },
   {
     "id": "am_adipo_r1",
@@ -2509,7 +2672,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Ligand Binding"
   },
   {
     "id": "am_r1_lkb1",
@@ -2524,7 +2688,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Activate LKB1"
   },
   {
     "id": "am_lkb1_ampk",
@@ -2539,7 +2704,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "+P Thr172"
   },
   {
     "id": "am_ampk_tsc2",
@@ -2554,7 +2720,8 @@
     ],
     "tier": "core",
     "branch": "Energy Brake",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "+P Brake Boost"
   },
   {
     "id": "am_mtor_ulk1",
@@ -2569,7 +2736,8 @@
     ],
     "tier": "core",
     "branch": "Energy Brake",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ +P Block Autophagy"
   },
   {
     "id": "am_ampk_ulk1",
@@ -2584,7 +2752,8 @@
     ],
     "tier": "core",
     "branch": "Autophagy",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "+P Start Autophagy"
   },
   {
     "id": "am_ulk1_becn1",
@@ -2599,7 +2768,8 @@
     ],
     "tier": "core",
     "branch": "Autophagy",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "+P Autophagy Nucl."
   },
   {
     "id": "am_becn1_lc3b",
@@ -2614,7 +2784,8 @@
     ],
     "tier": "core",
     "branch": "Autophagy",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "LC3B Lipidation"
   },
   {
     "id": "am_lc3b_p62",
@@ -2629,7 +2800,8 @@
     ],
     "tier": "core",
     "branch": "Autophagy",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ Clear p62"
   },
   {
     "id": "am_ampk_pgc1a",
@@ -2644,7 +2816,8 @@
     ],
     "tier": "core",
     "branch": "Metabolism",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "+P Mito Biogenesis"
   },
   {
     "id": "if_fn1_itgb1",
@@ -2659,7 +2832,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "ECM Binding"
   },
   {
     "id": "if_fn1_itgav",
@@ -2674,7 +2848,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "RGD Binding"
   },
   {
     "id": "if_itgb1_fak",
@@ -2689,7 +2864,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "+P Tyr397"
   },
   {
     "id": "if_itgav_fak",
@@ -2704,7 +2880,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Focal Clustering"
   },
   {
     "id": "if_fak_src",
@@ -2719,7 +2896,8 @@
     ],
     "tier": "core",
     "branch": "Canonical",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "SH2 Recruitment"
   },
   {
     "id": "if_src_fak",
@@ -2734,7 +2912,8 @@
     ],
     "tier": "core",
     "branch": "Feedback",
-    "isFeedback": true
+    "isFeedback": true,
+    "edgeTagEn": "+P Reciprocal"
   },
   {
     "id": "if_src_pxn",
@@ -2749,7 +2928,8 @@
     ],
     "tier": "core",
     "branch": "Migration",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "+P Focal Adhesion"
   },
   {
     "id": "if_pxn_rac1",
@@ -2764,7 +2944,8 @@
     ],
     "tier": "core",
     "branch": "Migration",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "GDP→GTP Lamellipodia"
   },
   {
     "id": "if_fak_rhoa",
@@ -2779,7 +2960,8 @@
     ],
     "tier": "core",
     "branch": "Tension",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Actin Tension"
   },
   {
     "id": "ifx_fak_pi3k",
@@ -2794,7 +2976,8 @@
     ],
     "tier": "extended",
     "branch": "Anoikis Survival",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "PI3K Survival"
   },
   {
     "id": "ifx_src_grb2",
@@ -2809,7 +2992,8 @@
     ],
     "tier": "extended",
     "branch": "MAPK Crosstalk",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "MAPK Crosstalk"
   },
   {
     "id": "er_bip_ire1",
@@ -2824,7 +3008,8 @@
     ],
     "tier": "core",
     "branch": "IRE1 Arm",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ Chaperone Hold"
   },
   {
     "id": "er_bip_perk",
@@ -2839,7 +3024,8 @@
     ],
     "tier": "core",
     "branch": "PERK Arm",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ Chaperone Hold"
   },
   {
     "id": "er_bip_atf6",
@@ -2854,7 +3040,8 @@
     ],
     "tier": "core",
     "branch": "ATF6 Arm",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ Chaperone Hold"
   },
   {
     "id": "er_ire1_xbp1",
@@ -2869,7 +3056,8 @@
     ],
     "tier": "core",
     "branch": "IRE1 Arm",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Splice sXBP1"
   },
   {
     "id": "er_xbp1_bip",
@@ -2884,7 +3072,8 @@
     ],
     "tier": "core",
     "branch": "Feedback",
-    "isFeedback": true
+    "isFeedback": true,
+    "edgeTagEn": "Upregulate BiP"
   },
   {
     "id": "er_atf6_bip",
@@ -2899,7 +3088,8 @@
     ],
     "tier": "core",
     "branch": "Feedback",
-    "isFeedback": true
+    "isFeedback": true,
+    "edgeTagEn": "Upregulate BiP"
   },
   {
     "id": "er_perk_eif2a",
@@ -2914,7 +3104,8 @@
     ],
     "tier": "core",
     "branch": "PERK Arm",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "+P Ser51"
   },
   {
     "id": "er_eif2a_atf4",
@@ -2929,7 +3120,8 @@
     ],
     "tier": "core",
     "branch": "PERK Arm",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Selective Transl."
   },
   {
     "id": "er_atf4_chop",
@@ -2944,7 +3136,8 @@
     ],
     "tier": "core",
     "branch": "PERK Arm",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Induce CHOP"
   },
   {
     "id": "er_chop_bcl2",
@@ -2959,7 +3152,8 @@
     ],
     "tier": "core",
     "branch": "ER-Apoptosis",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "⊣ Repress BCL-2"
   },
   {
     "id": "er_chop_puma",
@@ -2974,6 +3168,7 @@
     ],
     "tier": "core",
     "branch": "ER-Apoptosis",
-    "isFeedback": false
+    "isFeedback": false,
+    "edgeTagEn": "Induce PUMA"
   }
 ]

@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import { ArrowRight, Layers, Pause, Play, RotateCcw, Tag, ZoomIn, ZoomOut } from "lucide-react";
 import { POOL_ENTRIES, POOL_PROTEINS, PoolProtein } from "@/lib/graphPool";
 import { DetailLevel } from "@/lib/types";
+import { useLanguage } from "@/lib/i18n";
 
 export type OrganelleId =
   | "extracellular"
@@ -27,6 +28,7 @@ interface ReceptorAnchor {
   pathwayId: string;
   angleDeg: number;
   label: string;
+  labelEn?: string;
   receptorText: string;
   color: string;
   ligand: string;
@@ -86,25 +88,27 @@ const RECEPTOR_ANCHORS: ReceptorAnchor[] = [
     label: "GPCR / cAMP-PKA",
     receptorText: "ADRB2 / Gαs",
     color: "#db2777",
-    ligand: "升糖素 / 腎上腺素",
+    ligand: "Glucagon / Epinephrine",
     proteinSymbols: ["ADRB2", "GNAS", "ADCY6", "ARRB2"],
   },
   {
     pathwayId: "ampk_autophagy",
     angleDeg: 60,
     label: "AMPK / 自噬",
+    labelEn: "AMPK / Autophagy",
     receptorText: "ADIPOR1 / AMPK",
     color: "#16a34a",
-    ligand: "脂聯素 / 低 ATP",
+    ligand: "Adiponectin / Low ATP",
     proteinSymbols: ["ADIPOR1", "STK11", "PRKAA1", "ULK1"],
   },
   {
     pathwayId: "apoptosis",
     angleDeg: 90,
     label: "p53 / 細胞凋亡",
-    receptorText: "FAS / 粒線體 BAX",
+    labelEn: "p53 / Apoptosis",
+    receptorText: "FAS / BAX",
     color: "#e11d48",
-    ligand: "FasL / DNA 損傷",
+    ligand: "FasL / DNA Damage",
     proteinSymbols: ["FAS", "CASP8", "TP53", "BAX", "BCL2"],
   },
   {
@@ -122,7 +126,7 @@ const RECEPTOR_ANCHORS: ReceptorAnchor[] = [
     label: "Hippo / YAP-TAZ",
     receptorText: "NF2 / Merlin",
     color: "#059669",
-    ligand: "FAT4 / 基質硬度",
+    ligand: "FAT4 / Matrix Stiffness",
     proteinSymbols: ["NF2", "STK4", "LATS1", "YAP1"],
   },
   {
@@ -151,6 +155,7 @@ const EXTRA_MEMBRANE_GROUPS: ReceptorAnchor[] = [
     pathwayId: "notch",
     angleDeg: 165,
     label: "Notch 接觸命運",
+    labelEn: "Notch Juxtacrine",
     receptorText: "NOTCH1 / PSEN1",
     color: "#7c3aed",
     ligand: "DLL1",
@@ -160,9 +165,10 @@ const EXTRA_MEMBRANE_GROUPS: ReceptorAnchor[] = [
     pathwayId: "er_stress_upr",
     angleDeg: -135,
     label: "ER Stress / UPR (內質網膜)",
+    labelEn: "ER Stress / UPR (ER Membrane)",
     receptorText: "BiP ⊣ IRE1α / PERK / ATF6",
     color: "#d97706",
-    ligand: "未折疊蛋白",
+    ligand: "Unfolded Proteins",
     proteinSymbols: ["HSPA5", "ERN1", "EIF2AK3", "ATF6"],
   },
 ];
@@ -300,6 +306,7 @@ export function InteractiveCellStage({
   onSelectProtein,
   selectedProteinSymbol,
 }: InteractiveCellStageProps) {
+  const { isEn, pick } = useLanguage();
   const [zoom, setZoom] = useState(1);
   const [showLabels, setShowLabels] = useState(true);
   const [paused, setPaused] = useState(false);
@@ -343,12 +350,25 @@ export function InteractiveCellStage({
   const cy = 278;
 
   return (
-    <main className="cell-stage-viewport" aria-label="互動式 2D 有機細胞畫布">
+    <main
+      className="cell-stage-viewport"
+      aria-label={pick("互動式 2D 有機細胞畫布", "Interactive 2D Organic Cell Canvas")}
+    >
       {/* Subtle Top Hint Pill */}
       <div className="cell-top-hint">
         {activeMeta ? (
+          isEn ? (
+            <span>
+              Selected: <strong>{activeMeta.nameEn}</strong> · Click any membrane receptor to open its full signaling cascade
+            </span>
+          ) : (
+            <span>
+              已選取：<strong>{activeMeta.nameZh}</strong> · 點膜上任一受體可直接展開完整路徑圖
+            </span>
+          )
+        ) : isEn ? (
           <span>
-            已選取：<strong>{activeMeta.nameZh}</strong> · 點膜上任一受體可直接展開完整路徑圖
+            Click the <strong>Plasma Membrane</strong> to expand receptors; click any receptor (e.g. <strong>TGF-β</strong>) to open its pathway
           </span>
         ) : (
           <span>
@@ -734,7 +754,7 @@ export function InteractiveCellStage({
                       fontWeight="700"
                       fill="#14202b"
                     >
-                      {r.label}
+                      {isEn ? r.labelEn ?? r.label : r.label}
                     </text>
                   </g>
                 )}
@@ -788,16 +808,24 @@ export function InteractiveCellStage({
         <section
           id="membrane-expanded-drawer"
           className="membrane-expand-drawer"
-          aria-label="細胞膜受體展開視窗"
+          aria-label={pick("細胞膜受體展開視窗", "Expanded Plasma Membrane Receptors")}
         >
           <div className="membrane-drawer-header">
             <div>
               <div className="membrane-drawer-title">
                 <Layers size={15} color="#b45309" />
-                <span>細胞膜展開視圖 — 膜上受體與跨膜訊號入口</span>
+                <span>
+                  {pick(
+                    "細胞膜展開視圖 — 膜上受體與跨膜訊號入口",
+                    "Plasma Membrane View — Transmembrane Receptors & Entry Points"
+                  )}
+                </span>
               </div>
               <p className="membrane-drawer-sub">
-                點擊任一受體蛋白可在右側查看詳解與 NCBI / GeneCards；點「展開完整路徑圖」立即看下游磷酸化與調控！
+                {pick(
+                  "點擊任一受體蛋白可在右側查看詳解與 NCBI / GeneCards；點「展開完整路徑圖」立即看下游磷酸化與調控！",
+                  "Click any receptor protein to inspect details & NCBI / GeneCards links; click Open Pathway to view its downstream cascade."
+                )}
               </p>
             </div>
             <button
@@ -805,7 +833,7 @@ export function InteractiveCellStage({
               className="btn btn-sm"
               onClick={() => onSelectOrganelle("cytoplasm")}
             >
-              收合膜檢視
+              {pick("收合膜檢視", "Collapse")}
             </button>
           </div>
 
@@ -822,7 +850,7 @@ export function InteractiveCellStage({
                         color: r.color,
                       }}
                     >
-                      {r.label}
+                      {isEn ? r.labelEn ?? r.label : r.label}
                     </span>
                     <button
                       id={`membrane-open-${r.pathwayId}`}
@@ -830,7 +858,7 @@ export function InteractiveCellStage({
                       className="membrane-open-pathway-btn"
                       onClick={() => onOpenPathway(r.pathwayId, "core")}
                     >
-                      <span>展開路徑圖</span>
+                      <span>{pick("展開路徑圖", "Open Pathway")}</span>
                       <ArrowRight size={12} />
                     </button>
                   </div>
@@ -854,7 +882,7 @@ export function InteractiveCellStage({
                       className="membrane-full-link"
                       onClick={() => onOpenPathway(r.pathwayId, "full")}
                     >
-                      含 Non-SMAD 支線展開 ↗
+                      {pick("含 Non-SMAD 支線展開 ↗", "Open Full (+ Non-SMAD) ↗")}
                     </button>
                   )}
                 </div>
@@ -876,7 +904,11 @@ export function InteractiveCellStage({
             }
           >
             <Layers size={13} />
-            <span>{membraneExpanded ? "收合細胞膜受體" : "展開細胞膜受體"}</span>
+            <span>
+              {membraneExpanded
+                ? pick("收合細胞膜受體", "Collapse Receptors")
+                : pick("展開細胞膜受體", "Expand Membrane Receptors")}
+            </span>
           </button>
         </div>
 
@@ -885,7 +917,7 @@ export function InteractiveCellStage({
             type="button"
             className="pill-action-btn"
             onClick={() => setZoom((z) => Math.max(0.75, +(z - 0.12).toFixed(2)))}
-            aria-label="縮小細胞"
+            aria-label={pick("縮小細胞", "Zoom out")}
           >
             <ZoomOut size={13} />
           </button>
@@ -893,7 +925,7 @@ export function InteractiveCellStage({
             type="button"
             className="pill-action-btn"
             onClick={() => setZoom((z) => Math.min(1.4, +(z + 0.12).toFixed(2)))}
-            aria-label="放大細胞"
+            aria-label={pick("放大細胞", "Zoom in")}
           >
             <ZoomIn size={13} />
           </button>
@@ -903,7 +935,7 @@ export function InteractiveCellStage({
             onClick={() => setShowLabels((v) => !v)}
           >
             <Tag size={13} />
-            <span>標籤</span>
+            <span>{pick("標籤", "Labels")}</span>
           </button>
           <button
             type="button"
@@ -911,7 +943,7 @@ export function InteractiveCellStage({
             onClick={() => setPaused((v) => !v)}
           >
             {paused ? <Play size={13} /> : <Pause size={13} />}
-            <span>{paused ? "繼續" : "暫停"}</span>
+            <span>{paused ? pick("繼續", "Play") : pick("暫停", "Pause")}</span>
           </button>
           <button
             type="button"
@@ -923,7 +955,7 @@ export function InteractiveCellStage({
             }}
           >
             <RotateCcw size={13} />
-            <span>重設</span>
+            <span>{pick("重設", "Reset")}</span>
           </button>
         </div>
       </div>

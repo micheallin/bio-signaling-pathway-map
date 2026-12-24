@@ -36,10 +36,15 @@ import {
 } from "@/data/sampleExperiments";
 import { isFirebaseSparkConfigured } from "@/lib/storage";
 
-import { getEntryShortName, PoolProtein } from "@/lib/graphPool";
+import { getEntryShortName, POOL_ENTRIES, PoolProtein } from "@/lib/graphPool";
 import { DetailLevel } from "@/lib/types";
+import { useLanguage } from "@/lib/i18n";
 
 export type InspectorTab = "gene" | "experiment" | "engine";
+
+const ENTRY_SHORT_EN_MAP = new Map(
+  POOL_ENTRIES.map((e) => [e.id, e.shortNameEn ?? e.shortName])
+);
 
 interface InspectorPanelProps {
   activeTab: InspectorTab;
@@ -78,18 +83,18 @@ interface InspectorPanelProps {
 }
 
 const QUICK_PERTS = [
-  { label: "KO (-2)", value: -2.0, kind: "down" as const },
-  { label: "KD (-1)", value: -1.0, kind: "down" as const },
-  { label: "正常 (0)", value: 0.0, kind: "neutral" as const },
-  { label: "OE (+1.5)", value: 1.5, kind: "up" as const },
-  { label: "CA (+2)", value: 2.0, kind: "up" as const },
+  { labelZh: "KO (-2)", labelEn: "KO (-2)", value: -2.0, kind: "down" as const },
+  { labelZh: "KD (-1)", labelEn: "KD (-1)", value: -1.0, kind: "down" as const },
+  { labelZh: "正常 (0)", labelEn: "WT (0)", value: 0.0, kind: "neutral" as const },
+  { labelZh: "OE (+1.5)", labelEn: "OE (+1.5)", value: 1.5, kind: "up" as const },
+  { labelZh: "CA (+2)", labelEn: "CA (+2)", value: 2.0, kind: "up" as const },
 ];
 
-const COMPARTMENT_ZH: Record<string, string> = {
-  extracellular: "細胞外液 (Extracellular)",
-  membrane: "細胞膜 (Plasma Membrane)",
-  cytoplasm: "細胞質 (Cytoplasm)",
-  nucleus: "細胞核 (Nucleus)",
+const COMPARTMENT_LABELS: Record<string, { zh: string; en: string }> = {
+  extracellular: { zh: "細胞外液 (Extracellular)", en: "Extracellular Space" },
+  membrane: { zh: "細胞膜 (Plasma Membrane)", en: "Plasma Membrane" },
+  cytoplasm: { zh: "細胞質 (Cytoplasm)", en: "Cytoplasm" },
+  nucleus: { zh: "細胞核 (Nucleus)", en: "Nucleus" },
 };
 
 function fmt(val: number | null): string {
@@ -130,6 +135,7 @@ export function InspectorPanel({
   mobileOpen = false,
   onToggleMobile,
 }: InspectorPanelProps) {
+  const { isEn, pick } = useLanguage();
   const [myGeneState, setMyGeneState] = useState<{
     symbol: string | null;
     record: MyGeneRecord | null;
@@ -160,7 +166,7 @@ export function InspectorPanel({
           setMyGeneState({
             symbol,
             record: null,
-            error: err instanceof Error ? err.message : "查詢失敗",
+            error: err instanceof Error ? err.message : "Lookup failed",
           });
         }
       });
@@ -197,7 +203,10 @@ export function InspectorPanel({
         const parsed = JSON.parse(text) as ExperimentOverlayPayload;
         if (!parsed || !Array.isArray(parsed.genes)) {
           throw new Error(
-            "JSON 格式不符：需要包含 genes 陣列（例如由 Colab Notebook 匯出的 archmap_pathway_overlay.json）。"
+            pick(
+              "JSON 格式不符：需要包含 genes 陣列（例如由 Colab Notebook 匯出的 archmap_pathway_overlay.json）。",
+              "Invalid JSON format: expected a `genes` array (e.g., archmap_pathway_overlay.json exported from Colab)."
+            )
           );
         }
         onLoadExperimentOverlay({
@@ -211,7 +220,12 @@ export function InspectorPanel({
       // Default: parse DEG CSV / TSV
       const genes = parseDegCsvClient(text);
       if (genes.length === 0) {
-        throw new Error("未解析到任何有效基因資料，請檢查 CSV 欄位與數值格式。");
+        throw new Error(
+          pick(
+            "未解析到任何有效基因資料，請檢查 CSV 欄位與數值格式。",
+            "No valid gene rows parsed. Please check CSV headers (gene, log2FC) and numeric values."
+          )
+        );
       }
       onLoadExperimentOverlay({
         dataset_name: file.name,
@@ -220,7 +234,9 @@ export function InspectorPanel({
       });
     } catch (err) {
       setLocalUploadErr(
-        err instanceof Error ? err.message : "檔案解析失敗，請確認格式。"
+        err instanceof Error
+          ? err.message
+          : pick("檔案解析失敗，請確認格式。", "Failed to parse file. Please check format.")
       );
     }
   };
@@ -242,10 +258,16 @@ export function InspectorPanel({
   const discordantRows =
     comparison?.rows.filter((r) => r.status === "discordant") ?? [];
 
+  const pwShort = (pid: string) =>
+    isEn ? ENTRY_SHORT_EN_MAP.get(pid) ?? getEntryShortName(pid) : getEntryShortName(pid);
+
   return (
     <aside
       className={`right-panel ${mobileOpen ? "mobile-open" : "mobile-collapsed"}`}
-      aria-label="基因註解、實驗比對與引擎設定面板"
+      aria-label={pick(
+        "基因註解、實驗比對與引擎設定面板",
+        "Protein Inspector, Experimental Comparison & Engine Panel"
+      )}
     >
       {/* Mobile-only collapsible bottom drawer bar */}
       <div className="mobile-panel-bar mobile-bottom-bar">
@@ -259,7 +281,10 @@ export function InspectorPanel({
           <span className="mobile-panel-left">
             <BookOpen size={14} className="mobile-bar-icon" />
             <span className="mobile-panel-title">
-              參與蛋白 ({participatingProteins.length})
+              {pick(
+                `參與蛋白 (${participatingProteins.length})`,
+                `Proteins (${participatingProteins.length})`
+              )}
             </span>
             {selectedNode && (
               <span className="mobile-panel-badge mono">
@@ -268,7 +293,7 @@ export function InspectorPanel({
             )}
           </span>
           <span className="mobile-panel-action">
-            <span>{mobileOpen ? "收合" : "展開詳解"}</span>
+            <span>{mobileOpen ? pick("收合", "Hide") : pick("展開詳解", "Details")}</span>
             {mobileOpen ? <ChevronDown size={15} /> : <ChevronUp size={15} />}
           </span>
         </button>
@@ -282,7 +307,7 @@ export function InspectorPanel({
           onClick={() => onChangeTab("gene")}
         >
           <BookOpen size={14} />
-          <span>參與蛋白</span>
+          <span>{pick("參與蛋白", "Proteins")}</span>
         </button>
         <button
           id="tab-experiment"
@@ -291,7 +316,7 @@ export function InspectorPanel({
           onClick={() => onChangeTab("experiment")}
         >
           <FlaskConical size={14} />
-          <span>數據比對</span>
+          <span>{pick("數據比對", "Compare")}</span>
         </button>
         <button
           id="tab-engine"
@@ -300,7 +325,7 @@ export function InspectorPanel({
           onClick={() => onChangeTab("engine")}
         >
           <Server size={14} />
-          <span>Colab / 專案</span>
+          <span>{pick("Colab / 專案", "Colab / Engine")}</span>
         </button>
       </div>
 
@@ -311,8 +336,13 @@ export function InspectorPanel({
             {/* Participating Proteins List for Current Organelle or Pathway */}
             <div className="inspector-card tinted">
               <div className="section-label" style={{ marginBottom: 8 }}>
-                <span>{contextTitle || "目前參與的蛋白"}</span>
-                <span>{participatingProteins.length} 個</span>
+                <span>{contextTitle || pick("目前參與的蛋白", "Participating Proteins")}</span>
+                <span>
+                  {pick(
+                    `${participatingProteins.length} 個`,
+                    `${participatingProteins.length} total`
+                  )}
+                </span>
               </div>
               <div className="participating-chip-list">
                 {participatingProteins.map((p) => {
@@ -331,14 +361,16 @@ export function InspectorPanel({
                       type="button"
                       className={`part-protein-chip ${isSel ? "active" : ""}`}
                       onClick={() => onSelectNode(p.id)}
-                      title={`${p.symbol} · ${p.nameZh}`}
+                      title={`${p.symbol} · ${isEn ? p.nameEn : p.nameZh}`}
                     >
                       <span
                         className="part-chip-dot"
                         style={{ backgroundColor: dotColor }}
                       />
                       <span className="mono">{p.symbol}</span>
-                      <span className="part-chip-zh">{p.nameZh}</span>
+                      <span className="part-chip-zh">
+                        {isEn ? p.nameEn : p.nameZh}
+                      </span>
                     </button>
                   );
                 })}
@@ -351,15 +383,18 @@ export function InspectorPanel({
                   <div className="gene-header-top">
                     <div>
                       <div className="gene-title-symbol">{selectedNode.symbol}</div>
-                      <div className="gene-title-zh">{selectedNode.nameZh}</div>
+                      <div className="gene-title-zh">
+                        {isEn ? selectedNode.nameEn : selectedNode.nameZh}
+                      </div>
                       <div className="gene-title-en">
-                        {selectedNode.nameEn} ·{" "}
-                        {COMPARTMENT_ZH[selectedNode.compartment]}
+                        {isEn
+                          ? COMPARTMENT_LABELS[selectedNode.compartment]?.en
+                          : `${selectedNode.nameEn} · ${COMPARTMENT_LABELS[selectedNode.compartment]?.zh}`}
                       </div>
                     </div>
                     {!isCellMode && selectedSim && (
                       <div className={`activity-pill-lg ${selectedSim.direction}`}>
-                        預測 {fmt(selectedSim.predicted_activity)}
+                        {pick("預測", "Pred")} {fmt(selectedSim.predicted_activity)}
                       </div>
                     )}
                   </div>
@@ -410,7 +445,10 @@ export function InspectorPanel({
                   {selectedNode.pathways && selectedNode.pathways.length > 0 && onOpenPathway && (
                     <div style={{ marginTop: 10 }}>
                       <div className="field-label" style={{ marginBottom: 5 }}>
-                        所屬訊息傳遞路徑（點擊展開路線圖）
+                        {pick(
+                          "所屬訊息傳遞路徑（點擊展開路線圖）",
+                          "Associated Pathways (Click to Open)"
+                        )}
                       </div>
                       <div className="neighbor-chips" style={{ marginTop: 0 }}>
                         {selectedNode.pathways.map((pid) => (
@@ -420,7 +458,7 @@ export function InspectorPanel({
                             className="pool-pw-tag"
                             onClick={() => onOpenPathway(pid, "core")}
                           >
-                            {getEntryShortName(pid)} →
+                            {pwShort(pid)} →
                           </button>
                         ))}
                       </div>
@@ -430,7 +468,12 @@ export function InspectorPanel({
                   {!isCellMode && selectedSim && (
                     <>
                       <div className="section-label" style={{ marginTop: 12 }}>
-                        <span>調整基因／蛋白活性（模擬擾動）</span>
+                        <span>
+                          {pick(
+                            "調整基因／蛋白活性（模擬擾動）",
+                            "Simulate Gene / Protein Perturbation"
+                          )}
+                        </span>
                         <span className="mono">{fmt(selectedPert)}</span>
                       </div>
 
@@ -439,7 +482,7 @@ export function InspectorPanel({
                           const isActive = Math.abs(selectedPert - qp.value) < 0.05;
                           return (
                             <button
-                              key={qp.label}
+                              key={qp.labelEn}
                               id={`quick-pert-${selectedNode.id}-${qp.value}`}
                               type="button"
                               className={`quick-pert-btn ${
@@ -449,7 +492,7 @@ export function InspectorPanel({
                                 onChangePerturbation(selectedNode.id, qp.value)
                               }
                             >
-                              {qp.label}
+                              {isEn ? qp.labelEn : qp.labelZh}
                             </button>
                           );
                         })}
@@ -469,12 +512,15 @@ export function InspectorPanel({
                           )
                         }
                         className="pert-slider"
-                        aria-label={`調整 ${selectedNode.symbol} 活性`}
+                        aria-label={pick(
+                          `調整 ${selectedNode.symbol} 活性`,
+                          `Adjust ${selectedNode.symbol} activity`
+                        )}
                       />
                       <div className="slider-labels">
-                        <span>-2.0 剔除 / 抑制</span>
-                        <span>0.0 正常基線</span>
-                        <span>+2.0 過表現 / 活化</span>
+                        <span>{pick("-2.0 剔除 / 抑制", "-2.0 KO / Inhibit")}</span>
+                        <span>{pick("0.0 正常基線", "0.0 Baseline")}</span>
+                        <span>{pick("+2.0 過表現 / 活化", "+2.0 OE / Activate")}</span>
                       </div>
                     </>
                   )}
@@ -486,42 +532,61 @@ export function InspectorPanel({
                     style={{ width: "100%", marginTop: 10 }}
                     onClick={() => onExploreFromProtein(selectedNode.symbol)}
                   >
-                    <span>以 {selectedNode.symbol} 為起點從蛋白池展開上下游全關聯 →</span>
+                    <span>
+                      {pick(
+                        `以 ${selectedNode.symbol} 為起點從蛋白池展開上下游全關聯 →`,
+                        `Extract full cross-pathway network from ${selectedNode.symbol} →`
+                      )}
+                    </span>
                   </button>
                 </div>
 
             <div className="inspector-card tinted">
               <div className="bio-explain-block">
                 <div className="bio-explain-item">
-                  <h4>新手白話定位（它在路徑中做什麼？）</h4>
-                  <p>{selectedNode.roleZh}</p>
+                  <h4>
+                    {pick(
+                      "新手白話定位（它在路徑中做什麼？）",
+                      "Biological Role in Pathway"
+                    )}
+                  </h4>
+                  <p>{isEn ? selectedNode.roleEn : selectedNode.roleZh}</p>
                 </div>
-                <div className="bio-explain-item">
-                  <h4>分子作用機制</h4>
-                  <p>{selectedNode.mechanismZh}</p>
-                </div>
-                <div className="effect-grid">
-                  <div className="effect-box up">
-                    <strong>↑ 活性增加 (OE / 活化)</strong>
-                    {selectedNode.upEffectZh}
-                  </div>
-                  <div className="effect-box down">
-                    <strong>↓ 活性降低 (KO / 抑制)</strong>
-                    {selectedNode.downEffectZh}
-                  </div>
-                </div>
+                {!isEn && (
+                  <>
+                    <div className="bio-explain-item">
+                      <h4>分子作用機制</h4>
+                      <p>{selectedNode.mechanismZh}</p>
+                    </div>
+                    <div className="effect-grid">
+                      <div className="effect-box up">
+                        <strong>↑ 活性增加 (OE / 活化)</strong>
+                        {selectedNode.upEffectZh}
+                      </div>
+                      <div className="effect-box down">
+                        <strong>↓ 活性降低 (KO / 抑制)</strong>
+                        {selectedNode.downEffectZh}
+                      </div>
+                    </div>
+                  </>
+                )}
               </div>
             </div>
 
             <div className="inspector-card">
               <div className="section-label" style={{ marginBottom: 6 }}>
-                <span>上下游連結關係</span>
+                <span>{pick("上下游連結關係", "Upstream & Downstream Connections")}</span>
               </div>
               <div style={{ marginBottom: 10 }}>
-                <div className="field-label">上游調控者 (Upstream)</div>
+                <div className="field-label">
+                  {pick("上游調控者 (Upstream)", "Upstream Regulators")}
+                </div>
                 {upstreamEdges.length === 0 ? (
                   <div style={{ fontSize: 12, color: "var(--ink-muted)" }}>
-                    此節點為路徑起始訊號或獨立煞車蛋白
+                    {pick(
+                      "此節點為路徑起始訊號或獨立煞車蛋白",
+                      "Entry ligand or independent brake node"
+                    )}
                   </div>
                 ) : (
                   <div className="neighbor-chips">
@@ -548,10 +613,15 @@ export function InspectorPanel({
               </div>
 
               <div>
-                <div className="field-label">下游目標 (Downstream)</div>
+                <div className="field-label">
+                  {pick("下游目標 (Downstream)", "Downstream Targets")}
+                </div>
                 {downstreamEdges.length === 0 ? (
                   <div style={{ fontSize: 12, color: "var(--ink-muted)" }}>
-                    此節點為路徑終端效應基因 (Effector)
+                    {pick(
+                      "此節點為路徑終端效應基因 (Effector)",
+                      "Terminal downstream effector gene"
+                    )}
                   </div>
                 ) : (
                   <div className="neighbor-chips">
@@ -580,13 +650,18 @@ export function InspectorPanel({
 
             <div className="inspector-card">
               <div className="section-label" style={{ marginBottom: 6 }}>
-                <span>MyGene.info 即時資料庫註解</span>
+                <span>
+                  {pick("MyGene.info 即時資料庫註解", "Live MyGene.info Annotation")}
+                </span>
                 {myGeneLoading && <Loader2 size={13} className="spin" />}
               </div>
 
               {myGeneLoading && !myGene ? (
                 <p style={{ fontSize: 12, color: "var(--ink-muted)" }}>
-                  正在向 MyGene.info 查詢人類基因 {selectedNode.symbol} 官方資料…
+                  {pick(
+                    `正在向 MyGene.info 查詢人類基因 ${selectedNode.symbol} 官方資料…`,
+                    `Querying MyGene.info v3 for human ${selectedNode.symbol}…`
+                  )}
                 </p>
               ) : myGene ? (
                 <>
@@ -607,7 +682,7 @@ export function InspectorPanel({
                       <div className="mygene-v">{myGene.uniprot ?? "—"}</div>
                     </div>
                     <div className="mygene-kv">
-                      <div className="mygene-k">染色體位置</div>
+                      <div className="mygene-k">{pick("染色體位置", "Cytogenetic")}</div>
                       <div className="mygene-v">
                         {myGene.map_location ?? "—"}
                       </div>

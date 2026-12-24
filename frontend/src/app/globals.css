@@ -2923,9 +2923,59 @@ button {
   color: #ffffff;
 }
 
+.btn.lang-toggle-btn {
+  font-weight: 700;
+  color: var(--ink-primary);
+  background: var(--bg-surface);
+  border-color: var(--border-strong);
+  padding: 5px 8px;
+}
+
+.btn.lang-toggle-btn:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+  background: var(--brand-soft);
+}
+
 @media (max-width: 1024px) {
   .btn.mobile-branch-btn {
     display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .brand-home-btn {
+    gap: 6px;
+    padding: 2px;
+  }
+  .brand-mark {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+  }
+  .brand-mark svg {
+    width: 15px;
+    height: 15px;
+  }
+  .brand-title {
+    font-size: 13px;
+  }
+  .topbar-actions {
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .topbar-actions .btn.btn-sm {
+    padding: 4px 6px;
+    font-size: 11px;
+    gap: 3px;
+  }
+  .topbar-actions .engine-chip {
+    padding: 5px 7px;
+    gap: 4px;
   }
 }
 

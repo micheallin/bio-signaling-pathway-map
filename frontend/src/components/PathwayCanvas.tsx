@@ -21,6 +21,7 @@ import {
   SimulationResult,
 } from "@/lib/types";
 import { BioPathwayNode, CompartmentZoneNode } from "./PathwayNode";
+import { useLanguage } from "@/lib/i18n";
 
 interface PathwayCanvasProps {
   pathway: PathwayDefinition;
@@ -67,6 +68,7 @@ function CanvasInner({
   onChangeDetailLevel,
   onSelectNode,
 }: PathwayCanvasProps) {
+  const { locale, isEn, pick } = useLanguage();
   const { fitView } = useReactFlow();
 
   // Fit viewport smoothly whenever pathway, detailLevel, or viewMode changes
@@ -111,6 +113,7 @@ function CanvasInner({
         },
         data: {
           compartment: comp,
+          locale,
           ...COMPARTMENT_META[comp],
         },
       });
@@ -132,6 +135,8 @@ function CanvasInner({
         data: {
           symbol: n.symbol,
           nameZh: n.nameZh,
+          nameEn: n.nameEn,
+          locale,
           category: n.category,
           pathwayCount: n.pathways?.length ?? 1,
           perturbation: simNode?.perturbation ?? 0,
@@ -146,7 +151,7 @@ function CanvasInner({
     });
 
     return [...compZones, ...bioNodes];
-  }, [pathway, simulation, comparison, selectedNodeId, viewMode]);
+  }, [pathway, simulation, comparison, selectedNodeId, viewMode, locale]);
 
   const edges: Edge[] = useMemo(() => {
     return pathway.edges.map((e) => {
@@ -167,9 +172,12 @@ function CanvasInner({
         ? Math.min(3.4, 1.8 + absFlux * 0.9)
         : 1.5;
 
-      const edgeLabel =
-        e.edgeTag ??
-        (isInhibition ? (e.isFeedback ? "⊣ 負回饋" : "⊣ 抑制") : undefined);
+      const edgeLabel = isEn
+        ? e.edgeTagEn ??
+          e.edgeTag ??
+          (isInhibition ? (e.isFeedback ? "⊣ Feedback" : "⊣ Inhibit") : undefined)
+        : e.edgeTag ??
+          (isInhibition ? (e.isFeedback ? "⊣ 負回饋" : "⊣ 抑制") : undefined);
 
       return {
         id: e.id,
@@ -204,23 +212,30 @@ function CanvasInner({
         },
       };
     });
-  }, [pathway.edges, simulation.edge_flux]);
+  }, [pathway.edges, simulation.edge_flux, isEn]);
 
   const hasComparison = Boolean(comparison);
 
   return (
-    <main className="canvas-stage" aria-label="互動式訊息傳遞畫布">
+    <main
+      className="canvas-stage"
+      aria-label={pick("互動式訊息傳遞畫布", "Interactive Signaling Pathway Canvas")}
+    >
       <div className="canvas-hud-top">
         <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
           {pathway.hasExtended && (
-            <div className="hud-pill-group" role="tablist" aria-label="路徑展開深度">
+            <div
+              className="hud-pill-group"
+              role="tablist"
+              aria-label={pick("路徑展開深度", "Pathway Detail Depth")}
+            >
               <button
                 id="detail-core"
                 type="button"
                 className={`mode-btn ${detailLevel === "core" ? "active" : ""}`}
                 onClick={() => onChangeDetailLevel("core")}
               >
-                核心主幹 (新手)
+                {pick("核心主幹 (新手)", "Core Backbone")}
               </button>
               <button
                 id="detail-full"
@@ -228,19 +243,23 @@ function CanvasInner({
                 className={`mode-btn ${detailLevel === "full" ? "active" : ""}`}
                 onClick={() => onChangeDetailLevel("full")}
               >
-                完整含 Non-SMAD / 交會
+                {pick("完整含 Non-SMAD / 交會", "Full (+ Non-SMAD / Crosstalk)")}
               </button>
             </div>
           )}
 
-          <div className="hud-pill-group" role="tablist" aria-label="畫布檢視模式">
+          <div
+            className="hud-pill-group"
+            role="tablist"
+            aria-label={pick("畫布檢視模式", "Canvas View Mode")}
+          >
             <button
               id="mode-simulation"
               type="button"
               className={`mode-btn ${viewMode === "simulation" ? "active" : ""}`}
               onClick={() => onChangeViewMode("simulation")}
             >
-              模擬預測
+              {pick("模擬預測", "Simulation")}
             </button>
             <button
               id="mode-comparison"
@@ -250,11 +269,17 @@ function CanvasInner({
               disabled={!hasComparison}
               title={
                 hasComparison
-                  ? "在節點上並排比較模擬預測與真實實驗表現量"
-                  : "請先在右側「數據比對」分頁載入實驗資料"
+                  ? pick(
+                      "在節點上並排比較模擬預測與真實實驗表現量",
+                      "Compare predicted vs. experimental log2FC side-by-side on nodes"
+                    )
+                  : pick(
+                      "請先在右側「數據比對」分頁載入實驗資料",
+                      "Load experimental DEG / ArchMap data in the Compare tab first"
+                    )
               }
             >
-              預測 vs. 實測
+              {pick("預測 vs. 實測", "Pred vs. Obs")}
             </button>
             <button
               id="mode-experiment"
@@ -263,7 +288,7 @@ function CanvasInner({
               onClick={() => onChangeViewMode("experiment")}
               disabled={!hasComparison}
             >
-              實測 log2FC
+              {pick("實測 log2FC", "Obs log2FC")}
             </button>
           </div>
         </div>
@@ -271,19 +296,19 @@ function CanvasInner({
         <div className="legend-bar">
           <span className="legend-item">
             <span className="legend-swatch up" />
-            <span>活化</span>
+            <span>{pick("活化", "Activated")}</span>
           </span>
           <span className="legend-item">
             <span className="legend-swatch down" />
-            <span>抑制</span>
+            <span>{pick("抑制", "Inhibited")}</span>
           </span>
           <span className="legend-item">
             <span className="legend-line act" />
-            <span>+P / 活化</span>
+            <span>{pick("+P / 活化", "+P / Activate")}</span>
           </span>
           <span className="legend-item">
             <span className="legend-line inh" />
-            <span>⊣ 抑制 / 降解</span>
+            <span>{pick("⊣ 抑制 / 降解", "⊣ Inhibit / Degrade")}</span>
           </span>
         </div>
       </div>

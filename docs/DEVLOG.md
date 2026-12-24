@@ -4,6 +4,19 @@
 
 ---
 
+## 2026-12-24 — v4.1：全站中英雙語一鍵切換（中文 / EN）
+
+### 本次新增與變更
+- **全資料層補齊英文欄位（`data/pool/`、`data/immunology/` 及其 `frontend/src/data/` 鏡像）**：
+  - `entries.json`：14 條路徑補上 `shortNameEn`，49 組預設情境補上 `nameEn` 與 `descriptionEn`。
+  - `interactions.json`：195 條交互作用全數補上地道生化英文邊線標籤 `edgeTagEn`（如 `+P Phosphorylation`、`⊣ +P → Ub Degrade`、`⊣ Neg. Feedback`）。
+  - `immune_atlas.json`：12 種免疫細胞、5 種互動類別、28 條細胞間互動、6 組情境劇本、5 組免疫干預開關全部補齊英文欄位。
+- **全域雙語狀態與一鍵切換按鈕（[`frontend/src/lib/i18n.tsx`](../frontend/src/lib/i18n.tsx)）**：
+  - 提供 `LanguageProvider` 與 `useLanguage()`，於頂部工具列新增 `#btn-lang-toggle`（`EN / 中文`），自動記憶於 `localStorage`（`signalingmap_locale_v1`）並同步更新 `<html lang>`。
+  - 全站元件（頂部導覽、左欄胞器／路徑／預設、2D 通用細胞畫布、14 條 React Flow 路徑圖與節點標籤、150 蛋白池探索器、右欄詳解與擾動面板、12 細胞免疫研究支線工作台、法律來源彈窗）以及獨立預覽檔 `Immunology_Branch_Preview.html` 皆支援即時無縫中英切換。
+
+---
+
 ## 2026-12-24 — v4.0：獨立「免疫研究支線」（12 種免疫細胞圖鑑 ＋ 28 條誰抓誰／誰找誰互動戰場）
 
 ### 本次新增與變更

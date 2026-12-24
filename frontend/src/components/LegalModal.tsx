@@ -10,6 +10,7 @@ import {
   ShieldCheck,
   X,
 } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
 
 export type LegalTab = "sources" | "privacy" | "disclaimer" | "license";
 
@@ -141,6 +142,7 @@ export function LegalModal({
   onChangeTab,
   onClose,
 }: LegalModalProps) {
+  const { pick } = useLanguage();
   if (!open) return null;
 
   return (
@@ -156,10 +158,16 @@ export function LegalModal({
         <header className="legal-header">
           <div>
             <h2 id="legal-modal-title" className="legal-title">
-              資料來源聲明、隱私權政策與法律條款
+              {pick(
+                "資料來源聲明、隱私權政策與法律條款",
+                "Data Sources, Privacy Policy & Legal Notices"
+              )}
             </h2>
             <p className="legal-subtitle">
-              SignalingMap · 學術教學與研究輔助平台（最後更新：2026-12-24）
+              {pick(
+                "SignalingMap · 學術教學與研究輔助平台（最後更新：2026-12-24）",
+                "SignalingMap · Educational & Research Platform (Updated 2026-12-24)"
+              )}
             </p>
           </div>
           <button
@@ -167,13 +175,17 @@ export function LegalModal({
             type="button"
             className="btn btn-ghost btn-sm"
             onClick={onClose}
-            aria-label="關閉視窗"
+            aria-label={pick("關閉視窗", "Close modal")}
           >
             <X size={16} />
           </button>
         </header>
 
-        <nav className="legal-tabs" role="tablist" aria-label="法律與來源分頁">
+        <nav
+          className="legal-tabs"
+          role="tablist"
+          aria-label={pick("法律與來源分頁", "Legal & Source Tabs")}
+        >
           <button
             id="legal-tab-sources"
             type="button"
@@ -183,7 +195,7 @@ export function LegalModal({
             onClick={() => onChangeTab("sources")}
           >
             <BookOpen size={14} />
-            <span>資料來源與文獻</span>
+            <span>{pick("資料來源與文獻", "Sources & Refs")}</span>
           </button>
           <button
             id="legal-tab-privacy"
@@ -194,7 +206,7 @@ export function LegalModal({
             onClick={() => onChangeTab("privacy")}
           >
             <ShieldCheck size={14} />
-            <span>隱私權政策</span>
+            <span>{pick("隱私權政策", "Privacy Policy")}</span>
           </button>
           <button
             id="legal-tab-disclaimer"
@@ -205,7 +217,7 @@ export function LegalModal({
             onClick={() => onChangeTab("disclaimer")}
           >
             <AlertTriangle size={14} />
-            <span>研究免責聲明</span>
+            <span>{pick("研究免責聲明", "Disclaimer")}</span>
           </button>
           <button
             id="legal-tab-license"
@@ -216,7 +228,7 @@ export function LegalModal({
             onClick={() => onChangeTab("license")}
           >
             <Scale size={14} />
-            <span>條款與著作權</span>
+            <span>{pick("條款與著作權", "Copyright & Terms")}</span>
           </button>
         </nav>
 
@@ -224,15 +236,24 @@ export function LegalModal({
           {activeTab === "sources" && (
             <div className="legal-section-stack">
               <div className="legal-callout info">
-                <strong>原創重繪與資料獨立整理聲明</strong>
+                <strong>
+                  {pick(
+                    "原創重繪與資料獨立整理聲明",
+                    "Original Vector Diagrams & Independent Curation"
+                  )}
+                </strong>
                 <p>
-                  本平台內建之 2D 有機細胞插圖與 14 條動態訊號路徑圖，均由本專案程式碼以向量 SVG 與
-                  React Flow 即時動態生成，<strong>未直接複製、擷取或散佈任何受著作權保護之 KEGG 原始靜態圖檔或資料庫打包檔</strong>。下表為整理各路徑生物學拓撲、磷酸化與調控關係時參考之公開同行評審文獻與標準生物資料庫頁面。
+                  {pick(
+                    "本平台內建之 2D 有機細胞插圖、免疫細胞圖與 14 條動態訊號路徑圖，均由本專案程式碼以向量 SVG 與 React Flow 即時動態生成，未直接複製、擷取或散佈任何受著作權保護之 KEGG 原始靜態圖檔或資料庫打包檔。下表為整理各路徑生物學拓撲、磷酸化與調控關係時參考之公開同行評審文獻與標準生物資料庫頁面。",
+                    "All 2D cell illustrations, immune cell glyphs, and dynamic pathway diagrams are programmatically rendered via original SVG and React Flow code—no copyrighted KEGG static images or bundled proprietary databases are copied or redistributed. External references below are linked for academic attribution."
+                  )}
                 </p>
               </div>
 
               <div>
-                <h3 className="legal-h3">一、14 條訊號路徑參考來源</h3>
+                <h3 className="legal-h3">
+                  {pick("一、14 條訊號路徑參考來源", "1. Canonical Pathway References (14 Pathways)")}
+                </h3>
                 <div className="legal-ref-list">
                   {PATHWAY_REFERENCES.map((ref) => (
                     <div key={ref.pathway} className="legal-ref-row">
@@ -407,13 +428,18 @@ export function LegalModal({
         </div>
 
         <footer className="legal-footer">
-          <span>© 2026 SignalingMap · 僅供學術教學與研究輔助（非醫療用途）</span>
+          <span>
+            {pick(
+              "© 2026 SignalingMap · 僅供學術教學與研究輔助（非醫療用途）",
+              "© 2026 SignalingMap · For Educational & Research Use Only (Not for Clinical Use)"
+            )}
+          </span>
           <button
             type="button"
             className="btn btn-primary btn-sm"
             onClick={onClose}
           >
-            我已了解
+            {pick("我已了解", "Got it")}
           </button>
         </footer>
       </div>

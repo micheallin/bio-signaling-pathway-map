@@ -40,6 +40,7 @@ import { PathwayCanvas } from "@/components/PathwayCanvas";
 import { InspectorPanel, InspectorTab } from "@/components/InspectorPanel";
 import { LegalModal, LegalTab } from "@/components/LegalModal";
 import { ImmunologyWorkbench } from "@/components/ImmunologyWorkbench";
+import { useLanguage } from "@/lib/i18n";
 
 type CenterMode = "cell" | "pathway" | "pool" | "immunology";
 
@@ -47,15 +48,15 @@ type SubgraphQuery =
   | { kind: "pathway"; pathwayId: string; detailLevel: DetailLevel }
   | { kind: "protein"; symbol: string; detailLevel: DetailLevel };
 
-const ORGANELLE_LABELS_ZH: Record<OrganelleId, string> = {
-  membrane: "細胞膜（受體與跨膜入口）",
-  extracellular: "細胞外液與配體",
-  cytoplasm: "細胞質激酶與傳訊中樞",
-  nucleus: "細胞核轉錄調控中心",
-  er: "內質網 ER（蛋白質折疊／UPR）",
-  endosome: "內體／自噬體（SARA／LC3B）",
-  mitochondria: "粒線體（能量與凋亡不歸點）",
-  cytoskeleton: "細胞骨架（FAK 遷移／RhoA）",
+const ORGANELLE_LABELS: Record<OrganelleId, { zh: string; en: string }> = {
+  membrane: { zh: "細胞膜（受體與跨膜入口）", en: "Plasma Membrane (Receptors & Entry)" },
+  extracellular: { zh: "細胞外液與配體", en: "Extracellular Space & Ligands" },
+  cytoplasm: { zh: "細胞質激酶與傳訊中樞", en: "Cytoplasmic Kinases & Signaling Hub" },
+  nucleus: { zh: "細胞核轉錄調控中心", en: "Nucleus (Transcriptional Control)" },
+  er: { zh: "內質網 ER（蛋白質折疊／UPR）", en: "Endoplasmic Reticulum (Folding / UPR)" },
+  endosome: { zh: "內體／自噬體（SARA／LC3B）", en: "Endosome / Autophagosome (SARA / LC3B)" },
+  mitochondria: { zh: "粒線體（能量與凋亡不歸點）", en: "Mitochondria (Bioenergetics & Apoptosis)" },
+  cytoskeleton: { zh: "細胞骨架（FAK 遷移／RhoA）", en: "Cytoskeleton (FAK Migration / RhoA)" },
 };
 
 const POOL_BY_ID = new Map<string, PoolProtein>(
@@ -81,6 +82,7 @@ function poolProteinToNodeDef(p: PoolProtein): PathwayNodeDef {
 }
 
 export default function HomePage() {
+  const { isEn, pick } = useLanguage();
   const [centerMode, setCenterMode] = useState<CenterMode>("cell");
   const [selectedOrganelle, setSelectedOrganelle] =
     useState<OrganelleId | null>(null);
@@ -147,11 +149,11 @@ export default function HomePage() {
         const health = await checkBackendHealth(storedUrl);
         if (!active) return;
         setBackendHealth(health);
-        setEngineStatusMessage("已連線至 FastAPI / Colab 引擎");
+        setEngineStatusMessage("Connected to FastAPI / Colab engine");
       } catch {
         if (!active) return;
         setBackendHealth(null);
-        setEngineStatusMessage("無法連上先前設定的後端，已自動切回內建圖譜引擎");
+        setEngineStatusMessage("Backend unreachable; switched to built-in graph engine");
       }
     };
     void hydrate();
@@ -187,29 +189,46 @@ export default function HomePage() {
 
   const contextTitle = useMemo(() => {
     if (centerMode === "pathway") {
-      return `${pathway.shortName} 參與蛋白`;
+      return isEn
+        ? `${pathway.shortNameEn ?? pathway.shortName} Proteins`
+        : `${pathway.shortName} 參與蛋白`;
     }
     if (selectedOrganelle) {
-      return `${ORGANELLE_LABELS_ZH[selectedOrganelle]} · 參與蛋白`;
+      const lbl = ORGANELLE_LABELS[selectedOrganelle];
+      return isEn ? `${lbl.en} · Proteins` : `${lbl.zh} · 參與蛋白`;
     }
-    return "細胞膜受體與核心參與蛋白";
-  }, [centerMode, pathway.shortName, selectedOrganelle]);
+    return isEn
+      ? "Membrane Receptors & Core Proteins"
+      : "細胞膜受體與核心參與蛋白";
+  }, [centerMode, pathway.shortName, pathway.shortNameEn, selectedOrganelle, isEn]);
 
   const contextBreadcrumb = useMemo(() => {
     if (centerMode === "immunology") {
-      return "免疫研究支線 › 12 種免疫細胞圖鑑與「誰抓誰／誰找誰」互動網";
+      return pick(
+        "免疫研究支線 › 12 種免疫細胞圖鑑與「誰抓誰／誰找誰」互動網",
+        "Immunology Branch › 12 Immune Cell Atlas & Cell-Cell Interaction Map"
+      );
     }
     if (centerMode === "pool") {
-      return `統一蛋白池搜尋（共 ${POOL_PROTEINS.length} 個不重複蛋白）`;
+      return pick(
+        `統一蛋白池搜尋（共 ${POOL_PROTEINS.length} 個不重複蛋白）`,
+        `Unified Protein Pool (${POOL_PROTEINS.length} unique proteins)`
+      );
     }
     if (centerMode === "pathway") {
-      return pathway.nameZh;
+      return isEn ? pathway.nameEn : pathway.nameZh;
     }
     if (selectedOrganelle) {
-      return `互動細胞本體 › ${ORGANELLE_LABELS_ZH[selectedOrganelle]}`;
+      const lbl = ORGANELLE_LABELS[selectedOrganelle];
+      return isEn
+        ? `Interactive Cell › ${lbl.en}`
+        : `互動細胞本體 › ${lbl.zh}`;
     }
-    return "互動細胞本體 › 點擊細胞膜展開受體，或點 TGF-β 展開路徑圖";
-  }, [centerMode, pathway.nameZh, selectedOrganelle]);
+    return pick(
+      "互動細胞本體 › 點擊細胞膜展開受體，或點 TGF-β 展開路徑圖",
+      "Interactive Cell › Click plasma membrane to expand receptors, or click TGF-β to open pathway"
+    );
+  }, [centerMode, pathway.nameZh, pathway.nameEn, selectedOrganelle, isEn, pick]);
 
   const selectedNode = useMemo<PathwayNodeDef | null>(() => {
     if (centerMode === "pathway") {
@@ -443,12 +462,16 @@ export default function HomePage() {
 
   const mobileTopSummary =
     centerMode === "pathway"
-      ? pathway.shortName
+      ? isEn
+        ? pathway.shortNameEn ?? pathway.shortName
+        : pathway.shortName
       : centerMode === "pool"
-        ? `蛋白池 (${POOL_PROTEINS.length})`
+        ? pick(`蛋白池 (${POOL_PROTEINS.length})`, `Pool (${POOL_PROTEINS.length})`)
         : selectedOrganelle
-          ? ORGANELLE_LABELS_ZH[selectedOrganelle].split("（")[0]
-          : "互動細胞";
+          ? isEn
+            ? ORGANELLE_LABELS[selectedOrganelle].en.split(" (")[0]
+            : ORGANELLE_LABELS[selectedOrganelle].zh.split("（")[0]
+          : pick("互動細胞", "Cell View");
 
   return (
     <div className="app-shell">

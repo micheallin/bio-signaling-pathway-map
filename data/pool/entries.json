@@ -58,7 +58,9 @@
         "descriptionZh": "觀察受體連續磷酸化 SMAD2/3 → 與 SMAD4 入核 → 同步誘導 SMAD7 負回饋。",
         "perturbations": {
           "TGFB1": 1.8
-        }
+        },
+        "nameEn": "Canonical TGF-β Stimulation",
+        "descriptionEn": "Activates TGFBR2/TGFBR1 phosphorylation of SMAD2/3 and nuclear transcription."
       },
       {
         "id": "sb431542",
@@ -67,7 +69,9 @@
         "perturbations": {
           "TGFB1": 1.8,
           "TGFBR1": -2.0
-        }
+        },
+        "nameEn": "TGFBR1 Inhibitor (SB431542)",
+        "descriptionEn": "Blocks ALK5 kinase activity, shutting down SMAD2/3 phosphorylation and EMT."
       },
       {
         "id": "smad7_ko",
@@ -76,7 +80,9 @@
         "perturbations": {
           "TGFB1": 1.5,
           "SMAD7": -2.0
-        }
+        },
+        "nameEn": "SMAD7 Brake Knockout (KO)",
+        "descriptionEn": "Removes negative feedback inhibition, causing hyperactive SMAD signaling."
       },
       {
         "id": "smad4_loss",
@@ -85,7 +91,9 @@
         "perturbations": {
           "TGFB1": 1.8,
           "SMAD4": -2.0
-        }
+        },
+        "nameEn": "SMAD4 Loss (Pancreatic Cancer)",
+        "descriptionEn": "Disrupts SMAD2/3/4 nuclear complex formation while non-SMAD branches stay active."
       },
       {
         "id": "latent_integrin",
@@ -94,7 +102,9 @@
         "perturbations": {
           "ITGAV": 1.8
         },
-        "recommendedDetail": "full"
+        "recommendedDetail": "full",
+        "nameEn": "Integrin Latent TGF-β Activation (Full)",
+        "descriptionEn": "Integrin αvβ6 mechanically pulls LAP/LTBP1 to release active TGF-β and non-SMAD branches."
       }
     ],
     "seedNodes": [
@@ -109,7 +119,8 @@
     "tagline": "支援切換「核心 SMAD 主幹」與「完整 Non-SMAD (TAK1/PI3K/ERK/RhoA) 支線」",
     "hasExtended": true,
     "referenceUrl": "https://www.nature.com/articles/s41392-024-01764-w",
-    "referenceLabel": "Nature STTT (2024) TGF-β Review"
+    "referenceLabel": "Nature STTT (2024) TGF-β Review",
+    "shortNameEn": "TGF-β / SMAD"
   },
   {
     "id": "egfr_mapk",
@@ -162,7 +173,9 @@
         "descriptionZh": "生理性表皮生長因子激活三層激酶級聯，推動 Cyclin D1 表現。",
         "perturbations": {
           "EGF": 1.8
-        }
+        },
+        "nameEn": "EGF Proliferative Stimulation",
+        "descriptionEn": "Activates EGFR → RAS → RAF → MEK → ERK cascade for cell-cycle entry."
       },
       {
         "id": "kras_g12d_egfr_res",
@@ -171,7 +184,9 @@
         "perturbations": {
           "EGFR": -2.0,
           "KRAS": 2.0
-        }
+        },
+        "nameEn": "KRAS G12D Bypassing EGFR Drug",
+        "descriptionEn": "Constitutively active KRAS sustains ERK even when upstream EGFR is inhibited."
       },
       {
         "id": "mek_inhibitor",
@@ -180,7 +195,9 @@
         "perturbations": {
           "KRAS": 2.0,
           "MAP2K1": -2.0
-        }
+        },
+        "nameEn": "MEK1/2 Inhibitor (Trametinib)",
+        "descriptionEn": "Blocks MAP2K1/2 downstream of KRAS to shut down ERK1/2 and proliferation."
       },
       {
         "id": "nf1_ko",
@@ -188,7 +205,9 @@
         "descriptionZh": "失去 RAS GAP 煞車，導致 KRAS-MAPK 自發活化。",
         "perturbations": {
           "NF1": -2.0
-        }
+        },
+        "nameEn": "NF1 Tumor Suppressor Loss (KO)",
+        "descriptionEn": "Loss of RAS-GAP brake keeps KRAS locked in GTP-bound active state."
       }
     ],
     "seedNodes": [
@@ -201,7 +220,8 @@
     "brakeSummary": "⊣ NF1 / DUSP6",
     "outcomeSummary": "細胞增生 Cyclin D1",
     "tagline": "經典三層激酶磷酸化接力賽與 KRAS 分子開關",
-    "hasExtended": true
+    "hasExtended": true,
+    "shortNameEn": "EGFR / MAPK"
   },
   {
     "id": "pi3k_akt",
@@ -253,7 +273,9 @@
         "descriptionZh": "觀察雙重負調控：AKT 同時抑制 GSK3B、TSC2 與 FOXO1。",
         "perturbations": {
           "INS": 1.8
-        }
+        },
+        "nameEn": "Postprandial Insulin Signaling",
+        "descriptionEn": "Insulin activates PI3K-AKT, inhibiting GSK3β to promote glycogen synthesis & mTOR."
       },
       {
         "id": "insulin_resistance",
@@ -262,7 +284,9 @@
         "perturbations": {
           "INS": 1.5,
           "INSR": -1.6
-        }
+        },
+        "nameEn": "Insulin Resistance (INSR Block)",
+        "descriptionEn": "Impaired INSR transduction suppresses AKT, leaving GSK3β active and halting glycogen storage."
       },
       {
         "id": "pten_ko",
@@ -270,7 +294,9 @@
         "descriptionZh": "移除脂質磷酸酶煞車，下游 AKT 與 mTOR 自發活化。",
         "perturbations": {
           "PTEN": -2.0
-        }
+        },
+        "nameEn": "PTEN Tumor Suppressor KO",
+        "descriptionEn": "Removes PIP3 phosphatase brake, driving constitutive AKT/mTOR survival signaling."
       },
       {
         "id": "rapamycin",
@@ -279,7 +305,9 @@
         "perturbations": {
           "INS": 1.5,
           "MTOR": -2.0
-        }
+        },
+        "nameEn": "mTORC1 Inhibitor (Rapamycin)",
+        "descriptionEn": "Directly inhibits mTORC1 growth output while relieving S6K1 negative feedback on IRS1."
       }
     ],
     "seedNodes": [
@@ -292,7 +320,8 @@
     "brakeSummary": "⊣ PTEN / mTOR 回饋",
     "outcomeSummary": "肝醣 · mTOR · 降產糖",
     "tagline": "雙重負調控代謝與合成生長總樞紐",
-    "hasExtended": false
+    "hasExtended": false,
+    "shortNameEn": "Insulin / PI3K-AKT"
   },
   {
     "id": "jak_stat",
@@ -345,7 +374,9 @@
         "descriptionZh": "巨噬細胞感測干擾素，開啟完整 M1 抗菌與抗原呈現反應。",
         "perturbations": {
           "IFNG": 1.8
-        }
+        },
+        "nameEn": "IFN-γ Antiviral/Immune Activation",
+        "descriptionEn": "Activates JAK1/2 → STAT1 Tyr701 phosphorylation and ISG/PD-L1 transcription."
       },
       {
         "id": "jak_inhibitor",
@@ -355,7 +386,9 @@
           "IFNG": 1.8,
           "JAK1": -1.8,
           "JAK2": -1.8
-        }
+        },
+        "nameEn": "JAK1/2 Inhibitor (Baricitinib)",
+        "descriptionEn": "Blocks receptor-associated JAK kinases to dampen STAT1 inflammatory signaling."
       },
       {
         "id": "socs1_ko",
@@ -364,7 +397,9 @@
         "perturbations": {
           "IFNG": 1.5,
           "SOCS1": -2.0
-        }
+        },
+        "nameEn": "SOCS1 Negative Feedback KO",
+        "descriptionEn": "Loss of JAK ubiquitin/kinase brake causes prolonged STAT1 activation."
       },
       {
         "id": "ptpn2_ko",
@@ -373,7 +408,9 @@
         "perturbations": {
           "IFNG": 1.2,
           "PTPN2": -2.0
-        }
+        },
+        "nameEn": "PTPN2 Phosphatase KO",
+        "descriptionEn": "Removes nuclear/cytoplasmic STAT1 dephosphorylation, boosting tumor IFN-γ sensitivity."
       }
     ],
     "seedNodes": [
@@ -386,7 +423,8 @@
     "brakeSummary": "⊣ SOCS1 / PTPN2",
     "outcomeSummary": "抗菌 · 趨化 · MHC-II",
     "tagline": "從細胞膜直達細胞核的最短免疫磷酸化通道",
-    "hasExtended": false
+    "hasExtended": false,
+    "shortNameEn": "IFN-γ / JAK-STAT"
   },
   {
     "id": "tnf_nfkb",
@@ -439,7 +477,9 @@
         "descriptionZh": "觀察經典「負負得正」：IKKβ 磷酸化摧毀 IκBα，釋放 RELA 入核。",
         "perturbations": {
           "TNF": 1.8
-        }
+        },
+        "nameEn": "Acute TNF-α Inflammatory Pulse",
+        "descriptionEn": "Activates IKKβ to degrade IκBα, releasing NF-κB (RELA) into the nucleus."
       },
       {
         "id": "ikk_inh",
@@ -448,7 +488,9 @@
         "perturbations": {
           "TNF": 1.8,
           "IKBKB": -2.0
-        }
+        },
+        "nameEn": "IKKβ Kinase Inhibitor",
+        "descriptionEn": "Prevents IκBα phosphorylation/degradation, trapping RELA in the cytoplasm."
       },
       {
         "id": "a20_ko",
@@ -457,7 +499,9 @@
         "perturbations": {
           "TNF": 1.5,
           "TNFAIP3": -2.0
-        }
+        },
+        "nameEn": "A20 (TNFAIP3) Brake KO",
+        "descriptionEn": "Loss of deubiquitinase feedback amplifies NF-κB inflammation."
       },
       {
         "id": "ikba_sr",
@@ -466,7 +510,9 @@
         "perturbations": {
           "TNF": 1.8,
           "NFKBIA": 2.0
-        }
+        },
+        "nameEn": "IκBα Super-Repressor Mutant",
+        "descriptionEn": "Non-degradable IκBα permanently sequesters RELA and blocks NF-κB transcription."
       }
     ],
     "seedNodes": [
@@ -479,7 +525,8 @@
     "brakeSummary": "⊣ IκBα / A20",
     "outcomeSummary": "IL-6 發炎 · BCL2 存活",
     "tagline": "IKKβ 磷酸化摧毀胞質鎖頭釋放 NF-κB 入核",
-    "hasExtended": true
+    "hasExtended": true,
+    "shortNameEn": "TNF / NF-κB"
   },
   {
     "id": "wnt_betacatenin",
@@ -532,7 +579,9 @@
         "descriptionZh": "體驗「負負得正」：DVL1 關掉 GSK3β 破壞複合物，讓 β-Catenin 逃過降解入核。",
         "perturbations": {
           "WNT3A": 1.8
-        }
+        },
+        "nameEn": "Wnt3a Stem Cell Activation",
+        "descriptionEn": "Disassembles APC/AXIN/GSK3β destruction complex so β-Catenin enters the nucleus."
       },
       {
         "id": "chir99021",
@@ -540,7 +589,9 @@
         "descriptionZh": "幹細胞／類器官培養最常用小分子：直接抑制 GSK3β 穩定 β-Catenin！",
         "perturbations": {
           "GSK3B": -2.0
-        }
+        },
+        "nameEn": "GSK3β Inhibitor (CHIR99021)",
+        "descriptionEn": "Directly inhibits GSK3β to stabilize β-Catenin and drive stemness genes (LGR5, MYC)."
       },
       {
         "id": "apc_ko",
@@ -548,7 +599,9 @@
         "descriptionZh": "拆掉破壞複合物支架，無需 Wnt 刺激下游 MYC 與 Cyclin D1 依然暴衝。",
         "perturbations": {
           "APC": -2.0
-        }
+        },
+        "nameEn": "APC Tumor Suppressor Loss (CRC)",
+        "descriptionEn": "Classic colorectal cancer mutation causing constitutive nuclear β-Catenin without Wnt."
       },
       {
         "id": "ctnnb_ko",
@@ -557,7 +610,9 @@
         "perturbations": {
           "WNT3A": 1.8,
           "CTNNB1": -2.0
-        }
+        },
+        "nameEn": "β-Catenin (CTNNB1) Knockout",
+        "descriptionEn": "Eliminates central transcriptional effector, shutting down Wnt targets."
       }
     ],
     "seedNodes": [
@@ -570,7 +625,8 @@
     "brakeSummary": "⊣ APC / AXIN2",
     "outcomeSummary": "幹細胞 LGR5 · MYC",
     "tagline": "關閉破壞複合物避免 β-Catenin 被磷酸化降解",
-    "hasExtended": false
+    "hasExtended": false,
+    "shortNameEn": "Wnt / β-Catenin"
   },
   {
     "id": "notch",
@@ -616,7 +672,9 @@
         "descriptionZh": "觀察兩把剪刀（ADAM10 → PSEN1）釋放 NICD 開啟 HES1/HEY1/MYC。",
         "perturbations": {
           "DLL1": 1.8
-        }
+        },
+        "nameEn": "DLL1 Cell-Contact Activation",
+        "descriptionEn": "Neighboring DLL1 triggers ADAM10/γ-Secretase cleavage, releasing NICD into nucleus."
       },
       {
         "id": "notch_dapt",
@@ -625,7 +683,9 @@
         "perturbations": {
           "DLL1": 1.8,
           "PSEN1": -2.0
-        }
+        },
+        "nameEn": "γ-Secretase Inhibitor (DAPT)",
+        "descriptionEn": "Blocks S3 cleavage by PSEN1, preventing NICD release and HES1/HEY1 transcription."
       },
       {
         "id": "notch_fbxw7_ko",
@@ -634,7 +694,9 @@
         "perturbations": {
           "DLL1": 1.5,
           "FBXW7": -2.0
-        }
+        },
+        "nameEn": "FBXW7 E3 Ligase Loss (T-ALL)",
+        "descriptionEn": "Prevents nuclear NICD ubiquitination, driving oncogenic Notch/MYC activation."
       }
     ],
     "seedNodes": [
@@ -647,7 +709,8 @@
     "brakeSummary": "⊣ NUMB / FBXW7",
     "outcomeSummary": "HES1 · 幹性 · MYC",
     "tagline": "鄰近細胞膜接觸 → 兩把剪刀（ADAM10 / PSEN1）切出 NICD 直達細胞核",
-    "hasExtended": false
+    "hasExtended": false,
+    "shortNameEn": "Notch Juxtacrine"
   },
   {
     "id": "hippo_yap",
@@ -692,7 +755,9 @@
         "descriptionZh": "FAT4 接觸啟動 NF2→MST1→LATS1，把 YAP1/TAZ 扣在細胞質關閉 CTGF。",
         "perturbations": {
           "FAT4": 1.8
-        }
+        },
+        "nameEn": "High Cell Density (Hippo ON)",
+        "descriptionEn": "Contact inhibition activates NF2 → MST1 → LATS1, trapping YAP/TAZ in cytoplasm."
       },
       {
         "id": "hippo_stiff_ecm",
@@ -700,7 +765,9 @@
         "descriptionZh": "體驗機械力交會：RhoA→ROCK1 抑制 LATS1 煞車，釋放 YAP1/TAZ 大幅開啟 CTGF！",
         "perturbations": {
           "RHOA": 1.9
-        }
+        },
+        "nameEn": "Stiff ECM / Tension (YAP Nuclear)",
+        "descriptionEn": "RhoA/ROCK1 suppresses LATS1 so unphosphorylated YAP/TAZ enter nucleus to drive growth."
       },
       {
         "id": "hippo_nf2_ko",
@@ -709,7 +776,9 @@
         "perturbations": {
           "NF2": -2.0,
           "LATS1": -1.5
-        }
+        },
+        "nameEn": "NF2 (Merlin) Suppressor KO",
+        "descriptionEn": "Removes upstream Hippo scaffold, causing uncontrolled YAP/TAZ-TEAD proliferation."
       }
     ],
     "seedNodes": [
@@ -723,7 +792,8 @@
     "brakeSummary": "RhoA/ROCK1 ⊣ LATS1",
     "outcomeSummary": "CTGF · 器官大小 · 再生",
     "tagline": "接觸抑制煞車（Hippo ON）vs. 細胞骨架機械張力（RhoA/ROCK1 → YAP 入核）",
-    "hasExtended": false
+    "hasExtended": false,
+    "shortNameEn": "Hippo / YAP-TAZ"
   },
   {
     "id": "gpcr_camp",
@@ -768,7 +838,9 @@
         "descriptionZh": "完整重現生化經典：GPCR → Gαs → cAMP → PKA，同時關掉 GYS2 並點燃 PCK1 產糖！",
         "perturbations": {
           "GCG": 1.8
-        }
+        },
+        "nameEn": "Glucagon / Epinephrine (cAMP Burst)",
+        "descriptionEn": "Gs activates Adenylyl Cyclase → cAMP → PKA → CREB1 gluconeogenesis & glycogenolysis."
       },
       {
         "id": "gpcr_pde4i",
@@ -777,7 +849,9 @@
         "perturbations": {
           "GCG": 1.2,
           "PDE4A": -2.0
-        }
+        },
+        "nameEn": "PDE4 Inhibitor (Rolipram / Caffeine)",
+        "descriptionEn": "Blocks cAMP hydrolysis, prolonging PKA and CREB1 activation."
       },
       {
         "id": "gpcr_h89",
@@ -786,7 +860,9 @@
         "perturbations": {
           "GCG": 1.8,
           "PRKACA": -2.0
-        }
+        },
+        "nameEn": "PKA Inhibitor (H-89)",
+        "descriptionEn": "Blocks PKA catalytic subunit downstream of cAMP, suppressing CREB1 response."
       }
     ],
     "seedNodes": [
@@ -799,7 +875,8 @@
     "brakeSummary": "⊣ PDE4 / β-Arrestin",
     "outcomeSummary": "PCK1 產糖 · PGC-1α",
     "tagline": "生化課本銜接分生的橋樑：7-TM GPCR → Gαs → cAMP → PKA → CREB1（與胰島素拮抗！）",
-    "hasExtended": false
+    "hasExtended": false,
+    "shortNameEn": "GPCR / cAMP-PKA"
   },
   {
     "id": "apoptosis",
@@ -844,7 +921,9 @@
         "descriptionZh": "觀察 p53 同時開啟 p21 暫停與 PUMA 瓦解 BCL-2，促使 BAX 打洞點燃 Caspase-3！",
         "perturbations": {
           "TP53": 1.9
-        }
+        },
+        "nameEn": "DNA Damage → p53 Apoptosis",
+        "descriptionEn": "Activates TP53 → PUMA ⊣ BCL2 → BAX MOMP → Cytochrome c → Caspase-9/3 → PARP1."
       },
       {
         "id": "apop_venetoclax",
@@ -853,7 +932,9 @@
         "perturbations": {
           "BCL2": -2.0,
           "TP53": 0.8
-        }
+        },
+        "nameEn": "BCL-2 Inhibitor (Venetoclax)",
+        "descriptionEn": "Directly neutralizes anti-apoptotic BCL-2, unleashing BAX mitochondrial apoptosis."
       },
       {
         "id": "apop_nutlin3",
@@ -862,7 +943,9 @@
         "perturbations": {
           "MDM2": -2.0,
           "TP53": 1.4
-        }
+        },
+        "nameEn": "MDM2 Inhibitor (Nutlin-3)",
+        "descriptionEn": "Blocks MDM2-mediated p53 degradation, stabilizing p53 to trigger cell death."
       },
       {
         "id": "apop_akt_rescue",
@@ -872,7 +955,9 @@
           "TP53": 1.5,
           "AKT1": 2.0
         },
-        "recommendedDetail": "full"
+        "recommendedDetail": "full",
+        "nameEn": "Hyperactive AKT Anti-Apoptotic Rescue (Full)",
+        "descriptionEn": "AKT1 phosphorylates/inactivates BAD & stabilizes MDM2 to block apoptosis."
       }
     ],
     "seedNodes": [
@@ -886,7 +971,8 @@
     "brakeSummary": "⊣ BCL-2 / MDM2 / XIAP",
     "outcomeSummary": "Cleaved Casp3 · PARP1",
     "tagline": "整合外源性 FAS 與內源性 p53/BCL-2/粒線體凋亡（含 AKT 存活交會支線）",
-    "hasExtended": true
+    "hasExtended": true,
+    "shortNameEn": "p53 / Apoptosis"
   },
   {
     "id": "hedgehog",
@@ -932,7 +1018,9 @@
         "descriptionZh": "體驗負負負得正：SHH 關掉 PTCH1 → SMO 關掉 SUFU → GLI1/2 大幅上升！",
         "perturbations": {
           "SHH": 1.8
-        }
+        },
+        "nameEn": "SHH Triple-Negative Activation",
+        "descriptionEn": "SHH inhibits PTCH1, releasing SMO to break SUFU and activate GLI1/2 transcription."
       },
       {
         "id": "hh_vismodegib",
@@ -941,7 +1029,9 @@
         "perturbations": {
           "SHH": 1.8,
           "SMO": -2.0
-        }
+        },
+        "nameEn": "SMO Inhibitor (Vismodegib)",
+        "descriptionEn": "Clinically blocks Smoothened in basal cell carcinoma to shut down GLI1."
       },
       {
         "id": "hh_ptch1_ko",
@@ -949,7 +1039,9 @@
         "descriptionZh": "不需 SHH 配體，缺少 PTCH1 煞車即讓 SMO 與 GLI1 失控暴衝。",
         "perturbations": {
           "PTCH1": -2.0
-        }
+        },
+        "nameEn": "PTCH1 Suppressor Loss (Gorlin)",
+        "descriptionEn": "Loss of PTCH1 brake causes ligand-independent SMO/GLI1 activation."
       }
     ],
     "seedNodes": [
@@ -962,7 +1054,8 @@
     "brakeSummary": "⊣ PTCH1 / SUFU",
     "outcomeSummary": "GLI1 · 發育 · MYC",
     "tagline": "初級纖毛上的三重負調控（SHH ⊣ PTCH1 ⊣ SMO ⊣ SUFU ⊣ GLI1），Vismodegib 標靶",
-    "hasExtended": false
+    "hasExtended": false,
+    "shortNameEn": "Hedgehog / GLI"
   },
   {
     "id": "ampk_autophagy",
@@ -1014,7 +1107,9 @@
         "descriptionZh": "觀察 AMPK 關閉 mTOR、開啟 ULK1→LC3B-II 自噬，並讓 p62 順利下降！",
         "perturbations": {
           "PRKAA1": 1.8
-        }
+        },
+        "nameEn": "Low Energy / Metformin (AMPK ON)",
+        "descriptionEn": "Activates AMPK → inhibits mTORC1 & activates ULK1/Beclin-1 autophagy, clearing p62."
       },
       {
         "id": "ampk_rapamycin",
@@ -1022,7 +1117,9 @@
         "descriptionZh": "直接關掉 mTOR 對 ULK1 的煞車，迅速開啟 Beclin-1 與 LC3B 自噬。",
         "perturbations": {
           "MTOR": -2.0
-        }
+        },
+        "nameEn": "mTOR Inhibitor (Rapamycin Autophagy)",
+        "descriptionEn": "Relieves mTORC1 brake on ULK1 to boost LC3B lipidation and autophagic flux."
       },
       {
         "id": "ampk_lkb1_ko",
@@ -1031,7 +1128,9 @@
         "perturbations": {
           "ADIPOQ": 1.5,
           "STK11": -2.0
-        }
+        },
+        "nameEn": "LKB1 (STK11) Tumor Suppressor KO",
+        "descriptionEn": "Common lung cancer loss impairing AMPK activation under energetic stress."
       }
     ],
     "seedNodes": [
@@ -1045,7 +1144,8 @@
     "brakeSummary": "⊣ mTORC1 (營養充足)",
     "outcomeSummary": "LC3B↑ · p62↓ · PGC-1α",
     "tagline": "細胞電量表 AMPK 關閉 mTOR 並開啟 ULK1→Beclin-1→LC3B 自噬（Metformin / Rapamycin）",
-    "hasExtended": false
+    "hasExtended": false,
+    "shortNameEn": "AMPK / Autophagy"
   },
   {
     "id": "integrin_fak",
@@ -1091,7 +1191,9 @@
         "descriptionZh": "觀察整合素聚集活化 FAK/SRC → Paxillin/Rac1 偽足與 RhoA/ROCK1 張力。",
         "perturbations": {
           "FN1": 1.8
-        }
+        },
+        "nameEn": "Fibronectin ECM Adhesion & Migration",
+        "descriptionEn": "FN1 binds Integrin αv/β1 → FAK/SRC → Paxillin & RAC1/RHOA cytoskeletal remodeling."
       },
       {
         "id": "fak_full_crosstalk",
@@ -1100,7 +1202,9 @@
         "perturbations": {
           "FN1": 1.8
         },
-        "recommendedDetail": "full"
+        "recommendedDetail": "full",
+        "nameEn": "Full Adhesion Survival & Growth Crosstalk",
+        "descriptionEn": "Shows how Integrin/FAK recruits PI3K-AKT survival and GRB2-ERK proliferation."
       },
       {
         "id": "fak_defactinib",
@@ -1109,7 +1213,9 @@
         "perturbations": {
           "FN1": 1.8,
           "PTK2": -2.0
-        }
+        },
+        "nameEn": "FAK Inhibitor (Defactinib)",
+        "descriptionEn": "Blocks PTK2 Y397 signaling to curb focal adhesion turnover and metastasis."
       }
     ],
     "seedNodes": [
@@ -1122,7 +1228,8 @@
     "brakeSummary": "Defactinib ⊣ FAK",
     "outcomeSummary": "細胞遷移 · 抗失巢凋亡",
     "tagline": "胞外基質貼附 → FAK/SRC 驅動偽足遷移（支援切換完整模式看 PI3K/AKT 與 MAPK 交會）",
-    "hasExtended": true
+    "hasExtended": true,
+    "shortNameEn": "Integrin / FAK"
   },
   {
     "id": "er_stress_upr",
@@ -1176,7 +1283,9 @@
         "descriptionZh": "游離 BiP (HSPA5) 被錯誤折疊蛋白搶走，三大分支 sXBP1、ATF6、PERK→CHOP 齊鳴！",
         "perturbations": {
           "HSPA5": -1.8
-        }
+        },
+        "nameEn": "ER Stress Crisis (Thapsigargin / BiP Loss)",
+        "descriptionEn": "Depletes HSPA5/BiP, unleashing IRE1/XBP1, PERK/ATF4/CHOP & ATF6 toward apoptosis."
       },
       {
         "id": "er_perki",
@@ -1185,7 +1294,9 @@
         "perturbations": {
           "HSPA5": -1.8,
           "EIF2AK3": -2.0
-        }
+        },
+        "nameEn": "PERK Inhibitor (GSK2606414)",
+        "descriptionEn": "Blocks PERK-eIF2α-ATF4-CHOP pro-apoptotic arm while IRE1 adaptive rescue remains."
       },
       {
         "id": "er_ire1_only",
@@ -1193,7 +1304,9 @@
         "descriptionZh": "觀察 sXBP1 上升並透過負回饋補充 BiP (HSPA5) 恢復內質網穩態。",
         "perturbations": {
           "ERN1": 1.8
-        }
+        },
+        "nameEn": "Adaptive IRE1α → sXBP1 Rescue",
+        "descriptionEn": "Selective IRE1α splicing expands ER chaperones (BiP) without triggering CHOP death."
       }
     ],
     "seedNodes": [
@@ -1208,6 +1321,7 @@
     "brakeSummary": "⊣ BiP (HSPA5) 補償",
     "outcomeSummary": "ER 擴容 或 CHOP 凋亡",
     "tagline": "內質網 BiP 耗竭釋放 IRE1α / PERK / ATF6 三大支線，過久則由 CHOP 轉向凋亡！",
-    "hasExtended": false
+    "hasExtended": false,
+    "shortNameEn": "ER Stress / UPR"
   }
 ]

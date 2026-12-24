@@ -243,8 +243,12 @@ export function extractPathwaySubgraph(
       detail === "full" && entry.hasExtended
         ? `${entry.nameZh}（完整含 Non-SMAD 與交會支線）`
         : entry.nameZh,
-    nameEn: entry.nameEn,
+    nameEn:
+      detail === "full" && entry.hasExtended
+        ? `${entry.nameEn} (Full Non-SMAD & Crosstalk)`
+        : entry.nameEn,
     shortName: entry.shortName,
+    shortNameEn: entry.shortNameEn ?? entry.shortName,
     summaryZh: entry.summaryZh,
     summaryEn: entry.summaryEn,
     source: entry.source,

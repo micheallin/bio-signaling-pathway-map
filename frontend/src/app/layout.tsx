@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { LanguageProvider } from "@/lib/i18n";
 
 export const metadata: Metadata = {
-  title: "SignalingMap — 互動式細胞訊息傳遞模擬與單細胞圖譜比對平台",
+  title: "SignalingMap — Interactive Cell Signaling & Immunology Map",
   description:
-    "專為實驗室新人與生醫研究者設計：選擇器官與細胞類型檢視 Pathway、即時模擬基因 KO/OE 擾動、串接 MyGene.info 註解，並匯入 DEG CSV 或單細胞 ArchMap/scArches 結果疊圖比對。",
+    "Interactive cell signaling pathway simulator, 12-cell immunology interaction atlas, MyGene.info lookup, and DEG / single-cell overlay platform.",
 };
 
 export default function RootLayout({
@@ -14,7 +15,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="zh-Hant">
-      <body>{children}</body>
+      <body>
+        <LanguageProvider>{children}</LanguageProvider>
+      </body>
     </html>
   );
 }

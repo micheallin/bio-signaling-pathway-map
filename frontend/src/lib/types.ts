@@ -42,6 +42,7 @@ export interface PathwayEdgeDef {
   weight: number;
   mechanism: string;
   edgeTag?: string;
+  edgeTagEn?: string;
   pathways?: string[];
   crosstalkPathways?: string[];
   tier?: "core" | "extended";
@@ -59,7 +60,9 @@ export interface PathwayReadoutDef {
 export interface PathwayPresetDef {
   id: string;
   nameZh: string;
+  nameEn?: string;
   descriptionZh: string;
+  descriptionEn?: string;
   perturbations: Record<string, number>;
   recommendedDetail?: DetailLevel;
 }
@@ -68,6 +71,7 @@ export interface PoolEntryDef {
   id: string;
   legacyId?: string;
   shortName: string;
+  shortNameEn?: string;
   nameZh: string;
   nameEn: string;
   themeColor: string;
@@ -110,6 +114,7 @@ export interface PathwayDefinition {
   nameZh: string;
   nameEn: string;
   shortName: string;
+  shortNameEn?: string;
   summaryZh: string;
   summaryEn: string;
   source: string;

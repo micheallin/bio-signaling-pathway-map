@@ -30,6 +30,7 @@ import {
 } from "@/lib/immunology";
 import { POOL_ENTRIES } from "@/lib/graphPool";
 import { DetailLevel } from "@/lib/types";
+import { useLanguage } from "@/lib/i18n";
 import { LegalTab } from "./LegalModal";
 
 interface ImmunologyWorkbenchProps {
@@ -43,14 +44,14 @@ type ImmuneCenterView = "network" | "atlas";
 const BRANCH_GROUPS: Array<{
   id: ImmuneBranch;
   titleZh: string;
-  subEn: string;
+  titleEn: string;
   accent: string;
 }> = [
-  { id: "innate", titleZh: "先天免疫（前線部隊）", subEn: "Innate Immunity", accent: "#0f766e" },
-  { id: "bridge", titleZh: "橋接中樞（情報官 APC）", subEn: "Bridge / APC", accent: "#d97706" },
-  { id: "adaptive", titleZh: "後天免疫（精準與抗體）", subEn: "Adaptive Immunity", accent: "#2563eb" },
-  { id: "regulatory", titleZh: "免疫煞車與抑制微環境", subEn: "Regulatory & Suppressor", accent: "#7c3aed" },
-  { id: "target", titleZh: "巡邏標靶（感染／腫瘤）", subEn: "Target / Tumor Cell", accent: "#475569" },
+  { id: "innate", titleZh: "先天免疫", titleEn: "Innate", accent: "#0f766e" },
+  { id: "bridge", titleZh: "橋接 APC", titleEn: "Bridge / APC", accent: "#d97706" },
+  { id: "adaptive", titleZh: "後天免疫", titleEn: "Adaptive", accent: "#2563eb" },
+  { id: "regulatory", titleZh: "煞車與抑制", titleEn: "Regulatory", accent: "#7c3aed" },
+  { id: "target", titleZh: "巡邏標靶", titleEn: "Target Cell", accent: "#475569" },
 ];
 
 const ENTRY_NAME_MAP = new Map(POOL_ENTRIES.map((e) => [e.id, e]));
@@ -88,7 +89,6 @@ function renderCellGlyph(cellId: string, color: string) {
       return (
         <g>
           <circle cx="0" cy="0" r="22" fill={`${color}1e`} stroke={color} strokeWidth="2.1" />
-          {/* Classic 3-lobed nucleus */}
           <circle cx="-8" cy="-4" r="5.2" fill={color} opacity="0.88" />
           <circle cx="7" cy="-6" r="5" fill={color} opacity="0.88" />
           <circle cx="1" cy="8" r="5.2" fill={color} opacity="0.88" />
@@ -99,7 +99,6 @@ function renderCellGlyph(cellId: string, color: string) {
       return (
         <g>
           <circle cx="0" cy="0" r="22" fill={`${color}1e`} stroke={color} strokeWidth="2.1" />
-          {/* Kidney-bean nucleus */}
           <path
             d="M-7,-11 C-14,-6 -13,8 -5,12 C2,14 10,10 10,4 C10,0 4,1 3,-2 C2,-6 9,-8 6,-11 C2,-14 -3,-13 -7,-11 Z"
             fill={color}
@@ -134,7 +133,6 @@ function renderCellGlyph(cellId: string, color: string) {
         <g>
           <circle cx="0" cy="0" r="21" fill={`${color}1c`} stroke={color} strokeWidth="2.1" />
           <circle cx="0" cy="1" r="11.5" fill={color} opacity="0.84" />
-          {/* Y-shaped surface BCR / antibodies */}
           <path d="M0,-21 L0,-27 M0,-27 L-4,-31 M0,-27 L4,-31" stroke={color} strokeWidth="2" strokeLinecap="round" />
           <path d="M18,-10 L23,-13 M23,-13 L24,-18 M23,-13 L28,-11" stroke={color} strokeWidth="2" strokeLinecap="round" />
           <path d="M-18,-10 L-23,-13 M-23,-13 L-24,-18 M-23,-13 L-28,-11" stroke={color} strokeWidth="2" strokeLinecap="round" />
@@ -145,7 +143,6 @@ function renderCellGlyph(cellId: string, color: string) {
         <g>
           <circle cx="0" cy="0" r="22" fill={`${color}1a`} stroke={color} strokeWidth="2.2" />
           <circle cx="0" cy="0" r="12" fill={color} opacity="0.84" />
-          {/* Precision reticle */}
           <path d="M0,-26 L0,-18 M0,18 L0,26 M-26,0 L-18,0 M18,0 L26,0" stroke={color} strokeWidth="2" strokeLinecap="round" />
         </g>
       );
@@ -186,7 +183,6 @@ function renderCellGlyph(cellId: string, color: string) {
         </g>
       );
     default:
-      // cd4_t
       return (
         <g>
           <circle cx="0" cy="0" r="22" fill={`${color}1c`} stroke={color} strokeWidth="2.2" />
@@ -202,6 +198,7 @@ export function ImmunologyWorkbench({
   onOpenIntracellularPathway,
   onOpenLegal,
 }: ImmunologyWorkbenchProps) {
+  const { locale, isEn, pick } = useLanguage();
   const [centerView, setCenterView] = useState<ImmuneCenterView>("network");
   const [scenarioId, setScenarioId] = useState<string>("viral_defense");
   const [selectedCellId, setSelectedCellId] = useState<string>("dc");
@@ -218,6 +215,11 @@ export function ImmunologyWorkbench({
   // Mobile collapsible panels
   const [mobileTopOpen, setMobileTopOpen] = useState(false);
   const [mobileBottomOpen, setMobileBottomOpen] = useState(false);
+
+  const cellShort = (c?: ImmuneCellDef) =>
+    !c ? "" : isEn ? c.shortNameEn : c.shortName;
+  const edgeVerb = (e: ImmuneInteractionDef) =>
+    isEn ? e.verbEn : e.verbZh;
 
   const activeScenario = useMemo(
     () =>
@@ -239,7 +241,6 @@ export function ImmunologyWorkbench({
     [selectedEdgeId]
   );
 
-  // Filter interactions by active scenario and kind filter
   const visibleEdges = useMemo(() => {
     return IMMUNE_ATLAS.interactions.filter((edge) => {
       if (scenarioId !== "all" && !edge.scenarios.includes(scenarioId)) {
@@ -260,7 +261,6 @@ export function ImmunologyWorkbench({
     return s;
   }, [visibleEdges]);
 
-  // Incoming & outgoing interactions for the selected cell (across full atlas so user always sees complete relationships!)
   const incomingEdges = useMemo(
     () => IMMUNE_ATLAS.interactions.filter((e) => e.target === selectedCell.id),
     [selectedCell.id]
@@ -320,7 +320,7 @@ export function ImmunologyWorkbench({
       {/* ==================== LEFT RAIL: SCENARIOS, INTERVENTIONS & CELL ROSTER ==================== */}
       <aside
         className={`left-rail ${mobileTopOpen ? "mobile-open" : "mobile-collapsed"}`}
-        aria-label="免疫情境與細胞導覽欄"
+        aria-label={pick("免疫情境與細胞導覽欄", "Immunology Scenarios & Cell Navigator")}
       >
         <div className="mobile-panel-bar mobile-top-bar">
           <button
@@ -338,11 +338,15 @@ export function ImmunologyWorkbench({
           >
             <span className="mobile-panel-left">
               <Shield size={14} className="mobile-bar-icon" />
-              <span className="mobile-panel-title">免疫劇本 / 12 細胞</span>
-              <span className="mobile-panel-badge">{activeScenario.shortZh}</span>
+              <span className="mobile-panel-title">
+                {pick("免疫劇本 / 12 細胞", "Scenarios / 12 Cells")}
+              </span>
+              <span className="mobile-panel-badge">
+                {isEn ? activeScenario.shortEn : activeScenario.shortZh}
+              </span>
             </span>
             <span className="mobile-panel-action">
-              <span>{mobileTopOpen ? "收合" : "展開"}</span>
+              <span>{mobileTopOpen ? pick("收合", "Hide") : pick("展開", "Open")}</span>
               {mobileTopOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
             </span>
           </button>
@@ -350,10 +354,10 @@ export function ImmunologyWorkbench({
             type="button"
             className="mobile-mini-back"
             onClick={onBackToGenericCell}
-            title="切回通用細胞內路徑"
+            title={pick("切回通用細胞內路徑", "Back to Generic Cell Pathways")}
           >
             <ArrowLeft size={13} />
-            <span>通用細胞</span>
+            <span>{pick("細胞", "Cell")}</span>
           </button>
         </div>
 
@@ -367,15 +371,21 @@ export function ImmunologyWorkbench({
           >
             <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
               <ArrowLeft size={13} />
-              <span>切回通用細胞（14 胞內路徑）</span>
+              <span>
+                {pick("切回通用細胞（14 胞內路徑）", "Back to Generic Cell (14 Pathways)")}
+              </span>
             </span>
           </button>
 
           {/* Scenarios */}
           <div className="rail-section">
             <div className="rail-title-row">
-              <span className="rail-section-title">誰抓誰／誰找誰 情境劇本</span>
-              <span className="rail-badge">{IMMUNE_ATLAS.scenarios.length} 組</span>
+              <span className="rail-section-title">
+                {pick("誰抓誰／誰找誰 情境劇本", "Immune Playbooks")}
+              </span>
+              <span className="rail-badge">
+                {pick(`${IMMUNE_ATLAS.scenarios.length} 組`, `${IMMUNE_ATLAS.scenarios.length} scenarios`)}
+              </span>
             </div>
             <div className="preset-list">
               {IMMUNE_ATLAS.scenarios.map((scen) => {
@@ -393,9 +403,11 @@ export function ImmunologyWorkbench({
                         className="bio-pill-dot"
                         style={{ backgroundColor: scen.badgeColor }}
                       />
-                      <span>{scen.shortZh}</span>
+                      <span>{isEn ? scen.shortEn : scen.shortZh}</span>
                     </div>
-                    <div className="preset-desc">{scen.nameZh}</div>
+                    <div className="preset-desc">
+                      {isEn ? scen.nameEn : scen.nameZh}
+                    </div>
                   </button>
                 );
               })}
@@ -407,14 +419,16 @@ export function ImmunologyWorkbench({
           {/* Immune Interventions */}
           <div className="rail-section">
             <div className="rail-title-row">
-              <span className="rail-section-title">免疫干預模擬開關</span>
+              <span className="rail-section-title">
+                {pick("免疫干預模擬開關", "Immune Intervention Toggles")}
+              </span>
               {activeInterventions.length > 0 && (
                 <button
                   type="button"
                   className="btn-link"
                   onClick={() => setActiveInterventions([])}
                 >
-                  <RotateCcw size={11} /> 重設
+                  <RotateCcw size={11} /> {pick("重設", "Reset")}
                 </button>
               )}
             </div>
@@ -428,12 +442,12 @@ export function ImmunologyWorkbench({
                     type="button"
                     className={`imm-iv-btn ${isOn ? "active" : ""}`}
                     onClick={() => toggleIntervention(iv.id)}
-                    title={iv.descZh}
+                    title={isEn ? iv.descEn : iv.descZh}
                   >
                     <div className="imm-iv-top">
                       <span className="imm-iv-title">
                         <Zap size={12} style={{ color: isOn ? "#ffffff" : iv.color }} />
-                        <span>{iv.shortZh}</span>
+                        <span>{isEn ? iv.shortEn : iv.shortZh}</span>
                       </span>
                       <span
                         className="imm-iv-tag"
@@ -443,10 +457,12 @@ export function ImmunologyWorkbench({
                             : { background: `${iv.color}18`, color: iv.color }
                         }
                       >
-                        {isOn ? "已啟用" : iv.tagZh}
+                        {isOn ? pick("已啟用", "Active") : isEn ? iv.tagEn : iv.tagZh}
                       </span>
                     </div>
-                    <div className="imm-iv-desc">{iv.descZh}</div>
+                    <div className="imm-iv-desc">
+                      {isEn ? iv.descEn : iv.descZh}
+                    </div>
                   </button>
                 );
               })}
@@ -458,8 +474,10 @@ export function ImmunologyWorkbench({
           {/* 12 Immune Cell Quick Roster */}
           <div className="rail-section">
             <div className="rail-title-row">
-              <span className="rail-section-title">12 種免疫細胞清單</span>
-              <span className="rail-badge">點擊介紹</span>
+              <span className="rail-section-title">
+                {pick("12 種免疫細胞清單", "12 Core Immune Cells")}
+              </span>
+              <span className="rail-badge">{pick("點擊介紹", "Click to inspect")}</span>
             </div>
             <div className="pill-chip-cloud">
               {IMMUNE_ATLAS.cells.map((cell) => {
@@ -478,7 +496,7 @@ export function ImmunologyWorkbench({
                       className="bio-pill-dot"
                       style={{ backgroundColor: cell.color }}
                     />
-                    <span>{cell.shortName}</span>
+                    <span>{cellShort(cell)}</span>
                   </button>
                 );
               })}
@@ -494,7 +512,7 @@ export function ImmunologyWorkbench({
                   className="rail-legal-link"
                   onClick={() => onOpenLegal("sources")}
                 >
-                  資料來源與文獻
+                  {pick("資料來源與文獻", "Sources")}
                 </button>
                 <span aria-hidden="true">·</span>
                 <button
@@ -502,7 +520,7 @@ export function ImmunologyWorkbench({
                   className="rail-legal-link"
                   onClick={() => onOpenLegal("disclaimer")}
                 >
-                  免責聲明
+                  {pick("免責聲明", "Disclaimer")}
                 </button>
               </div>
             </>
@@ -512,9 +530,12 @@ export function ImmunologyWorkbench({
 
       {/* ==================== CENTER STAGE: INTERACTION BATTLEFIELD OR CELL ATLAS ==================== */}
       <main className="imm-stage-viewport">
-        {/* Top Sub-View Switcher & Kind Filters */}
         <div className="imm-stage-toolbar">
-          <div className="imm-view-tabs" role="tablist" aria-label="免疫支線視圖切換">
+          <div
+            className="imm-view-tabs"
+            role="tablist"
+            aria-label={pick("免疫支線視圖切換", "Immunology View Switcher")}
+          >
             <button
               id="imm-tab-network"
               type="button"
@@ -524,7 +545,9 @@ export function ImmunologyWorkbench({
               onClick={() => setCenterView("network")}
             >
               <Network size={14} />
-              <span>誰抓誰／誰找誰 互動網</span>
+              <span>
+                {pick("誰抓誰／誰找誰 互動網", "Cell-Cell Interaction Map")}
+              </span>
             </button>
             <button
               id="imm-tab-atlas"
@@ -535,7 +558,7 @@ export function ImmunologyWorkbench({
               onClick={() => setCenterView("atlas")}
             >
               <BookOpen size={14} />
-              <span>12 種免疫細胞圖鑑</span>
+              <span>{pick("12 種免疫細胞圖鑑", "12 Immune Cell Atlas")}</span>
             </button>
           </div>
 
@@ -547,7 +570,9 @@ export function ImmunologyWorkbench({
                 onClick={() => setActiveKindFilter("all")}
               >
                 <Filter size={11} />
-                <span>全部 ({visibleEdges.length})</span>
+                <span>
+                  {pick(`全部 (${visibleEdges.length})`, `All (${visibleEdges.length})`)}
+                </span>
               </button>
               {IMMUNE_ATLAS.interactionKinds.map((kind) => {
                 const active = activeKindFilter === kind.id;
@@ -565,9 +590,9 @@ export function ImmunologyWorkbench({
                     onClick={() =>
                       setActiveKindFilter(active ? "all" : kind.id)
                     }
-                    title={kind.descZh}
+                    title={isEn ? kind.descEn : kind.descZh}
                   >
-                    <span>{kind.shortZh}</span>
+                    <span>{isEn ? kind.shortEn : kind.shortZh}</span>
                   </button>
                 );
               })}
@@ -577,10 +602,17 @@ export function ImmunologyWorkbench({
                 type="button"
                 className={`imm-kind-pill ${focusSelectedOnly ? "active" : ""}`}
                 onClick={() => setFocusSelectedOnly((v) => !v)}
-                title="只高亮與目前選中細胞直接相連的箭頭"
+                title={pick(
+                  "只高亮與目前選中細胞直接相連的箭頭",
+                  "Highlight only edges connected to the selected cell"
+                )}
               >
                 <Eye size={11} />
-                <span>{focusSelectedOnly ? "僅看選中細胞" : "聚焦單一細胞"}</span>
+                <span>
+                  {focusSelectedOnly
+                    ? pick("僅看選中細胞", "Focused Cell Only")
+                    : pick("聚焦單一細胞", "Focus Selected")}
+                </span>
               </button>
             </div>
           )}
@@ -595,14 +627,18 @@ export function ImmunologyWorkbench({
                 className="imm-scenario-pill"
                 style={{ background: activeScenario.badgeColor }}
               >
-                {activeScenario.shortZh}
+                {isEn ? activeScenario.shortEn : activeScenario.shortZh}
               </span>
               <strong className="imm-scenario-compact-title">
-                {activeScenario.nameZh}
+                {isEn ? activeScenario.nameEn : activeScenario.nameZh}
               </strong>
               {activeInterventions.length > 0 && (
                 <span className="imm-iv-active-badge">
-                  <Zap size={11} /> 已套用 {activeInterventions.length} 項干預
+                  <Zap size={11} />{" "}
+                  {pick(
+                    `已套用 ${activeInterventions.length} 項干預`,
+                    `${activeInterventions.length} Intervention(s) Active`
+                  )}
                 </span>
               )}
             </div>
@@ -614,7 +650,10 @@ export function ImmunologyWorkbench({
                 viewBox="0 0 980 680"
                 className="imm-svg"
                 role="img"
-                aria-label="免疫細胞誰抓誰與誰找誰互動網路圖"
+                aria-label={pick(
+                  "免疫細胞誰抓誰與誰找誰互動網路圖",
+                  "Interactive Immune Cell-Cell Interaction Battlefield"
+                )}
               >
                 <defs>
                   {IMMUNE_ATLAS.interactionKinds.map((k) => (
@@ -651,22 +690,22 @@ export function ImmunologyWorkbench({
                 {/* Biological Spatial Zones */}
                 <rect x="18" y="18" width="256" height="644" rx="18" fill="rgba(15, 118, 110, 0.05)" stroke="rgba(15, 118, 110, 0.2)" strokeDasharray="6 5" />
                 <text x="34" y="42" fontSize="12" fontWeight="700" fill="#0f766e">
-                  先天防線（發炎組織前線）
+                  {pick("先天防線（發炎組織前線）", "Innate Frontline (Inflamed Tissue)")}
                 </text>
 
                 <rect x="292" y="18" width="256" height="644" rx="18" fill="rgba(217, 119, 6, 0.045)" stroke="rgba(217, 119, 6, 0.22)" strokeDasharray="6 5" />
                 <text x="308" y="42" fontSize="12" fontWeight="700" fill="#b45309">
-                  情報橋接 / 標靶中心 / NK 巡邏
+                  {pick("情報橋接 / 標靶中心 / NK 巡邏", "APC Bridge / Target Hub / NK Patrol")}
                 </text>
 
                 <rect x="566" y="18" width="396" height="392" rx="18" fill="rgba(37, 99, 235, 0.045)" stroke="rgba(37, 99, 235, 0.2)" strokeDasharray="6 5" />
                 <text x="582" y="42" fontSize="12" fontWeight="700" fill="#1d4ed8">
-                  後天免疫（淋巴結啟動 & 效應部隊）
+                  {pick("後天免疫（淋巴結啟動 & 效應部隊）", "Adaptive Immunity (Lymph Node & Effectors)")}
                 </text>
 
                 <rect x="566" y="424" width="396" height="238" rx="18" fill="rgba(124, 58, 237, 0.05)" stroke="rgba(124, 58, 237, 0.22)" strokeDasharray="6 5" />
                 <text x="582" y="448" fontSize="12" fontWeight="700" fill="#6d28d9">
-                  免疫煞車系統 & 腫瘤抑制微環境
+                  {pick("免疫煞車系統 & 腫瘤抑制微環境", "Immune Checkpoints & Suppressive TME")}
                 </text>
 
                 {/* Directional Cell-Cell Interaction Edges */}
@@ -694,14 +733,17 @@ export function ImmunologyWorkbench({
                   const cx = (sx + ex) / 2 + nx * bend;
                   const cy = (sy + ey) / 2 + ny * bend;
 
-                  // Quadratic Bezier midpoint at t=0.5
                   const mx = 0.25 * sx + 0.5 * cx + 0.25 * ex;
                   const my = 0.25 * sy + 0.5 * cy + 0.25 * ey;
 
                   const isEdgeSelected = selectedEdgeId === edge.id;
                   const touchesSelectedCell =
                     edge.source === selectedCell.id || edge.target === selectedCell.id;
-                  const ivState = evaluateInteractionState(edge, activeInterventions);
+                  const ivState = evaluateInteractionState(
+                    edge,
+                    activeInterventions,
+                    locale
+                  );
 
                   const isDimmed =
                     selectedEdgeId !== null
@@ -725,12 +767,21 @@ export function ImmunologyWorkbench({
                     ivState.status !== "normal" ||
                     (!isDimmed && (touchesSelectedCell || visibleEdges.length <= 10));
 
+                  const rawVerb = edgeVerb(edge);
                   const labelText =
                     ivState.status === "blocked"
-                      ? `✕ ${edge.verbZh}`
+                      ? `✕ ${rawVerb}`
                       : ivState.status === "boosted"
-                        ? `⚡ ${edge.verbZh}`
-                        : edge.verbZh;
+                        ? `⚡ ${rawVerb}`
+                        : rawVerb;
+                  const maxChars = isEn ? 23 : 15;
+                  const clipped =
+                    labelText.length > maxChars
+                      ? `${labelText.slice(0, maxChars - 1)}…`
+                      : labelText;
+                  const pillW = isEn
+                    ? Math.min(168, Math.max(96, clipped.length * 6.5))
+                    : Math.min(152, Math.max(92, clipped.length * 9.8));
 
                   return (
                     <g
@@ -739,7 +790,6 @@ export function ImmunologyWorkbench({
                       style={{ opacity: isDimmed ? 0.16 : 1, cursor: "pointer" }}
                       onClick={() => handleSelectEdge(edge)}
                     >
-                      {/* Invisible wide hit-area */}
                       <path
                         d={`M ${sx} ${sy} Q ${cx} ${cy} ${ex} ${ey}`}
                         fill="none"
@@ -768,9 +818,9 @@ export function ImmunologyWorkbench({
                       {showLabel && (
                         <g transform={`translate(${mx}, ${my})`}>
                           <rect
-                            x={-Math.min(76, Math.max(46, labelText.length * 4.9))}
+                            x={-pillW / 2}
                             y="-10"
-                            width={Math.min(152, Math.max(92, labelText.length * 9.8))}
+                            width={pillW}
                             height="20"
                             rx="10"
                             fill={
@@ -786,7 +836,7 @@ export function ImmunologyWorkbench({
                           <text
                             textAnchor="middle"
                             dominantBaseline="central"
-                            fontSize="9.8"
+                            fontSize="9.6"
                             fontWeight="700"
                             fill={
                               isEdgeSelected
@@ -796,9 +846,7 @@ export function ImmunologyWorkbench({
                                   : strokeColor
                             }
                           >
-                            {labelText.length > 15
-                              ? `${labelText.slice(0, 14)}…`
-                              : labelText}
+                            {clipped}
                           </text>
                         </g>
                       )}
@@ -824,7 +872,6 @@ export function ImmunologyWorkbench({
                       style={{ opacity: dimmed ? 0.34 : 1, cursor: "pointer" }}
                       onClick={() => handleSelectCell(cell.id, true)}
                     >
-                      {/* Outer halo for selected cell */}
                       {isSelected && (
                         <circle
                           cx="0"
@@ -836,7 +883,6 @@ export function ImmunologyWorkbench({
                           strokeDasharray="5 3"
                         />
                       )}
-                      {/* Clean white backdrop disc */}
                       <circle
                         cx="0"
                         cy="0"
@@ -847,12 +893,11 @@ export function ImmunologyWorkbench({
                       />
                       {renderCellGlyph(cell.id, cell.color)}
 
-                      {/* Cell Name Pill */}
                       <g transform="translate(0, 41)">
                         <rect
-                          x="-56"
+                          x="-60"
                           y="-11"
-                          width="112"
+                          width="120"
                           height="22"
                           rx="11"
                           fill={isSelected ? "#14202b" : "rgba(255,255,255,0.95)"}
@@ -862,11 +907,11 @@ export function ImmunologyWorkbench({
                         <text
                           textAnchor="middle"
                           dominantBaseline="central"
-                          fontSize="11"
+                          fontSize="10.8"
                           fontWeight="700"
                           fill={isSelected ? "#ffffff" : "#0f172a"}
                         >
-                          {cell.shortName}
+                          {cellShort(cell)}
                         </text>
                       </g>
                     </g>
@@ -877,13 +922,17 @@ export function ImmunologyWorkbench({
 
             {/* 4-Step Scenario Story Breakdown below the Battlefield */}
             <div className="imm-scenario-banner">
-              <p className="imm-scenario-summary">{activeScenario.summaryZh}</p>
+              <p className="imm-scenario-summary">
+                {isEn ? activeScenario.summaryEn : activeScenario.summaryZh}
+              </p>
               <div className="imm-scenario-steps">
-                {activeScenario.stepsZh.map((step, i) => (
-                  <div key={i} className="imm-step-chip">
-                    {step}
-                  </div>
-                ))}
+                {(isEn ? activeScenario.stepsEn : activeScenario.stepsZh).map(
+                  (step, i) => (
+                    <div key={i} className="imm-step-chip">
+                      {step}
+                    </div>
+                  )
+                )}
               </div>
             </div>
           </div>
@@ -894,9 +943,17 @@ export function ImmunologyWorkbench({
           <div className="imm-atlas-wrap">
             <div className="imm-atlas-header">
               <div>
-                <h2 className="imm-atlas-title">免疫細胞新手圖鑑（12 種核心細胞分工速查）</h2>
+                <h2 className="imm-atlas-title">
+                  {pick(
+                    "免疫細胞新手圖鑑（12 種核心細胞分工速查）",
+                    "Immune Cell Field Guide (12 Core Immune & Target Cells)"
+                  )}
+                </h2>
                 <p className="imm-atlas-sub">
-                  先看懂每顆細胞在免疫軍隊裡的角色、流式細胞儀（FACS）怎麼抓它、會分泌什麼分子，再點卡片一鍵看它「抓誰／找誰／殺誰」！
+                  {pick(
+                    "先看懂每顆細胞在免疫軍隊裡的角色、流式細胞儀（FACS）怎麼抓它、會分泌什麼分子，再點卡片一鍵看它「抓誰／找誰／殺誰」！",
+                    "Master each cell's role, lineage, Flow Cytometry (FACS) surface markers, and secreted effectors, then click to view who it captures, recruits, kills, or regulates."
+                  )}
                 </p>
               </div>
               <div className="imm-atlas-filters">
@@ -905,7 +962,10 @@ export function ImmunologyWorkbench({
                   className={`imm-kind-pill ${atlasBranchFilter === "all" ? "active" : ""}`}
                   onClick={() => setAtlasBranchFilter("all")}
                 >
-                  全部 ({IMMUNE_ATLAS.cells.length})
+                  {pick(
+                    `全部 (${IMMUNE_ATLAS.cells.length})`,
+                    `All (${IMMUNE_ATLAS.cells.length})`
+                  )}
                 </button>
                 {BRANCH_GROUPS.map((g) => (
                   <button
@@ -914,7 +974,7 @@ export function ImmunologyWorkbench({
                     className={`imm-kind-pill ${atlasBranchFilter === g.id ? "active" : ""}`}
                     onClick={() => setAtlasBranchFilter(g.id)}
                   >
-                    {g.titleZh.split("（")[0]}
+                    {isEn ? g.titleEn : g.titleZh}
                   </button>
                 ))}
               </div>
@@ -946,26 +1006,36 @@ export function ImmunologyWorkbench({
                             className="imm-branch-tag"
                             style={{ background: `${cell.color}16`, color: cell.color }}
                           >
-                            {cell.branchLabelZh}
+                            {isEn ? cell.branchLabelEn : cell.branchLabelZh}
                           </span>
-                          <span className="imm-lineage-tag">{cell.lineageLabelZh}</span>
+                          <span className="imm-lineage-tag">
+                            {isEn ? cell.lineageLabelEn : cell.lineageLabelZh}
+                          </span>
                         </div>
                         <h3 className="imm-atlas-card-name">
-                          {cell.nameZh} <span>{cell.nameEn}</span>
+                          {isEn ? cell.nameEn : cell.nameZh}{" "}
+                          <span>{isEn ? cell.nameZh : cell.nameEn}</span>
                         </h3>
-                        <div className="imm-atlas-nickname">角色：{cell.roleNicknameZh}</div>
+                        <div className="imm-atlas-nickname">
+                          {pick("角色：", "Role: ")}
+                          {isEn ? cell.roleNicknameEn : cell.roleNicknameZh}
+                        </div>
                       </div>
                     </div>
 
-                    <p className="imm-atlas-desc">{cell.summaryZh}</p>
+                    <p className="imm-atlas-desc">
+                      {isEn ? cell.summaryEn : cell.summaryZh}
+                    </p>
 
                     <div className="imm-atlas-analogy">
-                      <strong>新手比喻：</strong>
-                      {cell.beginnerAnalogyZh}
+                      <strong>{pick("新手比喻：", "Analogy: ")}</strong>
+                      {isEn ? cell.beginnerAnalogyEn : cell.beginnerAnalogyZh}
                     </div>
 
                     <div className="imm-marker-row">
-                      <span className="imm-marker-label">FACS 標記：</span>
+                      <span className="imm-marker-label">
+                        {pick("FACS 標記：", "FACS Markers:")}
+                      </span>
                       {cell.facsMarkers.slice(0, 4).map((m) => (
                         <span key={m} className="imm-marker-chip">
                           {m}
@@ -975,7 +1045,10 @@ export function ImmunologyWorkbench({
 
                     <div className="imm-atlas-card-foot">
                       <span className="imm-io-count">
-                        上游輸入 {inCount} · 主動輸出 {outCount}
+                        {pick(
+                          `上游輸入 ${inCount} · 主動輸出 ${outCount}`,
+                          `Incoming ${inCount} · Outgoing ${outCount}`
+                        )}
                       </span>
                       <button
                         type="button"
@@ -989,7 +1062,7 @@ export function ImmunologyWorkbench({
                           setCenterView("network");
                         }}
                       >
-                        <span>看它抓誰／找誰</span>
+                        <span>{pick("看它抓誰／找誰", "Trace Interactions")}</span>
                         <ArrowRight size={12} />
                       </button>
                     </div>
@@ -1004,7 +1077,7 @@ export function ImmunologyWorkbench({
       {/* ==================== RIGHT INSPECTOR: CELL INTRO & INTERACTION DETAIL ==================== */}
       <aside
         className={`right-panel ${mobileBottomOpen ? "mobile-open" : "mobile-collapsed"}`}
-        aria-label="免疫細胞與互動詳解面板"
+        aria-label={pick("免疫細胞與互動詳解面板", "Immune Cell & Interaction Inspector")}
       >
         <div className="mobile-panel-bar mobile-bottom-bar">
           <button
@@ -1023,21 +1096,22 @@ export function ImmunologyWorkbench({
             <span className="mobile-panel-left">
               <Sparkles size={14} className="mobile-bar-icon" />
               <span className="mobile-panel-title">
-                {selectedEdge ? "互動機制詳解" : "細胞介紹與關係"}
+                {selectedEdge
+                  ? pick("互動機制詳解", "Interaction Details")
+                  : pick("細胞介紹與關係", "Cell Guide & Links")}
               </span>
               <span className="mobile-panel-badge">
-                {selectedEdge ? selectedEdge.verbZh : selectedCell.shortName}
+                {selectedEdge ? edgeVerb(selectedEdge) : cellShort(selectedCell)}
               </span>
             </span>
             <span className="mobile-panel-action">
-              <span>{mobileBottomOpen ? "收合" : "展開詳解"}</span>
+              <span>{mobileBottomOpen ? pick("收合", "Hide") : pick("展開詳解", "Details")}</span>
               {mobileBottomOpen ? <ChevronDown size={15} /> : <ChevronUp size={15} />}
             </span>
           </button>
         </div>
 
         <div className="inspector-body imm-inspector-body">
-          {/* Selected Interaction Edge Detail Card */}
           {selectedEdge ? (
             <div className="imm-inspector-stack">
               <button
@@ -1047,7 +1121,12 @@ export function ImmunologyWorkbench({
                 onClick={() => setSelectedEdgeId(null)}
               >
                 <ArrowLeft size={12} />
-                <span>返回「{selectedCell.shortName}」完整介紹</span>
+                <span>
+                  {pick(
+                    `返回「${cellShort(selectedCell)}」完整介紹`,
+                    `Back to ${cellShort(selectedCell)} Guide`
+                  )}
+                </span>
               </button>
 
               {(() => {
@@ -1056,7 +1135,8 @@ export function ImmunologyWorkbench({
                 const kind = IMMUNE_KIND_BY_ID.get(selectedEdge.kind);
                 const ivState = evaluateInteractionState(
                   selectedEdge,
-                  activeInterventions
+                  activeInterventions,
+                  locale
                 );
                 return (
                   <>
@@ -1066,28 +1146,29 @@ export function ImmunologyWorkbench({
                           className="imm-branch-tag"
                           style={{ background: kind.bg, color: kind.color }}
                         >
-                          {kind.shortZh} · {kind.labelZh}
+                          {isEn
+                            ? `${kind.shortEn} · ${kind.labelEn}`
+                            : `${kind.shortZh} · ${kind.labelZh}`}
                         </span>
                       )}
                       <h3 className="imm-edge-pair-title">
-                        <span>{src?.shortName}</span>
+                        <span>{cellShort(src)}</span>
                         <ArrowRight size={15} />
-                        <span>{tgt?.shortName}</span>
+                        <span>{cellShort(tgt)}</span>
                       </h3>
-                      <div className="imm-edge-verb-big">{selectedEdge.verbZh}</div>
+                      <div className="imm-edge-verb-big">{edgeVerb(selectedEdge)}</div>
                       <div className="imm-loc-line">
-                        發生位置：{selectedEdge.tissueSiteZh}
+                        {pick("發生位置：", "Location: ")}
+                        {isEn ? selectedEdge.tissueSiteEn : selectedEdge.tissueSiteZh}
                       </div>
                     </div>
 
                     {ivState.notes.length > 0 && (
-                      <div
-                        className={`imm-iv-callout ${ivState.status}`}
-                      >
+                      <div className={`imm-iv-callout ${ivState.status}`}>
                         <strong>
                           {ivState.status === "blocked"
-                            ? "✕ 干預效應：此連線目前被阻斷"
-                            : "⚡ 干預效應：此連線火力強化"}
+                            ? pick("✕ 干預效應：此連線目前被阻斷", "✕ Intervention: Interaction Blocked")
+                            : pick("⚡ 干預效應：此連線火力強化", "⚡ Intervention: Interaction Boosted")}
                         </strong>
                         {ivState.notes.map((n, i) => (
                           <p key={i}>{n}</p>
@@ -1096,18 +1177,24 @@ export function ImmunologyWorkbench({
                     )}
 
                     <div className="info-card">
-                      <div className="info-card-title">分子機制（白話解說）</div>
-                      <p className="info-card-text">{selectedEdge.mechanismZh}</p>
+                      <div className="info-card-title">
+                        {pick("分子機制（白話解說）", "Molecular Mechanism")}
+                      </div>
+                      <p className="info-card-text">
+                        {isEn ? selectedEdge.mechanismEn : selectedEdge.mechanismZh}
+                      </p>
                     </div>
 
                     <div className="info-card">
-                      <div className="info-card-title">關鍵配體 ↔ 受體分子對</div>
+                      <div className="info-card-title">
+                        {pick("關鍵配體 ↔ 受體分子對", "Ligand ↔ Receptor Pairs")}
+                      </div>
                       {selectedEdge.molecules.map((mol, i) => (
                         <div key={i} className="imm-mol-box">
                           <div className="imm-mol-pair">
-                            <span>{mol.ligand}</span>
+                            <span>{isEn ? mol.ligandEn : mol.ligand}</span>
                             <ArrowRight size={12} />
-                            <span>{mol.receptor}</span>
+                            <span>{isEn ? mol.receptorEn : mol.receptor}</span>
                           </div>
                           <div className="imm-mol-links">
                             {mol.genes.map((g) => (
@@ -1128,8 +1215,12 @@ export function ImmunologyWorkbench({
                     </div>
 
                     <div className="info-card">
-                      <div className="info-card-title">實驗室怎麼量測這條關係？</div>
-                      <p className="info-card-text">{selectedEdge.labAssayZh}</p>
+                      <div className="info-card-title">
+                        {pick("實驗室怎麼量測這條關係？", "Wet-Lab Readout & Assays")}
+                      </div>
+                      <p className="info-card-text">
+                        {isEn ? selectedEdge.labAssayEn : selectedEdge.labAssayZh}
+                      </p>
                     </div>
 
                     <div style={{ display: "flex", gap: 8 }}>
@@ -1140,7 +1231,7 @@ export function ImmunologyWorkbench({
                           style={{ flex: 1 }}
                           onClick={() => handleSelectCell(src.id, true)}
                         >
-                          看 {src.shortName}
+                          {pick(`看 ${cellShort(src)}`, `Inspect ${cellShort(src)}`)}
                         </button>
                       )}
                       {tgt && (
@@ -1150,7 +1241,7 @@ export function ImmunologyWorkbench({
                           style={{ flex: 1 }}
                           onClick={() => handleSelectCell(tgt.id, true)}
                         >
-                          看 {tgt.shortName}
+                          {pick(`看 ${cellShort(tgt)}`, `Inspect ${cellShort(tgt)}`)}
                         </button>
                       )}
                     </div>
@@ -1159,7 +1250,6 @@ export function ImmunologyWorkbench({
               })()}
             </div>
           ) : (
-            /* Selected Immune Cell Full Introduction + Who Catches / Recruits Whom */
             <div className="imm-inspector-stack">
               <div className="imm-detail-hero">
                 <div style={{ display: "flex", alignItems: "center", gap: 11 }}>
@@ -1175,35 +1265,48 @@ export function ImmunologyWorkbench({
                           color: selectedCell.color,
                         }}
                       >
-                        {selectedCell.branchLabelZh}
+                        {isEn ? selectedCell.branchLabelEn : selectedCell.branchLabelZh}
                       </span>
                       <span className="imm-lineage-tag">
-                        {selectedCell.lineageLabelZh}
+                        {isEn ? selectedCell.lineageLabelEn : selectedCell.lineageLabelZh}
                       </span>
                     </div>
-                    <h2 className="imm-cell-title">{selectedCell.nameZh}</h2>
-                    <div className="imm-cell-en">{selectedCell.nameEn}</div>
+                    <h2 className="imm-cell-title">
+                      {isEn ? selectedCell.nameEn : selectedCell.nameZh}
+                    </h2>
+                    <div className="imm-cell-en">
+                      {isEn ? selectedCell.nameZh : selectedCell.nameEn}
+                    </div>
                   </div>
                 </div>
                 <div className="imm-nickname-pill">
-                  定位：{selectedCell.roleNicknameZh}
+                  {pick("定位：", "Role: ")}
+                  {isEn ? selectedCell.roleNicknameEn : selectedCell.roleNicknameZh}
                 </div>
-                <div className="imm-loc-line">常駐位置：{selectedCell.locationZh}</div>
+                <div className="imm-loc-line">
+                  {pick("常駐位置：", "Tissue Niche: ")}
+                  {isEn ? selectedCell.locationEn : selectedCell.locationZh}
+                </div>
               </div>
 
               <div className="imm-atlas-analogy">
-                <strong>💡 新手白話比喻：</strong>
-                {selectedCell.beginnerAnalogyZh}
+                <strong>{pick("💡 新手白話比喻：", "💡 Intuition / Analogy: ")}</strong>
+                {isEn ? selectedCell.beginnerAnalogyEn : selectedCell.beginnerAnalogyZh}
               </div>
 
               <div className="info-card">
-                <div className="info-card-title">核心功能與運作機制</div>
-                <p className="info-card-text">{selectedCell.howItWorksZh}</p>
+                <div className="info-card-title">
+                  {pick("核心功能與運作機制", "Core Function & Mechanism")}
+                </div>
+                <p className="info-card-text">
+                  {isEn ? selectedCell.howItWorksEn : selectedCell.howItWorksZh}
+                </p>
               </div>
 
-              {/* FACS Markers & Secreted Factors */}
               <div className="info-card">
-                <div className="info-card-title">流式細胞儀表面標記（FACS Markers）</div>
+                <div className="info-card-title">
+                  {pick("流式細胞儀表面標記（FACS Markers）", "Flow Cytometry (FACS) Markers")}
+                </div>
                 <div className="imm-chip-wrap">
                   {selectedCell.facsMarkers.map((m) => (
                     <span key={m} className="imm-marker-chip">
@@ -1212,10 +1315,13 @@ export function ImmunologyWorkbench({
                   ))}
                 </div>
                 <div className="info-card-title" style={{ marginTop: 10 }}>
-                  主要分泌物與效應分子
+                  {pick("主要分泌物與效應分子", "Secreted Cytokines & Effectors")}
                 </div>
                 <div className="imm-chip-wrap">
-                  {selectedCell.secretedFactors.map((f) => (
+                  {(isEn
+                    ? selectedCell.secretedFactorsEn
+                    : selectedCell.secretedFactors
+                  ).map((f) => (
                     <span key={f} className="imm-secretion-chip">
                       {f}
                     </span>
@@ -1223,28 +1329,34 @@ export function ImmunologyWorkbench({
                 </div>
               </div>
 
-              {/* Subtypes */}
               {selectedCell.subtypes.length > 0 && (
                 <div className="info-card">
-                  <div className="info-card-title">常見亞型分工（Subtypes）</div>
+                  <div className="info-card-title">
+                    {pick("常見亞型分工（Subtypes）", "Major Subtypes")}
+                  </div>
                   <div className="imm-subtype-list">
                     {selectedCell.subtypes.map((st) => (
                       <div key={st.name} className="imm-subtype-item">
-                        <strong>{st.name}</strong>
-                        <span>{st.desc}</span>
+                        <strong>{isEn ? st.nameEn : st.name}</strong>
+                        <span>{isEn ? st.descEn : st.desc}</span>
                       </div>
                     ))}
                   </div>
                 </div>
               )}
 
-              {/* WHO IT CATCHES / RECRUITS / KILLS / SUPPRESSES (OUTGOING) */}
+              {/* OUTGOING */}
               <div className="info-card">
                 <div className="info-card-title">
-                  它去抓誰／找誰／殺誰／管誰（主動輸出 · {outgoingEdges.length}）
+                  {pick(
+                    `它去抓誰／找誰／殺誰／管誰（主動輸出 · ${outgoingEdges.length}）`,
+                    `Outgoing Actions — Captures / Recruits / Kills (${outgoingEdges.length})`
+                  )}
                 </div>
                 {outgoingEdges.length === 0 ? (
-                  <p className="info-card-text">此細胞主要作為接收訊號或標靶角色。</p>
+                  <p className="info-card-text">
+                    {pick("此細胞主要作為接收訊號或標靶角色。", "Acts primarily as a target or downstream responder.")}
+                  </p>
                 ) : (
                   <div className="imm-rel-list">
                     {outgoingEdges.map((edge) => {
@@ -1263,14 +1375,14 @@ export function ImmunologyWorkbench({
                                 className="imm-rel-kind"
                                 style={{ background: kind.bg, color: kind.color }}
                               >
-                                {kind.shortZh}
+                                {isEn ? kind.shortEn : kind.shortZh}
                               </span>
                             )}
                             <span className="imm-rel-partner">
-                              → {tgt?.shortName}
+                              → {cellShort(tgt)}
                             </span>
                           </div>
-                          <div className="imm-rel-verb">{edge.verbZh}</div>
+                          <div className="imm-rel-verb">{edgeVerb(edge)}</div>
                         </button>
                       );
                     })}
@@ -1278,13 +1390,18 @@ export function ImmunologyWorkbench({
                 )}
               </div>
 
-              {/* WHO FINDS / ACTIVATES / SUPPRESSES IT (INCOMING) */}
+              {/* INCOMING */}
               <div className="info-card">
                 <div className="info-card-title">
-                  誰找它／影響它／管住它（上游輸入 · {incomingEdges.length}）
+                  {pick(
+                    `誰找它／影響它／管住它（上游輸入 · ${incomingEdges.length}）`,
+                    `Incoming Signals — Recruited / Regulated By (${incomingEdges.length})`
+                  )}
                 </div>
                 {incomingEdges.length === 0 ? (
-                  <p className="info-card-text">屬於最上游啟動者。</p>
+                  <p className="info-card-text">
+                    {pick("屬於最上游啟動者。", "Acts as an upstream initiator.")}
+                  </p>
                 ) : (
                   <div className="imm-rel-list">
                     {incomingEdges.map((edge) => {
@@ -1303,14 +1420,14 @@ export function ImmunologyWorkbench({
                                 className="imm-rel-kind"
                                 style={{ background: kind.bg, color: kind.color }}
                               >
-                                {kind.shortZh}
+                                {isEn ? kind.shortEn : kind.shortZh}
                               </span>
                             )}
                             <span className="imm-rel-partner">
-                              來自 {src?.shortName}
+                              {pick(`來自 ${cellShort(src)}`, `From ${cellShort(src)}`)}
                             </span>
                           </div>
-                          <div className="imm-rel-verb">{edge.verbZh}</div>
+                          <div className="imm-rel-verb">{edgeVerb(edge)}</div>
                         </button>
                       );
                     })}
@@ -1318,15 +1435,19 @@ export function ImmunologyWorkbench({
                 )}
               </div>
 
-              {/* Key Receptors -> External NCBI / GeneCards links */}
+              {/* Key Receptors */}
               <div className="info-card">
-                <div className="info-card-title">關鍵分子外部資料庫直連</div>
+                <div className="info-card-title">
+                  {pick("關鍵分子外部資料庫直連", "Key Molecular Markers (NCBI / GeneCards)")}
+                </div>
                 <div className="imm-receptor-links">
                   {selectedCell.keyReceptors.map((rec) => (
                     <div key={rec.symbol} className="imm-rec-row">
                       <div>
                         <strong className="imm-rec-sym">{rec.symbol}</strong>
-                        <span className="imm-rec-zh">{rec.nameZh}</span>
+                        <span className="imm-rec-zh">
+                          {isEn ? rec.nameEn : rec.nameZh}
+                        </span>
                       </div>
                       <div style={{ display: "flex", gap: 6 }}>
                         <a
@@ -1353,11 +1474,16 @@ export function ImmunologyWorkbench({
                 </div>
               </div>
 
-              {/* Deep-dive link into our 14 Intracellular Signaling Pathways */}
+              {/* Intracellular Pathway Deep-Dive */}
               <div className="info-card">
                 <div className="info-card-title" style={{ display: "flex", alignItems: "center", gap: 5 }}>
                   <GitBranch size={13} />
-                  <span>深入看這顆細胞裡面的訊號傳遞路徑</span>
+                  <span>
+                    {pick(
+                      "深入看這顆細胞裡面的訊號傳遞路徑",
+                      "Dive Into Intracellular Signaling Pathways"
+                    )}
+                  </span>
                 </div>
                 <div className="imm-chip-wrap">
                   {selectedCell.linkedPathways.map((pid) => {
@@ -1371,7 +1497,9 @@ export function ImmunologyWorkbench({
                         onClick={() => onOpenIntracellularPathway(pid, "core")}
                       >
                         <Layers size={11} />
-                        <span>{entry.shortName}</span>
+                        <span>
+                          {isEn ? entry.shortNameEn ?? entry.shortName : entry.shortName}
+                        </span>
                         <ArrowRight size={11} />
                       </button>
                     );

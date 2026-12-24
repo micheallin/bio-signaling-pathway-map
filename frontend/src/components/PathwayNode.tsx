@@ -13,6 +13,8 @@ import {
 export interface BioNodeData extends Record<string, unknown> {
   symbol: string;
   nameZh: string;
+  nameEn: string;
+  locale?: "zh" | "en";
   category: NodeCategory;
   pathwayCount?: number;
   perturbation: number;
@@ -28,6 +30,7 @@ export interface CompartmentZoneData extends Record<string, unknown> {
   compartment: Compartment;
   labelZh: string;
   labelEn: string;
+  locale?: "zh" | "en";
 }
 
 const CATEGORY_LABEL: Record<NodeCategory, string> = {
@@ -70,7 +73,7 @@ export const CompartmentZoneNode = memo(function CompartmentZoneNode({
   return (
     <div className={`compartment-zone ${d.compartment}`}>
       <span className="compartment-tag">
-        {d.labelZh} · {d.labelEn}
+        {d.locale === "en" ? d.labelEn : `${d.labelZh} · ${d.labelEn}`}
       </span>
     </div>
   );
@@ -80,6 +83,8 @@ export const BioPathwayNode = memo(function BioPathwayNode({
   data,
 }: NodeProps) {
   const d = data as BioNodeData;
+  const isEn = d.locale === "en";
+  const displayName = isEn ? d.nameEn : d.nameZh;
 
   const activeMetric =
     d.viewMode === "experiment" && d.observedLog2FC !== null
@@ -131,7 +136,11 @@ export const BioPathwayNode = memo(function BioPathwayNode({
           {pertLabel && (
             <span
               className={`pert-badge ${d.perturbation < 0 ? "ko" : "oe"}`}
-              title={`手動擾動: ${fmt(d.perturbation)}`}
+              title={
+                isEn
+                  ? `Perturbation: ${fmt(d.perturbation)}`
+                  : `手動擾動: ${fmt(d.perturbation)}`
+              }
             >
               {pertLabel}
             </span>
@@ -139,30 +148,38 @@ export const BioPathwayNode = memo(function BioPathwayNode({
           {(d.pathwayCount ?? 0) > 1 && (
             <span
               className="hub-chip-mini"
-              title={`跨 ${d.pathwayCount} 條路徑交會樞紐蛋白`}
+              title={
+                isEn
+                  ? `Shared hub across ${d.pathwayCount} pathways`
+                  : `跨 ${d.pathwayCount} 條路徑交會樞紐蛋白`
+              }
             >
-              交會×{d.pathwayCount}
+              {isEn ? `Hub×${d.pathwayCount}` : `交會×${d.pathwayCount}`}
             </span>
           )}
           <span className="cat-chip">{CATEGORY_LABEL[d.category]}</span>
         </div>
       </div>
 
-      <div className="bio-node-name" title={d.nameZh}>
-        {d.nameZh}
+      <div className="bio-node-name" title={displayName}>
+        {displayName}
       </div>
 
       {d.viewMode === "comparison" && d.observedLog2FC !== null ? (
         <div>
           <div className="compare-split">
             <div className="compare-cell">
-              <div className="metric-tiny-label">模擬預測</div>
+              <div className="metric-tiny-label">
+                {isEn ? "Predicted" : "模擬預測"}
+              </div>
               <div className={`metric-val ${d.direction}`}>
                 {fmt(d.predicted)}
               </div>
             </div>
             <div className="compare-cell">
-              <div className="metric-tiny-label">實測 log2FC</div>
+              <div className="metric-tiny-label">
+                {isEn ? "Obs log2FC" : "實測 log2FC"}
+              </div>
               <div className={`metric-val ${obsDir}`}>
                 {fmt(d.observedLog2FC)}
               </div>
@@ -171,10 +188,16 @@ export const BioPathwayNode = memo(function BioPathwayNode({
           {d.comparisonStatus && (
             <div className={`concordance-pill ${d.comparisonStatus}`}>
               {d.comparisonStatus === "concordant"
-                ? "✓ 預測一致"
+                ? isEn
+                  ? "✓ Concordant"
+                  : "✓ 預測一致"
                 : d.comparisonStatus === "discordant"
-                  ? "✕ 方向相反（值得探究）"
-                  : "• 變化中性"}
+                  ? isEn
+                    ? "✕ Discordant (Investigate)"
+                    : "✕ 方向相反（值得探究）"
+                  : isEn
+                    ? "• Neutral"
+                    : "• 變化中性"}
             </div>
           )}
         </div>
@@ -183,7 +206,13 @@ export const BioPathwayNode = memo(function BioPathwayNode({
           <div className="bio-node-metrics">
             <div className="metric-pair">
               <span className="metric-tiny-label">
-                {d.viewMode === "experiment" ? "實測 log2FC" : "預測活性"}
+                {d.viewMode === "experiment"
+                  ? isEn
+                    ? "Obs log2FC"
+                    : "實測 log2FC"
+                  : isEn
+                    ? "Pred. Activity"
+                    : "預測活性"}
               </span>
             </div>
             <span className={`metric-val ${visualDir}`}>

@@ -20,6 +20,7 @@ import {
 } from "@/lib/types";
 import { OrganelleId } from "./InteractiveCellStage";
 import { LegalTab } from "./LegalModal";
+import { useLanguage } from "@/lib/i18n";
 
 interface LeftNavigatorProps {
   centerMode: "cell" | "pathway" | "pool" | "immunology";
@@ -57,13 +58,14 @@ const ORGANELLE_ITEMS: Array<{
   labelZh: string;
   subEn: string;
   color: string;
-  hint?: string;
+  hintZh?: string;
+  hintEn?: string;
 }> = [
-  { id: "membrane", labelZh: "細胞膜", subEn: "Membrane", color: "#eab308", hint: "點展開受體" },
+  { id: "membrane", labelZh: "細胞膜", subEn: "Membrane", color: "#eab308", hintZh: "點展開受體", hintEn: "Expand" },
   { id: "extracellular", labelZh: "細胞外液", subEn: "Extracellular", color: "#0891b2" },
   { id: "cytoplasm", labelZh: "細胞質", subEn: "Cytoplasm", color: "#0f766e" },
   { id: "nucleus", labelZh: "細胞核", subEn: "Nucleus", color: "#6366f1" },
-  { id: "er", labelZh: "內質網 (ER)", subEn: "Endoplasmic Reticulum", color: "#2563eb" },
+  { id: "er", labelZh: "內質網 (ER)", subEn: "ER / UPR", color: "#2563eb" },
   { id: "endosome", labelZh: "內體／自噬體", subEn: "Endosome", color: "#ec4899" },
   { id: "mitochondria", labelZh: "粒線體", subEn: "Mitochondria", color: "#ea580c" },
   { id: "cytoskeleton", labelZh: "細胞骨架", subEn: "Cytoskeleton", color: "#16a34a" },
@@ -107,6 +109,7 @@ export function LeftNavigator({
   onToggleMobile,
   mobileSummary,
 }: LeftNavigatorProps) {
+  const { isEn, pick } = useLanguage();
   const activeEntries = Object.entries(perturbations).filter(
     ([, val]) => Math.abs(val) > 0.01
   );
@@ -114,7 +117,7 @@ export function LeftNavigator({
   return (
     <aside
       className={`left-rail ${mobileOpen ? "mobile-open" : "mobile-collapsed"}`}
-      aria-label="胞器與訊息傳遞路徑導覽欄"
+      aria-label={pick("胞器與訊息傳遞路徑導覽欄", "Organelles & Signaling Pathways Navigator")}
     >
       {/* Mobile-only collapsible header bar */}
       <div className="mobile-panel-bar mobile-top-bar">
@@ -127,13 +130,15 @@ export function LeftNavigator({
         >
           <span className="mobile-panel-left">
             <Layers size={14} className="mobile-bar-icon" />
-            <span className="mobile-panel-title">胞器 / {entries.length} 條路徑</span>
+            <span className="mobile-panel-title">
+              {pick(`胞器 / ${entries.length} 條路徑`, `Organelles / ${entries.length} Pathways`)}
+            </span>
             {mobileSummary && (
               <span className="mobile-panel-badge">{mobileSummary}</span>
             )}
           </span>
           <span className="mobile-panel-action">
-            <span>{mobileOpen ? "收合" : "展開"}</span>
+            <span>{mobileOpen ? pick("收合", "Hide") : pick("展開", "Open")}</span>
             {mobileOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
           </span>
         </button>
@@ -142,10 +147,10 @@ export function LeftNavigator({
             type="button"
             className="mobile-mini-back"
             onClick={onBackToCell}
-            title="回到互動細胞本體"
+            title={pick("回到互動細胞本體", "Back to Interactive Cell")}
           >
             <ArrowLeft size={13} />
-            <span>細胞</span>
+            <span>{pick("細胞", "Cell")}</span>
           </button>
         )}
       </div>
@@ -160,7 +165,7 @@ export function LeftNavigator({
           onClick={onBackToCell}
         >
           <ArrowLeft size={14} />
-          <span>回到互動細胞本體</span>
+          <span>{pick("回到互動細胞本體", "Back to Interactive Cell")}</span>
         </button>
       )}
 
@@ -174,24 +179,30 @@ export function LeftNavigator({
         <div className="imm-branch-promo-top">
           <span className="imm-branch-promo-title">
             <Shield size={14} />
-            <span>免疫研究支線（12 細胞）</span>
+            <span>
+              {pick("免疫研究支線（12 細胞）", "Immunology Branch (12 Cells)")}
+            </span>
           </span>
           <span className="imm-branch-promo-tag">NEW</span>
         </div>
         <div className="imm-branch-promo-sub">
-          先看懂 12 種免疫細胞分工、FACS 標記與「誰抓誰／誰找誰／誰殺誰」互動圖
+          {pick(
+            "先看懂 12 種免疫細胞分工、FACS 標記與「誰抓誰／誰找誰／誰殺誰」互動圖",
+            "Explore 12 immune cells, FACS markers & interactive Capture / Recruit / Kill / Checkpoint map"
+          )}
         </div>
       </button>
 
       {/* Section 1: Organelles (1:1 Color-Dot Pill Chips) */}
       <section className="rail-section">
         <div className="section-label">
-          <span>胞器與構造 (Organelles)</span>
+          <span>{pick("胞器與構造 (Organelles)", "Organelles & Compartments")}</span>
         </div>
         <div className="pill-chip-cloud">
           {ORGANELLE_ITEMS.map((item) => {
             const active =
               centerMode === "cell" && selectedOrganelle === item.id;
+            const hint = isEn ? item.hintEn : item.hintZh;
             return (
               <button
                 key={item.id}
@@ -204,8 +215,8 @@ export function LeftNavigator({
                   className="bio-pill-dot"
                   style={{ backgroundColor: item.color }}
                 />
-                <span>{item.labelZh}</span>
-                {item.hint && <span className="bio-pill-hint">{item.hint}</span>}
+                <span>{isEn ? item.subEn : item.labelZh}</span>
+                {hint && <span className="bio-pill-hint">{hint}</span>}
               </button>
             );
           })}
@@ -215,8 +226,8 @@ export function LeftNavigator({
       {/* Section 2: Signaling Pathways */}
       <section className="rail-section">
         <div className="section-label">
-          <span>訊息傳遞 (Signaling)</span>
-          <span>點即展開路徑</span>
+          <span>{pick("訊息傳遞 (Signaling)", "Signaling Pathways")}</span>
+          <span>{pick("點即展開路徑", "Click to expand")}</span>
         </div>
         <div className="pill-chip-cloud">
           {entries.map((entry) => {
@@ -234,7 +245,7 @@ export function LeftNavigator({
                   className="bio-pill-dot"
                   style={{ backgroundColor: entry.themeColor }}
                 />
-                <span>{entry.shortName}</span>
+                <span>{isEn ? entry.shortNameEn ?? entry.shortName : entry.shortName}</span>
               </button>
             );
           })}
@@ -246,8 +257,12 @@ export function LeftNavigator({
         <>
           <section className="rail-section">
             <div className="pathway-summary-card">
-              <div className="pathway-title-zh">{activePathway.nameZh}</div>
-              <p className="pathway-desc-zh">{activePathway.summaryZh}</p>
+              <div className="pathway-title-zh">
+                {isEn ? activePathway.nameEn : activePathway.nameZh}
+              </div>
+              <p className="pathway-desc-zh">
+                {isEn ? activePathway.summaryEn : activePathway.summaryZh}
+              </p>
               {activePathway.referenceUrl && (
                 <a
                   href={activePathway.referenceUrl}
@@ -256,7 +271,8 @@ export function LeftNavigator({
                   className="ext-link"
                   style={{ marginTop: 6 }}
                 >
-                  參考：{activePathway.referenceLabel || "Reference"} ↗
+                  {pick("參考：", "Ref: ")}
+                  {activePathway.referenceLabel || "Reference"} ↗
                 </a>
               )}
             </div>
@@ -264,7 +280,7 @@ export function LeftNavigator({
 
           <section className="rail-section">
             <div className="section-label">
-              <span>教學情境預設</span>
+              <span>{pick("教學情境預設", "Perturbation Presets")}</span>
               <Sparkles size={12} />
             </div>
             <div className="preset-list">
@@ -282,8 +298,14 @@ export function LeftNavigator({
                     )
                   }
                 >
-                  <div className="preset-name">{preset.nameZh}</div>
-                  <div className="preset-desc">{preset.descriptionZh}</div>
+                  <div className="preset-name">
+                    {isEn ? preset.nameEn ?? preset.nameZh : preset.nameZh}
+                  </div>
+                  <div className="preset-desc">
+                    {isEn
+                      ? preset.descriptionEn ?? preset.descriptionZh
+                      : preset.descriptionZh}
+                  </div>
                 </button>
               ))}
             </div>
@@ -291,7 +313,12 @@ export function LeftNavigator({
 
           <section className="rail-section">
             <div className="section-label">
-              <span>已套用擾動 ({activeEntries.length})</span>
+              <span>
+                {pick(
+                  `已套用擾動 (${activeEntries.length})`,
+                  `Active Perturbations (${activeEntries.length})`
+                )}
+              </span>
               {activeEntries.length > 0 && (
                 <button
                   type="button"
@@ -300,12 +327,17 @@ export function LeftNavigator({
                   style={{ padding: "2px 6px" }}
                 >
                   <RotateCcw size={11} />
-                  <span>清除</span>
+                  <span>{pick("清除", "Clear")}</span>
                 </button>
               )}
             </div>
             {activeEntries.length === 0 ? (
-              <div className="empty-hint">點畫布中任一蛋白即可調整 KO / OE。</div>
+              <div className="empty-hint">
+                {pick(
+                  "點畫布中任一蛋白即可調整 KO / OE。",
+                  "Click any protein node to adjust KO / OE activity."
+                )}
+              </div>
             ) : (
               <div className="perturbation-list">
                 {activeEntries.map(([geneId, val]) => (
@@ -328,7 +360,7 @@ export function LeftNavigator({
                           className="btn-ghost"
                           style={{ border: "none", background: "transparent", padding: 2 }}
                           onClick={() => onChangePerturbation(geneId, 0)}
-                          aria-label={`移除 ${geneId}`}
+                          aria-label={pick(`移除 ${geneId}`, `Remove ${geneId}`)}
                         >
                           <X size={13} />
                         </button>
@@ -353,13 +385,15 @@ export function LeftNavigator({
 
           <section className="rail-section">
             <div className="section-label">
-              <span>預測下游生理效應</span>
+              <span>{pick("預測下游生理效應", "Predicted Downstream Readouts")}</span>
             </div>
             <div className="readout-list">
               {simulation.readouts.map((ro) => (
                 <div key={ro.id} className="readout-card">
                   <div className="readout-header">
-                    <span className="readout-label">{ro.labelZh}</span>
+                    <span className="readout-label">
+                      {isEn ? ro.labelEn : ro.labelZh}
+                    </span>
                     <span className={`readout-score ${ro.direction}`}>
                       {ro.direction === "up"
                         ? `↑ ${fmt(ro.score)}`
@@ -389,19 +423,30 @@ export function LeftNavigator({
           onClick={onOpenPool}
         >
           <Database size={14} />
-          <span>搜尋全部蛋白池 ({totalPoolProteins})</span>
+          <span>
+            {pick(
+              `搜尋全部蛋白池 (${totalPoolProteins})`,
+              `Search Protein Pool (${totalPoolProteins})`
+            )}
+          </span>
         </button>
         <p className="pedagogical-note">
-          通用細胞教學模型（非真實比例）；僅供學術教學與研究輔助，非醫療用途。
+          {pick(
+            "通用細胞教學模型（非真實比例）；僅供學術教學與研究輔助，非醫療用途。",
+            "Schematic generic cell model (not to scale). For educational & research use only."
+          )}
         </p>
         {onOpenLegal && (
-          <div className="rail-legal-links" aria-label="法律與來源連結">
+          <div
+            className="rail-legal-links"
+            aria-label={pick("法律與來源連結", "Legal & Source Links")}
+          >
             <button
               type="button"
               className="rail-legal-link"
               onClick={() => onOpenLegal("sources")}
             >
-              參考來源
+              {pick("參考來源", "Sources")}
             </button>
             <span>·</span>
             <button
@@ -409,7 +454,7 @@ export function LeftNavigator({
               className="rail-legal-link"
               onClick={() => onOpenLegal("privacy")}
             >
-              隱私權政策
+              {pick("隱私權政策", "Privacy")}
             </button>
             <span>·</span>
             <button
@@ -417,7 +462,7 @@ export function LeftNavigator({
               className="rail-legal-link"
               onClick={() => onOpenLegal("disclaimer")}
             >
-              免責聲明
+              {pick("免責聲明", "Disclaimer")}
             </button>
           </div>
         )}
