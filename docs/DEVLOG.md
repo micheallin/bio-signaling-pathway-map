@@ -4,6 +4,20 @@
 
 ---
 
+## 2026-12-24 — v5.0：BioArt 質感 12 種免疫細胞插畫升級 ＋ Google Drive 第一批 4 條經典路徑擴充（總計 18 條路徑 / 185 蛋白）
+
+### 本次新增與變更
+- **12 種免疫細胞插畫升級為 NIH BioArt / BioRender 風格漸層立體向量圖（[`ImmuneCellIllustrations.tsx`](../frontend/src/components/ImmuneCellIllustrations.tsx)）**：
+  - 以多層徑向漸層、高光與正確細胞解剖形態（樹突分支、巨噬偽足與吞噬泡、嗜中性球四葉分節核與顆粒、單核球馬蹄核、肥大細胞 IgE 與組織胺顆粒、NK 毒殺顆粒與雙向受體、B 細胞表面 Y 型抗體、T 細胞受體、Treg 煞車光環、MDSC 環狀未成熟核、腫瘤多形核）全面取代原先的平面幾何符號，並同步生效於互動戰場、12 細胞圖鑑、細胞治療卡片與右欄詳解。
+- **依 Google Drive `signaling-pathway-map` 資料夾第一批順序擴充 4 條核心路徑（14 → 18 條路徑、150 → 185 統一蛋白、195 → 250 條交互作用）**：
+  1. **`ferroptosis`（鐵死亡 Ferroptosis）**：System Xc⁻ (`SLC7A11`) → `GCLC` → `GPX4` 與 `FSP1 (AIFM2)` 雙煞車、`ACSL4 → LPCAT3 → ALOX15` 脂質過氧化、`TFRC / NCOA4 ⊣ FTH1` 鐵蛋白自噬、以及 `NRF2 (NFE2L2)` 抗氧化防護；內建 Erastin、RSL3、鐵過載、NRF2 OE 預設。
+  2. **`necroptosis`（壞死性凋亡與細胞焦亡）**：`TNF/TNFR1 → RIPK1 → RIPK3 → p-MLKL` 壞死體破膜（受 `CASP8` 切割抑制）＋ `TLR4/NF-κB → NLRP3 → ASC → CASP1 → GSDMD + IL-1β` 經典發炎體焦亡。
+  3. **`senescence`（細胞衰老與 SASP）**：`ATM → TP53 → p21` ＋ `KRAS → p38 → p16INK4a (CDKN2A)` 雙鎖 `CDK4 ⊣ pRB (RB1) ⊣ E2F1` 停滯週期，並連動 `NF-κB → SASP (IL-6 / CXCL10 / MMP3)` 與 `BCL2`（Senolytic 靶點）。
+  4. **`dna_damage`（DNA 損傷反應 DDR 與合成致死）**：`ATM → CHK2 → p53/p21 ⊣ CDK2`、`ATR → CHK1 → WEE1 ⊣ CDK2`、`BRCA1 → BRCA2 → RAD51` 同源重組（HR）、`DNA-PKcs (PRKDC)` NHEJ，並內建 `Olaparib (PARP1i) × BRCA1` 合成致死預設。
+- **自動化測試**：`pytest` 擴充至 **9/9 全數通過**（驗證 18 條路徑與全部 4 條新路徑模擬邏輯）。
+
+---
+
 ## 2026-12-24 — v4.4：新增「PD-L1 / PD-1 全機制專題圖解」（依據 Molecular Therapy / Cell Press 2024 綜述）
 
 ### 本次新增與變更

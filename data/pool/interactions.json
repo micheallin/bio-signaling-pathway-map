@@ -3170,5 +3170,885 @@
     "branch": "ER-Apoptosis",
     "isFeedback": false,
     "edgeTagEn": "Induce PUMA"
+  },
+  {
+    "id": "fer_slc7a11_gclc",
+    "source": "SLC7A11",
+    "target": "GCLC",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "Cystine import fuels GSH synthesis",
+    "edgeTag": "輸入胱胺酸 → GSH",
+    "edgeTagEn": "Cystine → GSH",
+    "pathways": [
+      "ferroptosis"
+    ],
+    "tier": "core",
+    "branch": "gsh_axis",
+    "isFeedback": false
+  },
+  {
+    "id": "fer_gclc_gpx4",
+    "source": "GCLC",
+    "target": "GPX4",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "GSH cofactor activates GPX4",
+    "edgeTag": "GSH 供能 GPX4",
+    "edgeTagEn": "GSH Cofactor",
+    "pathways": [
+      "ferroptosis"
+    ],
+    "tier": "core",
+    "branch": "gsh_axis",
+    "isFeedback": false
+  },
+  {
+    "id": "fer_gpx4_alox15",
+    "source": "GPX4",
+    "target": "ALOX15",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "GPX4 neutralizes lipid hydroperoxides",
+    "edgeTag": "⊣ 中和脂質過氧化",
+    "edgeTagEn": "⊣ Detox PLOOH",
+    "pathways": [
+      "ferroptosis"
+    ],
+    "tier": "core",
+    "branch": "gsh_axis",
+    "isFeedback": false
+  },
+  {
+    "id": "fer_fsp1_alox15",
+    "source": "AIFM2",
+    "target": "ALOX15",
+    "sign": -1,
+    "weight": 0.75,
+    "mechanism": "FSP1/CoQ10H2 traps membrane lipid radicals",
+    "edgeTag": "⊣ CoQ10H2 捕捉自由基",
+    "edgeTagEn": "⊣ CoQ10H2 Trap",
+    "pathways": [
+      "ferroptosis"
+    ],
+    "tier": "core",
+    "branch": "gsh_axis",
+    "isFeedback": false
+  },
+  {
+    "id": "fer_acsl4_lpcat3",
+    "source": "ACSL4",
+    "target": "LPCAT3",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "PUFA-CoA synthesis for phospholipid incorporation",
+    "edgeTag": "PUFA-CoA 裝填",
+    "edgeTagEn": "PUFA-CoA Fuel",
+    "pathways": [
+      "ferroptosis"
+    ],
+    "tier": "core",
+    "branch": "lipid_axis",
+    "isFeedback": false
+  },
+  {
+    "id": "fer_lpcat3_alox15",
+    "source": "LPCAT3",
+    "target": "ALOX15",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "PL-PUFA membrane substrate for peroxidation",
+    "edgeTag": "嵌入膜 PL-PUFA",
+    "edgeTagEn": "PL-PUFA Substrate",
+    "pathways": [
+      "ferroptosis"
+    ],
+    "tier": "core",
+    "branch": "lipid_axis",
+    "isFeedback": false
+  },
+  {
+    "id": "fer_tfrc_alox15",
+    "source": "TFRC",
+    "target": "ALOX15",
+    "sign": 1,
+    "weight": 0.8,
+    "mechanism": "Fe2+ import drives Fenton lipid peroxidation",
+    "edgeTag": "Fe²⁺ 芬頓反應",
+    "edgeTagEn": "Fe²⁺ Fenton ROS",
+    "pathways": [
+      "ferroptosis"
+    ],
+    "tier": "core",
+    "branch": "iron_axis",
+    "isFeedback": false
+  },
+  {
+    "id": "fer_ncoa4_fth1",
+    "source": "NCOA4",
+    "target": "FTH1",
+    "sign": -1,
+    "weight": 0.9,
+    "mechanism": "Ferritinophagy degrades ferritin to release Fe2+",
+    "edgeTag": "⊣ 鐵蛋白自噬降解",
+    "edgeTagEn": "⊣ Ferritinophagy",
+    "pathways": [
+      "ferroptosis"
+    ],
+    "tier": "core",
+    "branch": "iron_axis",
+    "isFeedback": false
+  },
+  {
+    "id": "fer_fth1_alox15",
+    "source": "FTH1",
+    "target": "ALOX15",
+    "sign": -1,
+    "weight": 0.85,
+    "mechanism": "Ferritin sequesters Fe2+ preventing Fenton ROS",
+    "edgeTag": "⊣ 封存游離鐵 Fe²⁺",
+    "edgeTagEn": "⊣ Sequester Fe²⁺",
+    "pathways": [
+      "ferroptosis"
+    ],
+    "tier": "core",
+    "branch": "iron_axis",
+    "isFeedback": false
+  },
+  {
+    "id": "fer_nrf2_slc7a11",
+    "source": "NFE2L2",
+    "target": "SLC7A11",
+    "sign": 1,
+    "weight": 0.8,
+    "mechanism": "NRF2 transcribes SLC7A11",
+    "edgeTag": "轉錄上調 xCT",
+    "edgeTagEn": "Transcribe xCT",
+    "pathways": [
+      "ferroptosis"
+    ],
+    "tier": "core",
+    "branch": "nrf2_defense",
+    "isFeedback": true
+  },
+  {
+    "id": "fer_nrf2_gpx4",
+    "source": "NFE2L2",
+    "target": "GPX4",
+    "sign": 1,
+    "weight": 0.8,
+    "mechanism": "NRF2 transcribes GPX4",
+    "edgeTag": "轉錄上調 GPX4",
+    "edgeTagEn": "Transcribe GPX4",
+    "pathways": [
+      "ferroptosis"
+    ],
+    "tier": "core",
+    "branch": "nrf2_defense",
+    "isFeedback": true
+  },
+  {
+    "id": "fer_nrf2_fth1",
+    "source": "NFE2L2",
+    "target": "FTH1",
+    "sign": 1,
+    "weight": 0.75,
+    "mechanism": "NRF2 transcribes FTH1",
+    "edgeTag": "轉錄上調 FTH1",
+    "edgeTagEn": "Transcribe FTH1",
+    "pathways": [
+      "ferroptosis"
+    ],
+    "tier": "core",
+    "branch": "nrf2_defense",
+    "isFeedback": true
+  },
+  {
+    "id": "nec_tnf_tnfr1",
+    "source": "TNF",
+    "target": "TNFRSF1A",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "TNF binds TNFR1",
+    "edgeTag": "配體結合",
+    "edgeTagEn": "Ligand Binding",
+    "pathways": [
+      "necroptosis"
+    ],
+    "tier": "core",
+    "branch": "necroptosis",
+    "isFeedback": false
+  },
+  {
+    "id": "nec_tnfr1_ripk1",
+    "source": "TNFRSF1A",
+    "target": "RIPK1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "Complex I recruits RIPK1",
+    "edgeTag": "招募 Complex I",
+    "edgeTagEn": "Recruit Complex I",
+    "pathways": [
+      "necroptosis"
+    ],
+    "tier": "core",
+    "branch": "necroptosis",
+    "isFeedback": false
+  },
+  {
+    "id": "nec_ripk1_ripk3",
+    "source": "RIPK1",
+    "target": "RIPK3",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "p-S166 RIPK1 activates RIPK3 necrosome",
+    "edgeTag": "+P 組裝壞死體",
+    "edgeTagEn": "+P Necrosome",
+    "pathways": [
+      "necroptosis"
+    ],
+    "tier": "core",
+    "branch": "necroptosis",
+    "isFeedback": false
+  },
+  {
+    "id": "nec_casp8_ripk1",
+    "source": "CASP8",
+    "target": "RIPK1",
+    "sign": -1,
+    "weight": 0.9,
+    "mechanism": "Caspase-8 cleaves RIPK1 blocking necroptosis",
+    "edgeTag": "⊣ 切割關閉壞死",
+    "edgeTagEn": "⊣ Cleave RIPK1",
+    "pathways": [
+      "necroptosis"
+    ],
+    "tier": "core",
+    "branch": "necroptosis",
+    "isFeedback": false
+  },
+  {
+    "id": "nec_casp8_ripk3",
+    "source": "CASP8",
+    "target": "RIPK3",
+    "sign": -1,
+    "weight": 0.85,
+    "mechanism": "Caspase-8 cleaves RIPK3",
+    "edgeTag": "⊣ 切割 RIPK3",
+    "edgeTagEn": "⊣ Cleave RIPK3",
+    "pathways": [
+      "necroptosis"
+    ],
+    "tier": "core",
+    "branch": "necroptosis",
+    "isFeedback": false
+  },
+  {
+    "id": "nec_ripk3_mlkl",
+    "source": "RIPK3",
+    "target": "MLKL",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "RIPK3 phosphorylates MLKL S358 to form pores",
+    "edgeTag": "+P S358 寡聚打孔",
+    "edgeTagEn": "+P S358 Pore",
+    "pathways": [
+      "necroptosis"
+    ],
+    "tier": "core",
+    "branch": "necroptosis",
+    "isFeedback": false
+  },
+  {
+    "id": "nec_tlr4_nfkbia",
+    "source": "TLR4",
+    "target": "NFKBIA",
+    "sign": -1,
+    "weight": 0.85,
+    "mechanism": "TLR4-MyD88-IKK degrades IκBα (Signal 1 priming)",
+    "edgeTag": "⊣ 降解 IκBα 預熱",
+    "edgeTagEn": "⊣ Degrade IκBα",
+    "pathways": [
+      "necroptosis"
+    ],
+    "tier": "core",
+    "branch": "pyroptosis",
+    "isFeedback": false
+  },
+  {
+    "id": "nec_nfkbia_rela",
+    "source": "NFKBIA",
+    "target": "RELA",
+    "sign": -1,
+    "weight": 0.9,
+    "mechanism": "IκBα sequesters NF-κB",
+    "edgeTag": "⊣ 胞質扣留",
+    "edgeTagEn": "⊣ Sequester NF-κB",
+    "pathways": [
+      "necroptosis"
+    ],
+    "tier": "core",
+    "branch": "pyroptosis",
+    "isFeedback": false
+  },
+  {
+    "id": "nec_rela_nlrp3",
+    "source": "RELA",
+    "target": "NLRP3",
+    "sign": 1,
+    "weight": 0.8,
+    "mechanism": "NF-κB transcribes NLRP3 (Priming)",
+    "edgeTag": "Signal 1 預熱",
+    "edgeTagEn": "Signal 1 Priming",
+    "pathways": [
+      "necroptosis"
+    ],
+    "tier": "core",
+    "branch": "pyroptosis",
+    "isFeedback": false
+  },
+  {
+    "id": "nec_nlrp3_asc",
+    "source": "NLRP3",
+    "target": "PYCARD",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "NLRP3 nucleates ASC speck",
+    "edgeTag": "組裝 ASC Speck",
+    "edgeTagEn": "ASC Speck",
+    "pathways": [
+      "necroptosis"
+    ],
+    "tier": "core",
+    "branch": "pyroptosis",
+    "isFeedback": false
+  },
+  {
+    "id": "nec_asc_casp1",
+    "source": "PYCARD",
+    "target": "CASP1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "ASC activates Pro-Caspase-1",
+    "edgeTag": "切割活化",
+    "edgeTagEn": "Activate Casp-1",
+    "pathways": [
+      "necroptosis"
+    ],
+    "tier": "core",
+    "branch": "pyroptosis",
+    "isFeedback": false
+  },
+  {
+    "id": "nec_casp1_gsdmd",
+    "source": "CASP1",
+    "target": "GSDMD",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "Caspase-1 cleaves GSDMD-N to form pores",
+    "edgeTag": "切割 GSDMD 打孔",
+    "edgeTagEn": "Cleave GSDMD Pore",
+    "pathways": [
+      "necroptosis"
+    ],
+    "tier": "core",
+    "branch": "pyroptosis",
+    "isFeedback": false
+  },
+  {
+    "id": "nec_casp1_il1b",
+    "source": "CASP1",
+    "target": "IL1B",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "Caspase-1 matures IL-1β",
+    "edgeTag": "切割成熟 IL-1β",
+    "edgeTagEn": "Mature IL-1β",
+    "pathways": [
+      "necroptosis"
+    ],
+    "tier": "core",
+    "branch": "pyroptosis",
+    "isFeedback": false
+  },
+  {
+    "id": "nec_gsdmd_il1b",
+    "source": "GSDMD",
+    "target": "IL1B",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "GSDMD pores release mature IL-1β & DAMPs",
+    "edgeTag": "焦亡孔道釋放",
+    "edgeTagEn": "Pore Release",
+    "pathways": [
+      "necroptosis"
+    ],
+    "tier": "core",
+    "branch": "pyroptosis",
+    "isFeedback": false
+  },
+  {
+    "id": "sen_atm_tp53",
+    "source": "ATM",
+    "target": "TP53",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "DDR activates p53",
+    "edgeTag": "+P 穩定 p53",
+    "edgeTagEn": "+P Stabilize p53",
+    "pathways": [
+      "senescence"
+    ],
+    "tier": "core",
+    "branch": "p53_p21",
+    "isFeedback": false
+  },
+  {
+    "id": "sen_mdm2_tp53",
+    "source": "MDM2",
+    "target": "TP53",
+    "sign": -1,
+    "weight": 0.9,
+    "mechanism": "MDM2 ubiquitinates p53",
+    "edgeTag": "⊣ Ub 降解",
+    "edgeTagEn": "⊣ Ub Degrade",
+    "pathways": [
+      "senescence"
+    ],
+    "tier": "core",
+    "branch": "p53_p21",
+    "isFeedback": false
+  },
+  {
+    "id": "sen_cdkn2a_mdm2",
+    "source": "CDKN2A",
+    "target": "MDM2",
+    "sign": -1,
+    "weight": 0.85,
+    "mechanism": "ARF inhibits MDM2",
+    "edgeTag": "⊣ ARF 鎖住 MDM2",
+    "edgeTagEn": "⊣ ARF Blocks MDM2",
+    "pathways": [
+      "senescence"
+    ],
+    "tier": "core",
+    "branch": "p16_rb",
+    "isFeedback": false
+  },
+  {
+    "id": "sen_tp53_p21",
+    "source": "TP53",
+    "target": "CDKN1A",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "p53 transcribes p21",
+    "edgeTag": "轉錄 p21",
+    "edgeTagEn": "Transcribe p21",
+    "pathways": [
+      "senescence"
+    ],
+    "tier": "core",
+    "branch": "p53_p21",
+    "isFeedback": false
+  },
+  {
+    "id": "sen_kras_p38",
+    "source": "KRAS",
+    "target": "MAPK14",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "Oncogenic stress activates p38 MAPK",
+    "edgeTag": "致癌壓力 ROS→p38",
+    "edgeTagEn": "OIS ROS → p38",
+    "pathways": [
+      "senescence"
+    ],
+    "tier": "core",
+    "branch": "p16_rb",
+    "isFeedback": false
+  },
+  {
+    "id": "sen_p38_p16",
+    "source": "MAPK14",
+    "target": "CDKN2A",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "p38 induces p16INK4a",
+    "edgeTag": "誘導 p16INK4a",
+    "edgeTagEn": "Induce p16INK4a",
+    "pathways": [
+      "senescence"
+    ],
+    "tier": "core",
+    "branch": "p16_rb",
+    "isFeedback": false
+  },
+  {
+    "id": "sen_p21_cdk4",
+    "source": "CDKN1A",
+    "target": "CDK4",
+    "sign": -1,
+    "weight": 0.9,
+    "mechanism": "p21 inhibits CDK4/6",
+    "edgeTag": "⊣ 鎖死 CDK4",
+    "edgeTagEn": "⊣ Inhibit CDK4",
+    "pathways": [
+      "senescence"
+    ],
+    "tier": "core",
+    "branch": "p53_p21",
+    "isFeedback": false
+  },
+  {
+    "id": "sen_p16_cdk4",
+    "source": "CDKN2A",
+    "target": "CDK4",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "p16 inhibits CDK4/6",
+    "edgeTag": "⊣ 鎖死 CDK4/6",
+    "edgeTagEn": "⊣ Lock CDK4/6",
+    "pathways": [
+      "senescence"
+    ],
+    "tier": "core",
+    "branch": "p16_rb",
+    "isFeedback": false
+  },
+  {
+    "id": "sen_cdk4_rb1",
+    "source": "CDK4",
+    "target": "RB1",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "CDK4 phosphorylates and inactivates pRB",
+    "edgeTag": "⊣ +P 去活化 pRB",
+    "edgeTagEn": "⊣ +P Inactivate pRB",
+    "pathways": [
+      "senescence"
+    ],
+    "tier": "core",
+    "branch": "p16_rb",
+    "isFeedback": false
+  },
+  {
+    "id": "sen_rb1_e2f1",
+    "source": "RB1",
+    "target": "E2F1",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "Active pRB sequesters E2F1 enforcing arrest",
+    "edgeTag": "⊣ 鎖死 E2F1 停滯",
+    "edgeTagEn": "⊣ Arrest E2F1",
+    "pathways": [
+      "senescence"
+    ],
+    "tier": "core",
+    "branch": "p16_rb",
+    "isFeedback": false
+  },
+  {
+    "id": "sen_p38_rela",
+    "source": "MAPK14",
+    "target": "RELA",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "p38 activates NF-κB SASP program",
+    "edgeTag": "開啟 SASP 轉錄",
+    "edgeTagEn": "Drive SASP NF-κB",
+    "pathways": [
+      "senescence"
+    ],
+    "tier": "core",
+    "branch": "sasp",
+    "isFeedback": false
+  },
+  {
+    "id": "sen_atm_rela",
+    "source": "ATM",
+    "target": "RELA",
+    "sign": 1,
+    "weight": 0.8,
+    "mechanism": "Persistent DDR drives NF-κB SASP",
+    "edgeTag": "慢性 DDR → NF-κB",
+    "edgeTagEn": "DDR → NF-κB",
+    "pathways": [
+      "senescence"
+    ],
+    "tier": "core",
+    "branch": "sasp",
+    "isFeedback": false
+  },
+  {
+    "id": "sen_rela_il6",
+    "source": "RELA",
+    "target": "IL6",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "NF-κB transcribes SASP IL-6",
+    "edgeTag": "分泌 SASP IL-6",
+    "edgeTagEn": "SASP IL-6",
+    "pathways": [
+      "senescence"
+    ],
+    "tier": "core",
+    "branch": "sasp",
+    "isFeedback": false
+  },
+  {
+    "id": "sen_rela_cxcl10",
+    "source": "RELA",
+    "target": "CXCL10",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "NF-κB transcribes SASP CXCL10",
+    "edgeTag": "分泌 SASP CXCL10",
+    "edgeTagEn": "SASP CXCL10",
+    "pathways": [
+      "senescence"
+    ],
+    "tier": "core",
+    "branch": "sasp",
+    "isFeedback": false
+  },
+  {
+    "id": "sen_rela_mmp3",
+    "source": "RELA",
+    "target": "MMP3",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "NF-κB transcribes SASP MMP3",
+    "edgeTag": "分泌 SASP MMP3",
+    "edgeTagEn": "SASP MMP3",
+    "pathways": [
+      "senescence"
+    ],
+    "tier": "core",
+    "branch": "sasp",
+    "isFeedback": false
+  },
+  {
+    "id": "sen_rela_bcl2",
+    "source": "RELA",
+    "target": "BCL2",
+    "sign": 1,
+    "weight": 0.75,
+    "mechanism": "Senescent cells upregulate BCL2 to resist apoptosis",
+    "edgeTag": "抗凋亡存活",
+    "edgeTagEn": "Senescent Survival",
+    "pathways": [
+      "senescence"
+    ],
+    "tier": "core",
+    "branch": "sasp",
+    "isFeedback": false
+  },
+  {
+    "id": "ddr_atm_chk2",
+    "source": "ATM",
+    "target": "CHEK2",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "ATM phosphorylates CHK2",
+    "edgeTag": "+P 活化 CHK2",
+    "edgeTagEn": "+P Activate CHK2",
+    "pathways": [
+      "dna_damage"
+    ],
+    "tier": "core",
+    "branch": "dsb_checkpoint",
+    "isFeedback": false
+  },
+  {
+    "id": "ddr_chk2_tp53",
+    "source": "CHEK2",
+    "target": "TP53",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "CHK2 stabilizes p53",
+    "edgeTag": "+P S20 穩定 p53",
+    "edgeTagEn": "+P Stabilize p53",
+    "pathways": [
+      "dna_damage"
+    ],
+    "tier": "core",
+    "branch": "dsb_checkpoint",
+    "isFeedback": false
+  },
+  {
+    "id": "ddr_mdm2_tp53",
+    "source": "MDM2",
+    "target": "TP53",
+    "sign": -1,
+    "weight": 0.9,
+    "mechanism": "MDM2 degrades p53",
+    "edgeTag": "⊣ Ub 降解",
+    "edgeTagEn": "⊣ Ub Degrade",
+    "pathways": [
+      "dna_damage"
+    ],
+    "tier": "core",
+    "branch": "dsb_checkpoint",
+    "isFeedback": false
+  },
+  {
+    "id": "ddr_tp53_p21",
+    "source": "TP53",
+    "target": "CDKN1A",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "p53 induces p21",
+    "edgeTag": "轉錄 p21",
+    "edgeTagEn": "Transcribe p21",
+    "pathways": [
+      "dna_damage"
+    ],
+    "tier": "core",
+    "branch": "dsb_checkpoint",
+    "isFeedback": false
+  },
+  {
+    "id": "ddr_p21_cdk2",
+    "source": "CDKN1A",
+    "target": "CDK2",
+    "sign": -1,
+    "weight": 0.9,
+    "mechanism": "p21 inhibits CDK2",
+    "edgeTag": "⊣ G1/S 煞車",
+    "edgeTagEn": "⊣ G1/S Arrest",
+    "pathways": [
+      "dna_damage"
+    ],
+    "tier": "core",
+    "branch": "dsb_checkpoint",
+    "isFeedback": false
+  },
+  {
+    "id": "ddr_atr_chk1",
+    "source": "ATR",
+    "target": "CHEK1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "ATR activates CHK1",
+    "edgeTag": "+P 活化 CHK1",
+    "edgeTagEn": "+P Activate CHK1",
+    "pathways": [
+      "dna_damage"
+    ],
+    "tier": "core",
+    "branch": "replication_stress",
+    "isFeedback": false
+  },
+  {
+    "id": "ddr_chk1_wee1",
+    "source": "CHEK1",
+    "target": "WEE1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "CHK1 activates WEE1",
+    "edgeTag": "活化 WEE1",
+    "edgeTagEn": "Activate WEE1",
+    "pathways": [
+      "dna_damage"
+    ],
+    "tier": "core",
+    "branch": "replication_stress",
+    "isFeedback": false
+  },
+  {
+    "id": "ddr_wee1_cdk2",
+    "source": "WEE1",
+    "target": "CDK2",
+    "sign": -1,
+    "weight": 0.9,
+    "mechanism": "WEE1 inhibits CDK2/1 via Y15 phosphorylation",
+    "edgeTag": "⊣ +P Y15 煞車",
+    "edgeTagEn": "⊣ +P Y15 Brake",
+    "pathways": [
+      "dna_damage"
+    ],
+    "tier": "core",
+    "branch": "replication_stress",
+    "isFeedback": false
+  },
+  {
+    "id": "ddr_atm_brca1",
+    "source": "ATM",
+    "target": "BRCA1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "ATM activates BRCA1 for HR",
+    "edgeTag": "+P 啟動 HR 修復",
+    "edgeTagEn": "+P Initiate HR",
+    "pathways": [
+      "dna_damage"
+    ],
+    "tier": "core",
+    "branch": "hr_repair",
+    "isFeedback": false
+  },
+  {
+    "id": "ddr_brca1_brca2",
+    "source": "BRCA1",
+    "target": "BRCA2",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "BRCA1 recruits PALB2/BRCA2",
+    "edgeTag": "招募 PALB2/BRCA2",
+    "edgeTagEn": "Recruit BRCA2",
+    "pathways": [
+      "dna_damage"
+    ],
+    "tier": "core",
+    "branch": "hr_repair",
+    "isFeedback": false
+  },
+  {
+    "id": "ddr_brca2_rad51",
+    "source": "BRCA2",
+    "target": "RAD51",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "BRCA2 loads RAD51 onto ssDNA",
+    "edgeTag": "裝載 RAD51 無誤修復",
+    "edgeTagEn": "Load RAD51 (HR)",
+    "pathways": [
+      "dna_damage"
+    ],
+    "tier": "core",
+    "branch": "hr_repair",
+    "isFeedback": false
+  },
+  {
+    "id": "ddr_atm_prkdc",
+    "source": "ATM",
+    "target": "PRKDC",
+    "sign": 1,
+    "weight": 0.8,
+    "mechanism": "DSB engages DNA-PKcs NHEJ backup",
+    "edgeTag": "NHEJ 快速接合",
+    "edgeTagEn": "NHEJ Ligation",
+    "pathways": [
+      "dna_damage"
+    ],
+    "tier": "core",
+    "branch": "nhej_repair",
+    "isFeedback": false
+  },
+  {
+    "id": "ddr_parp1_brca1",
+    "source": "PARP1",
+    "target": "BRCA1",
+    "sign": 1,
+    "weight": 0.75,
+    "mechanism": "PARP1 SSB repair backs up HR (synthetic lethality pair)",
+    "edgeTag": "SSB/BER 互補 (合成致死)",
+    "edgeTagEn": "SSB Backup (Synth. Lethal)",
+    "pathways": [
+      "dna_damage"
+    ],
+    "tier": "core",
+    "branch": "hr_repair",
+    "isFeedback": false
   }
 ]

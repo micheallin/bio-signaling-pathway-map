@@ -1323,5 +1323,381 @@
     "tagline": "內質網 BiP 耗竭釋放 IRE1α / PERK / ATF6 三大支線，過久則由 CHOP 轉向凋亡！",
     "hasExtended": false,
     "shortNameEn": "ER Stress / UPR"
+  },
+  {
+    "id": "ferroptosis",
+    "legacyId": "ferroptosis",
+    "shortName": "鐵死亡 (Ferroptosis)",
+    "shortNameEn": "Ferroptosis",
+    "nameZh": "鐵死亡（GSH-GPX4 / 脂質過氧化 / 鐵代謝）",
+    "nameEn": "Ferroptosis Signaling (GSH-GPX4 / Lipid Peroxidation / Iron)",
+    "themeColor": "#b45309",
+    "summaryZh": "依賴鐵離子與多元不飽和磷脂（PL-PUFA）過氧化的非凋亡性細胞死亡！三條主軸交會：System Xc⁻ (SLC7A11)→GSH→GPX4 與 FSP1 煞車、ACSL4/LPCAT3 脂質燃料、以及 TFRC/NCOA4 鐵蛋白自噬（Ferritinophagy）游離鐵芬頓反應。",
+    "summaryEn": "Iron-dependent regulated cell death driven by membrane PL-PUFA peroxidation. Integrates System Xc⁻ (SLC7A11)→GSH→GPX4 & FSP1 brakes, ACSL4/LPCAT3 lipid fuel, and TFRC/NCOA4 ferritinophagy.",
+    "source": "CST Ferroptosis Signaling / KEGG hsa04216",
+    "organ": "通用細胞 / 粒線體 / 細胞膜",
+    "readouts": [
+      {
+        "id": "lipid_perox",
+        "labelZh": "脂質過氧化 / 鐵死亡執行 (ALOX15)",
+        "labelEn": "Lipid Peroxidation (ALOX15)",
+        "genes": [
+          "ALOX15"
+        ]
+      },
+      {
+        "id": "gpx4_brake",
+        "labelZh": "GPX4 抗氧化總煞車",
+        "labelEn": "GPX4 Detox Brake",
+        "genes": [
+          "GPX4"
+        ]
+      },
+      {
+        "id": "iron_storage",
+        "labelZh": "鐵封存緩衝 (FTH1)",
+        "labelEn": "Iron Sequestration (FTH1)",
+        "genes": [
+          "FTH1"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "fer_erastin",
+        "nameZh": "Erastin 抑制 System Xc⁻（斷 GSH 鏈）",
+        "nameEn": "Erastin Blocks System Xc⁻ (GSH Depletion)",
+        "descriptionZh": "阻斷 SLC7A11 輸入胱胺酸 → GCLC/GSH 枯竭 → GPX4 失活 → ALOX15 脂質過氧化飆升引發鐵死亡。",
+        "descriptionEn": "Blocks SLC7A11 cystine uptake → depletes GSH → inactivates GPX4 → triggers ALOX15 lipid peroxidation.",
+        "perturbations": {
+          "SLC7A11": -1.8
+        }
+      },
+      {
+        "id": "fer_rsl3",
+        "nameZh": "RSL3 直接抑制 GPX4（總煞車失靈）",
+        "nameEn": "RSL3 Direct GPX4 Inhibition",
+        "descriptionZh": "直接關閉 GPX4 硒蛋白活性，即使 GSH 充足仍瞬間引爆脂質過氧化。",
+        "descriptionEn": "Directly inhibits GPX4, triggering rapid lipid peroxidation even when GSH is intact.",
+        "perturbations": {
+          "GPX4": -1.8
+        }
+      },
+      {
+        "id": "fer_iron",
+        "nameZh": "鐵蛋白自噬（NCOA4↑ ＋ TFRC↑ 鐵過載）",
+        "nameEn": "Iron Overload & Ferritinophagy (NCOA4↑ + TFRC↑)",
+        "descriptionZh": "NCOA4 降解鐵蛋白 FTH1 並由 TFRC 大量輸入鐵離子，放大芬頓反應誘發鐵死亡。",
+        "descriptionEn": "NCOA4 degrades FTH1 ferritin while TFRC imports iron, surging labile Fe²⁺ Fenton ROS.",
+        "perturbations": {
+          "NCOA4": 1.6,
+          "TFRC": 1.5
+        }
+      },
+      {
+        "id": "fer_nrf2",
+        "nameZh": "NRF2 抗氧化抗藥（NFE2L2 OE）",
+        "nameEn": "NRF2 Antioxidant Resistance (NFE2L2 OE)",
+        "descriptionZh": "NRF2 同步拉高 SLC7A11、GPX4 與 FTH1，強力抵抗鐵死亡。",
+        "descriptionEn": "NRF2 simultaneously induces SLC7A11, GPX4, and FTH1 to resist ferroptosis.",
+        "perturbations": {
+          "NFE2L2": 1.8
+        }
+      }
+    ],
+    "seedNodes": [
+      "SLC7A11",
+      "GPX4",
+      "ALOX15",
+      "TFRC",
+      "ACSL4",
+      "NFE2L2"
+    ],
+    "ligand": "Cystine / Transferrin-Fe³⁺",
+    "receptor": "SLC7A11 / TFRC",
+    "cascadeLine1": "ACSL4 → LPCAT3 → PL-PUFA ＋ Fe²⁺ → ALOX15 脂質過氧化",
+    "cascadeLine2": "SLC7A11 → GCLC (GSH) → GPX4 ⊣ 鐵死亡",
+    "brakeSummary": "GPX4（GSH 依賴）與 FSP1 (AIFM2 / CoQ10H2) 雙重煞車 ＋ NRF2 轉錄防護",
+    "outcomeSummary": "膜磷脂過氧化破裂（BODIPY-C11+）",
+    "tagline": "鐵過載 × 脂質過氧化 × GPX4 煞車",
+    "hasExtended": false,
+    "referenceUrl": "https://www.genome.jp/pathway/hsa04216",
+    "referenceLabel": "KEGG Ferroptosis (hsa04216) / CST Ferroptosis"
+  },
+  {
+    "id": "necroptosis",
+    "legacyId": "necroptosis",
+    "shortName": "壞死性凋亡 / 焦亡",
+    "shortNameEn": "Necroptosis / Pyroptosis",
+    "nameZh": "壞死性凋亡與細胞焦亡（RIPK1/RIPK3/MLKL ＋ NLRP3/GSDMD）",
+    "nameEn": "Necrotic Cell Death: Necroptosis (RIPK1/3-MLKL) & Pyroptosis (NLRP3-GSDMD)",
+    "themeColor": "#be123c",
+    "summaryZh": "兩大高發炎性「破膜死亡」主軸！右側為 TNF 在 Caspase-8 被關閉時轉走 RIPK1→RIPK3→p-MLKL 壞死體打孔；左側為 TLR4/NF-κB 預熱後由 NLRP3→ASC→Caspase-1 切開 GSDMD 孔道並釋放成熟 IL-1β。",
+    "summaryEn": "Two inflammatory lytic death axes: TNF with Caspase-8 inhibition switches to RIPK1→RIPK3→p-MLKL necrosome pores, while TLR4/NF-κB priming + NLRP3→ASC→Caspase-1 cleaves GSDMD pores & matures IL-1β.",
+    "source": "CST Necrotic Cell Death / KEGG hsa04217",
+    "organ": "通用細胞 / 免疫微環境",
+    "readouts": [
+      {
+        "id": "mlkl_pore",
+        "labelZh": "MLKL 壞死破膜執行",
+        "labelEn": "MLKL Necroptotic Pores",
+        "genes": [
+          "MLKL"
+        ]
+      },
+      {
+        "id": "gsdmd_pyro",
+        "labelZh": "GSDMD 細胞焦亡破膜",
+        "labelEn": "GSDMD Pyroptotic Pores",
+        "genes": [
+          "GSDMD"
+        ]
+      },
+      {
+        "id": "il1b_release",
+        "labelZh": "成熟 IL-1β 發炎風暴",
+        "labelEn": "Mature IL-1β Release",
+        "genes": [
+          "IL1B"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "nec_necrosome",
+        "nameZh": "TNF ＋ Caspase-8 抑制 → MLKL 壞死體破膜",
+        "nameEn": "TNF + Caspase-8 Block → MLKL Necrosome",
+        "descriptionZh": "當凋亡酶 Caspase-8 被病毒或藥物抑制時，RIPK1 不再被切割而轉向組裝 RIPK3/MLKL 壞死體！",
+        "descriptionEn": "Blocking Caspase-8 stops RIPK1/3 cleavage, diverting TNF signaling into p-MLKL lytic necroptosis.",
+        "perturbations": {
+          "TNF": 1.8,
+          "CASP8": -1.8
+        }
+      },
+      {
+        "id": "nec_nec1",
+        "nameZh": "Necrostatin-1 抑制 RIPK1（阻斷壞死）",
+        "nameEn": "Necrostatin-1 RIPK1 Inhibition",
+        "descriptionZh": "即使 TNF 刺激且 Caspase-8 受阻，抑制 RIPK1 仍可有效關閉 RIPK3/MLKL 破膜。",
+        "descriptionEn": "Inhibiting RIPK1 halts RIPK3/MLKL oligomerization even under TNF + Caspase-8 blockade.",
+        "perturbations": {
+          "TNF": 1.5,
+          "CASP8": -1.5,
+          "RIPK1": -1.8
+        }
+      },
+      {
+        "id": "nec_pyroptosis",
+        "nameZh": "LPS ＋ NLRP3 發炎體 → GSDMD 焦亡風暴",
+        "nameEn": "LPS + NLRP3 Inflammasome → GSDMD Pyroptosis",
+        "descriptionZh": "TLR4/NF-κB 預熱加上 NLRP3 活化 ASC→Caspase-1，切開 GSDMD 孔道並釋放 IL-1β！",
+        "descriptionEn": "TLR4/NF-κB priming + NLRP3/ASC/Caspase-1 cleaves GSDMD pores and releases mature IL-1β.",
+        "perturbations": {
+          "TLR4": 1.6,
+          "NLRP3": 1.8
+        }
+      }
+    ],
+    "seedNodes": [
+      "TNF",
+      "RIPK1",
+      "MLKL",
+      "TLR4",
+      "NLRP3",
+      "GSDMD"
+    ],
+    "ligand": "TNF-α / LPS (PAMPs)",
+    "receptor": "TNFR1 / TLR4",
+    "cascadeLine1": "TNFR1 → RIPK1 → RIPK3 → p-MLKL 破膜",
+    "cascadeLine2": "TLR4 → NF-κB → NLRP3 → ASC → CASP1 → GSDMD + IL-1β",
+    "brakeSummary": "Caspase-8 切割 RIPK1/RIPK3 防止壞死；Necrostatin-1 / Necrosulfonamide 阻斷",
+    "outcomeSummary": "破膜釋放 DAMPs / IL-1β（冷腫瘤轉熱發炎）",
+    "tagline": "RIPK3-MLKL 壞死體 × NLRP3-GSDMD 焦亡",
+    "hasExtended": false,
+    "referenceUrl": "https://www.genome.jp/pathway/hsa04217",
+    "referenceLabel": "KEGG Necroptosis (hsa04217) / CST Necrotic Cell Death"
+  },
+  {
+    "id": "senescence",
+    "legacyId": "senescence",
+    "shortName": "細胞衰老 (Senescence)",
+    "shortNameEn": "Cellular Senescence",
+    "nameZh": "細胞衰老與 SASP（p53/p21 · p16/pRB · SASP 分泌）",
+    "nameEn": "Cellular Senescence & SASP (p53/p21 · p16/pRB · NF-κB SASP)",
+    "themeColor": "#7c3aed",
+    "summaryZh": "端粒縮短、放射線／化療 DNA 損傷（ATM→p53→p21）或致癌基因壓力（KRAS→p38→p16）會雙管齊下鎖死 CDK4/6，讓 pRB 永久扣住 E2F1 停滯週期，同時經 NF-κB 分泌大量發炎性 SASP（IL-6 / CXCL10 / MMP3）並上調 BCL2 抗凋亡。",
+    "summaryEn": "Telomere attrition, DNA damage (ATM→p53→p21), or oncogene stress (KRAS→p38→p16) locks CDK4/6 so pRB silences E2F1, while NF-κB drives pro-inflammatory SASP (IL-6/CXCL10/MMP3) & BCL2 survival.",
+    "source": "CST Senescence Signaling / KEGG hsa04218",
+    "organ": "通用細胞 / 細胞核 / 老化組織",
+    "readouts": [
+      {
+        "id": "e2f_arrest",
+        "labelZh": "E2F1 複製引擎（負值＝停滯）",
+        "labelEn": "E2F1 S-Phase (Down = Arrest)",
+        "genes": [
+          "E2F1"
+        ]
+      },
+      {
+        "id": "sasp_inflamm",
+        "labelZh": "SASP 發炎分泌 (IL-6 / CXCL10 / MMP3)",
+        "labelEn": "SASP Secretion (IL-6/CXCL10/MMP3)",
+        "genes": [
+          "IL6",
+          "CXCL10",
+          "MMP3"
+        ]
+      },
+      {
+        "id": "senescent_survival",
+        "labelZh": "衰老抗凋亡存活 (BCL2)",
+        "labelEn": "Senescent Survival (BCL2)",
+        "genes": [
+          "BCL2"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "sen_ddr",
+        "nameZh": "端粒縮短 / 化療損傷誘導衰老 (ATM↑)",
+        "nameEn": "Telomere / Chemo DNA Damage Senescence (ATM↑)",
+        "descriptionZh": "ATM 同時啟動 p53→p21 鎖死 CDK4/E2F1 並驅動 NF-κB 釋放 IL-6 / CXCL10 / MMP3。",
+        "descriptionEn": "ATM triggers p53→p21→pRB arrest of E2F1 alongside NF-κB–driven SASP secretion.",
+        "perturbations": {
+          "ATM": 1.8
+        }
+      },
+      {
+        "id": "sen_ois",
+        "nameZh": "致癌基因誘發衰老 OIS (KRAS↑ → p38 → p16)",
+        "nameEn": "Oncogene-Induced Senescence (KRAS↑ → p38 → p16)",
+        "descriptionZh": "KRAS 過度活化觸發 p38→p16INK4a 煞車鎖住 CDK4，迫使早期癌變細胞進入衰老停滯。",
+        "descriptionEn": "Hyperactive KRAS triggers p38→p16INK4a to lock CDK4 and halt premalignant proliferation.",
+        "perturbations": {
+          "KRAS": 1.8,
+          "MAPK14": 1.5
+        }
+      },
+      {
+        "id": "sen_senolytic",
+        "nameZh": "Senolytic 清除衰老細胞（BCL2 抑制）",
+        "nameEn": "Senolytic Clearance (BCL2 Inhibition)",
+        "descriptionZh": "老化細胞靠高 BCL2 賴活不死；搭配 BCL2 抑制劑（如 Navitoclax）可精準清除衰老細胞。",
+        "descriptionEn": "Targeting BCL2 survival vulnerability eliminates persistent senescent cells.",
+        "perturbations": {
+          "ATM": 1.5,
+          "BCL2": -1.8
+        }
+      }
+    ],
+    "seedNodes": [
+      "ATM",
+      "TP53",
+      "CDKN2A",
+      "RB1",
+      "E2F1",
+      "RELA"
+    ],
+    "ligand": "Telomere / ROS / SASP",
+    "receptor": "ATM / p38 MAPK",
+    "cascadeLine1": "ATM → p53 → p21 ＋ p38 → p16 ⊣ CDK4 ⊣ pRB ⊣ E2F1",
+    "cascadeLine2": "ATM / p38 → NF-κB → SASP (IL-6 / CXCL10 / MMP3) + BCL2",
+    "brakeSummary": "p16INK4a / p21 雙重鎖死 CDK4；Senolytic 鎖定 BCL2 清除",
+    "outcomeSummary": "不可逆週期停滯（SA-β-gal+）＋ SASP 慢性發炎",
+    "tagline": "p16/p21 永久停滯 × SASP 分泌風暴",
+    "hasExtended": false,
+    "referenceUrl": "https://www.genome.jp/pathway/hsa04218",
+    "referenceLabel": "KEGG Cellular senescence (hsa04218) / CST Senescence"
+  },
+  {
+    "id": "dna_damage",
+    "legacyId": "dna_damage",
+    "shortName": "DNA 損傷修復 (DDR)",
+    "shortNameEn": "DNA Damage Response",
+    "nameZh": "DNA 損傷反應與合成致死（ATM/ATR · BRCA1/2 HR · PARP1）",
+    "nameEn": "DNA Damage Response (ATM/ATR Checkpoints · BRCA1/2 HR · NHEJ · PARP1)",
+    "themeColor": "#1d4ed8",
+    "summaryZh": "基因組穩定總防線：雙股斷裂活化 ATM→CHK2→p53/p21 停滯週期並啟動 BRCA1→BRCA2→RAD51 高保真同源重組（HR）與 DNA-PKcs（NHEJ）；複製壓力則由 ATR→CHK1→WEE1 鎖死 CDK2。BRCA1 缺陷遇 PARP1 抑制劑即發生經典「合成致死」！",
+    "summaryEn": "Genome-integrity master network: DSBs fire ATM→CHK2→p53/p21 arrest + BRCA1/BRCA2/RAD51 HR & DNA-PKcs NHEJ, while replication stress activates ATR→CHK1→WEE1 ⊣ CDK2. BRCA1 loss + PARP1i triggers synthetic lethality!",
+    "source": "CST DNA Damage Response / KEGG hsa03440",
+    "organ": "通用細胞 / 細胞核",
+    "readouts": [
+      {
+        "id": "hr_repair",
+        "labelZh": "同源重組修復 HR (RAD51)",
+        "labelEn": "Homologous Recombination (RAD51)",
+        "genes": [
+          "RAD51"
+        ]
+      },
+      {
+        "id": "nhej_repair",
+        "labelZh": "非同源接合 NHEJ (DNA-PKcs)",
+        "labelEn": "NHEJ Repair (DNA-PKcs)",
+        "genes": [
+          "PRKDC"
+        ]
+      },
+      {
+        "id": "s_phase_brake",
+        "labelZh": "S 期推進 CDK2（負值＝煞車）",
+        "labelEn": "CDK2 S-Phase (Down = Arrest)",
+        "genes": [
+          "CDK2"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "ddr_dsb",
+        "nameZh": "雙股斷裂 DSB 修復（ATM → CHK2 + HR）",
+        "nameEn": "Double-Strand Break Response (ATM↑)",
+        "descriptionZh": "ATM 同步啟動 CHK2→p53→p21 鎖死 CDK2，並號召 BRCA1→BRCA2→RAD51 執行高保真同源重組修復。",
+        "descriptionEn": "ATM triggers CHK2→p53→p21 CDK2 arrest and recruits BRCA1/BRCA2/RAD51 for error-free HR repair.",
+        "perturbations": {
+          "ATM": 1.8
+        }
+      },
+      {
+        "id": "ddr_parpi_brca",
+        "nameZh": "Olaparib (PARP1i) × BRCA1 突變合成致死",
+        "nameEn": "Olaparib (PARP1i) × BRCA1 Synthetic Lethality",
+        "descriptionZh": "單股修復（PARP1）與同源重組（BRCA1→RAD51）雙雙癱瘓，腫瘤細胞因基因組崩潰而精準死亡！",
+        "descriptionEn": "Simultaneous PARP1 inhibition and BRCA1 loss collapse both SSB repair and RAD51 HR, killing HRD tumors.",
+        "perturbations": {
+          "PARP1": -1.8,
+          "BRCA1": -1.8
+        }
+      },
+      {
+        "id": "ddr_atr_wee1",
+        "nameZh": "複製壓力檢查點（ATR → CHK1 → WEE1）",
+        "nameEn": "Replication Stress (ATR → CHK1 → WEE1)",
+        "descriptionZh": "單股 DNA 複製壓力活化 ATR→CHK1→WEE1 緊急煞住 CDK2，避免有絲分裂災難。",
+        "descriptionEn": "Replication stress activates ATR→CHK1→WEE1 to brake CDK2 and prevent mitotic catastrophe.",
+        "perturbations": {
+          "ATR": 1.8
+        }
+      }
+    ],
+    "seedNodes": [
+      "ATM",
+      "ATR",
+      "BRCA1",
+      "RAD51",
+      "PARP1",
+      "CDK2"
+    ],
+    "ligand": "DSB / ssDNA Replication Stress",
+    "receptor": "ATM / ATR / PARP1",
+    "cascadeLine1": "ATM → CHK2 → p53 → p21 ⊣ CDK2 ＋ BRCA1 → BRCA2 → RAD51 (HR)",
+    "cascadeLine2": "ATR → CHK1 → WEE1 ⊣ CDK2 ＋ DNA-PKcs (NHEJ)",
+    "brakeSummary": "MDM2 降解 p53；Olaparib / Adavosertib / Berzosertib 鎖定修復弱點",
+    "outcomeSummary": "同源重組修復（RAD51+）vs. 合成致死崩潰",
+    "tagline": "ATM/ATR 檢查點 × BRCA1/PARP1 合成致死",
+    "hasExtended": false,
+    "referenceUrl": "https://www.genome.jp/pathway/hsa03440",
+    "referenceLabel": "KEGG Homologous recombination (hsa03440) / CST DDR"
   }
 ]

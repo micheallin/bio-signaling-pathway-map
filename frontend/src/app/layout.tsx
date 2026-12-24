@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: "%s | SignalingMap",
   },
   description:
-    "專為生物醫學實驗室與分生新手打造的免費互動式細胞訊息傳遞與免疫研究平台：涵蓋 14 條經典訊號路徑（TGF-β/SMAD、EGFR/MAPK、PI3K/AKT/mTOR、Wnt、JAK/STAT、NF-κB、Notch、Hippo、ER Stress 等）、150 個統一蛋白池、12 種免疫細胞誰抓誰／誰找誰戰場、即時 KO/OE 基因擾動模擬與單細胞 DEG 疊圖比對。",
+    "專為生物醫學實驗室與分生新手打造的免費互動式細胞訊息傳遞與免疫研究平台：涵蓋 18 條經典訊號路徑（TGF-β/SMAD、EGFR/MAPK、PI3K/AKT/mTOR、Wnt、JAK/STAT、NF-κB、鐵死亡 Ferroptosis、壞死性凋亡／焦亡、細胞衰老 Senescence、DNA 損傷修復 DDR 等）、185 個統一蛋白池、12 種免疫細胞誰抓誰／誰找誰戰場、細胞治療與 PD-L1 全機制圖解。",
   keywords: [
     "SignalingMap",
     "細胞訊息傳遞",
@@ -29,6 +29,7 @@ export const metadata: Metadata = {
     "cell signaling pathway",
     "signaling pathway simulator",
     "TGF-beta SMAD pathway",
+    "Ferroptosis Necroptosis Senescence DDR",
     "EGFR MAPK PI3K AKT mTOR",
     "immunology cell-cell interaction",
     "FACS markers",
@@ -62,9 +63,9 @@ export const metadata: Metadata = {
     locale: "zh_TW",
     alternateLocale: ["en_US"],
     title:
-      "SignalingMap — Interactive Cell Signaling & Immunology Atlas (14 Pathways · 12 Immune Cells)",
+      "SignalingMap — Interactive Cell Signaling & Immunology Atlas (18 Pathways · 12 Immune Cells)",
     description:
-      "Explore 14 canonical cell signaling pathways, 150 unified proteins, and a 12-cell immunology interaction battlefield. Simulate KO/OE perturbations and compare with real DEG / single-cell data — Bilingual ZH/EN.",
+      "Explore 18 canonical cell signaling pathways, 185 unified proteins, and a 12-cell immunology interaction battlefield. Simulate KO/OE perturbations and compare with real DEG / single-cell data — Bilingual ZH/EN.",
     images: [
       {
         url: "og-image.png",

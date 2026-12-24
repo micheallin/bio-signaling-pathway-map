@@ -238,7 +238,8 @@
       "tnf_nfkb",
       "apoptosis",
       "hedgehog",
-      "er_stress_upr"
+      "er_stress_upr",
+      "senescence"
     ],
     "roleZh": "守住粒線體防止細胞走向程式性死亡的關鍵存活蛋白，解釋為何發炎訊號常讓腫瘤細胞更抗死。",
     "roleEn": "Anti-apoptotic survival gene induced by NF-κB to protect cells from TNF-induced apoptosis.",
@@ -302,7 +303,8 @@
     "category": "kinase",
     "compartment": "cytoplasm",
     "pathways": [
-      "apoptosis"
+      "apoptosis",
+      "necroptosis"
     ],
     "roleZh": "外源性凋亡的第一把蛋白酶剪刀：既可以直接剪開 Caspase-3，也會透過切割 BID 通知粒線體 BAX 放大死亡訊號！",
     "roleEn": "Initiator caspase of extrinsic apoptosis that directly cleaves CASP3 and amplifies mitochondrial BAX via BID.",
@@ -370,7 +372,9 @@
     "compartment": "nucleus",
     "pathways": [
       "tgfb_smad",
-      "apoptosis"
+      "apoptosis",
+      "senescence",
+      "dna_damage"
     ],
     "roleZh": "正常上皮細胞對 TGF-β 的經典反應：啟動 p21 暫停細胞分裂（抑癌保護機制）。",
     "roleEn": "CDK inhibitor (p21/WAF1) induced by SMAD complexes to enforce G1 cytostatic arrest.",
@@ -434,7 +438,8 @@
     "category": "effector",
     "compartment": "nucleus",
     "pathways": [
-      "jak_stat"
+      "jak_stat",
+      "senescence"
     ],
     "roleZh": "發送求救與集結訊號的趨化因子，專門吸引活化的 T 細胞與 NK 細胞趕往發炎肺部。",
     "roleEn": "Chemokine recruiting CXCR3+ effector T cells and NK cells to sites of lung inflammation.",
@@ -984,7 +989,8 @@
     "category": "effector",
     "compartment": "nucleus",
     "pathways": [
-      "tnf_nfkb"
+      "tnf_nfkb",
+      "senescence"
     ],
     "roleZh": "NF-κB 最具代表性的促發炎細胞激素產物，放大全身與局部免疫反應。",
     "roleEn": "Canonical pro-inflammatory cytokine directly transcribed by nuclear RELA.",
@@ -1130,7 +1136,8 @@
     "compartment": "membrane",
     "pathways": [
       "egfr_mapk",
-      "tgfb_smad"
+      "tgfb_smad",
+      "senescence"
     ],
     "roleZh": "細胞內最著名的分子開關（結合 GTP=開、GDP=關）。一旦發生致癌點突變（如 G12C/G12D），就會卡在永遠開啟的狀態。",
     "roleEn": "Molecular GTPase switch cycling between GDP (OFF) and GTP (ON); canonical oncogene when locked ON.",
@@ -1294,7 +1301,8 @@
     "category": "kinase",
     "compartment": "cytoplasm",
     "pathways": [
-      "tgfb_smad"
+      "tgfb_smad",
+      "senescence"
     ],
     "roleZh": "Non-SMAD 路徑核心壓力激酶，協同 SMAD 推動 EMT、細胞遷移與發炎激素表現。",
     "roleEn": "Stress-activated MAPK (p38α) downstream of TAK1 driving TGF-β-induced EMT and apoptosis.",
@@ -1326,7 +1334,9 @@
     "category": "inhibitor",
     "compartment": "cytoplasm",
     "pathways": [
-      "apoptosis"
+      "apoptosis",
+      "senescence",
+      "dna_damage"
     ],
     "roleZh": "平時把 p53 隨時貼泛素送去銷毀的專職保鑣（臨床藥物 **Nutlin-3** 即阻斷 MDM2 來喚醒 p53 殺癌細胞！）",
     "roleEn": "E3 ubiquitin ligase that degrades TP53 in a tight autoregulatory feedback loop; target of Nutlin-3.",
@@ -1413,7 +1423,8 @@
     "compartment": "cytoplasm",
     "pathways": [
       "tnf_nfkb",
-      "tgfb_smad"
+      "tgfb_smad",
+      "necroptosis"
     ],
     "roleZh": "緊緊抱住 NF-κB 遮住其入核訊號（NLS）的鎖頭；被 IKKβ 磷酸化後會被銷毀（經典「負負得正」：IKKβ ⊣ IκBα ⊣ RELA）。",
     "roleEn": "Cytoplasmic inhibitor sequestering RELA until degraded by IKKβ phosphorylation; resynthesized as negative feedback.",
@@ -1477,7 +1488,8 @@
     "category": "effector",
     "compartment": "nucleus",
     "pathways": [
-      "apoptosis"
+      "apoptosis",
+      "dna_damage"
     ],
     "roleZh": "與 Cleaved Caspase-3 並列的 Western Blot 凋亡金標準！被 Caspase-3 剪成 89 kDa 片段後停止耗能修補 DNA，宣告凋亡完成。",
     "roleEn": "Nuclear DNA-repair enzyme cleaved by CASP3 (producing the classic 89 kDa Cleaved PARP WB readout).",
@@ -1578,7 +1590,8 @@
     "category": "kinase",
     "compartment": "cytoplasm",
     "pathways": [
-      "ampk_autophagy"
+      "ampk_autophagy",
+      "senescence"
     ],
     "roleZh": "生化課最核心的「細胞低電量警報器」！ATP 偏低或加入 **Metformin (二甲雙胍)** 時活化，立刻關掉耗能的 mTOR 並打開自噬回收零件！",
     "roleEn": "Master cellular energy sensor activated by high AMP/ATP or Metformin; inhibits mTOR via TSC2 and directly activates ULK1 autophagy.",
@@ -1756,7 +1769,9 @@
     "compartment": "nucleus",
     "pathways": [
       "tnf_nfkb",
-      "tgfb_smad"
+      "tgfb_smad",
+      "necroptosis",
+      "senescence"
     ],
     "roleZh": "NF-κB 家族最核心的轉錄活化亞基，一旦掙脫 IκBα 立刻入核開啟上百個發炎與抗凋亡基因。",
     "roleEn": "Canonical p65 transcription factor subunit that translocates to the nucleus upon IκBα degradation.",
@@ -2210,7 +2225,9 @@
     "category": "ligand",
     "compartment": "extracellular",
     "pathways": [
-      "tnf_nfkb"
+      "tnf_nfkb",
+      "necroptosis",
+      "senescence"
     ],
     "roleZh": "最強效的促發炎細胞激素之一，負責在感染或組織損傷時瞬間拉響細胞警報。",
     "roleEn": "Key pro-inflammatory cytokine ligand triggering canonical NF-κB activation.",
@@ -2242,7 +2259,8 @@
     "category": "receptor",
     "compartment": "membrane",
     "pathways": [
-      "tnf_nfkb"
+      "tnf_nfkb",
+      "necroptosis"
     ],
     "roleZh": "廣泛分佈於多數人體細胞表面的 TNF 受體，負責組裝胞內訊號支架複合物 I。",
     "roleEn": "Ubiquitous death-domain receptor assembling Complex I upon TNF binding.",
@@ -2258,7 +2276,9 @@
     "category": "tf",
     "compartment": "cytoplasm",
     "pathways": [
-      "apoptosis"
+      "apoptosis",
+      "senescence",
+      "dna_damage"
     ],
     "roleZh": "全人類癌症突變率最高（>50%）的抑癌基因！偵測 DNA 損傷後先開 p21 暫停分裂，修不好就開 PUMA/BAX 啟動自殺保護全身！",
     "roleEn": "Guardian of the genome; arrests the cell cycle via p21 (CDKN1A) or triggers mitochondrial apoptosis via PUMA/BAX upon DNA damage.",
@@ -2444,5 +2464,566 @@
     "mechanismZh": "以 FYVE 結構域結合 PI3P 膜並抓住 SMAD2/3 呈現給 TGFBR1。",
     "upEffectZh": "提高 SMAD2/3 接受 TGFBR1 磷酸化的效率。",
     "downEffectZh": "降低 SMAD2/3 在內體上的磷酸化速率。"
+  },
+  {
+    "id": "SLC7A11",
+    "symbol": "SLC7A11",
+    "nameZh": "胱胺酸轉運蛋白 xCT (System Xc⁻)",
+    "nameEn": "Cystine/Glutamate Transporter xCT",
+    "category": "receptor",
+    "compartment": "membrane",
+    "pathways": [
+      "ferroptosis"
+    ],
+    "roleZh": "細胞膜上的 System Xc⁻ 核心次單元，負責輸入胱胺酸以合成穀胱甘肽（GSH），是鐵死亡第一道防線；Erastin 即抑制此蛋白。",
+    "roleEn": "Core subunit of membrane System Xc⁻ importing cystine for GSH synthesis; primary target inhibited by Erastin to trigger ferroptosis.",
+    "mechanismZh": "與 SLC3A2 組成反向轉運體，1:1 輸出麩胺酸並輸入胱胺酸供 GCLC 合成 GSH。",
+    "upEffectZh": "GSH 庫存充足，細胞對鐵死亡高度抗藥。",
+    "downEffectZh": "胱胺酸耗竭、GSH 斷鏈，GPX4 失活引發脂質過氧化與鐵死亡。"
+  },
+  {
+    "id": "GCLC",
+    "symbol": "GCLC",
+    "nameZh": "穀胱甘肽合成酶催化次單元",
+    "nameEn": "Glutamate-Cysteine Ligase Catalytic Subunit",
+    "category": "enzyme",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "ferroptosis"
+    ],
+    "roleZh": "穀胱甘肽（GSH）生合成的速率決定酶（BSO 藥物靶點），維持 GPX4 還原力。",
+    "roleEn": "Rate-limiting enzyme of glutathione (GSH) biosynthesis (inhibited by BSO), fueling GPX4 lipid peroxide detoxification.",
+    "mechanismZh": "催化半胱胺酸與麩胺酸結合成 γ-GC，進而合成還原型 GSH。",
+    "upEffectZh": "GSH 產量上升，顯著壓低脂質過氧化物累積。",
+    "downEffectZh": "細胞內 GSH 耗盡，GPX4 無法清除脂質過氧化物。"
+  },
+  {
+    "id": "GPX4",
+    "symbol": "GPX4",
+    "nameZh": "穀胱甘肽過氧化酶 4",
+    "nameEn": "Glutathione Peroxidase 4",
+    "category": "enzyme",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "ferroptosis"
+    ],
+    "roleZh": "鐵死亡最核心的「總煞車」硒蛋白：唯一能直接將膜上毒性的磷脂氫過氧化物（PLOOH）還原成無毒醇類的酶（RSL3 直接靶點）。",
+    "roleEn": "Master ferroptosis brake selenoenzyme that directly reduces toxic phospholipid hydroperoxides (PLOOH) to harmless alcohols (RSL3 target).",
+    "mechanismZh": "消耗 2 分子 GSH 將 PL-PUFA-OOH 還原成 PL-PUFA-OH，防止細胞膜破裂。",
+    "upEffectZh": "強力抑制脂質過氧化與鐵死亡。",
+    "downEffectZh": "脂質過氧化物瞬間失控累積，直接引爆鐵死亡！"
+  },
+  {
+    "id": "AIFM2",
+    "symbol": "AIFM2",
+    "nameZh": "鐵死亡抑制蛋白 FSP1",
+    "nameEn": "Ferroptosis Suppressor Protein 1 (FSP1)",
+    "category": "enzyme",
+    "compartment": "membrane",
+    "pathways": [
+      "ferroptosis"
+    ],
+    "roleZh": "獨立於 GPX4 的第二道鐵死亡平行防線：將膜上輔酶 Q10 還原成 CoQ10H2 直接捕捉脂質自由基。",
+    "roleEn": "GPX4-independent parallel ferroptosis suppressor that regenerates membrane CoQ10H2 to trap lipid peroxyl radicals.",
+    "mechanismZh": "肉豆蔻醯化定錨於細胞膜，消耗 NAD(P)H 還原 CoQ10 阻斷脂質過氧化連鎖反應。",
+    "upEffectZh": "即使 GPX4 被抑制仍可提供替代性抗鐵死亡保護。",
+    "downEffectZh": "與 GPX4 抑制產生強烈協同效應，大幅提高鐵死亡敏感度。"
+  },
+  {
+    "id": "TFRC",
+    "symbol": "TFRC",
+    "nameZh": "運鐵蛋白受體 1 (CD71)",
+    "nameEn": "Transferrin Receptor 1 (CD71)",
+    "category": "receptor",
+    "compartment": "membrane",
+    "pathways": [
+      "ferroptosis"
+    ],
+    "roleZh": "將胞外含鐵運鐵蛋白內吞入胞的主要大門，增加胞內不穩定二價鐵池（Labile Fe²⁺）與芬頓反應。",
+    "roleEn": "Primary membrane receptor importing transferrin-bound iron via endocytosis, feeding the labile Fe²⁺ pool and Fenton reaction.",
+    "mechanismZh": "與運鐵蛋白結合內吞進內體，經 STEAP3 與 DMT1 釋放 Fe²⁺ 進細胞質。",
+    "upEffectZh": "胞內游離鐵升高，促進芬頓反應產生羥自由基與鐵死亡。",
+    "downEffectZh": "減少鐵輸入，降低脂質過氧化風險。"
+  },
+  {
+    "id": "NCOA4",
+    "symbol": "NCOA4",
+    "nameZh": "鐵蛋白自噬受體 NCOA4",
+    "nameEn": "Nuclear Receptor Coactivator 4 (Ferritinophagy)",
+    "category": "adaptor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "ferroptosis"
+    ],
+    "roleZh": "專職把鐵蛋白（Ferritin）送進自噬溶酶體降解（Ferritinophagy）的貨物受體，釋出大量游離 Fe²⁺ 推升鐵死亡。",
+    "roleEn": "Selective autophagy cargo receptor that delivers ferritin (FTH1) to lysosomes (ferritinophagy), releasing labile Fe²⁺ to drive ferroptosis.",
+    "mechanismZh": "結合 FTH1 與 LC3 啟動鐵蛋白自噬，把原本安全鎖住的鐵轉為高活性 Fe²⁺。",
+    "upEffectZh": "加速 FTH1 降解並引爆芬頓反應與鐵死亡。",
+    "downEffectZh": "鐵安全貯存於鐵蛋白內，抑制鐵死亡。"
+  },
+  {
+    "id": "FTH1",
+    "symbol": "FTH1",
+    "nameZh": "鐵蛋白重鏈 FTH1",
+    "nameEn": "Ferritin Heavy Chain 1",
+    "category": "enzyme",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "ferroptosis"
+    ],
+    "roleZh": "具備亞鐵氧化酶活性的鐵貯存外殼，將有毒 Fe²⁺ 安全氧化為 Fe³⁺ 封存，避免芬頓反應。",
+    "roleEn": "Ferroxidase iron-storage shell that sequesters toxic Fe²⁺ as inert Fe³⁺, restraining Fenton lipid peroxidation.",
+    "mechanismZh": "組裝成 24 次單元球殼鎖住胞內多餘鐵離子，受 NRF2 轉錄上調、被 NCOA4 自噬降解。",
+    "upEffectZh": "大幅降低游離鐵池，保護細胞免於鐵死亡。",
+    "downEffectZh": "游離 Fe²⁺ 暴增，誘發強烈脂質過氧化。"
+  },
+  {
+    "id": "ACSL4",
+    "symbol": "ACSL4",
+    "nameZh": "長鏈脂醯輔酶 A 合成酶 4",
+    "nameEn": "Acyl-CoA Synthetase Long Chain Family Member 4",
+    "category": "enzyme",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "ferroptosis"
+    ],
+    "roleZh": "鐵死亡的「易燃燃料裝填手」：將多元不飽和脂肪酸（PUFA，如花生四烯酸）活化成 PUFA-CoA，是細胞對鐵死亡敏感的關鍵生物標記。",
+    "roleEn": "Key ferroptosis sensitizer that ligates CoA to polyunsaturated fatty acids (PUFAs), supplying peroxidizable membrane fuel.",
+    "mechanismZh": "活化 AA/AdA 生成 PUFA-CoA，交由 LPCAT3 嵌入細胞膜磷脂（PE/PC）。",
+    "upEffectZh": "細胞膜富含易氧化 PUFA 磷脂，對鐵死亡高度敏感。",
+    "downEffectZh": "缺少可過氧化脂質底物，細胞對鐵死亡產生高度抗性。"
+  },
+  {
+    "id": "LPCAT3",
+    "symbol": "LPCAT3",
+    "nameZh": "溶血磷脂醯膽鹼醯基轉移酶 3",
+    "nameEn": "Lysophosphatidylcholine Acyltransferase 3",
+    "category": "enzyme",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "ferroptosis"
+    ],
+    "roleZh": "將 ACSL4 產生的 PUFA-CoA 正式鑲嵌進細胞膜磷脂（PE/PC）中，形成 ALOX15 攻擊目標。",
+    "roleEn": "Esterifies ACSL4-derived PUFA-CoA into membrane phospholipids (PL-PUFA), creating substrates for lipid peroxidation.",
+    "mechanismZh": "重塑膜磷脂組成，提高膜上不飽和雙鍵比例。",
+    "upEffectZh": "增加膜上 PL-PUFA 含量，放大鐵死亡執行效率。",
+    "downEffectZh": "阻斷 PUFA 進入膜磷脂，減輕鐵死亡。"
+  },
+  {
+    "id": "ALOX15",
+    "symbol": "ALOX15",
+    "nameZh": "15-脂氧合酶 (脂質過氧化執行者)",
+    "nameEn": "Arachidonate 15-Lipoxygenase",
+    "category": "enzyme",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "ferroptosis"
+    ],
+    "roleZh": "與游離 Fe²⁺ 芬頓反應聯手催化膜上 PL-PUFA 過氧化生成 PLOOH，最終導致細胞膜破裂與鐵死亡。",
+    "roleEn": "Iron-dependent lipoxygenase cooperating with Fenton Fe²⁺ to peroxidize membrane PL-PUFAs, executing ferroptotic membrane rupture.",
+    "mechanismZh": "直接氧化膜磷脂上的多不飽和脂肪酸鏈，若 GPX4 與 FSP1 無法及時中和即觸發鐵死亡。",
+    "upEffectZh": "脂質過氧化物（BODIPY-C11+）急劇上升，誘發鐵死亡。",
+    "downEffectZh": "顯著降低脂質過氧化與鐵死亡發生率。"
+  },
+  {
+    "id": "NFE2L2",
+    "symbol": "NFE2L2",
+    "nameZh": "抗氧化總轉錄因子 NRF2",
+    "nameEn": "Nuclear Factor Erythroid 2-Related Factor 2 (NRF2)",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "ferroptosis"
+    ],
+    "roleZh": "細胞抗氧化總司令：入核同時開啟 SLC7A11、GCLC、GPX4 與 FTH1 轉錄，全面築起抗鐵死亡防線。",
+    "roleEn": "Master antioxidant transcription factor driving SLC7A11, GCLC, GPX4, and FTH1 expression to confer broad ferroptosis resistance.",
+    "mechanismZh": "結合 ARE 啟動子元件，協同提升 GSH 合成、鐵封存與脂質解毒能力。",
+    "upEffectZh": "全面強化抗氧化與鐵封存防線，使腫瘤對鐵死亡抗藥。",
+    "downEffectZh": "削弱多條抗氧化防線，大幅提升鐵死亡療效。"
+  },
+  {
+    "id": "RIPK1",
+    "symbol": "RIPK1",
+    "nameZh": "受體交互作用激酶 1",
+    "nameEn": "Receptor-Interacting Serine/Threonine-Protein Kinase 1",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "necroptosis"
+    ],
+    "roleZh": "TNF 訊號下游的生死分岔開關：泛素化時走 NF-κB 存活；當 Caspase-8 被阻斷時，p-S166 RIPK1 結合 RIPK3 組裝壞死體（Necrostatin-1 靶點）。",
+    "roleEn": "Cell-fate switch downstream of TNFR1: ubiquitinated RIPK1 drives NF-κB survival, whereas p-S166 RIPK1 nucleates the RIPK3 necrosome when Caspase-8 is blocked.",
+    "mechanismZh": "透過 RHIM 結構域招募並磷酸化 RIPK3；會被活化的 Caspase-8 切割而關閉壞死路徑。",
+    "upEffectZh": "在 Caspase-8 缺席時啟動 RIPK3/MLKL 壞死性凋亡。",
+    "downEffectZh": "阻斷壞死體形成（Necrostatin-1 效應），保護組織免於發炎性壞死。"
+  },
+  {
+    "id": "RIPK3",
+    "symbol": "RIPK3",
+    "nameZh": "壞死體核心激酶 RIPK3",
+    "nameEn": "Receptor-Interacting Protein Kinase 3",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "necroptosis"
+    ],
+    "roleZh": "壞死體（Necrosome）核心執行激酶，經 S227 自磷酸化後直接磷酸化 MLKL 啟動破膜。",
+    "roleEn": "Core necrosome kinase that autophosphorylates at S227 and phosphorylates MLKL to trigger lytic necroptosis.",
+    "mechanismZh": "接受 RIPK1 或 TLR4/TRIF/ZBP1 訊號活化，磷酸化 MLKL S358 促使寡聚化。",
+    "upEffectZh": "驅動 MLKL 寡聚打孔與 DAMPs 釋放。",
+    "downEffectZh": "完全阻斷壞死性凋亡執行。"
+  },
+  {
+    "id": "MLKL",
+    "symbol": "MLKL",
+    "nameZh": "壞死破膜執行蛋白 MLKL",
+    "nameEn": "Mixed Lineage Kinase Domain-Like Pseudokinase",
+    "category": "effector",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "necroptosis"
+    ],
+    "roleZh": "壞死性凋亡的最終「破膜炸彈」（Necrosulfonamide 靶點）：被 RIPK3 磷酸化 S358 後寡聚化並插進細胞膜打孔，釋放 DAMPs 觸發強烈免疫發炎。",
+    "roleEn": "Terminal necroptosis executioner (inhibited by Necrosulfonamide): S358 phosphorylation triggers oligomerization, plasma-membrane pore formation, and DAMP release.",
+    "mechanismZh": "從細胞質轉位至細胞膜結合磷脂醯肌醇並穿孔，造成細胞膨脹裂解。",
+    "upEffectZh": "細胞膜穿孔裂解並大量釋放 DAMPs 召喚免疫細胞。",
+    "downEffectZh": "阻止壞死性細胞膜破裂。"
+  },
+  {
+    "id": "TLR4",
+    "symbol": "TLR4",
+    "nameZh": "類鐸受體 4 (LPS 感測器)",
+    "nameEn": "Toll-Like Receptor 4",
+    "category": "receptor",
+    "compartment": "membrane",
+    "pathways": [
+      "necroptosis"
+    ],
+    "roleZh": "細胞膜上感測細菌 LPS 與內源 DAMPs 的先鋒受體，同時啟動 NF-κB 預熱（Signal 1）並可經 TRIF 直接連結 RIPK3。",
+    "roleEn": "Membrane PRR sensing bacterial LPS and DAMPs; triggers NF-κB inflammasome priming (Signal 1) and TRIF-mediated RIPK3 activation.",
+    "mechanismZh": "透過 MyD88/NF-κB 上調 NLRP3 與 Pro-IL-1β 表現，為細胞焦亡做好準備。",
+    "upEffectZh": "快速啟動發炎體預熱與先天免疫警報。",
+    "downEffectZh": "降低發炎體預熱與內毒素休克反應。"
+  },
+  {
+    "id": "NLRP3",
+    "symbol": "NLRP3",
+    "nameZh": "NLRP3 發炎體感測器",
+    "nameEn": "NLR Family Pyrin Domain Containing 3",
+    "category": "sensor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "necroptosis"
+    ],
+    "roleZh": "經典細胞焦亡（Pyroptosis）發炎體感測核心：感測 K⁺ 外流、溶酶體破裂或粒線體 ROS 後招募 ASC 與 Pro-Caspase-1。",
+    "roleEn": "Canonical inflammasome sensor detecting K⁺ efflux, lysosomal rupture, or mtROS to assemble ASC/Caspase-1 pyroptotic specks.",
+    "mechanismZh": "寡聚形成發炎體大複合物，活化 Caspase-1 進行切割反應。",
+    "upEffectZh": "強力啟動 Caspase-1 → GSDMD 焦亡與 IL-1β/IL-18 風暴。",
+    "downEffectZh": "抑制過度發炎體活化與組織損傷。"
+  },
+  {
+    "id": "PYCARD",
+    "symbol": "PYCARD",
+    "nameZh": "發炎體轉接蛋白 ASC",
+    "nameEn": "Apoptosis-Associated Speck-Like Protein (ASC)",
+    "category": "adaptor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "necroptosis"
+    ],
+    "roleZh": "連結 NLRP3 與 Pro-Caspase-1 的橋接骨架，形成顯微鏡可見的 ASC Speck 放大焦亡訊號。",
+    "roleEn": "Bipartite inflammasome adaptor bridging NLRP3 to Pro-Caspase-1, polymerizing into ASC specks that amplify pyroptosis.",
+    "mechanismZh": "以 PYD 端結合 NLRP3、CARD 端招募 Pro-Caspase-1 促進自切割活化。",
+    "upEffectZh": "加速 Caspase-1 活化與細胞焦亡。",
+    "downEffectZh": "中斷經典發炎體組裝。"
+  },
+  {
+    "id": "CASP1",
+    "symbol": "CASP1",
+    "nameZh": "發炎體效應蛋白酶 Caspase-1",
+    "nameEn": "Caspase-1 (IL-1β Converting Enzyme)",
+    "category": "enzyme",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "necroptosis"
+    ],
+    "roleZh": "同時切開 GSDMD（釋放打孔 N 端）與將 Pro-IL-1β / Pro-IL-18 切割成熟的雙任務蛋白酶。",
+    "roleEn": "Inflammasome effector protease that simultaneously cleaves GSDMD to form lytic pores and matures Pro-IL-1β / Pro-IL-18.",
+    "mechanismZh": "在發炎體內活化後執行雙重蛋白切割，引爆高免疫原性細胞焦亡。",
+    "upEffectZh": "啟動 GSDMD 穿孔與大量成熟 IL-1β/IL-18 釋放。",
+    "downEffectZh": "阻斷經典細胞焦亡與發炎細胞激素成熟。"
+  },
+  {
+    "id": "GSDMD",
+    "symbol": "GSDMD",
+    "nameZh": "焦亡破膜蛋白 Gasdermin D",
+    "nameEn": "Gasdermin D (Pyroptosis Executioner)",
+    "category": "effector",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "necroptosis"
+    ],
+    "roleZh": "細胞焦亡最終執行者：被 Caspase-1/4/5/11 切開後，N 端片段嵌入細胞膜形成大孔道，放出 IL-1β、IL-18 與 DAMPs。",
+    "roleEn": "Terminal pyroptosis pore-former: cleaved by Caspase-1/4/5/11 to release N-terminal fragments that punch plasma-membrane pores.",
+    "mechanismZh": "GSDMD-N 寡聚打孔造成滲透壓裂解並作為 IL-1β / IL-18 釋放通道。",
+    "upEffectZh": "引爆細胞焦亡並將冷腫瘤微環境轉為高度發炎態。",
+    "downEffectZh": "阻止焦亡裂解與成熟發炎因子外洩。"
+  },
+  {
+    "id": "IL1B",
+    "symbol": "IL1B",
+    "nameZh": "發炎細胞激素 IL-1β",
+    "nameEn": "Interleukin-1 Beta",
+    "category": "ligand",
+    "compartment": "extracellular",
+    "pathways": [
+      "necroptosis"
+    ],
+    "roleZh": "焦亡後透過 GSDMD 孔道釋放的強效促發炎激素，召喚嗜中性球與放大全身發炎反應。",
+    "roleEn": "Potent pro-inflammatory cytokine matured by Caspase-1 and released through GSDMD pores to amplify innate immunity.",
+    "mechanismZh": "經 NF-κB 轉錄前驅物、由 Caspase-1 切割活化後從焦亡孔道釋出。",
+    "upEffectZh": "引發強烈局部發炎、發燒與免疫細胞浸潤。",
+    "downEffectZh": "緩解發炎體過度活化導致的組織損傷。"
+  },
+  {
+    "id": "ATM",
+    "symbol": "ATM",
+    "nameZh": "DNA 雙股斷裂感測激酶 ATM",
+    "nameEn": "Ataxia Telangiectasia Mutated Kinase",
+    "category": "kinase",
+    "compartment": "nucleus",
+    "pathways": [
+      "senescence",
+      "dna_damage"
+    ],
+    "roleZh": "感測 DNA 雙股斷裂（DSB）與端粒縮短的最上游總指揮激酶，同時連結 DNA 修復（DDR）與細胞衰老（Senescence）。",
+    "roleEn": "Master apical kinase sensing DNA double-strand breaks (DSBs) and telomere shortening, coordinating both DDR and senescence.",
+    "mechanismZh": "由 MRN 複合物招募活化，磷酸化 CHK2、p53、BRCA1 與 γ-H2AX。",
+    "upEffectZh": "啟動 CHK2/p53 細胞週期煞車、同源重組修復或永久衰老。",
+    "downEffectZh": "細胞週期檢查點失靈，對放射線與基因毒性藥物極度敏感。"
+  },
+  {
+    "id": "CDKN2A",
+    "symbol": "CDKN2A",
+    "nameZh": "衰老關鍵煞車 p16INK4a / ARF",
+    "nameEn": "Cyclin-Dependent Kinase Inhibitor 2A (p16/ARF)",
+    "category": "inhibitor",
+    "compartment": "nucleus",
+    "pathways": [
+      "senescence"
+    ],
+    "roleZh": "細胞衰老最經典的雙重抑癌鎖：p16 直接鎖死 CDK4/6 維持 pRB 活性、ARF 則抑制 MDM2 保護 p53。",
+    "roleEn": "Hallmark senescence locus encoding p16INK4a (locks CDK4/6 to keep pRB active) and ARF (inhibits MDM2 to stabilize p53).",
+    "mechanismZh": "受 p38/ERK-ETS 訊號上調，造成不可逆 G1 細胞週期停滯。",
+    "upEffectZh": "鎖死細胞週期進入穩定衰老態（SA-β-gal+）。",
+    "downEffectZh": "衰老煞車失效，癌細胞得以逃脫致癌基因誘發衰老（OIS）。"
+  },
+  {
+    "id": "CDK4",
+    "symbol": "CDK4",
+    "nameZh": "週期蛋白依賴激酶 CDK4/6",
+    "nameEn": "Cyclin-Dependent Kinase 4",
+    "category": "kinase",
+    "compartment": "nucleus",
+    "pathways": [
+      "senescence"
+    ],
+    "roleZh": "推動 G1→S 期分裂的引擎激酶：透過磷酸化抑制 pRB 來釋放 E2F1；被 p16 與 p21 直接鎖死。",
+    "roleEn": "G1/S progression kinase that phosphorylates and inactivates pRB to unleash E2F1; directly inhibited by p16 and p21.",
+    "mechanismZh": "與 Cyclin D 結合磷酸化 RB1，解除對 E2F1 的束縛。",
+    "upEffectZh": "關閉 RB1 煞車並推動細胞持續分裂。",
+    "downEffectZh": "RB1 維持去磷酸化活性態，鎖定細胞週期停滯。"
+  },
+  {
+    "id": "RB1",
+    "symbol": "RB1",
+    "nameZh": "視網膜母細胞瘤抑癌蛋白 pRB",
+    "nameEn": "RB Transcriptional Corepressor 1 (pRB)",
+    "category": "inhibitor",
+    "compartment": "nucleus",
+    "pathways": [
+      "senescence"
+    ],
+    "roleZh": "細胞週期與衰老異染色質（SAHF）的終極守門員：去磷酸化態直接扣住 E2F1 禁止 DNA 複製。",
+    "roleEn": "Master G1/S gatekeeper & SAHF chromatin silencer: hypophosphorylated pRB sequesters E2F1 to enforce senescence arrest.",
+    "mechanismZh": "受 CDK4/6 磷酸化而失活；一旦 p16/p21 關閉 CDK4，RB1 便永久鎖死 E2F1。",
+    "upEffectZh": "強力壓制 E2F1 並建立穩定細胞衰老停滯。",
+    "downEffectZh": "E2F1 失控釋放，細胞衝破衰老檢查點。"
+  },
+  {
+    "id": "E2F1",
+    "symbol": "E2F1",
+    "nameZh": "S 期複製轉錄因子 E2F1",
+    "nameEn": "E2F Transcription Factor 1",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "senescence"
+    ],
+    "roleZh": "啟動 G1/S 期 DNA 複製基因群的轉錄引擎，是細胞增殖 vs. 衰老停滯的關鍵讀值。",
+    "roleEn": "S-phase master transcription factor driving DNA replication genes; silenced by active pRB during cellular senescence.",
+    "mechanismZh": "被 pRB 結合時無法轉錄目標基因；pRB 磷酸化後釋放 E2F1 進入 S 期。",
+    "upEffectZh": "驅動細胞持續進入 S 期增殖。",
+    "downEffectZh": "細胞週期徹底停滯（Cell Cycle Arrest）。"
+  },
+  {
+    "id": "MMP3",
+    "symbol": "MMP3",
+    "nameZh": "基質金屬蛋白酶 3 (SASP)",
+    "nameEn": "Matrix Metalloproteinase 3 (SASP)",
+    "category": "enzyme",
+    "compartment": "extracellular",
+    "pathways": [
+      "senescence"
+    ],
+    "roleZh": "SASP 降解細胞外基質的代表酵素，長期累積會破壞組織結構並促進腫瘤微環境侵襲／EMT。",
+    "roleEn": "Key SASP metalloproteinase remodeling extracellular matrix, promoting tissue degeneration, EMT, and tumor invasion when chronic.",
+    "mechanismZh": "受 NF-κB/p38 轉錄上調並分泌至胞外分解膠原與基質蛋白。",
+    "upEffectZh": "基質降解加劇，促進發炎微環境與癌細胞侵襲。",
+    "downEffectZh": "維持細胞外基質完整性，減少 SASP 組織傷害。"
+  },
+  {
+    "id": "ATR",
+    "symbol": "ATR",
+    "nameZh": "複製壓力感測激酶 ATR",
+    "nameEn": "ATR Serine/Threonine Kinase",
+    "category": "kinase",
+    "compartment": "nucleus",
+    "pathways": [
+      "dna_damage"
+    ],
+    "roleZh": "專責偵測單股 DNA（ssDNA）與複製叉卡頓（Replication Stress）的激酶，磷酸化 CHK1 保護複製叉不崩塌。",
+    "roleEn": "Apical replication-stress kinase sensing RPA-coated ssDNA and activating CHK1 to stabilize stalled replication forks.",
+    "mechanismZh": "透過 ATRIP/TOPBP1 結合 RPA-ssDNA，磷酸化並活化 CHK1。",
+    "upEffectZh": "啟動 CHK1/WEE1 暫停複製並修復受損複製叉。",
+    "downEffectZh": "複製壓力直接轉成致命雙股斷裂（ATR 抑制劑抗癌原理）。"
+  },
+  {
+    "id": "CHEK2",
+    "symbol": "CHEK2",
+    "nameZh": "檢查點激酶 CHK2",
+    "nameEn": "Checkpoint Kinase 2 (CHK2)",
+    "category": "kinase",
+    "compartment": "nucleus",
+    "pathways": [
+      "dna_damage"
+    ],
+    "roleZh": "ATM 的直屬執行激酶，負責磷酸化穩定 p53 並降解 CDC25A，強迫細胞暫停分裂先修 DNA。",
+    "roleEn": "Direct effector kinase of ATM that phosphorylates and stabilizes p53 while halting cell-cycle progression for DSB repair.",
+    "mechanismZh": "磷酸化 TP53 Ser20 阻止 MDM2 結合，同步放大 BRCA1 修復訊號。",
+    "upEffectZh": "迅速累積 p53/p21 並阻停細胞週期。",
+    "downEffectZh": "削弱 DSB 檢查點反應。"
+  },
+  {
+    "id": "CHEK1",
+    "symbol": "CHEK1",
+    "nameZh": "檢查點激酶 CHK1",
+    "nameEn": "Checkpoint Kinase 1 (CHK1)",
+    "category": "kinase",
+    "compartment": "nucleus",
+    "pathways": [
+      "dna_damage"
+    ],
+    "roleZh": "ATR 下游核心檢查點激酶，活化 WEE1 並抑制 CDK2，守住 S/G2 期最後防線。",
+    "roleEn": "Primary ATR effector kinase activating WEE1 and restraining CDK2 to prevent mitotic catastrophe under replication stress.",
+    "mechanismZh": "促進 WEE1 活性並降解 CDC25A，維持 CDK1/2 抑制性磷酸化。",
+    "upEffectZh": "強效啟動 S/G2 煞車，給細胞時間完成 DNA 修復。",
+    "downEffectZh": "帶傷強行進入有絲分裂導致有絲分裂災難（Mitotic catastrophe）。"
+  },
+  {
+    "id": "WEE1",
+    "symbol": "WEE1",
+    "nameZh": "G2/M 檢查點激酶 WEE1",
+    "nameEn": "WEE1 G2 Checkpoint Kinase",
+    "category": "kinase",
+    "compartment": "nucleus",
+    "pathways": [
+      "dna_damage"
+    ],
+    "roleZh": "在 CDK1/CDK2 Tyr15 加上抑制性磷酸根的煞車激酶（Adavosertib 靶點），防止 DNA 還沒修好就分裂。",
+    "roleEn": "Inhibitory kinase placing Tyr15 phosphorylation on CDK1/2 (target of Adavosertib) to enforce the G2/M DNA damage checkpoint.",
+    "mechanismZh": "受 CHK1 支援而抑制 CDK2 活性，確保損傷修復完成前不進入分裂。",
+    "upEffectZh": "鎖死 CDK2，延後細胞週期以利修復。",
+    "downEffectZh": "解除 G2/M 煞車，對 p53 突變腫瘤特別具殺傷力。"
+  },
+  {
+    "id": "CDK2",
+    "symbol": "CDK2",
+    "nameZh": "S 期推進激酶 CDK2",
+    "nameEn": "Cyclin-Dependent Kinase 2",
+    "category": "kinase",
+    "compartment": "nucleus",
+    "pathways": [
+      "dna_damage"
+    ],
+    "roleZh": "推動 DNA 複製起點開火與 S 期推進的核心激酶，同時受到 p21 與 WEE1 雙重煞車管束。",
+    "roleEn": "Core S-phase progression kinase restrained by both p21 (ATM-p53 axis) and WEE1 (ATR-CHK1 axis) during DNA damage.",
+    "mechanismZh": "與 Cyclin E/A 結合啟動 DNA 複製；DNA 受損時被快速抑制。",
+    "upEffectZh": "強行推進 S 期 DNA 複製，損傷未修復時易致基因組崩潰。",
+    "downEffectZh": "暫停複製起點開火，爭取完整修復時間。"
+  },
+  {
+    "id": "BRCA1",
+    "symbol": "BRCA1",
+    "nameZh": "同源重組核心支架 BRCA1",
+    "nameEn": "BRCA1 DNA Repair Associated",
+    "category": "adaptor",
+    "compartment": "nucleus",
+    "pathways": [
+      "dna_damage"
+    ],
+    "roleZh": "高精準「同源重組修復（HR）」總工程師：與 PALB2/BRCA2 協作把 RAD51 裝到斷裂 DNA 上；突變時對 PARP 抑制劑產生經典「合成致死」！",
+    "roleEn": "Master Homologous Recombination (HR) scaffold recruiting PALB2/BRCA2/RAD51 to DSBs; loss creates classic synthetic lethality with PARP inhibitors.",
+    "mechanismZh": "受 ATM/ATR 磷酸化後促進 DNA 末端切除並招募 BRCA2-RAD51。",
+    "upEffectZh": "高保真同源重組修復（HR）效率提升。",
+    "downEffectZh": "HR 修復癱瘓（HRD），單獨依賴 PARP1/BER，遇 Olaparib 立即致死！"
+  },
+  {
+    "id": "BRCA2",
+    "symbol": "BRCA2",
+    "nameZh": "RAD51 裝載蛋白 BRCA2",
+    "nameEn": "BRCA2 DNA Repair Associated",
+    "category": "adaptor",
+    "compartment": "nucleus",
+    "pathways": [
+      "dna_damage"
+    ],
+    "roleZh": "負責把 RAD51 重組酶精準裝載到單股 DNA 斷端執行同源重組（HR）的關鍵蛋白。",
+    "roleEn": "Essential HR mediator that loads RAD51 recombinase onto resected ssDNA breaks to enable error-free template repair.",
+    "mechanismZh": "經 PALB2 與 BRCA1 結合，直接遞送 RAD51 形成核蛋白絲。",
+    "upEffectZh": "確保 RAD51 高效裝載與無誤修復。",
+    "downEffectZh": "RAD51 無法就位，導致嚴重基因組不穩定與 PARP 抑制劑敏感。"
+  },
+  {
+    "id": "RAD51",
+    "symbol": "RAD51",
+    "nameZh": "同源重組酶 RAD51",
+    "nameEn": "RAD51 Recombinase",
+    "category": "enzyme",
+    "compartment": "nucleus",
+    "pathways": [
+      "dna_damage"
+    ],
+    "roleZh": "同源重組修復（HR）的最終執行酶，搜尋姊妹染色分體模板完成無誤雙股斷裂修復（實驗室常以 RAD51 foci 判讀 HR 功能）。",
+    "roleEn": "Terminal HR recombinase mediating strand invasion into sister chromatid templates for error-free DSB repair (measured by RAD51 foci).",
+    "mechanismZh": "由 BRCA1/BRCA2 裝載於 ssDNA，執行鏈入侵與模板合成。",
+    "upEffectZh": "高精準雙股斷裂修復完成，細胞存活。",
+    "downEffectZh": "HR 修復失敗，迫使細胞依賴易出錯的 NHEJ 或走向凋亡。"
+  },
+  {
+    "id": "PRKDC",
+    "symbol": "PRKDC",
+    "nameZh": "非同源末端接合激酶 DNA-PKcs",
+    "nameEn": "DNA-Dependent Protein Kinase Catalytic Subunit (DNA-PK)",
+    "category": "kinase",
+    "compartment": "nucleus",
+    "pathways": [
+      "dna_damage"
+    ],
+    "roleZh": "非同源末端接合（NHEJ）的核心激酶：與 Ku70/Ku80 快速把雙股斷裂直接黏合（速度快但易留小突變，Nedisertib 靶點）。",
+    "roleEn": "Core Non-Homologous End Joining (NHEJ) kinase partnering with Ku70/Ku80 to rapidly ligate DSBs (fast but error-prone; Nedisertib target).",
+    "mechanismZh": "結合 Ku70/80 斷端複合物並招募 Artemis / XRCC4 / LIG4 直接接合斷口。",
+    "upEffectZh": "加速 NHEJ 應急接合（即使在 G1 期無模板也能修補）。",
+    "downEffectZh": "阻斷 NHEJ 修復，大幅增強放療與化療殺傷力。"
   }
 ]

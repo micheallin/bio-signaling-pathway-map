@@ -12,13 +12,13 @@ def test_health_and_unified_pool_stats():
     body = resp.json()
     assert body["status"] == "ok"
     assert body["architecture"] == "unified_knowledge_graph_pool_v2"
-    assert body["pathways_loaded"] == 14
-    assert body["pool"]["total_proteins"] >= 150
-    assert body["pool"]["shared_hub_proteins"] >= 30
+    assert body["pathways_loaded"] == 18
+    assert body["pool"]["total_proteins"] >= 180
+    assert body["pool"]["shared_hub_proteins"] >= 35
 
     stats_resp = client.get("/api/pool/stats")
     assert stats_resp.status_code == 200
-    assert stats_resp.json()["total_interactions"] >= 190
+    assert stats_resp.json()["total_interactions"] >= 245
 
 
 def test_tgfb_core_vs_full_non_smad_extraction_and_crosstalk():
@@ -223,3 +223,30 @@ def test_immunology_branch_atlas_and_integrity():
     assert cd8_kill["interventionEffects"]["car_t_infusion"]["status"] == "boosted"
     assert cd8_kill["interventionEffects"]["antigen_loss"]["status"] == "blocked"
     assert nk_kill["interventionEffects"]["antigen_loss"]["status"] == "boosted"
+
+
+def test_batch1_drive_pathways_v5():
+    # 1. Ferroptosis: Erastin (SLC7A11 KO) drops GPX4 and surges ALOX15 lipid peroxidation
+    fer = client.post("/api/simulate", json={"pathway_id": "ferroptosis", "perturbations": {"SLC7A11": -1.8}}).json()["nodes"]
+    assert fer["GPX4"]["predicted_activity"] < -0.5
+    assert fer["ALOX15"]["predicted_activity"] > 0.30
+
+    # 2. Necroptosis & Pyroptosis: TNF + CASP8 KO activates MLKL; NLRP3 activates GSDMD + IL1B
+    nec = client.post("/api/simulate", json={"pathway_id": "necroptosis", "perturbations": {"TNF": 1.8, "CASP8": -1.8}}).json()["nodes"]
+    assert nec["RIPK3"]["predicted_activity"] > 0.6
+    assert nec["MLKL"]["predicted_activity"] > 0.5
+    pyro = client.post("/api/simulate", json={"pathway_id": "necroptosis", "perturbations": {"TLR4": 1.6, "NLRP3": 1.8}}).json()["nodes"]
+    assert pyro["GSDMD"]["predicted_activity"] > 0.6
+    assert pyro["IL1B"]["predicted_activity"] > 0.6
+
+    # 3. Senescence: ATM activation arrests E2F1 and drives SASP IL6/CXCL10
+    sen = client.post("/api/simulate", json={"pathway_id": "senescence", "perturbations": {"ATM": 1.8}}).json()["nodes"]
+    assert sen["CDKN1A"]["predicted_activity"] > 0.5
+    assert sen["E2F1"]["predicted_activity"] < -0.25
+    assert sen["IL6"]["predicted_activity"] > 0.4
+
+    # 4. DDR: ATM activates RAD51 HR repair and arrests CDK2
+    ddr = client.post("/api/simulate", json={"pathway_id": "dna_damage", "perturbations": {"ATM": 1.8}}).json()["nodes"]
+    assert ddr["RAD51"]["predicted_activity"] > 0.4
+    assert ddr["CDK2"]["predicted_activity"] < -0.25
+

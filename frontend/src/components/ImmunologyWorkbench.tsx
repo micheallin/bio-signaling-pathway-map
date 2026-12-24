@@ -39,6 +39,7 @@ import {
   HematopoiesisTreeDiagram,
 } from "./ImmunologyDiagrams";
 import { Pdl1ReviewPanel } from "./Pdl1ReviewPanel";
+import { ImmuneCellGlyph } from "./ImmuneCellIllustrations";
 
 interface ImmunologyWorkbenchProps {
   onBackToGenericCell: () => void;
@@ -63,141 +64,8 @@ const BRANCH_GROUPS: Array<{
 
 const ENTRY_NAME_MAP = new Map(POOL_ENTRIES.map((e) => [e.id, e]));
 
-function renderCellGlyph(cellId: string, color: string) {
-  switch (cellId) {
-    case "dc":
-      return (
-        <g>
-          <path
-            d="M0,-26 L5,-11 L21,-18 L11,-4 L26,4 L10,8 L17,23 L3,12 L-5,26 L-8,10 L-23,16 L-12,3 L-26,-6 L-10,-8 L-16,-22 L-3,-11 Z"
-            fill={`${color}24`}
-            stroke={color}
-            strokeWidth="2.1"
-            strokeLinejoin="round"
-          />
-          <circle cx="0" cy="0" r="8" fill={color} opacity="0.85" />
-        </g>
-      );
-    case "macrophage":
-      return (
-        <g>
-          <path
-            d="M-20,-8 C-23,-19 -8,-24 4,-20 C16,-22 25,-12 22,2 C24,15 12,23 -2,20 C-15,24 -25,14 -21,2 Z"
-            fill={`${color}22`}
-            stroke={color}
-            strokeWidth="2.1"
-          />
-          <ellipse cx="-4" cy="2" rx="8" ry="6" fill={color} opacity="0.82" />
-          <circle cx="10" cy="-7" r="3.2" fill="#ffffff" stroke={color} strokeWidth="1.5" />
-          <circle cx="11" cy="7" r="2.6" fill="#ffffff" stroke={color} strokeWidth="1.5" />
-        </g>
-      );
-    case "neutrophil":
-      return (
-        <g>
-          <circle cx="0" cy="0" r="22" fill={`${color}1e`} stroke={color} strokeWidth="2.1" />
-          <circle cx="-8" cy="-4" r="5.2" fill={color} opacity="0.88" />
-          <circle cx="7" cy="-6" r="5" fill={color} opacity="0.88" />
-          <circle cx="1" cy="8" r="5.2" fill={color} opacity="0.88" />
-          <path d="M-4,-4 L4,-5 M4,-2 L1,4" stroke={color} strokeWidth="2.4" />
-        </g>
-      );
-    case "monocyte":
-      return (
-        <g>
-          <circle cx="0" cy="0" r="22" fill={`${color}1e`} stroke={color} strokeWidth="2.1" />
-          <path
-            d="M-7,-11 C-14,-6 -13,8 -5,12 C2,14 10,10 10,4 C10,0 4,1 3,-2 C2,-6 9,-8 6,-11 C2,-14 -3,-13 -7,-11 Z"
-            fill={color}
-            opacity="0.86"
-          />
-        </g>
-      );
-    case "mast":
-      return (
-        <g>
-          <circle cx="0" cy="0" r="22" fill={`${color}1c`} stroke={color} strokeWidth="2.1" />
-          <circle cx="0" cy="0" r="7" fill={color} opacity="0.55" />
-          {[
-            [-11, -7], [10, -9], [-12, 6], [11, 6], [0, -13], [2, 13], [-6, 11], [9, -1],
-          ].map(([gx, gy], idx) => (
-            <circle key={idx} cx={gx} cy={gy} r="2.6" fill={color} />
-          ))}
-        </g>
-      );
-    case "nk":
-      return (
-        <g>
-          <circle cx="0" cy="0" r="22" fill={`${color}1c`} stroke={color} strokeWidth="2.2" />
-          <circle cx="-3" cy="-2" r="10.5" fill={color} opacity="0.82" />
-          <circle cx="11" cy="7" r="2.6" fill="#dc2626" />
-          <circle cx="13" cy="0" r="2.3" fill="#dc2626" />
-          <circle cx="7" cy="12" r="2.3" fill="#dc2626" />
-        </g>
-      );
-    case "b_cell":
-      return (
-        <g>
-          <circle cx="0" cy="0" r="21" fill={`${color}1c`} stroke={color} strokeWidth="2.1" />
-          <circle cx="0" cy="1" r="11.5" fill={color} opacity="0.84" />
-          <path d="M0,-21 L0,-27 M0,-27 L-4,-31 M0,-27 L4,-31" stroke={color} strokeWidth="2" strokeLinecap="round" />
-          <path d="M18,-10 L23,-13 M23,-13 L24,-18 M23,-13 L28,-11" stroke={color} strokeWidth="2" strokeLinecap="round" />
-          <path d="M-18,-10 L-23,-13 M-23,-13 L-24,-18 M-23,-13 L-28,-11" stroke={color} strokeWidth="2" strokeLinecap="round" />
-        </g>
-      );
-    case "cd8_t":
-      return (
-        <g>
-          <circle cx="0" cy="0" r="22" fill={`${color}1a`} stroke={color} strokeWidth="2.2" />
-          <circle cx="0" cy="0" r="12" fill={color} opacity="0.84" />
-          <path d="M0,-26 L0,-18 M0,18 L0,26 M-26,0 L-18,0 M18,0 L26,0" stroke={color} strokeWidth="2" strokeLinecap="round" />
-        </g>
-      );
-    case "treg":
-      return (
-        <g>
-          <circle cx="0" cy="0" r="22" fill={`${color}1c`} stroke={color} strokeWidth="2.2" strokeDasharray="4 2" />
-          <circle cx="0" cy="0" r="12" fill={color} opacity="0.84" />
-          <rect x="-5" y="-5" width="3.5" height="10" rx="1" fill="#ffffff" />
-          <rect x="1.5" y="-5" width="3.5" height="10" rx="1" fill="#ffffff" />
-        </g>
-      );
-    case "mdsc":
-      return (
-        <g>
-          <polygon
-            points="0,-24 20,-12 22,12 0,24 -22,12 -20,-12"
-            fill={`${color}1c`}
-            stroke={color}
-            strokeWidth="2.1"
-          />
-          <circle cx="0" cy="0" r="9.5" fill="none" stroke={color} strokeWidth="4.2" opacity="0.85" />
-        </g>
-      );
-    case "target_cell":
-      return (
-        <g>
-          <path
-            d="M-23,-12 L-8,-23 L14,-20 L25,-4 L19,17 L-3,24 L-22,14 Z"
-            fill="#f1f5f9"
-            stroke={color}
-            strokeWidth="2.3"
-            strokeLinejoin="round"
-          />
-          <ellipse cx="0" cy="1" rx="10" ry="8" fill={color} opacity="0.72" />
-          <rect x="19" y="-11" width="7" height="4" rx="1.5" fill="#dc2626" />
-          <rect x="-26" y="-5" width="7" height="4" rx="1.5" fill="#2563eb" />
-        </g>
-      );
-    default:
-      return (
-        <g>
-          <circle cx="0" cy="0" r="22" fill={`${color}1c`} stroke={color} strokeWidth="2.2" />
-          <circle cx="0" cy="0" r="12.5" fill={color} opacity="0.86" />
-          <path d="M0,-6 L2,-1 L7,-1 L3,2 L4,7 L0,4 L-4,7 L-3,2 L-7,-1 L-2,-1 Z" fill="#ffffff" />
-        </g>
-      );
-  }
+function renderCellGlyph(cellId: string, color: string, uid = "main") {
+  return <ImmuneCellGlyph cellId={cellId} color={color} uid={uid} />;
 }
 
 export function ImmunologyWorkbench({
@@ -393,7 +261,7 @@ export function ImmunologyWorkbench({
             <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
               <ArrowLeft size={13} />
               <span>
-                {pick("切回通用細胞（14 胞內路徑）", "Back to Generic Cell (14 Pathways)")}
+                {pick("切回通用細胞（18 胞內路徑）", "Back to Generic Cell (18 Pathways)")}
               </span>
             </span>
           </button>
@@ -938,7 +806,7 @@ export function ImmunologyWorkbench({
                         stroke={isSelected ? cell.color : "#cbd5e1"}
                         strokeWidth={isSelected ? "2.4" : "1.4"}
                       />
-                      {renderCellGlyph(cell.id, cell.color)}
+                      {renderCellGlyph(cell.id, cell.color, "net")}
 
                       <g transform="translate(0, 41)">
                         <rect
@@ -1115,7 +983,7 @@ export function ImmunologyWorkbench({
                   >
                     <div className="imm-atlas-card-top">
                       <svg viewBox="-34 -34 68 68" className="imm-mini-glyph" aria-hidden="true">
-                        {renderCellGlyph(cell.id, cell.color)}
+                        {renderCellGlyph(cell.id, cell.color, "atlas")}
                       </svg>
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div className="imm-atlas-card-badges">
@@ -1300,7 +1168,7 @@ export function ImmunologyWorkbench({
                   >
                     <div className="imm-atlas-card-top">
                       <svg viewBox="-34 -34 68 68" className="imm-mini-glyph" aria-hidden="true">
-                        {renderCellGlyph(ct.baseCellId, ct.color)}
+                        {renderCellGlyph(ct.baseCellId, ct.color, `ther-${ct.id}`)}
                       </svg>
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div className="imm-atlas-card-badges">
@@ -1599,7 +1467,7 @@ export function ImmunologyWorkbench({
               <div className="imm-detail-hero">
                 <div style={{ display: "flex", alignItems: "center", gap: 11 }}>
                   <svg viewBox="-34 -34 68 68" className="imm-mini-glyph" aria-hidden="true">
-                    {renderCellGlyph(selectedCell.id, selectedCell.color)}
+                    {renderCellGlyph(selectedCell.id, selectedCell.color, "insp")}
                   </svg>
                   <div style={{ minWidth: 0 }}>
                     <div className="imm-atlas-card-badges">

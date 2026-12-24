@@ -106,6 +106,26 @@ const PATHWAY_REFERENCES: Array<{
     primaryRef: "KEGG Protein processing in ER (hsa04141)",
     url: "https://www.genome.jp/pathway/hsa04141",
   },
+  {
+    pathway: "鐵死亡 (Ferroptosis)",
+    primaryRef: "KEGG Ferroptosis (hsa04216) / CST Ferroptosis",
+    url: "https://www.genome.jp/pathway/hsa04216",
+  },
+  {
+    pathway: "壞死性凋亡 / 細胞焦亡",
+    primaryRef: "KEGG Necroptosis (hsa04217) / CST Necrotic Cell Death",
+    url: "https://www.genome.jp/pathway/hsa04217",
+  },
+  {
+    pathway: "細胞衰老與 SASP",
+    primaryRef: "KEGG Cellular senescence (hsa04218) / CST Senescence",
+    url: "https://www.genome.jp/pathway/hsa04218",
+  },
+  {
+    pathway: "DNA 損傷修復與合成致死 (DDR)",
+    primaryRef: "KEGG Homologous recombination (hsa03440) / CST DDR",
+    url: "https://www.genome.jp/pathway/hsa03440",
+  },
 ];
 
 const INFRA_REFERENCES = [
