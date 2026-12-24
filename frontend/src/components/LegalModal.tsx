@@ -144,6 +144,11 @@ const INFRA_REFERENCES = [
     desc: "NK 細胞激活性受體（ITAM）與抑制性受體（ITIM）分類與分子清單參考（本平台圖解皆為原創重繪向量 SVG）",
     url: "https://www.cusabio.cn/receptor/NK-cell-Receptor.html",
   },
+  {
+    name: "Lee et al., Molecular Therapy (Cell Press, 2024)",
+    desc: "PD-L1: From cancer immunotherapy to therapeutic implications in multiple disorders — 經典／非經典 PD-L1（Intrinsic PD-1、核內 nPD-L1、sPD-L1、外泌體 exoPD-L1）與跨疾病綜述來源",
+    url: "https://doi.org/10.1016/j.ymthe.2024.09.026",
+  },
 ];
 
 export function LegalModal({

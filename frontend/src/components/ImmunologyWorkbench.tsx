@@ -38,6 +38,7 @@ import {
   CellReceptorBlueprint,
   HematopoiesisTreeDiagram,
 } from "./ImmunologyDiagrams";
+import { Pdl1ReviewPanel } from "./Pdl1ReviewPanel";
 
 interface ImmunologyWorkbenchProps {
   onBackToGenericCell: () => void;
@@ -45,7 +46,7 @@ interface ImmunologyWorkbenchProps {
   onOpenLegal?: (tab: LegalTab) => void;
 }
 
-type ImmuneCenterView = "network" | "atlas" | "therapy";
+type ImmuneCenterView = "network" | "atlas" | "therapy" | "pdl1";
 
 const BRANCH_GROUPS: Array<{
   id: ImmuneBranch;
@@ -590,6 +591,17 @@ export function ImmunologyWorkbench({
             >
               <FlaskConical size={14} />
               <span>{pick("細胞治療與辨認", "Cell Therapy & ID")}</span>
+            </button>
+            <button
+              id="imm-tab-pdl1"
+              type="button"
+              role="tab"
+              aria-selected={centerView === "pdl1"}
+              className={`imm-view-tab ${centerView === "pdl1" ? "active" : ""}`}
+              onClick={() => setCenterView("pdl1")}
+            >
+              <Sparkles size={14} />
+              <span>{pick("PD-L1 全機制", "PD-L1 Deep Dive")}</span>
             </button>
           </div>
 
@@ -1397,6 +1409,13 @@ export function ImmunologyWorkbench({
               })}
             </div>
           </div>
+        )}
+
+        {/* ==================== VIEW D: PD-L1 / PD-1 CANONICAL & NON-CANONICAL DEEP DIVE ==================== */}
+        {centerView === "pdl1" && (
+          <Pdl1ReviewPanel
+            onOpenIntracellularPathway={onOpenIntracellularPathway}
+          />
         )}
       </main>
 

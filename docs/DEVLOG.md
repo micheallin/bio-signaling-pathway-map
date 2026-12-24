@@ -4,6 +4,20 @@
 
 ---
 
+## 2026-12-24 — v4.4：新增「PD-L1 / PD-1 全機制專題圖解」（依據 Molecular Therapy / Cell Press 2024 綜述）
+
+### 本次新增與變更
+- **原創互動式 PD-L1 全機制專題面板（[`Pdl1ReviewPanel.tsx`](../frontend/src/components/Pdl1ReviewPanel.tsx)）**：
+  - 依據 Lee et al., *Molecular Therapy* (Cell Press, 2024; 32(12): 4235–4255, `10.1016/j.ymthe.2024.09.026`) 重新繪製 4 大核心機制向量圖：
+    1. **經典 `mPD-L1 → PD-1`**：SHP-1/2 去磷酸化 TCR 導致 T 細胞耗竭與 FDA 核准抗體阻斷。
+    2. **腫瘤內在 `Intrinsic PD-1`**：YB-1 穩定 PD-1 mRNA；在 NSCLC/CRC 抑癌（解釋超進展 HPD 風險）vs. 在黑色素瘤（mTOR-S6）與 TNBC（MAPK/AKT）促癌。
+    3. **核內 `nPD-L1` 轉錄調控**：HDAC2 Lys263 去乙醯化 → HIP1R/AP2B1/Clathrin 內吞 → Vimentin/Importin 入核 → 四大轉錄軸（Sp1/Gas6、STAT3/PD-L2-VISTA-B7-H3、缺氧 GSDMC 凋亡轉焦亡 ICD、EGR1 血管新生）。
+    4. **分泌型 `sPD-L1` & 外泌體 `exoPD-L1`**：MMP/ADAM 切割與 PD-L1-vInt4 誘餌抗藥、ERK→HRS / Ca²⁺→ALIX 外泌體打包與液態切片指標。
+  - 完整整理 **5 大非癌疾病領域**（老化 SASP、AD/PD、中風/MS、IPF/COPD、HBV/HCV/HIV/COVID-19/敗血症/TB 含 35× TB 活化警訊），並串接 SignalingMap 對應胞內路徑（`JAK/STAT`、`EGFR/MAPK`、`PI3K/AKT/mTOR`、`Wnt/β-catenin`、`NF-κB`、`AMPK/自噬`）一鍵模擬。
+- **整合至免疫研究支線第 4 分頁（`PD-L1 全機制` / `PD-L1 Deep Dive`）並補齊來源引用（[`LegalModal.tsx`](../frontend/src/components/LegalModal.tsx)）**。
+
+---
+
 ## 2026-12-24 — v4.3：補齊免疫圖鑑經典視覺圖解（12 細胞表面受體結構圖 ＋ 造血分化譜系圖）
 
 ### 本次新增與變更
