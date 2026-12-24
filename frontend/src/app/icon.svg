@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="SignalingMap">
+  <defs>
+    <linearGradient id="smBrandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#149187"/>
+      <stop offset="55%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#0b5c56"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#smBrandGrad)"/>
+  <path
+    d="M11 32 H18.5 L24.2 15.5 L33.5 48.5 L40.5 25 L45 32 H53"
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="4.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="53" cy="32" r="3.4" fill="#99f6e4"/>
+</svg>

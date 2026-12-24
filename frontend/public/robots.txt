@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://micheallin.github.io/bio-signaling-pathway-map/sitemap.xml
