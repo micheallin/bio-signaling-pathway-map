@@ -689,22 +689,22 @@ export function ImmunologyWorkbench({
 
                 {/* Biological Spatial Zones */}
                 <rect x="18" y="18" width="256" height="644" rx="18" fill="rgba(15, 118, 110, 0.05)" stroke="rgba(15, 118, 110, 0.2)" strokeDasharray="6 5" />
-                <text x="34" y="42" fontSize="12" fontWeight="700" fill="#0f766e">
+                <text x="32" y="40" fontSize="11.5" fontWeight="700" fill="#0f766e">
                   {pick("先天防線（發炎組織前線）", "Innate Frontline (Inflamed Tissue)")}
                 </text>
 
                 <rect x="292" y="18" width="256" height="644" rx="18" fill="rgba(217, 119, 6, 0.045)" stroke="rgba(217, 119, 6, 0.22)" strokeDasharray="6 5" />
-                <text x="308" y="42" fontSize="12" fontWeight="700" fill="#b45309">
+                <text x="306" y="40" fontSize="11.5" fontWeight="700" fill="#b45309">
                   {pick("情報橋接 / 標靶中心 / NK 巡邏", "APC Bridge / Target Hub / NK Patrol")}
                 </text>
 
                 <rect x="566" y="18" width="396" height="392" rx="18" fill="rgba(37, 99, 235, 0.045)" stroke="rgba(37, 99, 235, 0.2)" strokeDasharray="6 5" />
-                <text x="582" y="42" fontSize="12" fontWeight="700" fill="#1d4ed8">
+                <text x="582" y="40" fontSize="11.5" fontWeight="700" fill="#1d4ed8">
                   {pick("後天免疫（淋巴結啟動 & 效應部隊）", "Adaptive Immunity (Lymph Node & Effectors)")}
                 </text>
 
                 <rect x="566" y="424" width="396" height="238" rx="18" fill="rgba(124, 58, 237, 0.05)" stroke="rgba(124, 58, 237, 0.22)" strokeDasharray="6 5" />
-                <text x="582" y="448" fontSize="12" fontWeight="700" fill="#6d28d9">
+                <text x="582" y="446" fontSize="11.5" fontWeight="700" fill="#6d28d9">
                   {pick("免疫煞車系統 & 腫瘤抑制微環境", "Immune Checkpoints & Suppressive TME")}
                 </text>
 
@@ -862,6 +862,10 @@ export function ImmunologyWorkbench({
                     selectedEdge &&
                     (selectedEdge.source === cell.id || selectedEdge.target === cell.id);
                   const dimmed = !isInScenario && !isSelected && !isEdgeEndpoint;
+                  const nodeLabel = cellShort(cell);
+                  const nodePillW = isEn
+                    ? Math.min(146, Math.max(96, nodeLabel.length * 6.8 + 18))
+                    : Math.min(136, Math.max(96, nodeLabel.length * 10.2 + 16));
 
                   return (
                     <g
@@ -895,9 +899,9 @@ export function ImmunologyWorkbench({
 
                       <g transform="translate(0, 41)">
                         <rect
-                          x="-60"
+                          x={-nodePillW / 2}
                           y="-11"
-                          width="120"
+                          width={nodePillW}
                           height="22"
                           rx="11"
                           fill={isSelected ? "#14202b" : "rgba(255,255,255,0.95)"}
@@ -907,11 +911,11 @@ export function ImmunologyWorkbench({
                         <text
                           textAnchor="middle"
                           dominantBaseline="central"
-                          fontSize="10.8"
+                          fontSize="10.6"
                           fontWeight="700"
                           fill={isSelected ? "#ffffff" : "#0f172a"}
                         >
-                          {cellShort(cell)}
+                          {nodeLabel}
                         </text>
                       </g>
                     </g>

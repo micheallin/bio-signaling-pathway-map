@@ -441,7 +441,12 @@ export function InteractiveCellStage({
             filter="url(#softDrop)"
             className="cell-hit-part"
             onMouseEnter={() =>
-              setHoverTip({ text: "細胞質 Cytoplasm", sub: "激酶磷酸化與煞車戰場", x: 560, y: 360 })
+              setHoverTip({
+                text: pick("細胞質 Cytoplasm", "Cytoplasm"),
+                sub: pick("激酶磷酸化與煞車戰場", "Kinase phosphorylation & signaling hub"),
+                x: 560,
+                y: 360,
+              })
             }
             onMouseLeave={() => setHoverTip(null)}
             onClick={(e) => {
@@ -458,7 +463,12 @@ export function InteractiveCellStage({
             strokeWidth={selectedOrganelle === "cytoskeleton" ? 2.6 : 1.5}
             opacity={selectedOrganelle === "cytoskeleton" ? 0.95 : 0.55}
             onMouseEnter={() =>
-              setHoverTip({ text: "細胞骨架 Cytoskeleton", sub: "RhoA → ROCK1 重組與 EMT", x: 515, y: 170 })
+              setHoverTip({
+                text: pick("細胞骨架 Cytoskeleton", "Cytoskeleton"),
+                sub: pick("RhoA → ROCK1 重組與 EMT", "RhoA → ROCK1 remodeling & EMT"),
+                x: 515,
+                y: 170,
+              })
             }
             onMouseLeave={() => setHoverTip(null)}
             onClick={(e) => {
@@ -484,8 +494,8 @@ export function InteractiveCellStage({
             opacity={selectedOrganelle === "er" ? 1 : 0.85}
             onMouseEnter={() =>
               setHoverTip({
-                text: "內質網 Endoplasmic Reticulum",
-                sub: "ER Stress / UPR：BiP 釋放 IRE1α / PERK / ATF6",
+                text: pick("內質網 Endoplasmic Reticulum", "Endoplasmic Reticulum (ER)"),
+                sub: pick("ER Stress / UPR：BiP 釋放 IRE1α / PERK / ATF6", "ER Stress / UPR: BiP releases IRE1α / PERK / ATF6"),
                 x: 292,
                 y: 342,
               })
@@ -517,7 +527,12 @@ export function InteractiveCellStage({
             id="organelle-endosome"
             className="cell-hit-part"
             onMouseEnter={() =>
-              setHoverTip({ text: "內體與囊泡 Endosome", sub: "SARA (ZFYVE9) 遞送 SMAD2/3", x: 545, y: 270 })
+              setHoverTip({
+                text: pick("內體與囊泡 Endosome", "Endosomes & Vesicles"),
+                sub: pick("SARA (ZFYVE9) 遞送 SMAD2/3", "SARA (ZFYVE9) delivers SMAD2/3"),
+                x: 545,
+                y: 270,
+              })
             }
             onMouseLeave={() => setHoverTip(null)}
             onClick={(e) => {
@@ -544,7 +559,12 @@ export function InteractiveCellStage({
             id="organelle-mitochondria"
             className="cell-hit-part"
             onMouseEnter={() =>
-              setHoverTip({ text: "粒線體 Mitochondria", sub: "ATP 供能與 BCL2 抗凋亡守門", x: 565, y: 365 })
+              setHoverTip({
+                text: pick("粒線體 Mitochondria", "Mitochondria"),
+                sub: pick("ATP 供能與 BCL2 抗凋亡守門", "ATP production & BCL2/BAX apoptosis gate"),
+                x: 565,
+                y: 365,
+              })
             }
             onMouseLeave={() => setHoverTip(null)}
             onClick={(e) => {
@@ -576,7 +596,12 @@ export function InteractiveCellStage({
             id="organelle-nucleus"
             className="cell-hit-part"
             onMouseEnter={() =>
-              setHoverTip({ text: "細胞核 Nucleus", sub: "轉錄因子入核開啟目標基因", x: 370, y: 295 })
+              setHoverTip({
+                text: pick("細胞核 Nucleus", "Nucleus"),
+                sub: pick("轉錄因子入核開啟目標基因", "Transcription factors activate target genes"),
+                x: 370,
+                y: 295,
+              })
             }
             onMouseLeave={() => setHoverTip(null)}
             onClick={(e) => {
@@ -605,7 +630,7 @@ export function InteractiveCellStage({
             <circle cx="364" cy="292" r="24" fill="url(#nucleolusFill)" />
             {showLabels && (
               <text x="372" y="346" textAnchor="middle" fontSize="12" fontWeight="700" fill="#31206b">
-                細胞核 Nucleus
+                {pick("細胞核 Nucleus", "Nucleus")}
               </text>
             )}
           </g>
@@ -648,8 +673,8 @@ export function InteractiveCellStage({
             className="cell-hit-part"
             onMouseEnter={() =>
               setHoverTip({
-                text: "細胞膜 Plasma Membrane",
-                sub: "點擊展開膜上所有受體與轉接蛋白",
+                text: pick("細胞膜 Plasma Membrane", "Plasma Membrane"),
+                sub: pick("點擊展開膜上所有受體與轉接蛋白", "Click to expand membrane receptors & adaptors"),
                 x: 645,
                 y: 448,
               })
@@ -685,8 +710,13 @@ export function InteractiveCellStage({
             const wobble = 1 + 0.018 * Math.sin(rad * 3 + 0.6) + 0.012 * Math.cos(rad * 5);
             const rx = cx + Math.cos(rad) * 258 * wobble;
             const ry = cy + Math.sin(rad) * 204 * wobble;
-            const lx = cx + Math.cos(rad) * 324 * wobble;
+            const rawLx = cx + Math.cos(rad) * 324 * wobble;
             const ly = cy + Math.sin(rad) * 246 * wobble;
+            const rLabel = isEn ? r.labelEn ?? r.label : r.label;
+            const pillW = isEn
+              ? Math.max(106, Math.min(164, rLabel.length * 7.2 + 30))
+              : Math.max(106, Math.min(148, rLabel.length * 9.5 + 26));
+            const lx = Math.max(pillW / 2 + 8, Math.min(832 - pillW / 2, rawLx));
 
             return (
               <g
@@ -695,8 +725,8 @@ export function InteractiveCellStage({
                 className="cell-receptor-btn"
                 onMouseEnter={() =>
                   setHoverTip({
-                    text: `${r.label} 受體`,
-                    sub: "點擊立即展開整條訊息傳遞路線圖 →",
+                    text: isEn ? `${rLabel} Receptor` : `${r.label} 受體`,
+                    sub: pick("點擊立即展開整條訊息傳遞路線圖 →", "Click to open full signaling cascade →"),
                     x: rx,
                     y: ry - 26,
                   })
@@ -736,9 +766,9 @@ export function InteractiveCellStage({
                 {showLabels && (
                   <g transform={`translate(${lx}, ${ly})`}>
                     <rect
-                      x="-58"
+                      x={-pillW / 2}
                       y="-14"
-                      width="116"
+                      width={pillW}
                       height="28"
                       rx="14"
                       fill="#ffffff"
@@ -746,15 +776,15 @@ export function InteractiveCellStage({
                       strokeWidth="1.6"
                       filter="url(#softDrop)"
                     />
-                    <circle cx="-44" cy="0" r="4.5" fill={r.color} />
+                    <circle cx={-pillW / 2 + 14} cy="0" r="4.5" fill={r.color} />
                     <text
-                      x="-34"
+                      x={-pillW / 2 + 24}
                       y="4"
-                      fontSize="11.5"
+                      fontSize="11.2"
                       fontWeight="700"
                       fill="#14202b"
                     >
-                      {isEn ? r.labelEn ?? r.label : r.label}
+                      {rLabel}
                     </text>
                   </g>
                 )}
@@ -763,43 +793,50 @@ export function InteractiveCellStage({
           })}
 
           {/* Dark Slate Hover Tooltip Pill (Inspired by Slice into a cell) */}
-          {hoverTip && (
-            <g
-              transform={`translate(${Math.min(720, Math.max(120, hoverTip.x))}, ${Math.max(38, hoverTip.y)})`}
-              pointerEvents="none"
-            >
-              <rect
-                x="-108"
-                y="-26"
-                width="216"
-                height={hoverTip.sub ? 42 : 28}
-                rx="10"
-                fill="#14202b"
-                fillOpacity="0.93"
-              />
-              <text
-                x="0"
-                y="-8"
-                textAnchor="middle"
-                fontSize="12"
-                fontWeight="700"
-                fill="#ffffff"
+          {hoverTip && (() => {
+            const longest = Math.max(hoverTip.text.length, hoverTip.sub?.length ?? 0);
+            const tipW = isEn
+              ? Math.max(216, Math.min(340, longest * 6.8 + 28))
+              : Math.max(216, Math.min(310, longest * 11 + 28));
+            const tipX = Math.min(832 - tipW / 2, Math.max(tipW / 2 + 8, hoverTip.x));
+            return (
+              <g
+                transform={`translate(${tipX}, ${Math.max(38, hoverTip.y)})`}
+                pointerEvents="none"
               >
-                {hoverTip.text}
-              </text>
-              {hoverTip.sub && (
+                <rect
+                  x={-tipW / 2}
+                  y="-26"
+                  width={tipW}
+                  height={hoverTip.sub ? 42 : 28}
+                  rx="10"
+                  fill="#14202b"
+                  fillOpacity="0.93"
+                />
                 <text
                   x="0"
-                  y="9"
+                  y="-8"
                   textAnchor="middle"
-                  fontSize="10.5"
-                  fill="#cbd5e1"
+                  fontSize="12"
+                  fontWeight="700"
+                  fill="#ffffff"
                 >
-                  {hoverTip.sub}
+                  {hoverTip.text}
                 </text>
-              )}
-            </g>
-          )}
+                {hoverTip.sub && (
+                  <text
+                    x="0"
+                    y="9"
+                    textAnchor="middle"
+                    fontSize="10.5"
+                    fill="#cbd5e1"
+                  >
+                    {hoverTip.sub}
+                  </text>
+                )}
+              </g>
+            );
+          })()}
         </svg>
       </div>
 

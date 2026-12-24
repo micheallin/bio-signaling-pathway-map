@@ -70,38 +70,52 @@ export function Header({
         <button
           id="nav-cell-stage"
           type="button"
-          className={`organ-tab ${isGenericMode ? "active" : ""}`}
+          className={`organ-tab hover-reveal-btn ${isGenericMode ? "active" : ""}`}
           onClick={onGoCell}
+          title={pick("通用細胞本體 — 點胞器與膜受體", "Generic Cell — Interactive Organelles & Receptors")}
         >
           <Dna size={14} />
-          <span>{pick("通用細胞本體", "Generic Cell")}</span>
+          <span className="reveal-label-wrap">
+            <span className="reveal-short">{pick("通用細胞", "Cell")}</span>
+            <span className="reveal-full">{pick("通用細胞本體", "Generic Cell")}</span>
+          </span>
         </button>
 
         <button
           id="nav-immunology-branch"
           type="button"
-          className={`organ-tab organ-tab-imm ${centerMode === "immunology" ? "active" : ""}`}
+          className={`organ-tab organ-tab-imm hover-reveal-btn ${centerMode === "immunology" ? "active" : ""}`}
           onClick={onGoImmunology}
           title={pick(
             "開啟免疫系統研究支線：12 種免疫細胞介紹與誰抓誰／誰找誰互動圖",
-            "Open Immunology Branch: 12 immune cells & cell-cell interaction battlefield"
+            "Immunology Branch — 12 Immune Cells & 28 Cell-Cell Interactions"
           )}
         >
           <Shield size={14} />
-          <span>
-            {pick("免疫研究支線 (12 細胞)", "Immunology (12 Cells)")}
+          <span className="reveal-label-wrap">
+            <span className="reveal-short">{pick("免疫支線", "Immune")}</span>
+            <span className="reveal-full">
+              {pick("免疫研究支線 (12 細胞)", "Immunology (12 Cells)")}
+            </span>
           </span>
         </button>
 
         <button
           id="nav-protein-pool"
           type="button"
-          className={`organ-tab ${centerMode === "pool" ? "active" : ""}`}
+          className={`organ-tab hover-reveal-btn ${centerMode === "pool" ? "active" : ""}`}
           onClick={onGoPool}
+          title={pick(
+            `瀏覽統一蛋白池（共 ${totalPoolProteins} 個蛋白）`,
+            `Browse Unified Protein Pool (${totalPoolProteins} proteins)`
+          )}
         >
           <Database size={13} />
-          <span>
-            {pick(`蛋白池 (${totalPoolProteins})`, `Pool (${totalPoolProteins})`)}
+          <span className="reveal-label-wrap">
+            <span className="reveal-short">{pick("蛋白池", "Pool")}</span>
+            <span className="reveal-full">
+              {pick(`蛋白池 (${totalPoolProteins})`, `Protein Pool (${totalPoolProteins})`)}
+            </span>
           </span>
         </button>
 
@@ -109,7 +123,7 @@ export function Header({
 
         <div className="topbar-breadcrumb" title={contextBreadcrumb}>
           <span className="breadcrumb-dot" />
-          <span>{contextBreadcrumb}</span>
+          <span className="breadcrumb-text">{contextBreadcrumb}</span>
         </div>
       </nav>
 
@@ -155,16 +169,21 @@ export function Header({
           <button
             id="btn-reset-all"
             type="button"
-            className="btn btn-sm"
+            className="btn btn-sm hover-reveal-btn"
             onClick={onResetPerturbations}
             title={pick("將所有基因擾動歸零", "Reset all gene perturbations")}
           >
             <RotateCcw size={13} />
-            <span>
-              {pick(
-                `重設 (${activePerturbationCount})`,
-                `Reset (${activePerturbationCount})`
-              )}
+            <span className="reveal-label-wrap">
+              <span className="reveal-short">
+                {pick(`重設(${activePerturbationCount})`, `${activePerturbationCount}`)}
+              </span>
+              <span className="reveal-full">
+                {pick(
+                  `重設 (${activePerturbationCount})`,
+                  `Reset (${activePerturbationCount})`
+                )}
+              </span>
             </span>
           </button>
         )}
@@ -172,7 +191,7 @@ export function Header({
         <button
           id="btn-legal-info"
           type="button"
-          className="btn btn-sm legal-header-btn"
+          className="btn btn-sm legal-header-btn hover-reveal-btn"
           onClick={onOpenLegal}
           title={pick(
             "檢視路徑資料來源、隱私權政策與研究免責聲明",
@@ -180,8 +199,9 @@ export function Header({
           )}
         >
           <Scale size={13} />
-          <span className="legal-btn-full">
-            {pick("來源與聲明", "Sources & Legal")}
+          <span className="reveal-label-wrap legal-btn-full">
+            <span className="reveal-short">{pick("聲明", "Legal")}</span>
+            <span className="reveal-full">{pick("來源與聲明", "Sources & Legal")}</span>
           </span>
           <span className="legal-btn-short">{pick("聲明", "Info")}</span>
         </button>
@@ -189,7 +209,7 @@ export function Header({
         <button
           id="btn-engine-status"
           type="button"
-          className={`engine-chip ${isRemote ? "connected" : ""}`}
+          className={`engine-chip hover-reveal-btn ${isRemote ? "connected" : ""}`}
           onClick={onOpenEngineTab}
           title={pick(
             "檢視或設定本機 / Google Colab FastAPI 連線",
@@ -198,12 +218,19 @@ export function Header({
         >
           <span className={`status-dot ${isRemote ? "remote" : ""}`} />
           <Server size={13} />
-          <span className="engine-chip-text">
-            {isRemote
-              ? backendHealth?.ready_for_h5ad
-                ? "Colab / FastAPI"
-                : pick("FastAPI 已連線", "FastAPI Online")
-              : pick("內建引擎", "Built-in Engine")}
+          <span className="reveal-label-wrap engine-chip-text">
+            <span className="reveal-short">
+              {isRemote
+                ? "FastAPI"
+                : pick("內建引擎", "Engine")}
+            </span>
+            <span className="reveal-full">
+              {isRemote
+                ? backendHealth?.ready_for_h5ad
+                  ? "Colab / FastAPI"
+                  : pick("FastAPI 已連線", "FastAPI Online")
+                : pick("內建引擎", "Built-in Engine")}
+            </span>
           </span>
         </button>
       </div>

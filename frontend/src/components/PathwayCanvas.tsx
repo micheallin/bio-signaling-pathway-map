@@ -234,16 +234,18 @@ function CanvasInner({
                 type="button"
                 className={`mode-btn ${detailLevel === "core" ? "active" : ""}`}
                 onClick={() => onChangeDetailLevel("core")}
+                title={pick("僅顯示核心主幹路徑（適合新手）", "Show canonical core signaling backbone")}
               >
-                {pick("核心主幹 (新手)", "Core Backbone")}
+                {pick("核心主幹 (新手)", "Core")}
               </button>
               <button
                 id="detail-full"
                 type="button"
                 className={`mode-btn ${detailLevel === "full" ? "active" : ""}`}
                 onClick={() => onChangeDetailLevel("full")}
+                title={pick("展開完整路徑含 Non-SMAD 與跨路徑交會", "Expand full pathway including Non-SMAD & crosstalk")}
               >
-                {pick("完整含 Non-SMAD / 交會", "Full (+ Non-SMAD / Crosstalk)")}
+                {pick("完整含 Non-SMAD / 交會", "Full (+Crosstalk)")}
               </button>
             </div>
           )}
@@ -258,8 +260,9 @@ function CanvasInner({
               type="button"
               className={`mode-btn ${viewMode === "simulation" ? "active" : ""}`}
               onClick={() => onChangeViewMode("simulation")}
+              title={pick("檢視擾動模擬預測結果", "View simulated pathway activity")}
             >
-              {pick("模擬預測", "Simulation")}
+              {pick("模擬預測", "Simulate")}
             </button>
             <button
               id="mode-comparison"
@@ -287,6 +290,7 @@ function CanvasInner({
               className={`mode-btn ${viewMode === "experiment" ? "active" : ""}`}
               onClick={() => onChangeViewMode("experiment")}
               disabled={!hasComparison}
+              title={pick("僅顯示實驗量測 log2FC", "Show observed experimental log2FC only")}
             >
               {pick("實測 log2FC", "Obs log2FC")}
             </button>

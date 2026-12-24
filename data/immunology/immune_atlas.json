@@ -135,8 +135,8 @@
         "ampk_autophagy"
       ],
       "position": {
-        "x": 150,
-        "y": 140
+        "x": 148,
+        "y": 118
       },
       "shortNameEn": "Macrophage",
       "roleNicknameEn": "Tissue-Resident Scavenger & On-Site Dispatcher",
@@ -224,7 +224,7 @@
       ],
       "position": {
         "x": 140,
-        "y": 310
+        "y": 270
       },
       "shortNameEn": "Neutrophil",
       "roleNicknameEn": "First-Wave Rapid-Response Striker",
@@ -302,8 +302,8 @@
         "integrin_fak"
       ],
       "position": {
-        "x": 150,
-        "y": 470
+        "x": 148,
+        "y": 422
       },
       "shortNameEn": "Monocyte",
       "roleNicknameEn": "Circulating Reserve Force (Differentiates in Tissue)",
@@ -380,8 +380,8 @@
         "tnf_nfkb"
       ],
       "position": {
-        "x": 160,
-        "y": 620
+        "x": 155,
+        "y": 574
       },
       "shortNameEn": "Mast Cell",
       "roleNicknameEn": "Mucosal Alarm & IgE Degranulation Trigger",
@@ -1015,8 +1015,8 @@
         "jak_stat"
       ],
       "position": {
-        "x": 700,
-        "y": 545
+        "x": 698,
+        "y": 552
       },
       "shortNameEn": "Treg (FOXP3+)",
       "roleNicknameEn": "Immune Peacekeeper & System-Wide Brake",
@@ -1099,8 +1099,8 @@
         "tgfb_smad"
       ],
       "position": {
-        "x": 870,
-        "y": 465
+        "x": 862,
+        "y": 540
       },
       "shortNameEn": "MDSC",
       "roleNicknameEn": "Tumor Microenvironment Metabolic Roadblock",
