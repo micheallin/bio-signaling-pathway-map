@@ -154,7 +154,23 @@
         "CXCL8 (IL-8)",
         "CCL2 (MCP-1)",
         "IL-10 / TGF-β (M2)"
-      ]
+      ],
+      "cellTherapy": {
+        "canDoZh": "CAR-M（嵌合抗原受體巨噬細胞）：天生擅長鑽入實體腫瘤，可吞噬癌細胞、改寫冷腫瘤微環境（M2→M1）並交叉呈遞抗原喚醒周邊 T 細胞。",
+        "canDoEn": "CAR-M (CAR-Macrophage): naturally infiltrates solid tumors, phagocytoses tumor cells, reprograms M2→M1 TME, and cross-presents antigen to recruit host T cells.",
+        "modalities": [
+          "CAR-M",
+          "M1 Repolarization"
+        ],
+        "identifyMarkers": [
+          "CD45+ CD11b+ CD14+ CD68+",
+          "CD80+ CD86+ HLA-DR+ (M1)",
+          "CD163− CD206− (Low M2)",
+          "CAR+"
+        ],
+        "qcAssaysZh": "吞噬指數流式分析（pHrodo / GFP 腫瘤球）、M1/M2 表面標記比值與促發炎細胞激素（IL-12/TNF-α/CXCL10）。",
+        "qcAssaysEn": "Phagocytosis assay (pHrodo / GFP tumor cells), M1/M2 ratio by FACS, and IL-12 / TNF-α / CXCL10 secretion."
+      }
     },
     {
       "id": "neutrophil",
@@ -241,7 +257,22 @@
         "Elastase",
         "CXCL8",
         "TNF-α"
-      ]
+      ],
+      "cellTherapy": {
+        "canDoZh": "一般不直接做為細胞治療輸注產品，但在細胞治療過程中會影響毒性評估（清淋巴化療後的嗜中性球低下與感染風險，ANC 監測）。",
+        "canDoEn": "Not commonly infused as a cell therapy product, yet clinically critical for toxicity monitoring (post-lymphodepletion neutropenia & ANC recovery).",
+        "modalities": [
+          "ANC Safety Monitor",
+          "TME Biomarker"
+        ],
+        "identifyMarkers": [
+          "CD45+ CD11b+ CD15+ CD66b+",
+          "CD16+ (Mature)",
+          "MPO+ NE+ (NETs)"
+        ],
+        "qcAssaysZh": "臨床追蹤 ANC（絕對嗜中性球計數）與高 NLR（嗜中性球/淋巴球比值）作為不良預後警示。",
+        "qcAssaysEn": "Track ANC recovery post-lymphodepletion and elevated neutrophil-to-lymphocyte ratio (NLR) as a prognostic risk marker."
+      }
     },
     {
       "id": "monocyte",
@@ -318,7 +349,24 @@
         "TNF-α",
         "IL-6",
         "CCL2"
-      ]
+      ],
+      "cellTherapy": {
+        "canDoZh": "臨床細胞治療最常見的「體外原料細胞」：可抽血分離 CD14+ 單核球分化成 CAR-M 巨噬細胞或 moDC 疫苗；但在 CRS 期間也是 IL-6/IL-1β 風暴主謀。",
+        "canDoEn": "Primary autologous starting material: CD14+ monocytes are differentiated ex vivo into CAR-M or moDC vaccines—yet also drive IL-6/IL-1β CRS during CAR-T therapy.",
+        "modalities": [
+          "CAR-M Source",
+          "moDC Source",
+          "CRS Monitor"
+        ],
+        "identifyMarkers": [
+          "CD45+ CD14+ CD16− (Classical)",
+          "CD14dim CD16+ (Non-classical)",
+          "HLA-DR+",
+          "IL-6 / IL-1β (CRS Driver)"
+        ],
+        "qcAssaysZh": "白血球分離術（Leukapheresis）純度檢查；臨床監測 CRS 時追蹤單核球 IL-6 / sCD14 / Ferritin。",
+        "qcAssaysEn": "Leukapheresis CD14+ purity QC; monitor monocyte-derived IL-6, sCD14, and ferritin during CAR-T CRS."
+      }
     },
     {
       "id": "mast",
@@ -398,7 +446,21 @@
         "IL-4",
         "IL-13",
         "Leukotrienes"
-      ]
+      ],
+      "cellTherapy": {
+        "canDoZh": "細胞治療安全辨識的配角：若過敏或藥物／載體引發非特異性活化，需排除類過敏反應與組織胺風暴，避免與 CRS 混淆。",
+        "canDoEn": "Safety differential in cell therapy: rule out IgE/mast-cell–mediated hypersensitivity or anaphylactoid reactions that mimic early CRS.",
+        "modalities": [
+          "Safety Differential"
+        ],
+        "identifyMarkers": [
+          "CD45+ FcεRIα+ c-KIT(CD117)+",
+          "Tryptase+",
+          "Histamine"
+        ],
+        "qcAssaysZh": "急性輸注反應時量測血清 Tryptase 與組織胺，與 CRS 指標（IL-6/CRP/Ferritin）區分。",
+        "qcAssaysEn": "Measure serum tryptase and histamine during acute infusion reactions to differentiate from IL-6/CRP-driven CRS."
+      }
     },
     {
       "id": "dc",
@@ -493,7 +555,23 @@
         "IL-6 / IL-23 (Th17)",
         "IFN-α/β (pDC Antiviral)",
         "CXCL9/10"
-      ]
+      ],
+      "cellTherapy": {
+        "canDoZh": "樹突細胞疫苗（DC Vaccine，如 Sipuleucel-T 或新抗原脈衝 cDC1）：在體外負載腫瘤新抗原後回輸，重新教導患者淋巴結 T 細胞認出腫瘤。",
+        "canDoEn": "DC Vaccines (e.g., neoantigen-pulsed moDC or cDC1): loaded ex vivo with tumor antigens and re-infused to prime endogenous T cells in lymph nodes.",
+        "modalities": [
+          "DC Vaccine",
+          "Neoantigen Priming"
+        ],
+        "identifyMarkers": [
+          "HLA-DR++ CD11c+ CD14−",
+          "CD80+ CD83+ CD86+ (Mature)",
+          "CCR7+ (LN Homing)",
+          "CLEC9A+ XCR1+ (cDC1)"
+        ],
+        "qcAssaysZh": "確認成熟度（CD83+/CD86+）與遷移能力（CCR7 趨化試驗），以及體外共培養 T 細胞 IFN-γ ELISpot 反應。",
+        "qcAssaysEn": "Maturation QC (CD83+/CD86+), CCR7 lymph-node migration assay, and T-cell co-culture IFN-γ ELISpot."
+      }
     },
     {
       "id": "nk",
@@ -583,7 +661,24 @@
         "IFN-γ",
         "TNF-α",
         "CCL5 / XCL1 (Recruits cDC1)"
-      ]
+      ],
+      "cellTherapy": {
+        "canDoZh": "「現成型（Off-the-shelf）」CAR-NK / iPSC-NK 治療：幾乎不會引發嚴重 CRS 或 GVHD，同時保留 Missing-Self 與 ADCC 雙重辨識，彌補腫瘤丟失抗原後的空窗。",
+        "canDoEn": "Off-the-shelf CAR-NK / iPSC-NK therapy: minimal CRS/GVHD risk while retaining natural Missing-Self and ADCC dual targeting against antigen-escaped tumors.",
+        "modalities": [
+          "CAR-NK",
+          "iPSC-NK",
+          "ADCC Combo"
+        ],
+        "identifyMarkers": [
+          "CD45+ CD3− CD56+",
+          "CD16+ (ADCC)",
+          "NKG2D+ NKp46+ DNAM-1+",
+          "CAR+ / KIR− (Mismatch)"
+        ],
+        "qcAssaysZh": "嚴格排除殘留 CD3+ T 細胞（防 GVHD）；測 CD107a 脫顆粒、K562 / 抗原丟失細胞毒殺率與 IFN-γ 分泌。",
+        "qcAssaysEn": "Strict CD3+ T-cell depletion check (prevent GVHD); CD107a degranulation, K562 / antigen-loss target lysis, and IFN-γ ELISA."
+      }
     },
     {
       "id": "target_cell",
@@ -666,7 +761,23 @@
         "TGF-β (Tumor)",
         "VEGF",
         "CCL22 (Recruits Treg)"
-      ]
+      ],
+      "cellTherapy": {
+        "canDoZh": "細胞治療的成敗關鍵在於「辨認靶點與逃脫模式」：腫瘤可能透過丟失靶抗原（CD19−）、下調 MHC-I（躲過 TCR-T）或大量表達 PD-L1/TGF-β 讓治療失效。",
+        "canDoEn": "Determines cell therapy success vs. relapse: tumors evade via target antigen loss (CD19−), MHC-I downregulation (evading TCR-T), or PD-L1/TGF-β shields.",
+        "modalities": [
+          "Antigen Loss Watch",
+          "Dual-Target Strategy"
+        ],
+        "identifyMarkers": [
+          "CD19 / BCMA / HER2 / MSLN",
+          "HLA-A/B/C (MHC-I)",
+          "PD-L1 (CD274)+",
+          "B2M mutation / Loss"
+        ],
+        "qcAssaysZh": "IHC / 多色流式 / 單細胞測序評估靶抗原均質性（Homogeneity）與 B2M/HLA 缺失，決定用單靶點 CAR 或雙靶點（如 CD19/CD22）CAR。",
+        "qcAssaysEn": "IHC, multiparameter FACS, or scRNA-seq for target heterogeneity and B2M/HLA loss to choose single vs. dual-target CARs."
+      }
     },
     {
       "id": "cd4_t",
@@ -763,7 +874,23 @@
         "IL-4 / IL-13 (Th2 IgE)",
         "IL-17A (Th17 Neutrophils)",
         "IL-21 (Tfh B-Cell Help)"
-      ]
+      ],
+      "cellTherapy": {
+        "canDoZh": "與 CD8+ 組成黃金比例（如 1:1 CD4:CD8 CAR-T）提供 IL-2 與維持記憶型持久力；近年也發現細胞毒性 CD4+ CAR-T 可獨立殺傷腫瘤。",
+        "canDoEn": "Paired with CD8+ T cells (e.g., 1:1 CD4:CD8 CAR-T) to supply IL-2 and sustain memory persistence; cytotoxic CD4+ CAR-T subsets can also kill tumors directly.",
+        "modalities": [
+          "CAR-T (Helper/Ratio)",
+          "TCR-T"
+        ],
+        "identifyMarkers": [
+          "CD45+ CD3+ CD4+",
+          "CAR+ / Vβ TCR+",
+          "IL-2+ TNF-α+ IFN-γ+ (Th1)",
+          "CD45RO+ CCR7+ (Tcm)"
+        ],
+        "qcAssaysZh": "細胞內染色（ICS）測 IL-2 / IFN-γ 多功能性（Polyfunctionality），並確認 CD4/CD8 比例穩定。",
+        "qcAssaysEn": "Intracellular cytokine staining (ICS) for IL-2 / IFN-γ polyfunctionality and stable CD4:CD8 product ratio."
+      }
     },
     {
       "id": "cd8_t",
@@ -860,7 +987,25 @@
         "IFN-γ",
         "TNF-α",
         "FasL"
-      ]
+      ],
+      "cellTherapy": {
+        "canDoZh": "細胞治療最核心的殺手底盤：可改造成 CAR-T（免 MHC 直接鎖定表面抗原如 CD19/BCMA）、TCR-T（辨認胞內腫瘤胜肽如 NY-ESO-1/KRAS 突變）或由腫瘤組織擴增成 TIL。",
+        "canDoEn": "Primary cytotoxic chassis for cell therapy: engineered into CAR-T (MHC-independent surface targets like CD19/BCMA), TCR-T (intracellular peptides on MHC-I like NY-ESO-1/mKRAS), or expanded ex vivo as TILs.",
+        "modalities": [
+          "CAR-T",
+          "TCR-T",
+          "TIL"
+        ],
+        "identifyMarkers": [
+          "CD45+ CD3+ CD8+",
+          "CAR+ (anti-idiotype / Whitlow)",
+          "TCF1+ CCR7+ CD45RA+ (Tscm)",
+          "CD107a+ IFN-γ+ GZMB+",
+          "PD-1+ TIM-3+ TOX+ (Exhausted)"
+        ],
+        "qcAssaysZh": "FACS 檢測 CAR 轉導率與記憶型比例（Tscm/Tcm 持久度佳）、CD107a 脫顆粒與即時細胞毒殺試驗（IncuCyte/Luciferase）、VCN 載體拷貝數。",
+        "qcAssaysEn": "FACS for CAR% and memory ratio (Tscm/Tcm favors persistence), CD107a degranulation & killing assays (IncuCyte/luciferase), and VCN copy number QC."
+      }
     },
     {
       "id": "b_cell",
@@ -943,7 +1088,22 @@
         "IgM (Complement Fixation)",
         "IgA (Mucosal Defense)",
         "IgE (Mast Cell Sensitization)"
-      ]
+      ],
+      "cellTherapy": {
+        "canDoZh": "目前獲核准 CAR-T 最成功的靶點戰場（CD19 / BCMA 血液腫瘤與自體免疫 B 細胞清除療法）；同時也是雙特異性抗體（TCE）的目標細胞。",
+        "canDoEn": "Leading clinical target of approved CAR-T (CD19/BCMA for B-cell malignancies and refractory autoimmune diseases) and T-cell engager (TCE) bispecifics.",
+        "modalities": [
+          "CD19/BCMA Target",
+          "Autoimmune Reset"
+        ],
+        "identifyMarkers": [
+          "CD45+ CD19+ CD20+ (B cell)",
+          "BCMA+ CD138+ CD38++ (Plasma)",
+          "CD22+ (Rescue Target)"
+        ],
+        "qcAssaysZh": "治療後 MRD（微量殘留病灶）追蹤 CD19/BCMA 抗原密度，偵測是否出現抗原丟失復發（CD19− relapse）。",
+        "qcAssaysEn": "MRD monitoring of CD19/BCMA antigen density (molecules/cell) to detect antigen-loss relapse early."
+      }
     },
     {
       "id": "treg",
@@ -1031,7 +1191,23 @@
         "TGF-β",
         "IL-35",
         "Adenosine (CD39/CD73)"
-      ]
+      ],
+      "cellTherapy": {
+        "canDoZh": "CAR-Treg / 工程化調節 T 細胞：不是拿來殺癌，而是治療自體免疫疾病與器官移植排斥的「精準煞車藥」，只壓制特定組織的過度發炎。",
+        "canDoEn": "CAR-Treg / engineered Tregs: precision immune brakes for autoimmune disease and organ transplant rejection, suppressing local inflammation without systemic shutdown.",
+        "modalities": [
+          "CAR-Treg",
+          "Polyclonal Treg"
+        ],
+        "identifyMarkers": [
+          "CD4+ CD25++ CD127low",
+          "FOXP3+ HELIOS+",
+          "TSDR Demethylated (Stable)",
+          "CTLA-4+ LAP/GARP+"
+        ],
+        "qcAssaysZh": "必測 TSDR 去甲基化穩定度（防轉變成致病 Th17），以及體外 T 細胞增殖抑制試驗（Suppression assay）。",
+        "qcAssaysEn": "FOXP3 TSDR demethylation (lineage stability against Th17 conversion) and ex vivo T-effector suppression assay."
+      }
     },
     {
       "id": "mdsc",
@@ -1117,7 +1293,23 @@
         "IL-10",
         "TGF-β",
         "VEGF"
-      ]
+      ],
+      "cellTherapy": {
+        "canDoZh": "細胞治療在實體腫瘤的頭號路障之一：透過 ARG1/IDO/ROS 耗竭微環境胺基酸，讓輸注進來的 CAR-T / TIL 很快失能耗竭。",
+        "canDoEn": "Major solid-tumor barrier to cell therapy: depletes arginine/tryptophan via ARG1/IDO/ROS and rapidly exhausts infused CAR-T or TIL products.",
+        "modalities": [
+          "Resistance Biomarker",
+          "Combo Target"
+        ],
+        "identifyMarkers": [
+          "CD11b+ CD33+ HLA-DR−",
+          "CD14+ CD15− (M-MDSC)",
+          "CD14− CD15+ LOX-1+ (PMN-MDSC)",
+          "ARG1+ IDO1+"
+        ],
+        "qcAssaysZh": "輸注前評估患者外周血／腫瘤內 MDSC 比例，判斷是否需要搭配清淋巴預處理（Lymphodepletion）或 CSF1R/ARG1 抑制劑。",
+        "qcAssaysEn": "Pre-infusion blood/tumor MDSC frequency predicts response and guides lymphodepletion or myeloid-targeting combinations."
+      }
     }
   ],
   "interactions": [
@@ -1152,7 +1344,8 @@
       "verbEn": "Antigen Debris Capture by DC",
       "tissueSiteEn": "Infected Tissue / Tumor Bed",
       "mechanismEn": "Tissue-patrolling Dendritic Cells engulf antigen debris and DAMPs from infected or dying tumor cells, triggering maturation and CCR7 upregulation for lymph-node migration.",
-      "labAssayEn": "Fluorescent tumor-debris co-culture + Flow Cytometry for CD11c+ uptake and CD80/CD86/CCR7 upregulation."
+      "labAssayEn": "Fluorescent tumor-debris co-culture + Flow Cytometry for CD11c+ uptake and CD80/CD86/CCR7 upregulation.",
+      "interventionEffects": {}
     },
     {
       "id": "im_target_mphi_capture",
@@ -1183,7 +1376,8 @@
       "verbEn": "Phagocytosis & Sensing (ADCP)",
       "tissueSiteEn": "Infected Tissue / Inflammatory Site",
       "mechanismEn": "Tissue-resident Macrophages sense PAMPs/DAMPs and engulf targets (greatly amplified when IgG-opsonized via FcγR, termed ADCP) while triggering inflammatory alarms.",
-      "labAssayEn": "pHrodo phagocytosis assay + ELISA for Macrophage TNF-α, IL-1β, and IL-6."
+      "labAssayEn": "pHrodo phagocytosis assay + ELISA for Macrophage TNF-α, IL-1β, and IL-6.",
+      "interventionEffects": {}
     },
     {
       "id": "im_mphi_neut_recruit",
@@ -1213,7 +1407,8 @@
       "verbEn": "CXCL8 (IL-8) Rapid Recruitment",
       "tissueSiteEn": "Inflamed Site → Vascular Endothelium",
       "mechanismEn": "Activated Macrophages secrete CXCL8 (IL-8), signaling blood Neutrophils via CXCR1/2 to arrest on endothelium and extravasate into tissue.",
-      "labAssayEn": "Transwell chemotaxis assay, CXCL8 ELISA, and tissue MPO/CD66b immunofluorescence."
+      "labAssayEn": "Transwell chemotaxis assay, CXCL8 ELISA, and tissue MPO/CD66b immunofluorescence.",
+      "interventionEffects": {}
     },
     {
       "id": "im_mphi_mono_recruit",
@@ -1244,7 +1439,8 @@
       "verbEn": "CCL2 (MCP-1) Monocyte Recruitment",
       "tissueSiteEn": "Inflamed Tissue → Bloodstream",
       "mechanismEn": "Macrophages and stressed tissue release CCL2 to summon circulating CCR2+ Classical Monocytes into the site to replenish myeloid effectors.",
-      "labAssayEn": "Serum/supernatant CCL2 ELISA and Flow Cytometry tracking CD14+ CCR2+ infiltration."
+      "labAssayEn": "Serum/supernatant CCL2 ELISA and Flow Cytometry tracking CD14+ CCR2+ infiltration.",
+      "interventionEffects": {}
     },
     {
       "id": "im_mono_mphi_diff",
@@ -1275,7 +1471,8 @@
       "verbEn": "Tissue Differentiation to Macrophage",
       "tissueSiteEn": "Inflamed / Tumor Microenvironment",
       "mechanismEn": "Recruited Monocytes differentiate under local M-CSF / GM-CSF into tissue Macrophages (often polarized into suppressive TAMs within solid tumors).",
-      "labAssayEn": "In vitro M-CSF monocyte differentiation (5–7 days) + Flow Cytometry for CD68/CD80/CD206."
+      "labAssayEn": "In vitro M-CSF monocyte differentiation (5–7 days) + Flow Cytometry for CD68/CD80/CD206.",
+      "interventionEffects": {}
     },
     {
       "id": "im_neut_target_kill",
@@ -1306,7 +1503,8 @@
       "verbEn": "ROS Burst & NETs Clearance",
       "tissueSiteEn": "Acute Inflammatory Frontline",
       "mechanismEn": "Arriving Neutrophils unleash oxidative ROS bursts, elastase, and extracellular DNA chromatin webs (NETs) to trap and kill extracellular microbes and damaged targets.",
-      "labAssayEn": "DCFH-DA ROS burst assay and SYTOX Green / Cit-H3 staining for NETs."
+      "labAssayEn": "DCFH-DA ROS burst assay and SYTOX Green / Cit-H3 staining for NETs.",
+      "interventionEffects": {}
     },
     {
       "id": "im_dc_cd4_present",
@@ -1425,7 +1623,14 @@
       "verbEn": "IL-2 Expansion & DC Licensing Help",
       "tissueSiteEn": "Lymph Node & Inflammatory Site",
       "mechanismEn": "Activated CD4+ Th1 supplies IL-2 for rapid CD8+ CTL proliferation and CD40L-mediated DC licensing to prevent CTL exhaustion and build memory.",
-      "labAssayEn": "Supernatant IL-2 ELISA and CD8+ fold-expansion with vs. without CD4+ T-cell help."
+      "labAssayEn": "Supernatant IL-2 ELISA and CD8+ fold-expansion with vs. without CD4+ T-cell help.",
+      "interventionEffects": {
+        "car_t_infusion": {
+          "status": "boosted",
+          "noteZh": "1:1 CD4/CD8 比例 CAR-T 配方可提供穩定 IL-2 支援，維持 Tscm/Tcm 長期記憶持久度。",
+          "noteEn": "Defined 1:1 CD4:CD8 CAR-T products supply IL-2 support to sustain Tscm/Tcm memory persistence."
+        }
+      }
     },
     {
       "id": "im_cd4_mphi_activate",
@@ -1494,7 +1699,8 @@
       "verbEn": "Th17 (IL-17) Neutrophil Recruitment",
       "tissueSiteEn": "Mucosa & Extracellular Bacterial Site",
       "mechanismEn": "CD4+ Th17 secretes IL-17A/F to induce epithelial/stromal CXCL8 and G-CSF, sustaining heavy Neutrophil recruitment against extracellular bacteria and fungi.",
-      "labAssayEn": "Intracellular cytokine staining (ICS) for CD4+ IL-17A+ and tissue neutrophil counts."
+      "labAssayEn": "Intracellular cytokine staining (ICS) for CD4+ IL-17A+ and tissue neutrophil counts.",
+      "interventionEffects": {}
     },
     {
       "id": "im_b_cd4_present",
@@ -1526,7 +1732,8 @@
       "verbEn": "BCR Capture → MHC-II Verification to Tfh",
       "tissueSiteEn": "Lymph Node T-B Border / Germinal Center",
       "mechanismEn": "B cells capture intact native antigen via BCR, internalize and process it, then present peptides on MHC-II to cognate CD4+ Tfh for authorization.",
-      "labAssayEn": "Flow Cytometry of Germinal Center B cells (GL7+ Fas+) and Tfh (CXCR5+ PD-1+)."
+      "labAssayEn": "Flow Cytometry of Germinal Center B cells (GL7+ Fas+) and Tfh (CXCR5+ PD-1+).",
+      "interventionEffects": {}
     },
     {
       "id": "im_cd4_b_help",
@@ -1559,7 +1766,8 @@
       "verbEn": "CD40L + IL-4/21 → Antibody Production",
       "tissueSiteEn": "Lymph Node Germinal Center",
       "mechanismEn": "Tfh delivers CD40L–CD40 and IL-21/IL-4 to license B-cell affinity maturation, class switching (IgM→IgG or Th2 IL-4→IgE), and Plasma cell differentiation.",
-      "labAssayEn": "Antigen-specific IgG/IgE ELISA and ELISpot counting CD138+ antibody-secreting Plasma cells."
+      "labAssayEn": "Antigen-specific IgG/IgE ELISA and ELISpot counting CD138+ antibody-secreting Plasma cells.",
+      "interventionEffects": {}
     },
     {
       "id": "im_b_target_opsonize",
@@ -1590,7 +1798,8 @@
       "verbEn": "Secrete IgG to Neutralize & Tag Target",
       "tissueSiteEn": "Blood & Tissue Microenvironment",
       "mechanismEn": "Plasma-cell IgG antibodies coat viral or tumor surface antigens, neutralizing entry while exposing Fc tails as beacons for NK (ADCC) and Macrophage (ADCP) clearance.",
-      "labAssayEn": "Antibody binding Flow Cytometry, viral neutralization (PRNT), and CDC assays."
+      "labAssayEn": "Antibody binding Flow Cytometry, viral neutralization (PRNT), and CDC assays.",
+      "interventionEffects": {}
     },
     {
       "id": "im_b_nk_adcc",
@@ -1620,7 +1829,8 @@
       "verbEn": "IgG Fc Triggers NK Killing (ADCC)",
       "tissueSiteEn": "Tissue / Tumor Lesion",
       "mechanismEn": "NK cell CD16 (FcγRIIIa) engages Fc tails of target-bound IgG antibodies to trigger Antibody-Dependent Cellular Cytotoxicity (ADCC)—the core mechanism of clinical mAbs like Rituximab and Trastuzumab.",
-      "labAssayEn": "ADCC cytotoxicity assay (Target + mAb + NK cells, measuring LDH or Calcein release)."
+      "labAssayEn": "ADCC cytotoxicity assay (Target + mAb + NK cells, measuring LDH or Calcein release).",
+      "interventionEffects": {}
     },
     {
       "id": "im_b_mphi_adcp",
@@ -1650,7 +1860,8 @@
       "verbEn": "IgG Opsonization Guides Macrophage (ADCP)",
       "tissueSiteEn": "Tissue, Spleen & Liver Clearance Zones",
       "mechanismEn": "IgG-coated pathogens or tumor cells are gripped by Macrophage Fcγ receptors and rapidly engulfed via Antibody-Dependent Cellular Phagocytosis (ADCP).",
-      "labAssayEn": "Flow Cytometry ADCP phagocytosis assay (fluorescent targets + mAb + macrophages)."
+      "labAssayEn": "Flow Cytometry ADCP phagocytosis assay (fluorescent targets + mAb + macrophages).",
+      "interventionEffects": {}
     },
     {
       "id": "im_b_mast_ige",
@@ -1680,7 +1891,8 @@
       "verbEn": "IgE Arms & Sensitizes Mast Cells",
       "tissueSiteEn": "Skin, Airway & Gut Mucosa",
       "mechanismEn": "Th2 (IL-4)-driven B-cell IgE binds tightly to high-affinity FcεRI on Mast cells (sensitization); re-exposure to allergen crosslinks IgE and triggers instant degranulation.",
-      "labAssayEn": "Serum total/specific IgE ELISA and Basophil Activation Test (BAT / CD63)."
+      "labAssayEn": "Serum total/specific IgE ELISA and Basophil Activation Test (BAT / CD63).",
+      "interventionEffects": {}
     },
     {
       "id": "im_mast_neut_recruit",
@@ -1710,7 +1922,8 @@
       "verbEn": "Degranulation (Histamine/TNF) Alarm",
       "tissueSiteEn": "Mucosal Allergic Inflammation Site",
       "mechanismEn": "Mast cell degranulation releases Histamine (rapid vascular dilation/leak) plus TNF-α and LTB4 to summon Neutrophils and eosinophils into the site.",
-      "labAssayEn": "β-Hexosaminidase release assay, Histamine / Tryptase ELISA."
+      "labAssayEn": "β-Hexosaminidase release assay, Histamine / Tryptase ELISA.",
+      "interventionEffects": {}
     },
     {
       "id": "im_cd8_target_kill",
@@ -1761,6 +1974,16 @@
           "status": "blocked",
           "noteZh": "M2 巨噬細胞與 MDSC 聯手斷糧壓制，CD8+ CTL 毒殺力大幅下降。",
           "noteEn": "M2 TAMs & MDSCs starve and suppress CTLs, sharply reducing killing efficiency."
+        },
+        "car_t_infusion": {
+          "status": "boosted",
+          "noteZh": "CAR-T 透過 scFv 直接辨認表面抗原，繞過 MHC-I 限制並大幅提升穿孔素／顆粒酶處決效率！",
+          "noteEn": "CAR-T bypasses MHC-I via scFv antigen binding, sharply boosting perforin/granzyme killing!"
+        },
+        "antigen_loss": {
+          "status": "blocked",
+          "noteZh": "單一靶抗原脫落（如 CD19− 復發）會讓單靶點 CAR-T 失去抓手，建議改用雙靶點 CAR 或 NK 補刀。",
+          "noteEn": "Loss of the target antigen (e.g., CD19− relapse) blinds single-target CAR-T; switch to dual-target CAR or NK backup."
         }
       },
       "verbEn": "MHC-I Recognition → Perforin/FasL Kill",
@@ -1806,6 +2029,11 @@
           "status": "blocked",
           "noteZh": "腫瘤微環境的 TGF-β 與 MDSC 壓低 NK 的 NKG2D，削弱補刀力。",
           "noteEn": "Tumor TGF-β and MDSCs downregulate NK NKG2D, blunting backup killing."
+        },
+        "antigen_loss": {
+          "status": "boosted",
+          "noteZh": "CAR-NK / 內源性 NK 可透過 NKG2D/NKp46 與 Missing-Self 多重受體補刀抗原脫落腫瘤！",
+          "noteEn": "NK / CAR-NK cells rescue antigen-loss tumors through NKG2D/NKp46 and Missing-Self recognition!"
         }
       },
       "verbEn": "Missing-Self (MHC-I Loss) Backup Kill",
@@ -1842,7 +2070,8 @@
       "verbEn": "XCL1 / CCL5 Recruits cDC1 to Tumor",
       "tissueSiteEn": "Tumor Microenvironment & Early Viral Site",
       "mechanismEn": "NK cells also act as tumor recruiters: secreting XCL1, CCL5, and FLT3L draws cross-presenting cDC1 into tumors, converting 'cold' tumors into 'hot' inflamed tumors.",
-      "labAssayEn": "scRNA-seq cell-cell communication analysis for NK–cDC1 (FLT3LG/XCL1–XCR1)."
+      "labAssayEn": "scRNA-seq cell-cell communication analysis for NK–cDC1 (FLT3LG/XCL1–XCR1).",
+      "interventionEffects": {}
     },
     {
       "id": "im_target_cd8_pd1",
@@ -2320,6 +2549,39 @@
         "③ Downstream Shield: Treg TGF-β and adenosine restrain CD8+ CTLs from attacking healthy tissue.",
         "④ Try 'Treg Depletion' on Left: Watch every brake snap open as Th1/Th17 and CTLs surge!"
       ]
+    },
+    {
+      "id": "cell_therapy",
+      "nameZh": "細胞治療實戰：CAR-T / TCR-T 鎖定 → 抗原脫落 → CAR-NK / CAR-M 補位",
+      "nameEn": "Cell Therapy Playbook: CAR-T / TCR-T Killing → Antigen Escape → CAR-NK / CAR-M Rescue",
+      "shortZh": "細胞治療",
+      "shortEn": "Cell Therapy",
+      "badgeColor": "#0d9488",
+      "summaryZh": "看懂現代細胞治療怎麼改寫戰局：體外工程化 CAR-T 免 MHC 直接清場、CAR-M 改寫實體腫瘤微環境、DC 疫苗重新訓練部隊；再切換左側「腫瘤抗原脫落」或「隱藏 MHC-I」看 CAR-NK 怎麼補刀！",
+      "summaryEn": "See how modern cell therapies rewire immunity: CAR-T kills independently of MHC, CAR-M remodels solid TME, DC vaccines prime lymph nodes, and CAR-NK rescues antigen-escaped tumors!",
+      "stepsZh": [
+        "① 精準改造：CD8+ CTL 裝上 CAR（免 MHC 認 CD19/BCMA）或 TCR（認胞內突變胜肽），搭配 CD4+ 維持記憶持久力。",
+        "② 實體瘤破局：CAR-M 巨噬細胞鑽入腫瘤吞噬目標並逆轉 M2→M1，同時 DC 疫苗在淋巴結重新喚醒內源性 T 細胞。",
+        "③ 逃脫與識別：若腫瘤丟失靶抗原或下調 MHC-I，需靠多色 FACS / MRD 提早辨認，改採雙靶點或 CAR-NK Missing-Self 補刀。",
+        "④ 安全與耐受：監測單核球 IL-6（CRS 風暴）與 Treg/MDSC 煞車比例；在自體免疫疾病則可反用 CAR-Treg 踩煞車！"
+      ],
+      "stepsEn": [
+        "① Engineering: Arm CD8+ CTLs with CAR (MHC-independent surface targets) or TCR (intracellular peptides), paired with CD4+ help for persistence.",
+        "② Solid-Tumor Breach: CAR-M infiltrates and flips M2→M1 while DC vaccines re-prime endogenous T cells in lymph nodes.",
+        "③ Escape & ID: Detect antigen loss or MHC-I loss early via FACS/MRD and rescue with dual-target CARs or CAR-NK Missing-Self killing.",
+        "④ Safety & Tolerance: Monitor monocyte IL-6 (CRS) and MDSC/Treg brakes—or deploy CAR-Tregs intentionally for autoimmunity/transplant!"
+      ],
+      "focusCells": [
+        "cd8_t",
+        "cd4_t",
+        "nk",
+        "macrophage",
+        "dc",
+        "target_cell",
+        "b_cell",
+        "treg",
+        "mdsc"
+      ]
     }
   ],
   "interventions": [
@@ -2382,8 +2644,426 @@
       "shortEn": "M2 / MDSC TME",
       "tagEn": "Cold Tumor",
       "descEn": "Simulates TGF-β/IL-10–rich cold tumor: flips Macrophages to M2 TAMs and expands MDSCs/Tregs to silence CTL & NK."
+    },
+    {
+      "id": "car_t_infusion",
+      "labelZh": "輸注 CAR-T / 工程化 CTL",
+      "labelEn": "Infuse CAR-T / Engineered CTL",
+      "shortZh": "輸注 CAR-T",
+      "shortEn": "CAR-T Infusion",
+      "tagZh": "細胞治療",
+      "tagEn": "Boost Kill",
+      "color": "#0d9488",
+      "descZh": "模擬回輸 CD19/BCMA CAR-T：CD8+ 毒殺大幅強化且無視 MHC-I 下調，但須監測單核球 IL-6（CRS）！",
+      "descEn": "Simulates CAR-T infusion: supercharges CD8+ killing independently of MHC-I while raising monocyte IL-6/CRS monitoring alert."
+    },
+    {
+      "id": "antigen_loss",
+      "labelZh": "腫瘤靶抗原脫落（CD19− Escape）",
+      "labelEn": "Target Antigen Loss (CD19− Escape)",
+      "shortZh": "靶抗原脫落",
+      "shortEn": "Antigen Loss",
+      "tagZh": "復發機制",
+      "tagEn": "Relapse",
+      "color": "#be123c",
+      "descZh": "模擬腫瘤丟失單一靶抗原（如 CD19− 復發）：單靶點 CAR-T / 抗體結合失效，需靠雙靶點或 NK 補刀！",
+      "descEn": "Simulates loss of the target antigen (e.g., CD19− relapse): single-target CAR-T/antibody recognition fails, highlighting dual-target & NK backup."
     }
   ],
   "titleEn": "Immunology Branch: 12 Immune Cell Atlas & Cell-Cell Interaction Battlefield",
-  "subtitleEn": "Built for biomedical & immunology newcomers: master the 12 core immune cells, FACS markers, and secreted effectors, then trace capture, recruitment, activation, killing, and checkpoint suppression."
+  "subtitleEn": "Built for biomedical & immunology newcomers: master the 12 core immune cells, FACS markers, and secreted effectors, then trace capture, recruitment, activation, killing, and checkpoint suppression.",
+  "cellTherapies": [
+    {
+      "id": "car_t",
+      "nameZh": "CAR-T（嵌合抗原受體 T 細胞）",
+      "nameEn": "CAR-T (Chimeric Antigen Receptor T)",
+      "category": "oncology",
+      "categoryLabelZh": "腫瘤毒殺",
+      "categoryLabelEn": "Oncology Killing",
+      "baseCellId": "cd8_t",
+      "color": "#0d9488",
+      "mhcDependent": false,
+      "targetTypeZh": "細胞表面抗原（CD19、BCMA、CD22、HER2、MSLN）",
+      "targetTypeEn": "Surface antigens (CD19, BCMA, CD22, HER2, MSLN)",
+      "whatItCanDoZh": "不需要 MHC 呈遞即可直接辨認並毒殺腫瘤；在血液腫瘤（ALL、DLBCL、多發性骨髓瘤）達成極高完全緩解率，並已開始用於重度自體免疫 B 細胞清除重置。",
+      "whatItCanDoEn": "Recognizes and kills targets directly without MHC; achieves high complete-remission rates in hematologic cancers (ALL, DLBCL, MM) and resets refractory B-cell autoimmunity.",
+      "strengthsZh": [
+        "免 MHC 限制（不受 B2M/HLA 缺失影響）",
+        "活體內可大量擴增並形成長期記憶",
+        "2–5 代結構可自由疊加 CD28/4-1BB 或細胞激素開關"
+      ],
+      "strengthsEn": [
+        "MHC-independent (immune to HLA/B2M loss)",
+        "Massive in vivo expansion & memory persistence",
+        "Modular co-stimulation (CD28 / 4-1BB / armored)"
+      ],
+      "challengesZh": [
+        "CRS（細胞激素風暴）與 ICANS 神經毒性",
+        "靶抗原脫落（CD19− 復發）與實體腫瘤浸潤困難",
+        "自體製備成本高、等待時間約 2–4 週"
+      ],
+      "challengesEn": [
+        "CRS & ICANS neurotoxicity",
+        "Antigen-loss relapse & solid-tumor infiltration barriers",
+        "High autologous manufacturing cost & 2–4 week vein-to-vein time"
+      ],
+      "identifyGating": [
+        "CD45+ CD3+ (CD4/CD8)",
+        "CAR+ (anti-idiotype / Protein-L / Whitlow)",
+        "Memory: TCF1+ CCR7+ CD45RA+ (Tscm)",
+        "Exhaustion: PD-1+ TIM-3+ LAG-3+ TOX+"
+      ],
+      "qcTestsZh": [
+        "轉導率 % 與 VCN（載體拷貝數 < 5）",
+        "CD107a 脫顆粒 / IFN-γ & IL-2 多功能性",
+        "即時毒殺曲線（E:T ratio）與安全檢測（RCL/無菌）"
+      ],
+      "qcTestsEn": [
+        "Transduction % & VCN (< 5 copies/cell)",
+        "CD107a degranulation & IFN-γ/IL-2 polyfunctionality",
+        "Killing assay across E:T ratios + RCL/sterility QC"
+      ],
+      "linkedPathways": [
+        "jak_stat",
+        "apoptosis",
+        "pi3k_akt"
+      ]
+    },
+    {
+      "id": "tcr_t",
+      "nameZh": "TCR-T（工程化 T 細胞受體療法）",
+      "nameEn": "TCR-T (Engineered TCR Therapy)",
+      "category": "oncology",
+      "categoryLabelZh": "腫瘤毒殺",
+      "categoryLabelEn": "Oncology Killing",
+      "baseCellId": "cd8_t",
+      "color": "#2563eb",
+      "mhcDependent": true,
+      "targetTypeZh": "胞內蛋白經 MHC-I 呈遞之胜肽（NY-ESO-1、MAGE-A4、突變 KRAS）",
+      "targetTypeEn": "Intracellular peptides presented on MHC-I (NY-ESO-1, MAGE-A4, mKRAS)",
+      "whatItCanDoZh": "能辨認超過 80% 藏在細胞內部的腫瘤蛋白（包含驅動基因突變），比 CAR-T 擁有更廣的實體腫瘤靶點選擇。",
+      "whatItCanDoEn": "Accesses >80% intracellular tumor antigens (including driver mutations), unlocking far more solid-tumor targets than surface-only CARs.",
+      "strengthsZh": [
+        "可鎖定胞內突變胜肽（如 KRAS G12D）",
+        "天然 TCR 敏感度極高（少量抗原即可啟動）",
+        "相較 CAR-T 較少發生極端 CRS"
+      ],
+      "strengthsEn": [
+        "Targets intracellular neoantigens (e.g., KRAS G12D)",
+        "High physiological sensitivity to low peptide density",
+        "Generally lower extreme CRS than CAR-T"
+      ],
+      "challengesZh": [
+        "受限於患者 HLA 分型（如 HLA-A*02:01）",
+        "腫瘤下調 MHC-I / B2M 會直接失效",
+        "須防與內源性 TCR 錯配（TCR mispairing）"
+      ],
+      "challengesEn": [
+        "HLA-restricted patient matching (e.g., HLA-A*02:01)",
+        "Vulnerable to tumor MHC-I / B2M downregulation",
+        "Requires preventing endogenous TCR mispairing"
+      ],
+      "identifyGating": [
+        "CD45+ CD3+ CD8+",
+        "pMHC Dextramer / Tetramer+",
+        "Specific TCR Vβ+ (or mTRBC+)",
+        "HLA-A/B/C verification on tumor"
+      ],
+      "qcTestsZh": [
+        "pMHC 多聚體（Tetramer/Dextramer）專一結合率",
+        "HLA 限制性毒殺確認（排除交叉反應）",
+        "CD4/CD8 記憶表型與 IFN-γ ELISpot"
+      ],
+      "qcTestsEn": [
+        "pMHC Tetramer / Dextramer specificity binding",
+        "HLA-restricted lysis & off-target cross-reactivity screen",
+        "Memory phenotype & IFN-γ ELISpot"
+      ],
+      "linkedPathways": [
+        "jak_stat",
+        "egfr_mapk",
+        "apoptosis"
+      ]
+    },
+    {
+      "id": "til",
+      "nameZh": "TIL（腫瘤浸潤淋巴球療法）",
+      "nameEn": "TIL (Tumor-Infiltrating Lymphocytes)",
+      "category": "oncology",
+      "categoryLabelZh": "腫瘤毒殺",
+      "categoryLabelEn": "Oncology Killing",
+      "baseCellId": "cd8_t",
+      "color": "#ea580c",
+      "mhcDependent": true,
+      "targetTypeZh": "患者自身腫瘤的多重私有新抗原（Polyclonal Neoantigens）",
+      "targetTypeEn": "Patient-specific polyclonal tumor neoantigens",
+      "whatItCanDoZh": "直接從切除的實體腫瘤中取出「本來就在裡面打仗」的 T 細胞，經體外 IL-2 大量擴增再回輸；已獲核准用於黑色素瘤。",
+      "whatItCanDoEn": "Isolates T cells already residing inside solid tumors, expands them ex vivo with IL-2, and re-infuses—approved for advanced melanoma.",
+      "strengthsZh": [
+        "不需基因改造（無載體插入風險）",
+        "天然多株辨識，不易被單一抗原脫落逃脫",
+        "對高突變負荷實體腫瘤特別有效"
+      ],
+      "strengthsEn": [
+        "Non-engineered (no viral vector risk)",
+        "Polyclonal repertoire resists single-antigen escape",
+        "Strong efficacy in high-TMB solid tumors"
+      ],
+      "challengesZh": [
+        "必須有可切除的腫瘤組織",
+        "容易夾雜耗竭型（TIM-3+/TOX+）細胞",
+        "回輸常需搭配清淋巴與高劑量 IL-2 支持"
+      ],
+      "challengesEn": [
+        "Requires resectable tumor tissue",
+        "Often enriched for exhausted (TIM-3+/TOX+) subsets",
+        "Typically requires lymphodepletion + high-dose IL-2"
+      ],
+      "identifyGating": [
+        "CD45+ CD3+ CD8+ / CD4+",
+        "CD39+ CD103+ (Tumor-reactive)",
+        "TCF1+ CD28+ (Stem-like / Fit)",
+        "Exclude CD56+ / FOXP3+ Treg"
+      ],
+      "qcTestsZh": [
+        "自體腫瘤共培養 IFN-γ 反應性測試",
+        "TCR repertoire 多樣性（Shannon index）",
+        "細胞活率、無菌與記憶幹細胞比例"
+      ],
+      "qcTestsEn": [
+        "Autologous tumor co-culture IFN-γ reactivity",
+        "TCR repertoire diversity sequencing",
+        "Viability, sterility & stem-like T-cell fraction"
+      ],
+      "linkedPathways": [
+        "jak_stat",
+        "pi3k_akt",
+        "apoptosis"
+      ]
+    },
+    {
+      "id": "car_nk",
+      "nameZh": "CAR-NK / iPSC-NK（自然殺手細胞療法）",
+      "nameEn": "CAR-NK / iPSC-NK Therapy",
+      "category": "innate",
+      "categoryLabelZh": "先天／現成型",
+      "categoryLabelEn": "Innate / Off-the-Shelf",
+      "baseCellId": "nk",
+      "color": "#0284c7",
+      "mhcDependent": false,
+      "targetTypeZh": "CAR 表面靶點 ＋ NKG2D/NKp46/Missing-Self 多重辨識",
+      "targetTypeEn": "CAR target + NKG2D / NKp46 / Missing-Self dual recognition",
+      "whatItCanDoZh": "可使用臍帶血、異體健康捐贈者或 iPSC 分化成「現成型（Off-the-shelf）」產品，隨取隨用，特別適合補救 MHC-I 缺失或單靶點逃脫的腫瘤。",
+      "whatItCanDoEn": "Manufactured as off-the-shelf products from cord blood, healthy donors, or iPSCs—ideal for rescuing MHC-I–loss or antigen-escaped tumors.",
+      "strengthsZh": [
+        "幾乎不引起嚴重 CRS / ICANS / GVHD",
+        "天生具備 CAR ＋ Missing-Self ＋ ADCC 三重殺傷",
+        "異體量產成本潛力大幅低於自體 CAR-T"
+      ],
+      "strengthsEn": [
+        "Minimal CRS / ICANS / GVHD risk",
+        "Triple kill: CAR + Missing-Self + CD16 ADCC",
+        "Scalable allogeneic manufacturing lowers cost"
+      ],
+      "challengesZh": [
+        "體內存活與持久度較 CAR-T 短（常需 IL-15 裝甲）",
+        "冷凍解凍後活率與毒殺力容易下降",
+        "實體瘤內缺氧與 TGF-β 會壓制 NKG2D"
+      ],
+      "challengesEn": [
+        "Shorter in vivo persistence (often needs IL-15 armoring)",
+        "Cryopreservation recovery can reduce potency",
+        "Hypoxia & TGF-β downregulate NKG2D in solid tumors"
+      ],
+      "identifyGating": [
+        "CD45+ CD3− CD56+",
+        "CD16+ (ADCC-competent)",
+        "CAR+ / NKG2D+ / NKp46+",
+        "Strict CD3+ T-cell < 0.05%"
+      ],
+      "qcTestsZh": [
+        "CD3 殘留檢測（防異體 GVHD）",
+        "對 K562 與抗原陽性雙靶細胞之毒殺力",
+        "CD107a 脫顆粒與凍融後功能恢復率"
+      ],
+      "qcTestsEn": [
+        "Residual CD3+ T-cell check (prevent GVHD)",
+        "Dual cytotoxicity vs. K562 & antigen+ targets",
+        "CD107a degranulation & post-thaw recovery"
+      ],
+      "linkedPathways": [
+        "jak_stat",
+        "tgfb_smad",
+        "apoptosis"
+      ]
+    },
+    {
+      "id": "car_m",
+      "nameZh": "CAR-M（嵌合抗原受體巨噬細胞）",
+      "nameEn": "CAR-M (CAR-Macrophage)",
+      "category": "innate",
+      "categoryLabelZh": "實體瘤破局",
+      "categoryLabelEn": "Solid Tumor / Innate",
+      "baseCellId": "macrophage",
+      "color": "#16a34a",
+      "mhcDependent": false,
+      "targetTypeZh": "實體腫瘤表面抗原（HER2、MSLN、CD47 軸）",
+      "targetTypeEn": "Solid-tumor surface antigens (HER2, MSLN, CD47 axis)",
+      "whatItCanDoZh": "解決 T 細胞「進不去實體腫瘤」的痛點：主動滲透腫瘤基質、吞噬癌細胞，同時釋放促發炎激素將冷腫瘤改造成熱腫瘤並呈遞抗原給 T 細胞。",
+      "whatItCanDoEn": "Overcomes the solid-tumor infiltration barrier: penetrates dense stroma, phagocytoses tumor cells, converts cold→hot TME, and cross-presents antigen to T cells.",
+      "strengthsZh": [
+        "實體瘤滲透能力遠勝 CAR-T",
+        "吞噬＋改寫 M2→M1＋喚醒內源 T 細胞三合一",
+        "幾乎不導致嚴重 T 細胞風暴"
+      ],
+      "strengthsEn": [
+        "Superior solid-tumor stroma infiltration",
+        "Combines phagocytosis, M2→M1 reprogramming & T-cell priming",
+        "Low risk of classic T-cell CRS"
+      ],
+      "challengesZh": [
+        "終端分化細胞不易在體內大量增殖",
+        "在腫瘤內有被反向馴化成 M2 的風險",
+        "需要大量起始單核球或 iPSC 分化"
+      ],
+      "challengesEn": [
+        "Non-proliferative terminally differentiated cells",
+        "Risk of reversion toward M2 inside TME",
+        "Requires large monocyte input or iPSC scaling"
+      ],
+      "identifyGating": [
+        "CD45+ CD11b+ CD14+ CD68+",
+        "CD80+ CD86+ HLA-DR+ (M1)",
+        "CD163− CD206− (Low M2)",
+        "CAR+ / SIRPα-check"
+      ],
+      "qcTestsZh": [
+        "吞噬指數 FACS（pHrodo/GFP 標記腫瘤）",
+        "M1/M2 極化穩定度（面對 IL-4/TGF-β 挑戰）",
+        "IL-12/TNF-α/CXCL10 分泌與 T 細胞激活"
+      ],
+      "qcTestsEn": [
+        "Phagocytosis index (pHrodo/GFP targets)",
+        "M1 stability under IL-4 / TGF-β challenge",
+        "IL-12/TNF-α/CXCL10 secretion & T-cell priming"
+      ],
+      "linkedPathways": [
+        "tnf_nfkb",
+        "jak_stat",
+        "tgfb_smad"
+      ]
+    },
+    {
+      "id": "dc_vaccine",
+      "nameZh": "DC Vaccine（樹突細胞疫苗）",
+      "nameEn": "DC Vaccine (Antigen-Loaded APC)",
+      "category": "priming",
+      "categoryLabelZh": "情報訓練",
+      "categoryLabelEn": "APC / Priming",
+      "baseCellId": "dc",
+      "color": "#d97706",
+      "mhcDependent": true,
+      "targetTypeZh": "腫瘤裂解物、共享抗原或個人化 mRNA / 新抗原胜肽",
+      "targetTypeEn": "Tumor lysate, shared antigens, or personalized mRNA / neoantigen peptides",
+      "whatItCanDoZh": "把患者的樹突細胞在體外「餵飽腫瘤情報」並誘導成熟後回輸，讓它們自己跑回淋巴結啟動專一性的 CD4+ 與 CD8+ 記憶 T 細胞。",
+      "whatItCanDoEn": "Loads patient DCs ex vivo with tumor antigens, matures them, and re-infuses so they migrate to lymph nodes to prime durable CD4+/CD8+ immunity.",
+      "strengthsZh": [
+        "安全性極高（副作用多僅輕微發燒）",
+        "可同時教育多種新抗原，建立長期記憶",
+        "適合與 PD-1 免疫檢查點抑制劑聯用"
+      ],
+      "strengthsEn": [
+        "Excellent safety profile (mild flu-like events)",
+        "Primes multi-antigen memory T-cell pools",
+        "Strong synergy with anti-PD-1/PD-L1 blockade"
+      ],
+      "challengesZh": [
+        "單藥清除大體積腫瘤的火力較弱",
+        "體外培養成熟度決定能否走進淋巴結",
+        "需確認患者未處於重度 MDSC/Treg 壓制"
+      ],
+      "challengesEn": [
+        "Modest standalone potency against bulky tumors",
+        "Depends heavily on ex vivo maturation & CCR7 homing",
+        "Blunted by systemic MDSC/Treg suppression"
+      ],
+      "identifyGating": [
+        "HLA-DR++ CD11c+ CD14−",
+        "CD83+ CD80+ CD86+ (Mature)",
+        "CCR7+ (LN migration)",
+        "CLEC9A+ XCR1+ (cDC1)"
+      ],
+      "qcTestsZh": [
+        "共刺激分子 CD83/CD86 與 IL-12p70 釋放",
+        "CCL19/21 趨化遷移試驗（CCR7 功能）",
+        "T 細胞共培養 IFN-γ ELISpot"
+      ],
+      "qcTestsEn": [
+        "CD83/CD86 maturation & IL-12p70 production",
+        "CCL19/21 transwell migration (CCR7 function)",
+        "Antigen-specific T-cell IFN-γ ELISpot"
+      ],
+      "linkedPathways": [
+        "tnf_nfkb",
+        "jak_stat",
+        "pi3k_akt"
+      ]
+    },
+    {
+      "id": "car_treg",
+      "nameZh": "CAR-Treg（精準免疫耐受療法）",
+      "nameEn": "CAR-Treg (Precision Tolerance Therapy)",
+      "category": "tolerance",
+      "categoryLabelZh": "耐受煞車",
+      "categoryLabelEn": "Tolerance / Treg",
+      "baseCellId": "treg",
+      "color": "#7c3aed",
+      "mhcDependent": false,
+      "targetTypeZh": "移植器官抗原（HLA-A2）或自體免疫發炎組織標記",
+      "targetTypeEn": "Allograft antigens (HLA-A2) or autoimmune tissue markers",
+      "whatItCanDoZh": "把細胞治療「反過來踩煞車」：只跑到發炎器官或移植腎／肝表面壓制失控 T 細胞，目標是減少患者終身服用全身免疫抑制劑。",
+      "whatItCanDoEn": "Deploys cell therapy as a precision brake: homes to transplanted organs or inflamed autoimmune tissues to curb pathogenic T cells without systemic immunosuppression.",
+      "strengthsZh": [
+        "精準局部耐受，不影響全身抗感染能力",
+        "可大幅降低類固醇與排斥藥劑量",
+        "具備旁觀者抑制效應（Bystander suppression）"
+      ],
+      "strengthsEn": [
+        "Tissue-specific tolerance preserving systemic immunity",
+        "Potential to spare steroids & immunosuppressants",
+        "Mediates localized bystander suppression"
+      ],
+      "challengesZh": [
+        "極度需要確保 FOXP3 穩定不變質為 Th17",
+        "體內發炎環境（IL-6 高）可能破壞抑制功能",
+        "仍多處於 I/II 期臨床驗證階段"
+      ],
+      "challengesEn": [
+        "Critical risk of lineage instability toward Th17",
+        "Inflammatory IL-6 can destabilize FOXP3",
+        "Largely in Phase I/II clinical validation"
+      ],
+      "identifyGating": [
+        "CD4+ CD25++ CD127low",
+        "FOXP3+ HELIOS+ (Intracellular)",
+        "TSDR Demethylated",
+        "CTLA-4+ LAP/GARP+ CAR+"
+      ],
+      "qcTestsZh": [
+        "FOXP3 TSDR 表觀遺傳去甲基化穩定度",
+        "體外 T 細胞增殖抑制試驗（Suppression）",
+        "IL-17A / IFN-γ 低分泌檢查（排除致病轉型）"
+      ],
+      "qcTestsEn": [
+        "FOXP3 TSDR epigenetic stability",
+        "Ex vivo T-effector suppression assay",
+        "Low IL-17A / IFN-γ check (exclude Th17 shift)"
+      ],
+      "linkedPathways": [
+        "tgfb_smad",
+        "jak_stat",
+        "pi3k_akt"
+      ]
+    }
+  ]
 }

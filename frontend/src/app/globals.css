@@ -3826,6 +3826,175 @@ button {
   gap: 8px;
 }
 
+/* ==================== Cell Therapy & Identification View ==================== */
+
+.imm-therapy-matrix-card {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--border-subtle);
+  border-radius: 13px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.imm-matrix-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--brand);
+}
+
+.imm-matrix-scroll {
+  overflow-x: auto;
+}
+
+.imm-id-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  min-width: 560px;
+}
+
+.imm-id-table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border-strong);
+  background: var(--bg-inset);
+}
+
+.imm-id-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+  color: var(--ink-primary);
+}
+
+.imm-id-table tbody tr:hover {
+  background: var(--brand-soft);
+}
+
+.imm-matrix-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 7px;
+  vertical-align: middle;
+}
+
+.imm-mhc-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.imm-mhc-badge.indep {
+  background: #ccfbf1;
+  color: #0f766e;
+  border: 1px solid #99f6e4;
+}
+
+.imm-mhc-badge.dep {
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+.imm-procon-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.imm-procon-box {
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 11.2px;
+  line-height: 1.45;
+}
+
+.imm-procon-box.pro {
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  color: #134e4a;
+}
+
+.imm-procon-box.con {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #7c2d12;
+}
+
+.imm-procon-title {
+  font-weight: 800;
+  margin-bottom: 4px;
+  font-size: 11px;
+}
+
+.imm-procon-box ul {
+  margin: 0;
+  padding-left: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.imm-qc-note {
+  font-size: 11.3px;
+  line-height: 1.5;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+}
+
+.imm-therapy-inspector-card {
+  background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+  border-color: #99f6e4;
+}
+
+.imm-modality-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.imm-inline-jump {
+  border: none;
+  background: transparent;
+  color: var(--brand);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+}
+
+.imm-inline-jump:hover {
+  text-decoration: underline;
+}
+
+.imm-mini-subhead {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  margin-bottom: 4px;
+}
+
 @media (max-width: 1024px) {
   .imm-stage-viewport {
     flex: 1 1 auto;
@@ -3836,6 +4005,9 @@ button {
     grid-template-columns: 1fr;
   }
   .imm-atlas-grid {
+    grid-template-columns: 1fr;
+  }
+  .imm-procon-grid {
     grid-template-columns: 1fr;
   }
   .imm-svg-card {

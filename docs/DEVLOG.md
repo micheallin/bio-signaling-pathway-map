@@ -4,6 +4,19 @@
 
 ---
 
+## 2026-12-24 — v4.2：免疫支線補完「細胞治療與辨認」（7 大主力療法 ＋ 實戰劇本 ＋ 干預模擬）
+
+### 本次新增與變更
+- **補完 12 種免疫細胞的細胞治療應用與辨認資料（`data/immunology/immune_atlas.json` 及其鏡像）**：
+  - 每顆細胞新增 `cellTherapy` 欄位：說明該細胞在細胞治療中的定位、可改造／監測的療法、**FACS / QC 辨認標記**與檢測重點。
+  - 新增 **7 大主力細胞治療平台（`cellTherapies`）**：`CAR-T`、`TCR-T`、`TIL`、`CAR-NK / iPSC-NK`、`CAR-M`、`DC Vaccine`、`CAR-Treg`，含 MHC 依賴性、靶點型態、核心優勢、挑戰與風險、FACS 圈選標記、品管檢測（VCN / CD107a / TSDR / 吞噬指數等）及關聯胞內路徑直連。
+  - 新增 **`cell_therapy` 實戰情境劇本** 與 **2 組互動干預開關**（`car_t_infusion` 輸注 CAR-T、`antigen_loss` 靶抗原脫落 CD19− Escape，並連動 NK Missing-Self 補刀機制）。
+- **免疫工作台新增第 3 視圖「細胞治療與辨認」與右欄卡片（[`ImmunologyWorkbench.tsx`](../frontend/src/components/ImmunologyWorkbench.tsx)）**：
+  - 中央頂部新增 **`細胞治療與辨認`（`Cell Therapy & ID`）** 分頁，內含分類篩選、**MHC × FACS 快速辨認對照表** 與 7 張完整療法卡片，並可一鍵跳回作戰網或胞內訊號路徑。
+  - 右欄詳解面板於每顆細胞內新增「細胞治療應用與辨認」專屬卡片，全介面支援即時中英切換。
+
+---
+
 ## 2026-12-24 — v4.1：全站中英雙語一鍵切換（中文 / EN）
 
 ### 本次新增與變更

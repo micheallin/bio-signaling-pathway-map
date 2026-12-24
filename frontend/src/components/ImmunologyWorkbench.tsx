@@ -10,6 +10,7 @@ import {
   ExternalLink,
   Eye,
   Filter,
+  FlaskConical,
   GitBranch,
   Layers,
   Network,
@@ -19,6 +20,7 @@ import {
   Zap,
 } from "lucide-react";
 import {
+  CellTherapyCategory,
   evaluateInteractionState,
   IMMUNE_ATLAS,
   IMMUNE_CELL_BY_ID,
@@ -39,7 +41,7 @@ interface ImmunologyWorkbenchProps {
   onOpenLegal?: (tab: LegalTab) => void;
 }
 
-type ImmuneCenterView = "network" | "atlas";
+type ImmuneCenterView = "network" | "atlas" | "therapy";
 
 const BRANCH_GROUPS: Array<{
   id: ImmuneBranch;
@@ -211,6 +213,9 @@ export function ImmunologyWorkbench({
   const [atlasBranchFilter, setAtlasBranchFilter] = useState<
     ImmuneBranch | "all"
   >("all");
+  const [therapyCatFilter, setTherapyCatFilter] = useState<
+    CellTherapyCategory | "all"
+  >("all");
 
   // Mobile collapsible panels
   const [mobileTopOpen, setMobileTopOpen] = useState(false);
@@ -288,6 +293,8 @@ export function ImmunologyWorkbench({
       setSelectedCellId("mast");
     } else if (nextId === "autoimmune_brake") {
       setSelectedCellId("treg");
+    } else if (nextId === "cell_therapy") {
+      setSelectedCellId("cd8_t");
     } else {
       setSelectedCellId("dc");
     }
@@ -314,6 +321,12 @@ export function ImmunologyWorkbench({
     if (atlasBranchFilter === "all") return IMMUNE_ATLAS.cells;
     return IMMUNE_ATLAS.cells.filter((c) => c.branch === atlasBranchFilter);
   }, [atlasBranchFilter]);
+
+  const filteredTherapies = useMemo(() => {
+    const all = IMMUNE_ATLAS.cellTherapies ?? [];
+    if (therapyCatFilter === "all") return all;
+    return all.filter((ct) => ct.category === therapyCatFilter);
+  }, [therapyCatFilter]);
 
   return (
     <div className="workbench">
@@ -559,6 +572,17 @@ export function ImmunologyWorkbench({
             >
               <BookOpen size={14} />
               <span>{pick("12 種免疫細胞圖鑑", "12 Immune Cell Atlas")}</span>
+            </button>
+            <button
+              id="imm-tab-therapy"
+              type="button"
+              role="tab"
+              aria-selected={centerView === "therapy"}
+              className={`imm-view-tab ${centerView === "therapy" ? "active" : ""}`}
+              onClick={() => setCenterView("therapy")}
+            >
+              <FlaskConical size={14} />
+              <span>{pick("細胞治療與辨認", "Cell Therapy & ID")}</span>
             </button>
           </div>
 
@@ -1076,6 +1100,227 @@ export function ImmunologyWorkbench({
             </div>
           </div>
         )}
+
+        {/* ==================== VIEW C: CELL THERAPY & LAB IDENTIFICATION GUIDE ==================== */}
+        {centerView === "therapy" && (
+          <div className="imm-atlas-wrap">
+            <div className="imm-atlas-header">
+              <div>
+                <h2 className="imm-atlas-title">
+                  {pick(
+                    "細胞治療可以做什麼 & 怎麼辨認品管（7 大主力療法）",
+                    "Cell Therapy Modalities & Lab Identification (7 Core Platforms)"
+                  )}
+                </h2>
+                <p className="imm-atlas-sub">
+                  {pick(
+                    "從 CAR-T、TCR-T、TIL 到 CAR-NK、CAR-M、DC 疫苗與 CAR-Treg：一次看懂各自適用場景、MHC 依賴性、流式細胞儀（FACS）辨認標記、優缺點與品管（QC）檢測！",
+                    "From CAR-T, TCR-T, and TIL to CAR-NK, CAR-M, DC vaccines, and CAR-Treg: compare indications, MHC dependency, FACS gating markers, pros/challenges, and QC assays."
+                  )}
+                </p>
+              </div>
+              <div className="imm-atlas-filters">
+                {[
+                  { id: "all" as const, zh: `全部 (${IMMUNE_ATLAS.cellTherapies.length})`, en: `All (${IMMUNE_ATLAS.cellTherapies.length})` },
+                  { id: "oncology" as const, zh: "腫瘤毒殺", en: "Oncology Killing" },
+                  { id: "innate" as const, zh: "先天／實體瘤", en: "Innate / Solid Tumor" },
+                  { id: "priming" as const, zh: "情報訓練", en: "APC / Priming" },
+                  { id: "tolerance" as const, zh: "耐受煞車", en: "Tolerance / Treg" },
+                ].map((cat) => (
+                  <button
+                    key={cat.id}
+                    id={`imm-therapy-filter-${cat.id}`}
+                    type="button"
+                    className={`imm-kind-pill ${therapyCatFilter === cat.id ? "active" : ""}`}
+                    onClick={() => setTherapyCatFilter(cat.id)}
+                  >
+                    {pick(cat.zh, cat.en)}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Quick Comparison & Identification Matrix */}
+            <div className="imm-therapy-matrix-card">
+              <div className="imm-matrix-title">
+                <FlaskConical size={14} />
+                <span>
+                  {pick("實驗室快速辨認對照表（MHC 限制 × 核心 FACS 圈選）", "Quick Lab Recognition Matrix (MHC × Key FACS Gating)")}
+                </span>
+              </div>
+              <div className="imm-matrix-scroll">
+                <table className="imm-id-table">
+                  <thead>
+                    <tr>
+                      <th>{pick("細胞療法", "Modality")}</th>
+                      <th>{pick("底盤細胞", "Base Cell")}</th>
+                      <th>{pick("MHC 依賴", "MHC")}</th>
+                      <th>{pick("關鍵辨認 / 圈選標記", "Key FACS / ID Markers")}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredTherapies.map((ct) => {
+                      const baseCell = IMMUNE_CELL_BY_ID.get(ct.baseCellId);
+                      return (
+                        <tr
+                          key={ct.id}
+                          onClick={() => handleSelectCell(ct.baseCellId, true)}
+                          style={{ cursor: "pointer" }}
+                        >
+                          <td>
+                            <span
+                              className="imm-matrix-dot"
+                              style={{ background: ct.color }}
+                            />
+                            <strong>{isEn ? ct.nameEn : ct.nameZh}</strong>
+                          </td>
+                          <td>{cellShort(baseCell)}</td>
+                          <td>
+                            <span className={`imm-mhc-badge ${ct.mhcDependent ? "dep" : "indep"}`}>
+                              {ct.mhcDependent
+                                ? pick("依賴 MHC", "MHC-Dep.")
+                                : pick("免 MHC", "MHC-Indep.")}
+                            </span>
+                          </td>
+                          <td>
+                            <div className="imm-chip-wrap">
+                              {ct.identifyGating.slice(0, 2).map((g) => (
+                                <span key={g} className="imm-marker-chip">
+                                  {g}
+                                </span>
+                              ))}
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* Detailed Modality Cards */}
+            <div className="imm-atlas-grid">
+              {filteredTherapies.map((ct) => {
+                const baseCell = IMMUNE_CELL_BY_ID.get(ct.baseCellId);
+                return (
+                  <article
+                    key={ct.id}
+                    id={`imm-therapy-card-${ct.id}`}
+                    className="imm-atlas-card imm-therapy-card"
+                  >
+                    <div className="imm-atlas-card-top">
+                      <svg viewBox="-34 -34 68 68" className="imm-mini-glyph" aria-hidden="true">
+                        {renderCellGlyph(ct.baseCellId, ct.color)}
+                      </svg>
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <div className="imm-atlas-card-badges">
+                          <span
+                            className="imm-branch-tag"
+                            style={{ background: `${ct.color}16`, color: ct.color }}
+                          >
+                            {isEn ? ct.categoryLabelEn : ct.categoryLabelZh}
+                          </span>
+                          <span className={`imm-mhc-badge ${ct.mhcDependent ? "dep" : "indep"}`}>
+                            {ct.mhcDependent
+                              ? pick("需配對 MHC", "MHC-Dependent")
+                              : pick("免 MHC 限制", "MHC-Independent")}
+                          </span>
+                        </div>
+                        <h3 className="imm-atlas-card-name">
+                          {isEn ? ct.nameEn : ct.nameZh}
+                        </h3>
+                        <div className="imm-atlas-nickname">
+                          {pick("辨認對象：", "Targets: ")}
+                          {isEn ? ct.targetTypeEn : ct.targetTypeZh}
+                        </div>
+                      </div>
+                    </div>
+
+                    <p className="imm-atlas-desc">
+                      {isEn ? ct.whatItCanDoEn : ct.whatItCanDoZh}
+                    </p>
+
+                    <div className="imm-procon-grid">
+                      <div className="imm-procon-box pro">
+                        <div className="imm-procon-title">
+                          {pick("✓ 核心優勢", "✓ Strengths")}
+                        </div>
+                        <ul>
+                          {(isEn ? ct.strengthsEn : ct.strengthsZh).map((s) => (
+                            <li key={s}>{s}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div className="imm-procon-box con">
+                        <div className="imm-procon-title">
+                          {pick("△ 挑戰與風險", "△ Challenges & Risks")}
+                        </div>
+                        <ul>
+                          {(isEn ? ct.challengesEn : ct.challengesZh).map((c) => (
+                            <li key={c}>{c}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+
+                    <div className="imm-marker-row">
+                      <span className="imm-marker-label">
+                        {pick("FACS 辨認：", "ID / Gating:")}
+                      </span>
+                      {ct.identifyGating.map((g) => (
+                        <span key={g} className="imm-marker-chip">
+                          {g}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="imm-qc-note">
+                      <strong>{pick("品管與功能檢測：", "QC & Potency Assays: ")}</strong>
+                      {(isEn ? ct.qcTestsEn : ct.qcTestsZh).join(" · ")}
+                    </div>
+
+                    <div className="imm-atlas-card-foot">
+                      <span className="imm-io-count">
+                        {pick(
+                          `底盤：${cellShort(baseCell)}`,
+                          `Base: ${cellShort(baseCell)}`
+                        )}
+                      </span>
+                      <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                        <button
+                          type="button"
+                          className="btn btn-sm"
+                          onClick={() => {
+                            setSelectedCellId(ct.baseCellId);
+                            setSelectedEdgeId(null);
+                            setScenarioId("cell_therapy");
+                            setFocusSelectedOnly(false);
+                            setCenterView("network");
+                          }}
+                        >
+                          <span>{pick("看作戰網", "Battlefield")}</span>
+                        </button>
+                        {ct.linkedPathways[0] && (
+                          <button
+                            type="button"
+                            className="btn btn-sm btn-primary"
+                            onClick={() =>
+                              onOpenIntracellularPathway(ct.linkedPathways[0], "core")
+                            }
+                          >
+                            <span>{pick("看胞內路徑", "Pathway")}</span>
+                            <ArrowRight size={12} />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </main>
 
       {/* ==================== RIGHT INSPECTOR: CELL INTRO & INTERACTION DETAIL ==================== */}
@@ -1332,6 +1577,55 @@ export function ImmunologyWorkbench({
                   ))}
                 </div>
               </div>
+
+              {selectedCell.cellTherapy && (
+                <div className="info-card imm-therapy-inspector-card">
+                  <div
+                    className="info-card-title"
+                    style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6 }}
+                  >
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 5, color: "#0f766e" }}>
+                      <FlaskConical size={13} />
+                      <span>{pick("細胞治療應用與辨認", "Cell Therapy & Identification")}</span>
+                    </span>
+                    <button
+                      type="button"
+                      className="imm-inline-jump"
+                      onClick={() => setCenterView("therapy")}
+                    >
+                      {pick("總覽 →", "All →")}
+                    </button>
+                  </div>
+                  <div className="imm-chip-wrap" style={{ marginBottom: 6 }}>
+                    {selectedCell.cellTherapy.modalities.map((m) => (
+                      <span key={m} className="imm-modality-pill">
+                        {m}
+                      </span>
+                    ))}
+                  </div>
+                  <p className="info-card-text" style={{ marginBottom: 8 }}>
+                    {isEn
+                      ? selectedCell.cellTherapy.canDoEn
+                      : selectedCell.cellTherapy.canDoZh}
+                  </p>
+                  <div className="imm-mini-subhead">
+                    {pick("辨認與品管標記（FACS / QC）", "Identification & QC Markers")}
+                  </div>
+                  <div className="imm-chip-wrap" style={{ marginBottom: 6 }}>
+                    {selectedCell.cellTherapy.identifyMarkers.map((mk) => (
+                      <span key={mk} className="imm-marker-chip">
+                        {mk}
+                      </span>
+                    ))}
+                  </div>
+                  <p className="info-card-text" style={{ fontSize: 11.5 }}>
+                    <strong>{pick("檢測重點：", "QC Assays: ")}</strong>
+                    {isEn
+                      ? selectedCell.cellTherapy.qcAssaysEn
+                      : selectedCell.cellTherapy.qcAssaysZh}
+                  </p>
+                </div>
+              )}
 
               {selectedCell.subtypes.length > 0 && (
                 <div className="info-card">

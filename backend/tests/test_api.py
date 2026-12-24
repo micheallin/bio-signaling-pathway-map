@@ -175,8 +175,10 @@ def test_immunology_branch_atlas_and_integrity():
 
     assert len(cells) == 12
     assert len(interactions) == 28
-    assert len(scenarios) == 6
-    assert len(interventions) == 5
+    assert len(scenarios) == 7
+    assert len(interventions) == 7
+    cell_therapies = atlas.get("cellTherapies", [])
+    assert len(cell_therapies) == 7
 
     cell_ids = {c["id"] for c in cells}
     kind_ids = {k["id"] for k in atlas["interactionKinds"]}
@@ -186,7 +188,14 @@ def test_immunology_branch_atlas_and_integrity():
 
     for cell in cells:
         assert cell["facsMarkers"]
+        assert "cellTherapy" in cell and cell["cellTherapy"]["identifyMarkers"]
         for pw in cell["linkedPathways"]:
+            assert pw in pathway_ids
+
+    for ct in cell_therapies:
+        assert ct["baseCellId"] in cell_ids
+        assert ct["identifyGating"]
+        for pw in ct["linkedPathways"]:
             assert pw in pathway_ids
 
     for edge in interactions:
@@ -210,3 +219,7 @@ def test_immunology_branch_atlas_and_integrity():
     cd8_kill = next(e for e in interactions if e["id"] == "im_cd8_target_kill")
     assert nk_kill["interventionEffects"]["mhc1_loss"]["status"] == "boosted"
     assert cd8_kill["interventionEffects"]["mhc1_loss"]["status"] == "blocked"
+    # Verify CAR-T infusion boosts CD8 killing & antigen loss rescues via NK
+    assert cd8_kill["interventionEffects"]["car_t_infusion"]["status"] == "boosted"
+    assert cd8_kill["interventionEffects"]["antigen_loss"]["status"] == "blocked"
+    assert nk_kill["interventionEffects"]["antigen_loss"]["status"] == "boosted"

@@ -41,6 +41,45 @@ export interface ImmuneReceptorRef {
   nameEn: string;
 }
 
+export interface ImmuneCellTherapyProfile {
+  canDoZh: string;
+  canDoEn: string;
+  modalities: string[];
+  identifyMarkers: string[];
+  qcAssaysZh: string;
+  qcAssaysEn: string;
+}
+
+export type CellTherapyCategory =
+  | "oncology"
+  | "innate"
+  | "priming"
+  | "tolerance";
+
+export interface ImmuneCellTherapyModality {
+  id: string;
+  nameZh: string;
+  nameEn: string;
+  category: CellTherapyCategory;
+  categoryLabelZh: string;
+  categoryLabelEn: string;
+  baseCellId: string;
+  color: string;
+  mhcDependent: boolean;
+  targetTypeZh: string;
+  targetTypeEn: string;
+  whatItCanDoZh: string;
+  whatItCanDoEn: string;
+  strengthsZh: string[];
+  strengthsEn: string[];
+  challengesZh: string[];
+  challengesEn: string[];
+  identifyGating: string[];
+  qcTestsZh: string[];
+  qcTestsEn: string[];
+  linkedPathways: string[];
+}
+
 export interface ImmuneCellDef {
   id: string;
   nameZh: string;
@@ -70,6 +109,7 @@ export interface ImmuneCellDef {
   subtypes: ImmuneSubtype[];
   keyReceptors: ImmuneReceptorRef[];
   linkedPathways: string[];
+  cellTherapy?: ImmuneCellTherapyProfile;
   position: { x: number; y: number };
 }
 
@@ -143,6 +183,7 @@ export interface ImmuneAtlasData {
   interactions: ImmuneInteractionDef[];
   scenarios: ImmuneScenarioDef[];
   interventions: ImmuneInterventionDef[];
+  cellTherapies: ImmuneCellTherapyModality[];
 }
 
 export const IMMUNE_ATLAS: ImmuneAtlasData = rawAtlas as ImmuneAtlasData;
