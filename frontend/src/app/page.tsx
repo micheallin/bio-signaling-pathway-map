@@ -39,8 +39,9 @@ import { ProteinPoolExplorer } from "@/components/ProteinPoolExplorer";
 import { PathwayCanvas } from "@/components/PathwayCanvas";
 import { InspectorPanel, InspectorTab } from "@/components/InspectorPanel";
 import { LegalModal, LegalTab } from "@/components/LegalModal";
+import { ImmunologyWorkbench } from "@/components/ImmunologyWorkbench";
 
-type CenterMode = "cell" | "pathway" | "pool";
+type CenterMode = "cell" | "pathway" | "pool" | "immunology";
 
 type SubgraphQuery =
   | { kind: "pathway"; pathwayId: string; detailLevel: DetailLevel }
@@ -195,6 +196,9 @@ export default function HomePage() {
   }, [centerMode, pathway.shortName, selectedOrganelle]);
 
   const contextBreadcrumb = useMemo(() => {
+    if (centerMode === "immunology") {
+      return "免疫研究支線 › 12 種免疫細胞圖鑑與「誰抓誰／誰找誰」互動網";
+    }
     if (centerMode === "pool") {
       return `統一蛋白池搜尋（共 ${POOL_PROTEINS.length} 個不重複蛋白）`;
     }
@@ -455,6 +459,11 @@ export default function HomePage() {
           setCenterMode("cell");
           setMobileTopOpen(false);
         }}
+        onGoImmunology={() => {
+          setCenterMode("immunology");
+          setMobileTopOpen(false);
+          setMobileBottomOpen(false);
+        }}
         onGoPool={() => {
           setCenterMode("pool");
           setMobileTopOpen(false);
@@ -463,6 +472,9 @@ export default function HomePage() {
         backendHealth={backendHealth}
         engineUrl={engineUrl}
         onOpenEngineTab={() => {
+          if (centerMode === "immunology") {
+            setCenterMode("cell");
+          }
           setActiveTab("engine");
           setMobileTopOpen(false);
           setMobileBottomOpen(true);
@@ -472,139 +484,157 @@ export default function HomePage() {
         onResetPerturbations={handleResetPerturbations}
       />
 
-      <div className={centerMode === "pool" ? "workbench-pool" : "workbench"}>
-        <LeftNavigator
-          centerMode={centerMode}
-          selectedOrganelle={selectedOrganelle}
-          onSelectOrganelle={handleSelectOrganelle}
-          entries={POOL_ENTRIES}
-          activePathwayId={query.kind === "pathway" ? query.pathwayId : null}
-          onOpenPathway={handleOpenPathway}
-          onBackToCell={() => {
+      {centerMode === "immunology" ? (
+        <ImmunologyWorkbench
+          onBackToGenericCell={() => {
             setCenterMode("cell");
             setMobileTopOpen(false);
           }}
-          onOpenPool={() => {
-            setCenterMode("pool");
-            setMobileTopOpen(false);
-          }}
-          totalPoolProteins={POOL_PROTEINS.length}
-          activePathway={centerMode === "pathway" ? pathway : null}
-          perturbations={perturbations}
-          simulation={centerMode === "pathway" ? simulation : null}
-          activePresetId={activePresetId}
-          onApplyPreset={(pid, perts, recDetail) => {
-            handleApplyPreset(pid, perts, recDetail);
-            setMobileTopOpen(false);
-          }}
-          onChangePerturbation={handleChangePerturbation}
-          onResetPerturbations={handleResetPerturbations}
-          onSelectNode={(nid) => {
-            setSelectedNodeId(nid);
-            setActiveTab("gene");
-            setMobileTopOpen(false);
-            setMobileBottomOpen(true);
-          }}
+          onOpenIntracellularPathway={(pid, detail) =>
+            handleOpenPathway(pid, detail ?? "core")
+          }
           onOpenLegal={handleOpenLegal}
-          mobileOpen={mobileTopOpen}
-          onToggleMobile={() => {
-            setMobileTopOpen((prev) => {
-              const next = !prev;
-              if (next) setMobileBottomOpen(false);
-              return next;
-            });
-          }}
-          mobileSummary={mobileTopSummary}
         />
-
-        {centerMode === "cell" && (
-          <InteractiveCellStage
+      ) : (
+        <div className={centerMode === "pool" ? "workbench-pool" : "workbench"}>
+          <LeftNavigator
+            centerMode={centerMode}
             selectedOrganelle={selectedOrganelle}
             onSelectOrganelle={handleSelectOrganelle}
+            entries={POOL_ENTRIES}
+            activePathwayId={query.kind === "pathway" ? query.pathwayId : null}
             onOpenPathway={handleOpenPathway}
-            onSelectProtein={(sym) => {
-              setSelectedNodeId(sym);
-              setActiveTab("gene");
+            onBackToCell={() => {
+              setCenterMode("cell");
               setMobileTopOpen(false);
-              setMobileBottomOpen(true);
             }}
-            selectedProteinSymbol={selectedNode?.symbol ?? null}
-          />
-        )}
-
-        {centerMode === "pathway" && (
-          <PathwayCanvas
-            pathway={pathway}
-            simulation={simulation}
-            comparison={comparison}
-            selectedNodeId={selectedNode?.id ?? null}
-            viewMode={viewMode}
-            onChangeViewMode={setViewMode}
-            detailLevel={query.detailLevel}
-            onChangeDetailLevel={handleChangeDetailLevel}
-            onSelectNode={(nid) => {
-              setSelectedNodeId(nid);
-              setActiveTab("gene");
+            onOpenImmunology={() => {
+              setCenterMode("immunology");
               setMobileTopOpen(false);
-              setMobileBottomOpen(true);
+              setMobileBottomOpen(false);
             }}
-          />
-        )}
-
-        {centerMode === "pool" && (
-          <ProteinPoolExplorer
-            onSelectSeedProtein={handleExploreFromProtein}
-            onSelectPathway={(id) => handleOpenPathway(id, "core")}
-          />
-        )}
-
-        {centerMode !== "pool" && (
-          <InspectorPanel
-            activeTab={activeTab}
-            onChangeTab={setActiveTab}
-            isCellMode={centerMode === "cell"}
-            contextTitle={contextTitle}
-            participatingProteins={participatingProteins}
-            pathway={pathway}
-            selectedNode={selectedNode}
-            simulation={simulation}
+            onOpenPool={() => {
+              setCenterMode("pool");
+              setMobileTopOpen(false);
+            }}
+            totalPoolProteins={POOL_PROTEINS.length}
+            activePathway={centerMode === "pathway" ? pathway : null}
             perturbations={perturbations}
+            simulation={centerMode === "pathway" ? simulation : null}
+            activePresetId={activePresetId}
+            onApplyPreset={(pid, perts, recDetail) => {
+              handleApplyPreset(pid, perts, recDetail);
+              setMobileTopOpen(false);
+            }}
             onChangePerturbation={handleChangePerturbation}
+            onResetPerturbations={handleResetPerturbations}
             onSelectNode={(nid) => {
               setSelectedNodeId(nid);
               setActiveTab("gene");
+              setMobileTopOpen(false);
+              setMobileBottomOpen(true);
             }}
-            onExploreFromProtein={handleExploreFromProtein}
-            onOpenPathway={handleOpenPathway}
-            comparison={comparison}
-            onLoadExperimentOverlay={handleLoadExperimentOverlay}
-            onUploadH5ad={handleUploadH5ad}
-            onClearExperiment={() => {
-              setExperimentOverlay(null);
-              setViewMode("simulation");
-            }}
-            isUploadingH5ad={isUploadingH5ad}
-            uploadError={uploadError}
-            engineUrl={engineUrl}
-            onSaveEngineUrl={handleSaveEngineUrl}
-            backendHealth={backendHealth}
-            engineStatusMessage={engineStatusMessage}
-            isCheckingEngine={isCheckingEngine}
-            savedScenarios={savedScenarios}
-            onSaveCurrentScenario={handleSaveCurrentScenario}
-            onLoadScenario={handleLoadScenario}
-            onDeleteScenario={handleDeleteScenario}
-            mobileOpen={mobileBottomOpen}
+            onOpenLegal={handleOpenLegal}
+            mobileOpen={mobileTopOpen}
             onToggleMobile={() => {
-              setMobileBottomOpen((prev) => {
+              setMobileTopOpen((prev) => {
                 const next = !prev;
-                if (next) setMobileTopOpen(false);
+                if (next) setMobileBottomOpen(false);
                 return next;
               });
             }}
+            mobileSummary={mobileTopSummary}
           />
-        )}
-      </div>
+
+          {centerMode === "cell" && (
+            <InteractiveCellStage
+              selectedOrganelle={selectedOrganelle}
+              onSelectOrganelle={handleSelectOrganelle}
+              onOpenPathway={handleOpenPathway}
+              onSelectProtein={(sym) => {
+                setSelectedNodeId(sym);
+                setActiveTab("gene");
+                setMobileTopOpen(false);
+                setMobileBottomOpen(true);
+              }}
+              selectedProteinSymbol={selectedNode?.symbol ?? null}
+            />
+          )}
+
+          {centerMode === "pathway" && (
+            <PathwayCanvas
+              pathway={pathway}
+              simulation={simulation}
+              comparison={comparison}
+              selectedNodeId={selectedNode?.id ?? null}
+              viewMode={viewMode}
+              onChangeViewMode={setViewMode}
+              detailLevel={query.detailLevel}
+              onChangeDetailLevel={handleChangeDetailLevel}
+              onSelectNode={(nid) => {
+                setSelectedNodeId(nid);
+                setActiveTab("gene");
+                setMobileTopOpen(false);
+                setMobileBottomOpen(true);
+              }}
+            />
+          )}
+
+          {centerMode === "pool" && (
+            <ProteinPoolExplorer
+              onSelectSeedProtein={handleExploreFromProtein}
+              onSelectPathway={(id) => handleOpenPathway(id, "core")}
+            />
+          )}
+
+          {centerMode !== "pool" && (
+            <InspectorPanel
+              activeTab={activeTab}
+              onChangeTab={setActiveTab}
+              isCellMode={centerMode === "cell"}
+              contextTitle={contextTitle}
+              participatingProteins={participatingProteins}
+              pathway={pathway}
+              selectedNode={selectedNode}
+              simulation={simulation}
+              perturbations={perturbations}
+              onChangePerturbation={handleChangePerturbation}
+              onSelectNode={(nid) => {
+                setSelectedNodeId(nid);
+                setActiveTab("gene");
+              }}
+              onExploreFromProtein={handleExploreFromProtein}
+              onOpenPathway={handleOpenPathway}
+              comparison={comparison}
+              onLoadExperimentOverlay={handleLoadExperimentOverlay}
+              onUploadH5ad={handleUploadH5ad}
+              onClearExperiment={() => {
+                setExperimentOverlay(null);
+                setViewMode("simulation");
+              }}
+              isUploadingH5ad={isUploadingH5ad}
+              uploadError={uploadError}
+              engineUrl={engineUrl}
+              onSaveEngineUrl={handleSaveEngineUrl}
+              backendHealth={backendHealth}
+              engineStatusMessage={engineStatusMessage}
+              isCheckingEngine={isCheckingEngine}
+              savedScenarios={savedScenarios}
+              onSaveCurrentScenario={handleSaveCurrentScenario}
+              onLoadScenario={handleLoadScenario}
+              onDeleteScenario={handleDeleteScenario}
+              mobileOpen={mobileBottomOpen}
+              onToggleMobile={() => {
+                setMobileBottomOpen((prev) => {
+                  const next = !prev;
+                  if (next) setMobileTopOpen(false);
+                  return next;
+                });
+              }}
+            />
+          )}
+        </div>
+      )}
 
       <LegalModal
         open={legalOpen}

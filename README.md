@@ -5,6 +5,7 @@
 
 [![零雲端費用](https://img.shields.io/badge/Cloud%20Cost-%240%20Zero--Billing-0f766e)](#)
 [![統一蛋白池](https://img.shields.io/badge/Pathways-14%20Universal%20Pathways-2563eb)](#內建-14-條經典通用訊息傳遞路徑)
+[![免疫研究支線](https://img.shields.io/badge/Immunology-12%20Immune%20Cells%20%2F%2028%20Interactions-059669)](#免疫研究支線12-種免疫細胞與誰抓誰誰找誰)
 [![GitHub Pages](https://img.shields.io/badge/Deploy-GitHub%20Pages%20%2F%20Vercel-7c3aed)](#免費公開網址部署指南)
 
 ---
@@ -18,20 +19,23 @@
 | **[互動式架構與檔案相依圖 (`docs/architecture-map.html`)](docs/architecture-map.html)** | 開發者、AI、教學展示 | 用瀏覽器開啟即可點擊各檔案，追蹤上下游相依與 4 條核心資料流 |
 | **[工具與免費平台說明 (`docs/TOOLS_AND_STACK.md`)](docs/TOOLS_AND_STACK.md)** | 開發者、部署維護者 | Next.js / React Flow / FastAPI / Colab / MyGene 與免費上架比較 |
 | **[來源聲明、隱私權與法律條款 (`docs/LEGAL_AND_SOURCES.md`)](docs/LEGAL_AND_SOURCES.md)** | 所有使用者、法務與審查者 | 14 條路徑官方參考網頁（Nature / KEGG / OmniPath）、零蒐集隱私權政策與非醫療免責聲明 |
-| **[開發紀錄檔 (`docs/DEVLOG.md`)](docs/DEVLOG.md)** | 團隊與追蹤歷史 | v0.1 → v3.6 完整版本演進、設計轉向與除錯紀錄 |
+| **[開發紀錄檔 (`docs/DEVLOG.md`)](docs/DEVLOG.md)** | 團隊與追蹤歷史 | v0.1 → v4.0 完整版本演進、設計轉向與除錯紀錄 |
 | **[待辦事項與路線圖 (`docs/TODO.md`)](docs/TODO.md)** | 專案規劃者 | 已完成清單與 P0～P3 後續擴充規劃 |
 
 ---
 
 ## 核心特色
 
-1. **有機 2D 互動細胞三欄工作台**：
+1. **有機 2D 互動細胞三欄工作台（通用單細胞內訊號）**：
    - **左欄**：一鍵切換胞器（細胞膜、內質網 ER、粒線體、內體、細胞骨架、細胞質、細胞核、細胞外液）與 **14 條訊息傳遞路徑**。
    - **中欄**：磷脂雙層 2D 細胞本體；**點擊細胞膜**展開所有跨膜受體與膜蛋白抽屜，**點擊任一路徑**立即展開自動排版的訊息傳遞路線圖（標示 `+P 磷酸化`、`-P 去磷酸化`、`Ub 降解`、`⊣ 負回饋`）。
    - **右欄**：即時列出目前胞器／路徑參與蛋白，附新手中英文白話解說、**MyGene.info v3** 即時基因資料，以及直連 **NCBI Gene**、**GeneCards**、**UniProt** 的按鈕。
-2. **統一蛋白池知識圖譜（Single Source of Truth）**：
-   - 全系統 **150+ 不重複蛋白、35+ 跨路徑交會樞紐、200+ 有向交互作用**，點任一蛋白（如 `AKT1`、`GSK3B`、`RHOA`、`MYC`、`BCL2`）即可由系統動態抓出跨路徑上下游網路！
-3. **真實實驗數據與單細胞比對（零費用混合架構）**：
+2. **免疫研究支線（細胞間協作：12 種免疫細胞 × 28 條「誰抓誰／誰找誰」互動）**：
+   - **12 種免疫細胞圖鑑**：清楚介紹先天前線（巨噬細胞 M1/M2、嗜中性球、單核球、肥大細胞、NK 細胞）、情報橋接（樹突細胞 cDC1/cDC2/pDC）、後天部隊（CD4+ Th1/Th2/Th17/Tfh、CD8+ CTL、B 細胞/漿細胞）、煞車系統（Treg、MDSC）與受感染／腫瘤目標細胞，皆含新手比喻、**流式 FACS 表面標記**、分泌物、亞型與 **NCBI / GeneCards** 直連。
+   - **「誰抓誰／誰找誰」互動戰場圖**：依 **抓捕呈遞／趨化召喚／活化支援／處決清除／煞車逃脫** 5 大互動類型篩選，內建 **6 大經典免疫劇本**（病毒防禦鏈、抗體協作 ADCC/ADCP、腫瘤免疫逃脫、過敏反應、Treg 煞車網、全景總覽）與 **5 組免疫干預開關**（`抗 PD-1`、`抗 CTLA-4`、`目標隱藏 MHC-I → NK Missing-Self 補刀`、`Treg 失靈`、`M2/MDSC 抑制`），並可從任一免疫細胞一鍵深入既有的 14 條胞內訊號路徑！
+3. **統一蛋白池知識圖譜（Single Source of Truth）**：
+   - 全系統 **150 個不重複蛋白、30 個跨路徑交會樞紐、195 條有向交互作用**，點任一蛋白（如 `AKT1`、`GSK3B`、`RHOA`、`MYC`、`BCL2`）即可由系統動態抓出跨路徑上下游網路！
+4. **真實實驗數據與單細胞比對（零費用混合架構）**：
    - 前端純瀏覽器端即支援拖入 **DEG CSV** 或 **Colab 匯出的 ArchMap / scArches JSON**，自動計算方向一致率、Pearson $r$ 並標亮方向相反的旁路／負回饋基因。
    - 處理大型 `.h5ad` 單細胞檔時，可透過 [`notebooks/archmap_colab_worker.ipynb`](notebooks/archmap_colab_worker.ipynb) 在 **Google Colab 免費 GPU** 執行，完全無需綁定信用卡。
 

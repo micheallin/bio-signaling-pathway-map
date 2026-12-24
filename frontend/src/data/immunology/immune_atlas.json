@@ -1,0 +1,970 @@
+{
+  "version": "1.0.0",
+  "titleZh": "免疫系統支線：免疫細胞圖鑑與「誰抓誰／誰找誰」互動圖譜",
+  "subtitleZh": "專為剛進入免疫與生醫實驗室的新手設計：先認識 12 種核心細胞的分工、流式標記與分泌物，再互動追蹤先天到後天的抓捕、召喚、活化、處決與煞車鏈。",
+  "interactionKinds": [
+    {
+      "id": "capture",
+      "labelZh": "抓捕／抗原呈遞",
+      "shortZh": "誰抓誰",
+      "color": "#d97706",
+      "bg": "#fef3c7",
+      "descZh": "吞噬病原或細胞碎片、透過 MHC-I/II 或抗體調理（ADCP）抓取並呈現給下游細胞"
+    },
+    {
+      "id": "recruit",
+      "labelZh": "趨化召喚／找人",
+      "shortZh": "誰找誰",
+      "color": "#0284c7",
+      "bg": "#e0f2fe",
+      "descZh": "分泌趨化因子（Chemokines）或移回淋巴結，把特定免疫細胞叫到戰場"
+    },
+    {
+      "id": "activate",
+      "labelZh": "活化／支援協作",
+      "shortZh": "誰幫誰",
+      "color": "#059669",
+      "bg": "#d1fae5",
+      "descZh": "提供共刺激雙訊號（CD80/86-CD28、CD40L-CD40）或細胞激素（IL-2、IL-12、IFN-γ、IL-4）強化作戰"
+    },
+    {
+      "id": "kill",
+      "labelZh": "處決／毒殺清除",
+      "shortZh": "誰殺誰",
+      "color": "#dc2626",
+      "bg": "#fee2e2",
+      "descZh": "釋放穿孔素／顆粒酶（Perforin/Granzyme B）、FasL、ADCC、ROS 或 NETs 直接消滅目標"
+    },
+    {
+      "id": "suppress",
+      "labelZh": "煞車／免疫逃脫",
+      "shortZh": "誰管誰",
+      "color": "#7c3aed",
+      "bg": "#ede9fe",
+      "descZh": "透過 PD-L1/PD-1、CTLA-4、IL-10、TGF-β 或代謝耗竭抑制過度發炎，也常被腫瘤劫持逃脫"
+    }
+  ],
+  "cells": [
+    {
+      "id": "macrophage",
+      "nameZh": "巨噬細胞",
+      "nameEn": "Macrophage (M1 / M2)",
+      "shortName": "巨噬細胞 Mφ",
+      "roleNicknameZh": "組織駐守清道夫 & 現場總調度",
+      "branch": "innate",
+      "branchLabelZh": "先天免疫（組織前線）",
+      "lineage": "myeloid",
+      "lineageLabelZh": "骨髓系 Myeloid",
+      "color": "#0f766e",
+      "locationZh": "常駐各大器官組織（肺泡、肝 Kupffer、腦微膠細胞、腫瘤微環境）",
+      "summaryZh": "第一時間發現入侵者或壞死細胞的大胃王：一邊直接吞噬（特別愛吃被抗體標記的目標），一邊放煙火（CXCL8、CCL2、TNF-α）叫支援，最後還負責切換成 M2 修復組織。",
+      "beginnerAnalogyZh": "像是駐紮在社區裡的保全隊長：看到小偷先出手壓制，馬上拿對講機呼叫嗜中性球和單核球來支援；打完仗再轉成工班清理戰場。",
+      "howItWorksZh": "透過 TLR / PRR 辨識病原體（PAMPs）或壞死訊號（DAMPs），啟動 NF-κB 釋放發炎激素（TNF-α、IL-1β、IL-6）與趨化因子（CXCL8、CCL2）；也能透過 FcγR 抓取被 B 細胞 IgG 包覆的目標（ADCP）。受到 CD4+ Th1 的 IFN-γ 刺激會轉為促發炎殺敵型 M1；受到 IL-4 / IL-10 / TGF-β 則轉為免疫抑制與修復型 M2（腫瘤中稱 TAM）。",
+      "facsMarkers": ["CD68+", "CD11b+", "CD14+", "HLA-DR+", "CD80/CD86 (M1)", "CD163/CD206 (M2)"],
+      "secretedFactors": ["TNF-α", "IL-1β", "IL-6", "IL-12", "CXCL8 (IL-8)", "CCL2 (MCP-1)", "IL-10 / TGF-β (M2)"],
+      "subtypes": [
+        { "name": "M1（經典活化／殺敵型）", "desc": "由 IFN-γ + LPS 誘發，高產 TNF-α、IL-12、iNOS/ROS，強力殺菌並支援 Th1。" },
+        { "name": "M2 / TAM（替代活化／修復與抑癌免疫型）", "desc": "由 IL-4/IL-13/IL-10 誘發，高表現 CD163/CD206、分泌 TGF-β 與 IL-10，促進組織修復但在腫瘤內會幫忙踩煞車。" }
+      ],
+      "keyReceptors": [
+        { "symbol": "TLR4", "nameZh": "類鐸受體 4（偵測細菌 LPS）" },
+        { "symbol": "FCGR3A", "nameZh": "FcγRIII（抓 IgG 抗體尾巴做吞噬）" },
+        { "symbol": "IFNGR1", "nameZh": "IFN-γ 受體（接收 Th1 強化命令）" },
+        { "symbol": "CD80", "nameZh": "共刺激配體 B7-1" }
+      ],
+      "linkedPathways": ["tnf_nfkb", "jak_stat", "tgfb_smad", "ampk_autophagy"],
+      "position": { "x": 150, "y": 140 }
+    },
+    {
+      "id": "neutrophil",
+      "nameZh": "嗜中性球",
+      "nameEn": "Neutrophil (PMN)",
+      "shortName": "嗜中性球",
+      "roleNicknameZh": "先天第一波自殺式衝鋒隊",
+      "branch": "innate",
+      "branchLabelZh": "先天免疫（組織前線）",
+      "lineage": "myeloid",
+      "lineageLabelZh": "骨髓系 Myeloid",
+      "color": "#ea580c",
+      "locationZh": "血液數量最多（50–70% 白血球），發炎數分鐘內最快衝進組織",
+      "summaryZh": "血液裡人數最多的急先鋒！聞到巨噬細胞或 Th17 放出的 CXCL8 (IL-8) 就會立刻鑽出血管，透過吞噬、活性氧爆發（ROS）與噴出自己的 DNA 漁網（NETs）困死病原。",
+      "beginnerAnalogyZh": "像第一時間衝進火場的鎮暴特警，速度快、火力猛、壽命短（幾小時到 1–2 天），陣亡後形成的膿就是它們與細菌同歸於盡的戰場。",
+      "howItWorksZh": "表面 CXCR1/CXCR2 偵測 CXCL8 濃度梯度做趨化移動（Chemotaxis）；抵達後可吞噬細菌、釋放顆粒酶與髓過氧化物酶（MPO）產生 ROS，甚至啟動 NETosis 拋出染色質網（NETs）捕獲逃跑的病原體。",
+      "facsMarkers": ["CD66b+", "CD15+", "CD16+", "CD11b+", "CXCR2+", "MPO+"],
+      "secretedFactors": ["ROS / H2O2", "NETs (DNA 胞外網)", "MPO", "Elastase", "CXCL8", "TNF-α"],
+      "subtypes": [
+        { "name": "N1（促發炎／抗腫瘤型）", "desc": "高產 ROS 與細胞毒殺分子，協助清除病原與腫瘤。" },
+        { "name": "N2（促組織重塑／免疫抑制型）", "desc": "受 TGF-β 誘導，在慢性發炎與腫瘤中會壓抑 T 細胞。" }
+      ],
+      "keyReceptors": [
+        { "symbol": "CXCR2", "nameZh": "IL-8 趨化受體（聞味道衝現場）" },
+        { "symbol": "CEACAM8", "nameZh": "CD66b（人類嗜中性球經典標記）" },
+        { "symbol": "MPO", "nameZh": "髓過氧化物酶（產殺菌次氯酸）" }
+      ],
+      "linkedPathways": ["tnf_nfkb", "integrin_fak"],
+      "position": { "x": 140, "y": 310 }
+    },
+    {
+      "id": "monocyte",
+      "nameZh": "單核球",
+      "nameEn": "Monocyte",
+      "shortName": "單核球",
+      "roleNicknameZh": "血液巡邏預備隊（進組織會變身）",
+      "branch": "innate",
+      "branchLabelZh": "先天免疫（組織前線）",
+      "lineage": "myeloid",
+      "lineageLabelZh": "骨髓系 Myeloid",
+      "color": "#0284c7",
+      "locationZh": "循環於周邊血液與脾臟儲備庫",
+      "summaryZh": "在血管裡待命的機動增援兵！一旦發炎組織的巨噬細胞放出 CCL2 (MCP-1)，單核球就會靠 CCR2 鑽出血管，抵達現場後直接分化成「發炎型巨噬細胞」或「單核來源樹突細胞 (moDC)」。",
+      "beginnerAnalogyZh": "像在公路上待命的後備軍團，一接到現場求救訊號就進駐並就地換裝成巨噬細胞或情報官。",
+      "howItWorksZh": "依表面 CD14 與 CD16 表現量分為古典型（Classical CD14++CD16-，主力趨化增援）、中間型與非古典巡邏型（CD14+CD16++，沿血管內皮巡邏）。進入組織後依 GM-CSF / M-CSF 訊號決定分化方向。",
+      "facsMarkers": ["CD14+", "CD16+/-", "CCR2+", "CD11b+", "HLA-DR+"],
+      "secretedFactors": ["IL-1β", "TNF-α", "IL-6", "CCL2"],
+      "subtypes": [
+        { "name": "Classical (CD14++ CD16-)", "desc": "高表現 CCR2，最會回應 CCL2 進入組織變成巨噬細胞。" },
+        { "name": "Non-classical (CD14+ CD16++)", "desc": "沿血管壁巡邏內皮損傷與病毒片段。" }
+      ],
+      "keyReceptors": [
+        { "symbol": "CD14", "nameZh": "LPS 共受體（古典單核球標記）" },
+        { "symbol": "CCR2", "nameZh": "CCL2 趨化受體（進入發炎組織的鑰匙）" }
+      ],
+      "linkedPathways": ["tnf_nfkb", "integrin_fak"],
+      "position": { "x": 150, "y": 470 }
+    },
+    {
+      "id": "mast",
+      "nameZh": "肥大細胞",
+      "nameEn": "Mast Cell",
+      "shortName": "肥大細胞",
+      "roleNicknameZh": "黏膜警報器 & 過敏脫顆粒引爆點",
+      "branch": "innate",
+      "branchLabelZh": "先天免疫（組織前線）",
+      "lineage": "myeloid",
+      "lineageLabelZh": "骨髓系 Myeloid",
+      "color": "#db2777",
+      "locationZh": "皮膚、呼吸道、腸道黏膜與血管周圍",
+      "summaryZh": "體內塞滿「組織胺顆粒」的警報哨兵！表面高親和力受體 FcεRI 會預先掛滿 B 細胞製造的 IgE 抗體；一旦寄生蟲或過敏原把兩個 IgE 交聯在一起，幾秒鐘內就會脫顆粒引爆血管擴張與發炎召喚！",
+      "beginnerAnalogyZh": "像裝滿閃光彈與警鈴的感測地雷：B 細胞幫它裝上 IgE 引信，只要過敏原踩上來就瞬間引爆，拉響全場警報。",
+      "howItWorksZh": "FcεRI 交聯啟動 Lyn/Syk → PLCγ → Ca²⁺ 內流，使胞內預存的組織胺（Histamine）、類胰蛋白酶（Tryptase）、TNF-α 快速釋出，並合成白三烯素與前列腺素，引發平滑肌收縮與血管通透度大增（這就是過敏起疹、打噴嚏與氣喘的原因）。",
+      "facsMarkers": ["FCER1A+ (FcεRI)", "KIT+ (CD117)", "Tryptase+", "CD203c+"],
+      "secretedFactors": ["Histamine (組織胺)", "Tryptase", "TNF-α", "IL-4", "IL-13", "Leukotrienes"],
+      "subtypes": [
+        { "name": "黏膜型 (MCT)", "desc": "分布於呼吸道與腸黏膜，高度依賴 T 細胞協助。" },
+        { "name": "結締組織型 (MCTC)", "desc": "分布於皮膚與血管旁，含 Tryptase 與 Chymase。" }
+      ],
+      "keyReceptors": [
+        { "symbol": "FCER1A", "nameZh": "高親和力 IgE 受體 α 鏈" },
+        { "symbol": "KIT", "nameZh": "CD117 幹細胞因子受體（存活必需）" }
+      ],
+      "linkedPathways": ["gpcr_camp", "tnf_nfkb"],
+      "position": { "x": 160, "y": 620 }
+    },
+    {
+      "id": "dc",
+      "nameZh": "樹突細胞",
+      "nameEn": "Dendritic Cell (cDC1 / cDC2 / pDC)",
+      "shortName": "樹突細胞 DC",
+      "roleNicknameZh": "免疫系統情報官（先天→後天唯一橋樑）",
+      "branch": "bridge",
+      "branchLabelZh": "橋接中樞（專業 APC）",
+      "lineage": "myeloid",
+      "lineageLabelZh": "骨髓系（為主）Myeloid",
+      "color": "#d97706",
+      "locationZh": "平時在組織巡邏抓證據 → 成熟後沿淋巴管遷徙到「淋巴結 T 細胞區」",
+      "summaryZh": "整個免疫系統最關鍵的「情報官」！唯一能從零喚醒「菜鳥初始 T 細胞 (Naive T)」的專業抗原呈遞細胞：先在戰場抓取敵人碎片，再開啟 CCR7 跑回淋巴結，同時給 T 細胞「MHC 抗原（訊號 1）＋ CD80/86（訊號 2）＋ IL-12 等細胞激素（訊號 3）」！",
+      "beginnerAnalogyZh": "像特務情報官：在案發現場採集指紋（抓抗原），開車回總部（淋巴結）把通緝令交給還沒出過任務的 T 細胞新兵，並下達明確作戰指令。",
+      "howItWorksZh": "未成熟 DC 專精吞噬與胞飲；抓到病原或腫瘤碎片並被危險訊號活化後，下調吞噬力、大幅上調 MHC-I/II 與共刺激分子 CD80/CD86，並表現 CCR7 循 CCL19/21 移往淋巴結。其中 cDC1 特別擅長「交叉呈遞（Cross-presentation）」把外來腫瘤／病毒抗原放上 MHC-I 來啟動 CD8+ CTL！",
+      "facsMarkers": ["CD11c+", "HLA-DR++ (MHC-II)", "CD80+", "CD86+", "CCR7+", "CLEC9A/XCR1 (cDC1)"],
+      "secretedFactors": ["IL-12 (推向 Th1/CTL)", "IL-6 / IL-23 (推向 Th17)", "IFN-α/β (pDC 抗病毒)", "CXCL9/10"],
+      "subtypes": [
+        { "name": "cDC1 (CD141+ / XCR1+)", "desc": "交叉呈遞專家！專門把腫瘤／病毒碎片放上 MHC-I 活化 CD8+ CTL 並分泌 IL-12。" },
+        { "name": "cDC2 (CD1c+)", "desc": "主力透過 MHC-II 呈遞給 CD4+ 輔助型 T 細胞（Th2 / Th17 / Tfh）。" },
+        { "name": "pDC (CD123+)", "desc": "病毒偵測雷達，一抓到病毒核酸就狂噴第一型干擾素 IFN-α/β。" }
+      ],
+      "keyReceptors": [
+        { "symbol": "HLA-DRA", "nameZh": "MHC Class II（呈遞抗原給 CD4+ T）" },
+        { "symbol": "CD86", "nameZh": "共刺激分子 B7-2（T 細胞第二訊號）" },
+        { "symbol": "CCR7", "nameZh": "淋巴結歸巢受體（帶情報回總部）" },
+        { "symbol": "IL12B", "nameZh": "IL-12（驅動 Th1 與 CD8+ 毒殺分化）" }
+      ],
+      "linkedPathways": ["tnf_nfkb", "jak_stat", "er_stress_upr"],
+      "position": { "x": 420, "y": 135 }
+    },
+    {
+      "id": "nk",
+      "nameZh": "自然殺手細胞",
+      "nameEn": "Natural Killer (NK) Cell",
+      "shortName": "自然殺手 NK",
+      "roleNicknameZh": "先天特種補刀手（專治藏身分證的敵人）",
+      "branch": "innate",
+      "branchLabelZh": "先天免疫（毒殺特種兵）",
+      "lineage": "lymphoid",
+      "lineageLabelZh": "淋巴系 Lymphoid（先天）",
+      "color": "#0891b2",
+      "locationZh": "血液、脾臟、肝臟與腫瘤浸潤區",
+      "summaryZh": "不用等樹突細胞呈遞就能立刻動手的先天殺手！它執行經典的「Missing-Self（缺少自我）」巡邏：正常細胞都有 MHC-I 身分證會踩住 NK 煞車（KIR）；一旦病毒或腫瘤細胞把 MHC-I 藏起來躲避 CD8+ T，NK 煞車鬆開就直接穿孔處決！還能靠 CD16 執行抗體依賴毒殺（ADCC）。",
+      "beginnerAnalogyZh": "像不看通緝令、只查身分證的夜巡特警：CD8+ T 靠『看身分證上的異常』抓壞人，壞人把身分證撕掉想躲 CD8+ T，反而立刻被 NK 細胞當場擊斃！",
+      "howItWorksZh": "整合「抑制性受體（KIR / NKG2A 辨識 MHC-I）」與「活化性受體（NKG2D 辨識壓力配體 MICA/B、CD16 辨識 IgG 抗體）」的平衡。當活化訊號蓋過抑制訊號，釋放 Perforin / Granzyme B 誘導目標凋亡，並大量分泌 IFN-γ 協助巨噬細胞與 DC。",
+      "facsMarkers": ["CD56+", "CD16+", "CD3-", "NKG2D+", "NKp46+"],
+      "secretedFactors": ["Perforin", "Granzyme B", "IFN-γ", "TNF-α", "CCL5 / XCL1 (召喚 cDC1)"],
+      "subtypes": [
+        { "name": "CD56dim CD16+（毒殺主力）", "desc": "佔周邊血 ~90%，高表現穿孔素與 CD16，擅長直接殺敵與 ADCC。" },
+        { "name": "CD56bright CD16-（激素調節型）", "desc": "常駐淋巴結，擅長大量分泌 IFN-γ 與 TNF-α 支援隊友。" }
+      ],
+      "keyReceptors": [
+        { "symbol": "NCAM1", "nameZh": "CD56（人類 NK 核心流式標記）" },
+        { "symbol": "FCGR3A", "nameZh": "CD16（抓 IgG 抗體啟動 ADCC 處決）" },
+        { "symbol": "KLRK1", "nameZh": "NKG2D（偵測腫瘤／壓力配體 MICA/B）" },
+        { "symbol": "GZMB", "nameZh": "顆粒酶 B（誘導目標 Caspase 凋亡）" }
+      ],
+      "linkedPathways": ["apoptosis", "jak_stat", "pi3k_akt"],
+      "position": { "x": 420, "y": 545 }
+    },
+    {
+      "id": "target_cell",
+      "nameZh": "受感染細胞／腫瘤細胞",
+      "nameEn": "Infected / Tumor Target Cell",
+      "shortName": "目標／腫瘤細胞",
+      "roleNicknameZh": "被巡邏、辨識或免疫逃脫的標靶",
+      "branch": "target",
+      "branchLabelZh": "組織標靶／微環境中心",
+      "lineage": "non_immune",
+      "lineageLabelZh": "體細胞／腫瘤細胞",
+      "color": "#475569",
+      "locationZh": "受感染器官上皮或實體腫瘤病灶",
+      "summaryZh": "所有體細胞都會透過「MHC Class I」不斷向外界展示細胞內正在合成的蛋白碎片（如同透明廚窗）。如果裡面藏了病毒蛋白或突變致癌蛋白，CD8+ T 就會看見並處決；聰明的腫瘤細胞會試圖「隱藏 MHC-I」或上調「PD-L1」反踩 T 細胞煞車！",
+      "beginnerAnalogyZh": "像玻璃櫥窗裡的商店：CD8+ T 會檢查櫥窗（MHC-I）裡有沒有違禁品；如果店家把櫥窗拉下鐵門（隱藏 MHC-I），NK 細胞就會直接破門；如果店家拿出免死金牌（PD-L1），CD8+ T 就會被催眠停手。",
+      "howItWorksZh": "胞內蛋白經蛋白酶體切割後由 TAP 送進 ER 載入 MHC-I 呈現到膜上。受壓力／癌化時上調 MICA/B 吸引 NK。在 IFN-γ 刺激下透過 JAK-STAT1 誘導 PD-L1 (CD274) 表現，原本是用來保護正常組織不被過度誤傷，卻被腫瘤挪用來讓 CD8+ CTL 耗竭。",
+      "facsMarkers": ["HLA-A/B/C (MHC-I)", "PD-L1 (CD274)", "MICA/MICB (壓力配體)", "FAS (CD95)"],
+      "secretedFactors": ["抗原碎片 / DAMPs", "TGF-β (腫瘤)", "VEGF", "CCL22 (招募 Treg)"],
+      "subtypes": [
+        { "name": "病毒感染體細胞", "desc": "在 MHC-I 展示病毒胜肽，並受第一型干擾素誘導上調抗原呈遞。" },
+        { "name": "免疫逃脫腫瘤細胞", "desc": "常透過上調 PD-L1、下調 MHC-I、分泌 TGF-β 與招募 Treg/MDSC 打造冷腫瘤微環境。" }
+      ],
+      "keyReceptors": [
+        { "symbol": "HLA-A", "nameZh": "MHC Class I（所有有核細胞的分子身分證）" },
+        { "symbol": "CD274", "nameZh": "PD-L1（踩住 T 細胞 PD-1 煞車的配體）" },
+        { "symbol": "FAS", "nameZh": "死亡受體 CD95（接收 CTL 的 FasL 死亡指令）" }
+      ],
+      "linkedPathways": ["apoptosis", "jak_stat", "tgfb_smad", "egfr_mapk"],
+      "position": { "x": 420, "y": 335 }
+    },
+    {
+      "id": "cd4_t",
+      "nameZh": "輔助型 T 細胞 (CD4+ Th)",
+      "nameEn": "CD4+ Helper T Cell (Th1 / Th2 / Th17 / Tfh)",
+      "shortName": "CD4+ 輔助 T",
+      "roleNicknameZh": "後天免疫戰場總指揮官",
+      "branch": "adaptive",
+      "branchLabelZh": "後天免疫（淋巴結／效應）",
+      "lineage": "lymphoid",
+      "lineageLabelZh": "淋巴系 Lymphoid",
+      "color": "#2563eb",
+      "locationZh": "於淋巴結被 DC 活化 → 分化後前往發炎組織或 B 細胞生發中心",
+      "summaryZh": "本身通常不直接砍殺敵人，卻是整個後天免疫的「大腦與總指揮」！它只看專業 APC（DC、巨噬細胞、B 細胞）遞上的 MHC-II 情報，再依敵人種類分化成不同指揮官：Th1 幫巨噬與 CD8+ 打病毒、Tfh/Th2 幫 B 細胞做抗體、Th17 找嗜中性球清胞外菌！",
+      "beginnerAnalogyZh": "像作戰指揮官（HIV 病毒就是專門摧毀它，導致整個免疫軍隊群龍無首）：拿到情報官（DC）的報告後，決定要調動哪幾個兵種、發放多少彈藥（IL-2、IFN-γ、IL-4）。",
+      "howItWorksZh": "TCR + CD4 辨識 MHC-II 呈遞的外來抗原胜肽（訊號 1），CD28 接住 CD80/86（訊號 2），並依 DC 給的訊號 3 分化：IL-12 → Th1（T-bet+，產 IFN-γ/IL-2）；IL-4 → Th2（GATA3+，產 IL-4/IL-5/IL-13 推 IgE）；IL-6+TGF-β → Th17（RORγt+，產 IL-17 招嗜中性球）；IL-21 → Tfh（BCL6+，用 CD40L 幫 B 細胞成熟）。",
+      "facsMarkers": ["CD3+", "CD4+", "TCRαβ+", "CD28+", "CD40LG+ (活化)", "CXCR5+ (Tfh)"],
+      "secretedFactors": ["IL-2 (幫 T/NK 增生)", "IFN-γ (Th1 強化 Mφ)", "IL-4 / IL-13 (Th2 推 IgE)", "IL-17A (Th17 招嗜中性球)", "IL-21 (Tfh 幫 B 細胞)"],
+      "subtypes": [
+        { "name": "Th1（抗胞內菌／病毒／腫瘤）", "desc": "分泌 IFN-γ 與 IL-2，把巨噬細胞推向 M1 並幫 CD8+ T 建立記憶與火力。" },
+        { "name": "Tfh / Th2（體液抗體／過敏／抗寄生蟲）", "desc": "Tfh 在生發中心用 CD40L + IL-21 幫 B 細胞高親和力成熟；Th2 用 IL-4 推動 IgE 類別轉換。" },
+        { "name": "Th17（黏膜抗胞外菌／真菌）", "desc": "分泌 IL-17A/F 誘導組織釋放 CXCL8，大批招募嗜中性球。" }
+      ],
+      "keyReceptors": [
+        { "symbol": "CD4", "nameZh": "MHC-II 共受體（鎖定專業 APC）" },
+        { "symbol": "CD28", "nameZh": "活化共刺激受體（啟動 T 細胞必需）" },
+        { "symbol": "CD40LG", "nameZh": "CD40 配體（幫 B 細胞與巨噬細胞升級的關鍵鑰匙）" },
+        { "symbol": "IFNG", "nameZh": "干擾素 γ（Th1 核心火力指令）" }
+      ],
+      "linkedPathways": ["jak_stat", "pi3k_akt", "tnf_nfkb"],
+      "position": { "x": 700, "y": 145 }
+    },
+    {
+      "id": "cd8_t",
+      "nameZh": "毒殺型 T 細胞 (CD8+ CTL)",
+      "nameEn": "CD8+ Cytotoxic T Lymphocyte (CTL)",
+      "shortName": "CD8+ 毒殺 T",
+      "roleNicknameZh": "後天精準狙擊手（抗病毒／抗癌主力）",
+      "branch": "adaptive",
+      "branchLabelZh": "後天免疫（淋巴結／效應）",
+      "lineage": "lymphoid",
+      "lineageLabelZh": "淋巴系 Lymphoid",
+      "color": "#dc2626",
+      "locationZh": "於淋巴結被 cDC1 交叉呈遞喚醒 → 巡邏全身組織與腫瘤處決標靶",
+      "summaryZh": "後天免疫最強的「精準暗殺部隊」！被 cDC1（MHC-I 交叉呈遞）與 CD4+ T（IL-2）聯手喚醒後，會在全身搜尋展示相同 MHC-I 異常胜肽的受感染或腫瘤細胞，一對一釋放穿孔素與顆粒酶精準誘導凋亡，卻會被腫瘤 PD-L1 踩 PD-1 煞車耗竭。",
+      "beginnerAnalogyZh": "像拿著特定通緝犯照片（特定抗原胜肽）的狙擊手：只打對上 MHC-I 照片的壞細胞，絕不亂殺無辜；但若壞人亮出 PD-L1 催眠牌（PD-1 結合），狙擊手就會手軟停火（耗竭 Exhaustion）。",
+      "howItWorksZh": "TCR + CD8 特異辨識目標細胞的 MHC-I–胜肽複合物，形成免疫突觸（Immunological Synapse），定向釋出 Perforin 在目標膜上打洞，送入 Granzyme B 切割活化 Caspase-3 走細胞凋亡；亦可透過 FasL 結合目標的 Fas (CD95) 啟動外源性凋亡。長期受刺激會上調 PD-1 (PDCD1)、TIM-3、LAG-3 進入耗竭態。",
+      "facsMarkers": ["CD3+", "CD8+", "TCRαβ+", "GZMB+", "PRF1+", "PDCD1+ (耗竭標記)"],
+      "secretedFactors": ["Perforin (穿孔素)", "Granzyme B (顆粒酶 B)", "IFN-γ", "TNF-α", "FasL"],
+      "subtypes": [
+        { "name": "Effector CTL（效應毒殺型）", "desc": "高表現 Perforin/Granzyme B，立即處決目標細胞。" },
+        { "name": "Exhausted Tex (PD-1+ TOX+)", "desc": "腫瘤微環境常見：失去殺傷力與 IL-2 產量，是抗 PD-1 免疫治療主要挽救對象。" },
+        { "name": "Memory T (Tcm / Tem / Trm)", "desc": "戰後留守淋巴結或組織，下次同敵人再來幾小時內秒殺。" }
+      ],
+      "keyReceptors": [
+        { "symbol": "CD8A", "nameZh": "MHC-I 共受體（專認體細胞身分證）" },
+        { "symbol": "PDCD1", "nameZh": "PD-1 免疫檢查點受體（T 細胞煞車開關）" },
+        { "symbol": "PRF1", "nameZh": "穿孔素（在標靶膜上打洞）" },
+        { "symbol": "FASLG", "nameZh": "Fas 配體（觸發標靶外源性凋亡）" }
+      ],
+      "linkedPathways": ["apoptosis", "jak_stat", "pi3k_akt"],
+      "position": { "x": 700, "y": 335 }
+    },
+    {
+      "id": "b_cell",
+      "nameZh": "B 細胞與漿細胞",
+      "nameEn": "B Cell & Plasma Cell",
+      "shortName": "B 細胞 / 漿細胞",
+      "roleNicknameZh": "遠程抗體飛彈工廠 & 兼職情報員",
+      "branch": "adaptive",
+      "branchLabelZh": "後天免疫（淋巴結／體液）",
+      "lineage": "lymphoid",
+      "lineageLabelZh": "淋巴系 Lymphoid",
+      "color": "#059669",
+      "locationZh": "骨髓成熟 → 淋巴結濾泡／生發中心 → 漿細胞長駐骨髓分泌抗體",
+      "summaryZh": "唯一能製造「抗體（免疫球蛋白 IgG / IgM / IgA / IgE）」的細胞！它先用表面 BCR 直接抓完整的原生抗原，吞進去再用 MHC-II 拿去給 CD4+ T (Tfh) 驗貨；拿到 CD40L 與細胞激素核准後，變身漿細胞狂印抗體飛彈，幫巨噬細胞抓人（ADCP）、幫 NK 殺敵（ADCC）或幫肥大細胞裝 IgE！",
+      "beginnerAnalogyZh": "像飛彈兵工廠：抗體本身像『螢光鎖定標籤』，貼在病毒或腫瘤表面上，一方面堵住敵人無法入侵，另一方面讓巨噬細胞跟 NK 細胞一眼認出『就是他，開火！』。",
+      "howItWorksZh": "BCR（膜結合 IgM/IgD）直接辨識立體結構抗原（不需 MHC），內吞處理後經 MHC-II 呈遞給同特異性的 CD4+ Tfh。Tfh 提供 CD40L–CD40 與 IL-4 / IL-21 / IFN-γ，驅動體細胞超突變（提升親和力）與類別轉換（IgM → IgG / IgA / IgE），分化為 CD138+ 漿細胞或記憶 B 細胞。",
+      "facsMarkers": ["CD19+", "CD20+ (MS4A1)", "HLA-DR+", "CD40+", "CD138+ (漿細胞)"],
+      "secretedFactors": ["IgG (中和 / ADCC / ADCP)", "IgM (第一波補體活化)", "IgA (黏膜防禦)", "IgE (結合肥大細胞)"],
+      "subtypes": [
+        { "name": "Naive / Memory B (CD19+ CD20+)", "desc": "表現 BCR 與 MHC-II，能直接抓抗原並等待 Tfh 核准。" },
+        { "name": "Plasma Cell 漿細胞 (CD138+ CD20-)", "desc": "每秒可分泌上千顆抗體分子（需極發達的內質網與 ER Stress/XBP1 支撐！）。" }
+      ],
+      "keyReceptors": [
+        { "symbol": "CD19", "nameZh": "B 細胞核心共受體（CAR-T 著名標靶）" },
+        { "symbol": "CD40", "nameZh": "接收 CD4+ Tfh 核准指令的受體" },
+        { "symbol": "MS4A1", "nameZh": "CD20（Rituximab 抗體藥物標靶）" }
+      ],
+      "linkedPathways": ["er_stress_upr", "tnf_nfkb", "pi3k_akt"],
+      "position": { "x": 870, "y": 235 }
+    },
+    {
+      "id": "treg",
+      "nameZh": "調節型 T 細胞 (Treg)",
+      "nameEn": "Regulatory T Cell (CD4+ CD25+ FOXP3+)",
+      "shortName": "調節 T (Treg)",
+      "roleNicknameZh": "免疫憲兵 & 全場和平煞車員",
+      "branch": "regulatory",
+      "branchLabelZh": "免疫抑制與煞車系統",
+      "lineage": "lymphoid",
+      "lineageLabelZh": "淋巴系 Lymphoid",
+      "color": "#7c3aed",
+      "locationZh": "胸腺或周邊（受 TGF-β 誘導）分化，巡邏全身與腫瘤微環境",
+      "summaryZh": "防止免疫系統「打太嗨變成自體免疫攻擊自己」的超級憲兵！它有三把煞車武器：① 用 CTLA-4 強行搶走樹突細胞的 CD80/86（斷掉 T 細胞啟動訊號）；② 用高親和力 CD25 (IL-2Rα) 吸光周圍 IL-2 餓死效應 T；③ 分泌 IL-10 與 TGF-β 全面降溫——但在癌症中常被腫瘤招募當保鑣！",
+      "beginnerAnalogyZh": "像停戰憲兵隊：平常是救命功臣（少了它會嚴重自體免疫）；但一旦被腫瘤收買駐紮在腫瘤旁，就會把來攻打腫瘤的 CD8+ 狙擊手全部繳械。",
+      "howItWorksZh": "核心轉錄因子 FOXP3 維持抑制表型：高表現 CTLA-4 與 CD28 競爭結合 DC 表面 CD80/86 甚至直接「扯下內吞（Trans-endocytosis）」；高表現 CD25 消耗環境 IL-2；分泌 TGF-β、IL-10、IL-35 並透過 CD39/CD73 產生免疫抑制腺苷（Adenosine）。",
+      "facsMarkers": ["CD3+", "CD4+", "CD25++ (IL2RA)", "FOXP3+", "CD127low", "CTLA-4+"],
+      "secretedFactors": ["IL-10", "TGF-β", "IL-35", "Adenosine (CD39/CD73)"],
+      "subtypes": [
+        { "name": "tTreg（胸腺天然調節 T）", "desc": "天生用來辨識自身抗原、預防自體免疫疾病。" },
+        { "name": "pTreg / iTreg（周邊誘導型）", "desc": "在腸道或腫瘤高 TGF-β 環境下由普通 CD4+ T 轉化而成。" }
+      ],
+      "keyReceptors": [
+        { "symbol": "FOXP3", "nameZh": "Treg 身分決定核心轉錄因子" },
+        { "symbol": "CTLA4", "nameZh": "高親和力煞車分子（搶走 DC 的 CD80/86）" },
+        { "symbol": "IL2RA", "nameZh": "CD25（高親和力吸乾 IL-2 的海綿）" },
+        { "symbol": "TGFB1", "nameZh": "轉化生長因子 β（強力免疫抑制激素）" }
+      ],
+      "linkedPathways": ["tgfb_smad", "jak_stat"],
+      "position": { "x": 700, "y": 545 }
+    },
+    {
+      "id": "mdsc",
+      "nameZh": "骨髓來源抑制細胞 (MDSC)",
+      "nameEn": "Myeloid-Derived Suppressor Cell",
+      "shortName": "抑制骨髓細胞 MDSC",
+      "roleNicknameZh": "腫瘤微環境免疫路障（代謝斷糧手）",
+      "branch": "regulatory",
+      "branchLabelZh": "免疫抑制與煞車系統",
+      "lineage": "myeloid",
+      "lineageLabelZh": "骨髓系 Myeloid（未成熟抑制態）",
+      "color": "#9333ea",
+      "locationZh": "腫瘤微環境、慢性發炎病灶與晚期癌症周邊血",
+      "summaryZh": "在癌症與慢性發炎中大量暴增的「未成熟骨髓路障」！它不靠單純接觸，而是用生化戰全面癱瘓戰場：高表現精胺酸酶（ARG1）把 T 細胞增生必需的精胺酸吃光、狂噴 ROS/NO 把 T 細胞 TCR 硝基化破壞，還分泌 TGF-β / IL-10 幫腫瘤招募更多 Treg！",
+      "beginnerAnalogyZh": "像敵軍派來的焦土破壞部隊：把戰場上的糧草（精胺酸、半胱胺酸）全部燒光並施放毒氣（ROS/NO），讓 CD8+ T 和 NK 細胞一進腫瘤就集體失能。",
+      "howItWorksZh": "腫瘤分泌 GM-CSF、G-CSF、IL-6 與 VEGF 阻斷骨髓前驅細胞正常成熟，使其停在免疫抑制態（PMN-MDSC 或 M-MDSC）。透過 ARG1、NOS2 (iNOS)、IDO1、ROS 與表面 PD-L1 雙管齊下壓制 CD8+ T 與 NK 細胞，並協助 Treg 擴增。",
+      "facsMarkers": ["CD11b+", "CD33+", "HLA-DRlow/-", "CD15+ (PMN-MDSC)", "CD14+ (M-MDSC)"],
+      "secretedFactors": ["ARG1 (耗竭精胺酸)", "iNOS / NO", "ROS", "IL-10", "TGF-β", "VEGF"],
+      "subtypes": [
+        { "name": "PMN-MDSC (CD11b+ CD15+ HLA-DR-)", "desc": "似嗜中性球外觀，主力用高 ROS 與 ARG1 癱瘓 T 細胞。" },
+        { "name": "M-MDSC (CD11b+ CD14+ HLA-DR-)", "desc": "似單核球外觀，主力用 NO (iNOS)、IL-10 與 TGF-β 壓制並誘導 Treg。" }
+      ],
+      "keyReceptors": [
+        { "symbol": "ARG1", "nameZh": "精胺酸酶 1（消耗精胺酸餓死 T 細胞增生）" },
+        { "symbol": "NOS2", "nameZh": "誘導型一氧化氮合酶（產 NO 抑制 T 細胞）" },
+        { "symbol": "CD274", "nameZh": "PD-L1（亦可直接踩住 CTL 的 PD-1）" }
+      ],
+      "linkedPathways": ["jak_stat", "tgfb_smad"],
+      "position": { "x": 870, "y": 465 }
+    }
+  ],
+  "interactions": [
+    {
+      "id": "im_target_dc_capture",
+      "source": "target_cell",
+      "target": "dc",
+      "kind": "capture",
+      "verbZh": "被 DC 抓抗原碎片",
+      "molecules": [
+        { "ligand": "病毒／腫瘤抗原碎片 (DAMPs)", "receptor": "CLEC9A / TLR / 吞噬體", "genes": ["CLEC9A", "TLR4"] }
+      ],
+      "tissueSiteZh": "受感染組織／腫瘤病灶",
+      "mechanismZh": "樹突細胞在組織巡邏時，吞噬受感染或凋亡腫瘤細胞釋放的抗原碎片與危險訊號（DAMPs），啟動成熟並開啟 CCR7 準備帶回淋巴結。",
+      "labAssayZh": "螢光標記腫瘤碎片共培養 + 流式細胞儀測 CD11c+ 吞噬率與 CD80/CD86/CCR7 上調。",
+      "scenarios": ["all", "viral_defense", "antibody_humoral", "tumor_escape", "autoimmune_brake"]
+    },
+    {
+      "id": "im_target_mphi_capture",
+      "source": "target_cell",
+      "target": "macrophage",
+      "kind": "capture",
+      "verbZh": "被巨噬細胞吞噬偵測",
+      "molecules": [
+        { "ligand": "PAMPs / DAMPs / IgG 調理", "receptor": "TLR4 / FcγR (ADCP)", "genes": ["TLR4", "FCGR3A"] }
+      ],
+      "tissueSiteZh": "受感染組織／發炎現場",
+      "mechanismZh": "駐守組織的巨噬細胞第一時間辨識入侵病原或受損細胞並直接吞噬清除（若已被抗體標記，吞噬效率倍增稱為 ADCP），同時拉響發炎警報。",
+      "labAssayZh": "pHrodo 吞噬螢光測定、巨噬細胞發炎激素 ELISA (TNF-α / IL-1β / IL-6)。",
+      "scenarios": ["all", "viral_defense", "antibody_humoral"]
+    },
+    {
+      "id": "im_mphi_neut_recruit",
+      "source": "macrophage",
+      "target": "neutrophil",
+      "kind": "recruit",
+      "verbZh": "CXCL8 (IL-8) 急召衝鋒",
+      "molecules": [
+        { "ligand": "CXCL8 (IL-8) / TNF-α", "receptor": "CXCR1 / CXCR2", "genes": ["CXCL8", "CXCR2"] }
+      ],
+      "tissueSiteZh": "發炎現場 → 血管內皮",
+      "mechanismZh": "巨噬細胞遇到敵人後立刻分泌 CXCL8 (IL-8)，讓血管內流動的嗜中性球透過 CXCR1/2 聞味減速、穿越內皮衝進戰場。",
+      "labAssayZh": "Transwell 趨化遷移實驗、ELISA 測 CXCL8、組織切片 MPO/CD66b 浸潤染色。",
+      "scenarios": ["all", "viral_defense"]
+    },
+    {
+      "id": "im_mphi_mono_recruit",
+      "source": "macrophage",
+      "target": "monocyte",
+      "kind": "recruit",
+      "verbZh": "CCL2 召喚單核球增援",
+      "molecules": [
+        { "ligand": "CCL2 (MCP-1)", "receptor": "CCR2", "genes": ["CCL2", "CCR2"] }
+      ],
+      "tissueSiteZh": "發炎組織 → 血管",
+      "mechanismZh": "巨噬細胞與受損組織分泌 CCL2，透過 CCR2 召募血液中的古典單核球進入組織，補充更多發炎巨噬細胞或單核來源樹突細胞。",
+      "labAssayZh": "血清/上清 CCL2 ELISA、流式追蹤 CD14+ CCR2+ 浸潤比例。",
+      "scenarios": ["all", "viral_defense", "tumor_escape"]
+    },
+    {
+      "id": "im_mono_mphi_diff",
+      "source": "monocyte",
+      "target": "macrophage",
+      "kind": "activate",
+      "verbZh": "進組織分化成巨噬細胞",
+      "molecules": [
+        { "ligand": "M-CSF (CSF1) / GM-CSF", "receptor": "CSF1R", "genes": ["CSF1", "CSF1R"] }
+      ],
+      "tissueSiteZh": "發炎／腫瘤組織內",
+      "mechanismZh": "被召喚進組織的單核球在 M-CSF / GM-CSF 訊號下分化成熟為新的巨噬細胞（在腫瘤中常被進一步馴化成抑制型 TAM）。",
+      "labAssayZh": "單核球體外 M-CSF 誘導分化 5–7 天 + 流式檢測 CD68/CD80/CD206。",
+      "scenarios": ["all", "viral_defense", "tumor_escape"]
+    },
+    {
+      "id": "im_neut_target_kill",
+      "source": "neutrophil",
+      "target": "target_cell",
+      "kind": "kill",
+      "verbZh": "ROS 爆發 & NETs 捕網清除",
+      "molecules": [
+        { "ligand": "ROS / MPO / NETs 胞外網", "receptor": "直接氧化破壞與物理網捕", "genes": ["MPO", "ELANE"] }
+      ],
+      "tissueSiteZh": "急性發炎前線",
+      "mechanismZh": "嗜中性球抵達前線後釋放活性氧、蛋白酶與 DNA 漁網（NETs）快速包圍消滅胞外菌與受損目標。",
+      "labAssayZh": "DCFH-DA 偵測 ROS 爆發、SYTOX Green / Cit-H3 染色定量 NETs。",
+      "scenarios": ["all", "viral_defense", "allergy_mast"]
+    },
+    {
+      "id": "im_dc_cd4_present",
+      "source": "dc",
+      "target": "cd4_t",
+      "kind": "capture",
+      "verbZh": "MHC-II 呈遞 ＋ CD80/86 喚醒",
+      "molecules": [
+        { "ligand": "MHC-II–胜肽 / CD80·86 / IL-12", "receptor": "TCR·CD4 / CD28 / IL-12R", "genes": ["HLA-DRA", "CD86", "CD28"] }
+      ],
+      "tissueSiteZh": "淋巴結 T 細胞區（DC 經 CCR7 歸巢）",
+      "mechanismZh": "免疫系統最經典的『三訊號啟動』：成熟 DC 跑回淋巴結找到對應的初始 CD4+ T，給出 MHC-II 抗原（訊號 1）、CD80/86→CD28 共刺激（訊號 2）與 IL-12/IL-6 等極化激素（訊號 3）。",
+      "labAssayZh": "混合淋巴球反應 (MLR) / OT-II 抗原呈遞實驗，測 CFSE 增生與 CD69/CD25 活化。",
+      "scenarios": ["all", "viral_defense", "antibody_humoral", "tumor_escape", "allergy_mast", "autoimmune_brake"],
+      "interventionEffects": {
+        "anti_ctla4": { "status": "boosted", "noteZh": "抗 CTLA-4 阻止 Treg 搶走 CD80/86，DC 喚醒 CD4+ T 火力大幅增強！" },
+        "treg_depletion": { "status": "boosted", "noteZh": "少了 Treg 壓制，DC 持續高強度活化自體反應性 CD4+ T。" }
+      }
+    },
+    {
+      "id": "im_dc_cd8_cross",
+      "source": "dc",
+      "target": "cd8_t",
+      "kind": "capture",
+      "verbZh": "MHC-I 交叉呈遞喚醒 CTL",
+      "molecules": [
+        { "ligand": "MHC-I (交叉呈遞) / CD80·86 / IL-12", "receptor": "TCR·CD8 / CD28", "genes": ["HLA-A", "CD80", "CD8A"] }
+      ],
+      "tissueSiteZh": "淋巴結 T 細胞區（cDC1 專長）",
+      "mechanismZh": "cDC1 把在現場吞進來的病毒或腫瘤碎片『交叉呈遞（Cross-presentation）』到 MHC-I 上，加上 CD80/86 與 IL-12，把菜鳥 CD8+ T 訓練成精準狙擊手 CTL。",
+      "labAssayZh": "cDC1 與初始 CD8+ T 共培養，流式偵測 IFN-γ+ Granzyme B+ 比例與增生。",
+      "scenarios": ["all", "viral_defense", "tumor_escape", "autoimmune_brake"],
+      "interventionEffects": {
+        "anti_ctla4": { "status": "boosted", "noteZh": "抗 CTLA-4 釋放 DC 的 CD80/86，更多抗腫瘤 CD8+ CTL 在淋巴結被喚醒！" }
+      }
+    },
+    {
+      "id": "im_cd4_cd8_help",
+      "source": "cd4_t",
+      "target": "cd8_t",
+      "kind": "activate",
+      "verbZh": "IL-2 增生支援與授權",
+      "molecules": [
+        { "ligand": "IL-2 / CD40L (經 DC 授權)", "receptor": "IL-2R (CD25/122/132)", "genes": ["IL2", "IL2RA"] }
+      ],
+      "tissueSiteZh": "淋巴結與發炎現場",
+      "mechanismZh": "活化的 CD4+ Th1 大量分泌 IL-2 促進 CD8+ CTL 快速分裂擴增，並透過 CD40L 強化 DC（DC Licensing），讓 CD8+ T 不易耗竭且能形成長效記憶。",
+      "labAssayZh": "上清 IL-2 ELISA、比較有無 CD4+ T 協助下的 CD8+ T 擴增倍數。",
+      "scenarios": ["all", "viral_defense", "tumor_escape", "autoimmune_brake"]
+    },
+    {
+      "id": "im_cd4_mphi_activate",
+      "source": "cd4_t",
+      "target": "macrophage",
+      "kind": "activate",
+      "verbZh": "IFN-γ + CD40L 推向 M1 殺敵",
+      "molecules": [
+        { "ligand": "IFN-γ / CD40L", "receptor": "IFNGR1 / CD40", "genes": ["IFNG", "CD40LG", "IFNGR1"] }
+      ],
+      "tissueSiteZh": "受感染組織戰場",
+      "mechanismZh": "Th1 分泌 IFN-γ 並伸出 CD40L 接觸巨噬細胞，大幅提升巨噬細胞吞噬體殺菌能力（NO/ROS）與 MHC-II 表現（典型 M1 極化）。",
+      "labAssayZh": "qPCR / 流式檢測巨噬細胞 iNOS、CD80、HLA-DR 與 p-STAT1 (Tyr701) 上升。",
+      "scenarios": ["all", "viral_defense", "autoimmune_brake"],
+      "interventionEffects": {
+        "m2_shift": { "status": "blocked", "noteZh": "腫瘤微環境高 TGF-β / IL-10 蓋過 Th1 訊號，巨噬細胞轉向 M2 抑制態。" }
+      }
+    },
+    {
+      "id": "im_cd4_neut_recruit",
+      "source": "cd4_t",
+      "target": "neutrophil",
+      "kind": "recruit",
+      "verbZh": "Th17 (IL-17) 召喚嗜中性球",
+      "molecules": [
+        { "ligand": "IL-17A / IL-17F（誘導組織產 CXCL8/G-CSF）", "receptor": "IL-17RA → CXCR2", "genes": ["IL17A", "CXCL8"] }
+      ],
+      "tissueSiteZh": "黏膜與胞外菌發炎病灶",
+      "mechanismZh": "CD4+ Th17 分泌 IL-17 刺激周邊上皮／基質細胞大量產生 CXCL8 與 G-CSF，持續招募並延長嗜中性球壽命以對抗頑強胞外菌與真菌。",
+      "labAssayZh": "胞內細胞激素染色 (ICS) 測 CD4+ IL-17A+、組織浸潤嗜中性球計數。",
+      "scenarios": ["all", "autoimmune_brake"]
+    },
+    {
+      "id": "im_b_cd4_present",
+      "source": "b_cell",
+      "target": "cd4_t",
+      "kind": "capture",
+      "verbZh": "BCR 抓抗原呈遞給 Tfh 驗貨",
+      "molecules": [
+        { "ligand": "MHC-II–抗原胜肽", "receptor": "TCR·CD4 (Tfh)", "genes": ["CD19", "HLA-DRA"] }
+      ],
+      "tissueSiteZh": "淋巴結 T-B 交界區／生發中心",
+      "mechanismZh": "B 細胞用表面 BCR 直接抓下完整病原抗原並內吞切碎，擺上 MHC-II 拿給同抗原特異性的 CD4+ Tfh 驗證『確認這不是誤認自己人』。",
+      "labAssayZh": "生發中心 B 細胞 (GL7+ Fas+) 與 Tfh (CXCR5+ PD-1+) 流式定量。",
+      "scenarios": ["all", "antibody_humoral", "allergy_mast", "autoimmune_brake"]
+    },
+    {
+      "id": "im_cd4_b_help",
+      "source": "cd4_t",
+      "target": "b_cell",
+      "kind": "activate",
+      "verbZh": "CD40L + IL-4/21 啟動抗體量產",
+      "molecules": [
+        { "ligand": "CD40L / IL-21 / IL-4 (推 IgE)", "receptor": "CD40 / IL-21R / IL-4R", "genes": ["CD40LG", "CD40", "IL4"] }
+      ],
+      "tissueSiteZh": "淋巴結生發中心（Germinal Center）",
+      "mechanismZh": "Tfh 驗貨通過後，透過 CD40L–CD40 與細胞激素授權 B 細胞進行抗體親和力成熟、類別轉換（如 IgM→IgG，或 Th2 IL-4→IgE）並分化成漿細胞狂產抗體！",
+      "labAssayZh": "血清特異性 IgG/IgE ELISA、ELISpot 計數抗體分泌漿細胞 (CD138+)。",
+      "scenarios": ["all", "antibody_humoral", "allergy_mast", "autoimmune_brake"]
+    },
+    {
+      "id": "im_b_target_opsonize",
+      "source": "b_cell",
+      "target": "target_cell",
+      "kind": "capture",
+      "verbZh": "分泌 IgG 標記鎖定目標",
+      "molecules": [
+        { "ligand": "中和抗體 IgG / IgM", "receptor": "病原／腫瘤表面抗原（調理素化）", "genes": ["IGHG1", "CD19"] }
+      ],
+      "tissueSiteZh": "血液與組織微環境",
+      "mechanismZh": "漿細胞分泌的大量抗體緊緊黏住病毒或腫瘤表面抗原，一方面中和阻止入侵，另一方面露出的抗體 Fc 尾巴像螢光靶標，呼叫 NK（ADCC）與巨噬細胞（ADCP）前來消滅！",
+      "labAssayZh": "抗體結合流式測定、病毒中和試驗（PRNT）、補體依賴毒殺 (CDC)。",
+      "scenarios": ["all", "antibody_humoral", "autoimmune_brake"]
+    },
+    {
+      "id": "im_b_nk_adcc",
+      "source": "b_cell",
+      "target": "nk",
+      "kind": "activate",
+      "verbZh": "IgG 抗體尾巴啟動 NK (ADCC)",
+      "molecules": [
+        { "ligand": "目標上結合之 IgG Fc 段", "receptor": "CD16 (FcγRIIIa)", "genes": ["FCGR3A", "IGHG1"] }
+      ],
+      "tissueSiteZh": "組織／腫瘤病灶",
+      "mechanismZh": "NK 細胞表面 CD16 抓住貼在目標細胞上的 IgG 抗體尾巴，立即觸發『抗體依賴性細胞毒殺（ADCC）』——這也是許多臨床單株抗體標靶藥（如 Rituximab、Trastuzumab）殺癌的核心機制！",
+      "labAssayZh": "ADCC 毒殺實驗（標靶細胞 + 抗體 + NK 細胞，測 LDH 或鈣黃綠素釋放）。",
+      "scenarios": ["all", "antibody_humoral"]
+    },
+    {
+      "id": "im_b_mphi_adcp",
+      "source": "b_cell",
+      "target": "macrophage",
+      "kind": "activate",
+      "verbZh": "IgG 調理引導巨噬細胞吞噬 (ADCP)",
+      "molecules": [
+        { "ligand": "抗體包覆免疫複合物 (IgG Fc)", "receptor": "FcγRI / FcγRIIa / FcγRIIIa", "genes": ["FCGR3A", "IGHG1"] }
+      ],
+      "tissueSiteZh": "組織與脾臟／肝臟清除區",
+      "mechanismZh": "被 B 細胞 IgG 抗體包滿的病原體或腫瘤細胞，會被巨噬細胞表面的 Fc 受體輕鬆牢牢抓住並整顆吞掉（ADCP）。",
+      "labAssayZh": "ADCP 流式吞噬率實驗（螢光標靶 + 抗體 + 巨噬細胞共培養）。",
+      "scenarios": ["all", "antibody_humoral"]
+    },
+    {
+      "id": "im_b_mast_ige",
+      "source": "b_cell",
+      "target": "mast",
+      "kind": "activate",
+      "verbZh": "IgE 裝填致敏肥大細胞",
+      "molecules": [
+        { "ligand": "IgE 抗體（Th2 IL-4 誘導）", "receptor": "FcεRI (高親和力 IgE 受體)", "genes": ["FCER1A", "IL4"] }
+      ],
+      "tissueSiteZh": "皮膚與呼吸道／腸道黏膜",
+      "mechanismZh": "在 Th2 (IL-4) 推動下，B 細胞製造的 IgE 會預先牢牢插在肥大細胞表面的 FcεRI 上完成『致敏』；下次同個過敏原一進來把兩個 IgE 扣在一起，幾秒內就爆發過敏脫顆粒！",
+      "labAssayZh": "血清總 IgE / 特異性 IgE 檢測、嗜鹼性球活化試驗 (BAT / CD63)。",
+      "scenarios": ["all", "allergy_mast"]
+    },
+    {
+      "id": "im_mast_neut_recruit",
+      "source": "mast",
+      "target": "neutrophil",
+      "kind": "recruit",
+      "verbZh": "脫顆粒釋組織胺／TNF 召喚發炎",
+      "molecules": [
+        { "ligand": "Histamine / TNF-α / LTB4", "receptor": "血管內皮 H1R → 嗜中性球趨化", "genes": ["TNF", "FCER1A"] }
+      ],
+      "tissueSiteZh": "黏膜與過敏反應局部組織",
+      "mechanismZh": "肥大細胞脫顆粒釋出組織胺使血管瞬間擴張滲液，同時放出 TNF-α 與白三烯素 LTB4 快速召集嗜中性球與嗜酸性球進入局部造成紅腫熱癢。",
+      "labAssayZh": "β-Hexosaminidase 脫顆粒分析、組織胺 / Tryptase ELISA。",
+      "scenarios": ["all", "allergy_mast"]
+    },
+    {
+      "id": "im_cd8_target_kill",
+      "source": "cd8_t",
+      "target": "target_cell",
+      "kind": "kill",
+      "verbZh": "認 MHC-I 釋穿孔素／FasL 處決",
+      "molecules": [
+        { "ligand": "TCR·CD8 / Perforin·Granzyme B / FasL", "receptor": "MHC-I–胜肽 / Fas (CD95)", "genes": ["CD8A", "PRF1", "GZMB", "FASLG"] }
+      ],
+      "tissueSiteZh": "受感染組織／腫瘤微環境",
+      "mechanismZh": "CD8+ CTL 鎖定目標細胞表面展示異常胜肽的 MHC-I，形成突觸打入穿孔素與顆粒酶 B（或接合 FasL–Fas），直接啟動目標細胞內的 Caspase-3 凋亡程序！",
+      "labAssayZh": "T 細胞毒殺實驗（LDH / IncuCyte 即時影像）、胞內 Cleaved Caspase-3 與 CD107a 脫顆粒流式。",
+      "scenarios": ["all", "viral_defense", "tumor_escape", "autoimmune_brake"],
+      "interventionEffects": {
+        "anti_pd1": { "status": "boosted", "noteZh": "抗 PD-1/PD-L1 解除耗竭煞車，CD8+ CTL 重新全力毒殺腫瘤細胞！" },
+        "mhc1_loss": { "status": "blocked", "noteZh": "目標細胞藏起 MHC-I 身分證 → CD8+ CTL 瞬間變成『盲人』無法識別處決！" },
+        "treg_depletion": { "status": "boosted", "noteZh": "Treg 煞車消失，CD8+ CTL 毒殺火力失控放大（抗癌變強但自體免疫風險暴增）。" },
+        "m2_shift": { "status": "blocked", "noteZh": "M2 巨噬細胞與 MDSC 聯手斷糧壓制，CD8+ CTL 毒殺力大幅下降。" }
+      }
+    },
+    {
+      "id": "im_nk_target_kill",
+      "source": "nk",
+      "target": "target_cell",
+      "kind": "kill",
+      "verbZh": "Missing-Self（無 MHC-I）補刀處決",
+      "molecules": [
+        { "ligand": "NKG2D / CD16 / Perforin·Granzyme B", "receptor": "壓力配體 MICA/B ＋ 缺乏 MHC-I", "genes": ["KLRK1", "PRF1", "GZMB"] }
+      ],
+      "tissueSiteZh": "病毒感染區／腫瘤病灶",
+      "mechanismZh": "當病毒或腫瘤為了躲避 CD8+ T 而把 MHC-I 藏起來時，NK 的抑制受體（KIR）失去煞車訊號，加上 NKG2D 偵測到細胞壓力配體，NK 立刻發動『Missing-Self』補刀處決！",
+      "labAssayZh": "K562 (無 MHC-I 經典靶細胞) NK 毒殺實驗、CD107a / IFN-γ 流式檢測。",
+      "scenarios": ["all", "viral_defense", "antibody_humoral", "tumor_escape"],
+      "interventionEffects": {
+        "mhc1_loss": { "status": "boosted", "noteZh": "目標隱藏 MHC-I 剛好解除 NK 的 KIR 煞車 → NK 細胞『Missing-Self』火力全開補刀！" },
+        "m2_shift": { "status": "blocked", "noteZh": "腫瘤微環境的 TGF-β 與 MDSC 壓低 NK 的 NKG2D，削弱補刀力。" }
+      }
+    },
+    {
+      "id": "im_nk_dc_recruit",
+      "source": "nk",
+      "target": "dc",
+      "kind": "recruit",
+      "verbZh": "XCL1 / CCL5 召喚 cDC1 進駐",
+      "molecules": [
+        { "ligand": "XCL1 / CCL5 / FLT3LG / IFN-γ", "receptor": "XCR1 / CCR5 / FLT3", "genes": ["XCL1", "CCL5", "FLT3LG"] }
+      ],
+      "tissueSiteZh": "腫瘤微環境與病毒感染初期",
+      "mechanismZh": "NK 細胞不只是殺手，更是腫瘤內的『招募官』：它分泌 XCL1、CCL5 與 FLT3L 把最強交叉呈遞情報官 cDC1 招進腫瘤，把冷腫瘤變成熱腫瘤！",
+      "labAssayZh": "腫瘤單細胞 RNA-seq 追蹤 NK–cDC1 (FLT3LG/XCL1–XCR1) 細胞通訊分數。",
+      "scenarios": ["all", "tumor_escape"]
+    },
+    {
+      "id": "im_target_cd8_pd1",
+      "source": "target_cell",
+      "target": "cd8_t",
+      "kind": "suppress",
+      "verbZh": "PD-L1 → PD-1 踩煞車（耗竭逃脫）",
+      "molecules": [
+        { "ligand": "PD-L1 (CD274)", "receptor": "PD-1 (PDCD1) → SHP2 去磷酸化", "genes": ["CD274", "PDCD1", "PTPN11"] }
+      ],
+      "tissueSiteZh": "腫瘤微環境（免疫檢查點核心）",
+      "mechanismZh": "腫瘤細胞高表現 PD-L1 結合 CD8+ T 細胞上的 PD-1，招募磷酸酶 SHP2 去磷酸化 CD28 與 TCR 下游訊號，讓狙擊手失去增生與殺傷能力（耗竭 Exhaustion）。抗 PD-1/PD-L1 單抗正是切斷這條線！",
+      "labAssayZh": "IHC 測腫瘤 PD-L1 CPS/TPS 分數、流式測浸潤 CD8+ T 的 PD-1 / TIM-3 / TOX 耗竭指標。",
+      "scenarios": ["all", "tumor_escape"],
+      "interventionEffects": {
+        "anti_pd1": { "status": "blocked", "noteZh": "抗 PD-1 / PD-L1 抗體直接封鎖此連線，讓腫瘤無法再催眠 CD8+ T！" }
+      }
+    },
+    {
+      "id": "im_treg_dc_ctla4",
+      "source": "treg",
+      "target": "dc",
+      "kind": "suppress",
+      "verbZh": "CTLA-4 搶走 CD80/86（斷雙訊號）",
+      "molecules": [
+        { "ligand": "CTLA-4（超高親和力）", "receptor": "CD80 / CD86（直接扯下內吞）", "genes": ["CTLA4", "CD80", "CD86"] }
+      ],
+      "tissueSiteZh": "淋巴結與腫瘤微環境",
+      "mechanismZh": "Treg 表面持續高表現 CTLA-4，以遠高於 CD28 的親和力把 DC 表面珍貴的 CD80/CD86 搶走甚至扯進胞內降解，使 DC 無法提供第二訊號喚醒新 T 細胞。",
+      "labAssayZh": "DC 與 Treg 共培養後，流式觀察 DC 表面 CD80/CD86 MFI 明顯下降。",
+      "scenarios": ["all", "tumor_escape", "autoimmune_brake"],
+      "interventionEffects": {
+        "anti_ctla4": { "status": "blocked", "noteZh": "抗 CTLA-4（如 Ipilimumab）封鎖 Treg 搶奪 CD80/86，解放淋巴結 T 細胞啟動！" },
+        "treg_depletion": { "status": "blocked", "noteZh": "Treg 缺席導致 CTLA-4 煞車失效，DC 表面 CD80/86 維持高檔。" }
+      }
+    },
+    {
+      "id": "im_treg_cd4_suppress",
+      "source": "treg",
+      "target": "cd4_t",
+      "kind": "suppress",
+      "verbZh": "吸光 IL-2 ＋ IL-10/TGF-β 壓制",
+      "molecules": [
+        { "ligand": "IL-10 / TGF-β / CD25 (搶 IL-2)", "receptor": "IL-10R / TGFBR / IL-2 耗竭", "genes": ["IL10", "TGFB1", "IL2RA"] }
+      ],
+      "tissueSiteZh": "淋巴結與發炎組織",
+      "mechanismZh": "Treg 靠超高親和力的 CD25 把周圍的 IL-2 吸乾，加上分泌 IL-10 與 TGF-β 壓制過度活化的 CD4+ Th1/Th17，避免自體免疫組織損傷。",
+      "labAssayZh": "Treg 抑制試驗（Suppression Assay：不同比例 Treg + 效應 T 共培養測增生下降）。",
+      "scenarios": ["all", "autoimmune_brake"],
+      "interventionEffects": {
+        "treg_depletion": { "status": "blocked", "noteZh": "Treg 失靈後 CD4+ Th1/Th17 失去約束，引發強烈發炎與自體免疫風暴！" }
+      }
+    },
+    {
+      "id": "im_treg_cd8_suppress",
+      "source": "treg",
+      "target": "cd8_t",
+      "kind": "suppress",
+      "verbZh": "TGF-β / IL-10 / 腺苷壓制 CTL",
+      "molecules": [
+        { "ligand": "TGF-β / IL-10 / Adenosine (CD39·73)", "receptor": "TGFBR / A2AR", "genes": ["TGFB1", "IL10", "ENTPD1"] }
+      ],
+      "tissueSiteZh": "腫瘤微環境與發炎後期",
+      "mechanismZh": "Treg 在腫瘤內分泌 TGF-β、IL-10 並將胞外 ATP 轉成腺苷，抑制 CD8+ CTL 的 Perforin/Granzyme B 表現與 IFN-γ 分泌。",
+      "labAssayZh": "測腫瘤浸潤 CD8+ / Treg 比值（比值越高通常預後與免疫治療反應越佳）。",
+      "scenarios": ["all", "tumor_escape", "autoimmune_brake"],
+      "interventionEffects": {
+        "treg_depletion": { "status": "blocked", "noteZh": "清除腫瘤內 Treg 解除 CTL 煞車，恢復毒殺活性。" }
+      }
+    },
+    {
+      "id": "im_mphi_cd8_m2",
+      "source": "macrophage",
+      "target": "cd8_t",
+      "kind": "suppress",
+      "verbZh": "M2 / TAM 分泌 TGF-β·IL-10 壓制",
+      "molecules": [
+        { "ligand": "TGF-β / IL-10 / PD-L1 (M2 態)", "receptor": "TGFBR / PD-1", "genes": ["TGFB1", "IL10", "CD274"] }
+      ],
+      "tissueSiteZh": "修復組織與腫瘤微環境 (TAM)",
+      "mechanismZh": "當巨噬細胞被腫瘤馴化極化成 M2 (TAM) 時，角色從『殺敵幫手』反轉為『敵方幫兇』：表現 PD-L1 並分泌 IL-10、TGF-β 排斥與壓抑 CD8+ T 進入腫瘤核心。",
+      "labAssayZh": "多重免疫螢光 (mIHC) 看 CD163+ TAM 與 CD8+ T 空間排斥分布。",
+      "scenarios": ["all", "tumor_escape"],
+      "interventionEffects": {
+        "m2_shift": { "status": "boosted", "noteZh": "M2 極化啟動！TAM 大量釋放 TGF-β 與 IL-10，把 CD8+ CTL 擋在腫瘤外圍。" },
+        "anti_pd1": { "status": "blocked", "noteZh": "抗 PD-1/PD-L1 可部分解除 TAM 表面 PD-L1 對 CTL 的壓制。" }
+      }
+    },
+    {
+      "id": "im_mdsc_cd8_suppress",
+      "source": "mdsc",
+      "target": "cd8_t",
+      "kind": "suppress",
+      "verbZh": "ARG1 斷糧 ＋ ROS/NO 癱瘓 CTL",
+      "molecules": [
+        { "ligand": "ARG1 (耗精胺酸) / NO / ROS / PD-L1", "receptor": "破壞 TCR ζ 鏈 & 阻斷細胞週期", "genes": ["ARG1", "NOS2", "CD274"] }
+      ],
+      "tissueSiteZh": "腫瘤微環境與慢性發炎",
+      "mechanismZh": "MDSC 消耗局部精胺酸使 CD8+ T 無法合成 CD3ζ 與推進細胞週期，並以過氧亞硝酸鹽硝基化 TCR，使狙擊手徹底失明失能。",
+      "labAssayZh": "MDSC 與活化的 T 細胞共培養抑制試驗、檢測 ARG1 活性與胞內 ROS。",
+      "scenarios": ["all", "tumor_escape"],
+      "interventionEffects": {
+        "m2_shift": { "status": "boosted", "noteZh": "免疫抑制微環境下 MDSC 全面增兵，代謝斷糧強力壓制 CTL！" }
+      }
+    },
+    {
+      "id": "im_mdsc_treg_expand",
+      "source": "mdsc",
+      "target": "treg",
+      "kind": "activate",
+      "verbZh": "TGF-β / IL-10 幫腫瘤擴增 Treg",
+      "molecules": [
+        { "ligand": "TGF-β / IL-10 / CD40", "receptor": "誘導周邊 CD4+ T 轉化為 iTreg", "genes": ["TGFB1", "IL10", "FOXP3"] }
+      ],
+      "tissueSiteZh": "腫瘤微環境",
+      "mechanismZh": "MDSC 與 M2 巨噬細胞會聯手分泌 TGF-β 與 IL-10，把原本要來抗癌的普通 CD4+ T 誘導轉變成 FOXP3+ Treg，打造雙重煞車堡壘。",
+      "labAssayZh": "流式分析 MDSC 共培養後 CD4+ CD25+ FOXP3+ Treg 轉化比例。",
+      "scenarios": ["all", "tumor_escape"],
+      "interventionEffects": {
+        "m2_shift": { "status": "boosted", "noteZh": "MDSC 大量協助擴增 Treg，進一步強化冷腫瘤屏障。" },
+        "treg_depletion": { "status": "blocked", "noteZh": "Treg 耗竭策略阻斷了這條抑制擴增鏈。" }
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "all",
+      "nameZh": "全景總覽：12 種免疫細胞協作網",
+      "shortZh": "全景總覽",
+      "badgeColor": "#0f766e",
+      "summaryZh": "一次看懂先天防線（左）、情報橋接與標靶（中）、後天部隊（右）與煞車系統（下）的 28 條互動全貌。可點任一細胞或按上方互動類型篩選！",
+      "stepsZh": [
+        "左側【先天免疫】數分鐘內第一時間吞噬、放趨化因子找人並靠 NK 巡邏身分證。",
+        "中上【樹突細胞 DC】抓現場碎片跑回淋巴結，是先天交棒給後天的唯一情報官。",
+        "右側【後天免疫】CD4+ 總指揮官協調 CD8+ 精準狙擊與 B 細胞抗體飛彈工廠。",
+        "下方【Treg & MDSC】負責幫免疫踩煞車防自體免疫，卻也常被腫瘤劫持逃脫。"
+      ],
+      "focusCells": ["macrophage", "neutrophil", "monocyte", "mast", "dc", "nk", "target_cell", "cd4_t", "cd8_t", "b_cell", "treg", "mdsc"]
+    },
+    {
+      "id": "viral_defense",
+      "nameZh": "病毒／感染防禦鏈：誰先抓 → 誰找誰 → 誰來殺",
+      "shortZh": "病毒防禦鏈",
+      "badgeColor": "#2563eb",
+      "summaryZh": "標準教科書與實驗室必懂的第一條主線：從組織巨噬細胞叫嗜中性球／單核球撐場，到樹突細胞帶情報回淋巴結喚醒 CD4+ / CD8+ T，最後 CTL 與 NK 聯手清場！",
+      "stepsZh": [
+        "① 第一波現場：巨噬細胞抓到感染細胞 → 放 CXCL8 找嗜中性球衝鋒、放 CCL2 叫單核球增援變巨噬。",
+        "② 情報交棒：樹突細胞 (DC) 抓抗原碎片回淋巴結 → 用 MHC-II 找 CD4+ Th1、用 MHC-I 交叉呈遞喚醒 CD8+ CTL。",
+        "③ 火力協作：CD4+ Th1 用 IFN-γ 升級巨噬細胞 (M1)，並用 IL-2 讓 CD8+ CTL 大量增生。",
+        "④ 雙保險處決：CD8+ CTL 看 MHC-I 精準處決感染細胞；若病毒藏起 MHC-I，立刻由 NK 細胞 Missing-Self 補刀！"
+      ],
+      "focusCells": ["target_cell", "macrophage", "neutrophil", "monocyte", "dc", "cd4_t", "cd8_t", "nk"]
+    },
+    {
+      "id": "antibody_humoral",
+      "nameZh": "抗體與體液免疫：誰幫 B 細胞做抗體、抗體又幫誰抓敵人？",
+      "shortZh": "抗體協作鏈",
+      "badgeColor": "#059669",
+      "summaryZh": "抗體不是 B 細胞憑空變出來的！追蹤 DC → CD4+ Tfh → B 細胞驗貨授權 → 漿細胞印出 IgG → 引導 NK (ADCC) 與巨噬細胞 (ADCP) 聯手清除的完整閉環。",
+      "stepsZh": [
+        "① DC 先在淋巴結透過 MHC-II 喚醒 CD4+ 輔助 T 細胞（分化成 Tfh）。",
+        "② B 細胞用 BCR 直接抓完整抗原，切碎後擺上 MHC-II 拿去給 Tfh 驗貨確認。",
+        "③ Tfh 伸出 CD40L 並分泌 IL-21/IL-4 授權，B 細胞分化為漿細胞大量分泌 IgG 抗體。",
+        "④ IgG 貼滿目標表面，抗體尾巴同時啟動 NK 細胞毒殺 (ADCC) 與巨噬細胞吞噬 (ADCP)！"
+      ],
+      "focusCells": ["target_cell", "dc", "cd4_t", "b_cell", "nk", "macrophage"]
+    },
+    {
+      "id": "tumor_escape",
+      "nameZh": "腫瘤免疫逃脫 vs. PD-1 / CTLA-4 免疫療法",
+      "shortZh": "腫瘤免疫戰",
+      "badgeColor": "#dc2626",
+      "summaryZh": "癌症免疫實驗室最核心的戰場！看看腫瘤如何用 PD-L1、藏 MHC-I、馴化 M2 巨噬細胞、招募 Treg 與 MDSC 癱瘓 CTL，再試著點左側「抗 PD-1 / 抗 CTLA-4」開關逆轉戰局！",
+      "stepsZh": [
+        "① 正面攻勢：NK 招來 cDC1 → cDC1 交叉呈遞腫瘤碎片喚醒 CD8+ CTL 進場殺癌。",
+        "② 腫瘤反擊 A（直接煞車）：腫瘤上調 PD-L1 結合 CTL 的 PD-1，讓狙擊手進入耗竭態。",
+        "③ 腫瘤反擊 B（找幫兇）：招募 Treg（CTLA-4 搶 DC 共刺激）＋ MDSC（ARG1 斷糧）＋ 馴化 M2 巨噬細胞築起免疫屏障。",
+        "④ 點點看左側干預開關：開啟「抗 PD-1」或「抗 CTLA-4」觀察哪條煞車線被切斷、哪路部隊重獲火力！"
+      ],
+      "focusCells": ["target_cell", "dc", "cd4_t", "cd8_t", "nk", "treg", "mdsc", "macrophage", "monocyte"]
+    },
+    {
+      "id": "allergy_mast",
+      "nameZh": "過敏反應鏈：為什麼 B 細胞的 IgE 會引爆肥大細胞？",
+      "shortZh": "過敏反應鏈",
+      "badgeColor": "#db2777",
+      "summaryZh": "新手超容易搞混過敏是誰害的：其實是「第一次接觸」由 Th2 幫 B 細胞印出 IgE 裝在肥大細胞上，「第二次接觸」才瞬間引爆組織胺與發炎召喚！",
+      "stepsZh": [
+        "① 致敏期：DC 把過敏原呈遞給 CD4+ T，誘導分化為 Th2（高產 IL-4 / IL-13）。",
+        "② 類別轉換：Th2 用 CD40L + IL-4 指示 B 細胞改印 IgE 抗體。",
+        "③ 裝填引信：IgE 牢牢結合在黏膜肥大細胞的 FcεRI 受體上待命。",
+        "④ 再次遇敵引爆：過敏原交聯 IgE → 肥大細胞秒速脫顆粒放出組織胺與 TNF-α，召喚發炎細胞大舉湧入！"
+      ],
+      "focusCells": ["dc", "cd4_t", "b_cell", "mast", "neutrophil"]
+    },
+    {
+      "id": "autoimmune_brake",
+      "nameZh": "免疫煞車與自體免疫：Treg 如何管住全場？",
+      "shortZh": "Treg 煞車網",
+      "badgeColor": "#7c3aed",
+      "summaryZh": "免疫系統不是越強越好！了解 Treg 如何同時管住 DC、CD4+ T 與 CD8+ T，再點左側「Treg 煞車失靈」看看缺乏煞車時誰會集體暴走攻擊正常細胞。",
+      "stepsZh": [
+        "① 上游斷電：Treg 用高親和力 CTLA-4 搶走 DC 的 CD80/86，避免誤啟動自體反應 T 細胞。",
+        "② 中游降溫：Treg 用 CD25 吸走 IL-2 並釋放 IL-10 / TGF-β，壓住 Th1 / Th17 與 B 細胞過火反應。",
+        "③ 下游保護：Treg 透過 TGF-β 與腺苷抑制 CD8+ CTL 誤殺正常組織細胞。",
+        "④ 試著開啟左側「Treg 煞車失靈」：觀察所有煞車線斷開後，Th1/Th17、B 細胞與 CTL 如何全面升溫！"
+      ],
+      "focusCells": ["treg", "dc", "cd4_t", "cd8_t", "b_cell", "macrophage", "neutrophil", "target_cell"]
+    }
+  ],
+  "interventions": [
+    {
+      "id": "anti_pd1",
+      "labelZh": "抗 PD-1 / PD-L1 免疫治療",
+      "shortZh": "抗 PD-1",
+      "tagZh": "解除耗竭",
+      "color": "#dc2626",
+      "descZh": "模擬 Pembrolizumab / Atezolizumab：阻斷腫瘤與 TAM 的 PD-L1 踩住 CD8+ CTL 的 PD-1，重新恢復狙擊手毒殺火力！"
+    },
+    {
+      "id": "anti_ctla4",
+      "labelZh": "抗 CTLA-4 檢查點阻斷",
+      "shortZh": "抗 CTLA-4",
+      "tagZh": "解放啟動",
+      "color": "#2563eb",
+      "descZh": "模擬 Ipilimumab：阻斷 Treg 用 CTLA-4 搶走樹突細胞的 CD80/86，讓淋巴結能啟動更多抗腫瘤 CD4+/CD8+ T。"
+    },
+    {
+      "id": "mhc1_loss",
+      "labelZh": "目標隱藏 MHC-I（逃脫突變）",
+      "shortZh": "隱藏 MHC-I",
+      "tagZh": "NK 補刀",
+      "color": "#0891b2",
+      "descZh": "模擬腫瘤／病毒下調 MHC-I（如 B2M 突變）：CD8+ CTL 瞬間失明失效，但 NK 細胞的 KIR 煞車鬆開、Missing-Self 火力全開補刀！"
+    },
+    {
+      "id": "treg_depletion",
+      "labelZh": "Treg 煞車失靈 / 耗竭",
+      "shortZh": "Treg 失靈",
+      "tagZh": "煞車全開",
+      "color": "#7c3aed",
+      "descZh": "模擬 FOXP3 突變或抗腫瘤 Treg 耗竭：DC、CD4+ T 與 CD8+ CTL 全面解除抑制，抗癌力大增但也大幅提高自體免疫風險。"
+    },
+    {
+      "id": "m2_shift",
+      "labelZh": "M2 巨噬 ＋ MDSC 免疫抑制微環境",
+      "shortZh": "M2/MDSC 抑制",
+      "tagZh": "冷腫瘤",
+      "color": "#9333ea",
+      "descZh": "模擬高 TGF-β / IL-10 冷腫瘤環境：巨噬細胞轉為 M2 (TAM)、MDSC 消耗精胺酸並擴增 Treg，全面癱瘓 CTL 與 NK。"
+    }
+  ]
+}

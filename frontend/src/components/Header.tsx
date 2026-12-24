@@ -1,13 +1,14 @@
 "use client";
 
 import React from "react";
-import { Activity, Database, Dna, RotateCcw, Scale, Server } from "lucide-react";
+import { Activity, Database, Dna, RotateCcw, Scale, Server, Shield } from "lucide-react";
 import { BackendHealth } from "@/lib/types";
 
 interface HeaderProps {
-  centerMode: "cell" | "pathway" | "pool";
+  centerMode: "cell" | "pathway" | "pool" | "immunology";
   contextBreadcrumb: string;
   onGoCell: () => void;
+  onGoImmunology: () => void;
   onGoPool: () => void;
   totalPoolProteins: number;
   backendHealth: BackendHealth | null;
@@ -22,6 +23,7 @@ export function Header({
   centerMode,
   contextBreadcrumb,
   onGoCell,
+  onGoImmunology,
   onGoPool,
   totalPoolProteins,
   backendHealth,
@@ -32,6 +34,7 @@ export function Header({
   onResetPerturbations,
 }: HeaderProps) {
   const isRemote = Boolean(backendHealth && engineUrl);
+  const isGenericMode = centerMode === "cell" || centerMode === "pathway";
 
   return (
     <header className="topbar">
@@ -48,7 +51,7 @@ export function Header({
           </div>
           <div className="brand-titles">
             <h1 className="brand-title">SignalingMap</h1>
-            <span className="brand-subtitle">互動式細胞訊息傳遞與單細胞比對</span>
+            <span className="brand-subtitle">互動式細胞訊息傳遞與免疫協作圖譜</span>
           </div>
         </button>
       </div>
@@ -57,11 +60,22 @@ export function Header({
         <button
           id="nav-cell-stage"
           type="button"
-          className={`organ-tab ${centerMode === "cell" ? "active" : ""}`}
+          className={`organ-tab ${isGenericMode ? "active" : ""}`}
           onClick={onGoCell}
         >
           <Dna size={14} />
-          <span>互動細胞本體</span>
+          <span>通用細胞本體</span>
+        </button>
+
+        <button
+          id="nav-immunology-branch"
+          type="button"
+          className={`organ-tab organ-tab-imm ${centerMode === "immunology" ? "active" : ""}`}
+          onClick={onGoImmunology}
+          title="開啟免疫系統研究支線：12 種免疫細胞介紹與誰抓誰／誰找誰互動圖"
+        >
+          <Shield size={14} />
+          <span>免疫研究支線 (12 細胞)</span>
         </button>
 
         <button
@@ -71,7 +85,7 @@ export function Header({
           onClick={onGoPool}
         >
           <Database size={13} />
-          <span>統一蛋白池 ({totalPoolProteins})</span>
+          <span>蛋白池 ({totalPoolProteins})</span>
         </button>
 
         <span className="topbar-divider" aria-hidden="true" />
@@ -83,6 +97,18 @@ export function Header({
       </nav>
 
       <div className="topbar-actions">
+        {/* Compact mobile-only quick branch toggle */}
+        <button
+          id="btn-mobile-branch-switch"
+          type="button"
+          className={`btn btn-sm mobile-branch-btn ${centerMode === "immunology" ? "active" : ""}`}
+          onClick={centerMode === "immunology" ? onGoCell : onGoImmunology}
+          title={centerMode === "immunology" ? "切回通用細胞本體" : "切換至免疫研究支線"}
+        >
+          {centerMode === "immunology" ? <Dna size={13} /> : <Shield size={13} />}
+          <span>{centerMode === "immunology" ? "通用細胞" : "免疫支線"}</span>
+        </button>
+
         {centerMode === "pathway" && activePerturbationCount > 0 && (
           <button
             id="btn-reset-all"

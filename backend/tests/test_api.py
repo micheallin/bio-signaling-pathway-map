@@ -162,3 +162,51 @@ def test_additional_four_pathways_v4():
     assert er_on["DDIT3"]["predicted_activity"] > 0.4
     assert er_on["BCL2"]["predicted_activity"] < -0.35
     assert er_on["BBC3"]["predicted_activity"] > 0.35
+
+
+def test_immunology_branch_atlas_and_integrity():
+    resp = client.get("/api/immunology/atlas")
+    assert resp.status_code == 200
+    atlas = resp.json()
+    cells = atlas["cells"]
+    interactions = atlas["interactions"]
+    scenarios = atlas["scenarios"]
+    interventions = atlas["interventions"]
+
+    assert len(cells) == 12
+    assert len(interactions) == 28
+    assert len(scenarios) == 6
+    assert len(interventions) == 5
+
+    cell_ids = {c["id"] for c in cells}
+    kind_ids = {k["id"] for k in atlas["interactionKinds"]}
+    scen_ids = {s["id"] for s in scenarios}
+    intv_ids = {iv["id"] for iv in interventions}
+    pathway_ids = {p["id"] for p in client.get("/api/pathways").json()["pathways"]}
+
+    for cell in cells:
+        assert cell["facsMarkers"]
+        for pw in cell["linkedPathways"]:
+            assert pw in pathway_ids
+
+    for edge in interactions:
+        assert edge["source"] in cell_ids
+        assert edge["target"] in cell_ids
+        assert edge["kind"] in kind_ids
+        for sc in edge["scenarios"]:
+            assert sc in scen_ids
+        for iv in edge.get("interventionEffects", {}):
+            assert iv in intv_ids
+
+    dc_resp = client.get("/api/immunology/cell/dc")
+    assert dc_resp.status_code == 200
+    dc = dc_resp.json()
+    assert dc["cell"]["id"] == "dc"
+    assert any(e["target"] == "cd4_t" for e in dc["outgoing"])
+    assert any(e["target"] == "cd8_t" for e in dc["outgoing"])
+
+    # Verify tumor escape MHC-I loss toggles NK boost + CD8 block
+    nk_kill = next(e for e in interactions if e["id"] == "im_nk_target_kill")
+    cd8_kill = next(e for e in interactions if e["id"] == "im_cd8_target_kill")
+    assert nk_kill["interventionEffects"]["mhc1_loss"]["status"] == "boosted"
+    assert cd8_kill["interventionEffects"]["mhc1_loss"]["status"] == "blocked"

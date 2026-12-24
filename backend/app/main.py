@@ -10,6 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .comparator import compare_pathway_overlay, parse_deg_csv
 from .graph_pool import graph_pool
+from .immunology import immunology_atlas
 from .models import CompareOverlayRequest, SimulationRequest
 from .singlecell import detect_bio_capabilities, extract_h5ad_pathway_observations
 from .simulator import simulate_pathway
@@ -313,3 +314,19 @@ async def get_gene_annotation(symbol: str) -> Dict[str, Any]:
     }
     _mygene_cache[clean] = record
     return record
+
+
+# ==================== Immunology Branch Endpoints ====================
+
+
+@app.get("/api/immunology/atlas")
+def get_immunology_atlas() -> Dict[str, Any]:
+    return immunology_atlas.get_atlas()
+
+
+@app.get("/api/immunology/cell/{cell_id}")
+def get_immunology_cell(cell_id: str) -> Dict[str, Any]:
+    try:
+        return immunology_atlas.get_cell_detail(cell_id)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc

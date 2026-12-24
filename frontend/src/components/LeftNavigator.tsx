@@ -8,6 +8,7 @@ import {
   Database,
   Layers,
   RotateCcw,
+  Shield,
   Sparkles,
   X,
 } from "lucide-react";
@@ -21,13 +22,14 @@ import { OrganelleId } from "./InteractiveCellStage";
 import { LegalTab } from "./LegalModal";
 
 interface LeftNavigatorProps {
-  centerMode: "cell" | "pathway" | "pool";
+  centerMode: "cell" | "pathway" | "pool" | "immunology";
   selectedOrganelle: OrganelleId | null;
   onSelectOrganelle: (id: OrganelleId) => void;
   entries: PoolEntryDef[];
   activePathwayId: string | null;
   onOpenPathway: (id: string, detail?: DetailLevel) => void;
   onBackToCell: () => void;
+  onOpenImmunology: () => void;
   onOpenPool: () => void;
   totalPoolProteins: number;
   // Pathway simulation controls (shown when centerMode === "pathway")
@@ -89,6 +91,7 @@ export function LeftNavigator({
   activePathwayId,
   onOpenPathway,
   onBackToCell,
+  onOpenImmunology,
   onOpenPool,
   totalPoolProteins,
   activePathway,
@@ -160,6 +163,25 @@ export function LeftNavigator({
           <span>回到互動細胞本體</span>
         </button>
       )}
+
+      {/* Immunology Branch Promo Switch */}
+      <button
+        id="left-open-immunology"
+        type="button"
+        className="imm-branch-promo"
+        onClick={onOpenImmunology}
+      >
+        <div className="imm-branch-promo-top">
+          <span className="imm-branch-promo-title">
+            <Shield size={14} />
+            <span>免疫研究支線（12 細胞）</span>
+          </span>
+          <span className="imm-branch-promo-tag">NEW</span>
+        </div>
+        <div className="imm-branch-promo-sub">
+          先看懂 12 種免疫細胞分工、FACS 標記與「誰抓誰／誰找誰／誰殺誰」互動圖
+        </div>
+      </button>
 
       {/* Section 1: Organelles (1:1 Color-Dot Pill Chips) */}
       <section className="rail-section">

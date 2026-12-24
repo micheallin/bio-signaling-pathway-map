@@ -2906,3 +2906,796 @@ button {
     display: none;
   }
 }
+
+/* ==================== Immunology Branch (12 Immune Cells & Who-Catches-Whom) ==================== */
+
+.btn.mobile-branch-btn {
+  display: none;
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #065f46;
+  font-weight: 700;
+}
+
+.btn.mobile-branch-btn.active {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+
+@media (max-width: 1024px) {
+  .btn.mobile-branch-btn {
+    display: inline-flex;
+  }
+}
+
+.imm-scenario-compact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-xs);
+}
+
+.imm-scenario-compact-title {
+  font-size: 12.5px;
+  color: var(--ink-primary);
+}
+
+.organ-tab-imm {
+  border-color: rgba(5, 150, 105, 0.3);
+  color: #047857;
+  background: rgba(236, 253, 245, 0.85);
+}
+
+.organ-tab-imm.active {
+  background: #047857;
+  border-color: #047857;
+  color: #ffffff;
+}
+
+.imm-branch-promo {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid #6ee7b7;
+  background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: all 0.16s ease;
+  box-shadow: var(--shadow-xs);
+}
+
+.imm-branch-promo:hover {
+  border-color: #059669;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.imm-branch-promo-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.imm-branch-promo-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #065f46;
+}
+
+.imm-branch-promo-tag {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #059669;
+  color: #ffffff;
+}
+
+.imm-branch-promo-sub {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #334155;
+}
+
+/* Immunology Center Stage */
+.imm-stage-viewport {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px 16px 18px;
+  gap: 10px;
+  background: radial-gradient(
+    circle at 46% 35%,
+    #f7fcfb 0%,
+    #edf6f7 55%,
+    #e5eff5 100%
+  );
+}
+
+.imm-stage-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.imm-view-tabs {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
+  box-shadow: var(--shadow-xs);
+}
+
+.imm-view-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: all 0.14s ease;
+}
+
+.imm-view-tab.active {
+  background: #14202b;
+  color: #ffffff;
+}
+
+.imm-kind-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.imm-kind-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink-secondary);
+  font-size: 11.5px;
+  font-weight: 700;
+  transition: all 0.14s ease;
+}
+
+.imm-kind-pill.active {
+  background: #14202b;
+  border-color: #14202b;
+  color: #ffffff;
+}
+
+.imm-network-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+}
+
+.imm-scenario-banner {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 10px 13px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.imm-scenario-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-primary);
+}
+
+.imm-scenario-pill {
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.imm-iv-active-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+
+.imm-scenario-summary {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.imm-scenario-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.imm-step-chip {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #1e293b;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 6px 9px;
+}
+
+.imm-svg-card {
+  flex: 1;
+  min-height: 400px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 8px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imm-svg {
+  width: 100%;
+  height: auto;
+  max-height: 620px;
+  user-select: none;
+}
+
+.imm-cell-node:hover {
+  filter: drop-shadow(0 3px 8px rgba(15, 23, 42, 0.22));
+}
+
+.imm-edge-group:hover {
+  opacity: 1 !important;
+}
+
+/* Left Rail Intervention Toggle Buttons */
+.imm-intervention-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.imm-iv-btn {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: all 0.14s ease;
+}
+
+.imm-iv-btn:hover {
+  border-color: var(--brand-border);
+  background: var(--bg-inset);
+}
+
+.imm-iv-btn.active {
+  background: #14202b;
+  border-color: #14202b;
+  color: #ffffff;
+}
+
+.imm-iv-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.imm-iv-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.imm-iv-tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.imm-iv-desc {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.imm-iv-btn.active .imm-iv-desc {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Atlas Grid View */
+.imm-atlas-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.imm-atlas-header {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.imm-atlas-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.imm-atlas-sub {
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+  margin-top: 2px;
+}
+
+.imm-atlas-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.imm-atlas-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.imm-atlas-card {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--border-subtle);
+  border-radius: 13px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  box-shadow: var(--shadow-xs);
+}
+
+.imm-atlas-card:hover {
+  border-color: var(--brand-border);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.imm-atlas-card.selected {
+  border-color: #14202b;
+  box-shadow: 0 0 0 2px rgba(20, 32, 43, 0.12);
+}
+
+.imm-atlas-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.imm-mini-glyph {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  background: #f8fafc;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 3px;
+}
+
+.imm-atlas-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 3px;
+}
+
+.imm-branch-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.imm-lineage-tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--ink-muted);
+}
+
+.imm-atlas-card-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.imm-atlas-card-name span {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.imm-atlas-nickname {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--brand);
+  margin-top: 1px;
+}
+
+.imm-atlas-desc {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.imm-atlas-analogy {
+  font-size: 11.5px;
+  line-height: 1.5;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #78350f;
+  padding: 8px 10px;
+  border-radius: 9px;
+}
+
+.imm-marker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.imm-marker-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.imm-marker-chip {
+  font-family: var(--font-mono-stack);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  color: #3730a3;
+}
+
+.imm-secretion-chip {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+}
+
+.imm-atlas-card-foot {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.imm-io-count {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+/* Right Inspector for Immunology */
+.imm-inspector-body {
+  padding: 14px;
+  overflow-y: auto;
+}
+
+.imm-inspector-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.imm-detail-hero {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.imm-cell-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.imm-cell-en {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.imm-nickname-pill {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--brand);
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-border);
+  padding: 5px 9px;
+  border-radius: 8px;
+}
+
+.imm-loc-line {
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  line-height: 1.45;
+}
+
+.imm-chip-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.imm-subtype-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.imm-subtype-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+}
+
+.imm-subtype-item strong {
+  color: var(--ink-primary);
+}
+
+.imm-subtype-item span {
+  color: var(--ink-secondary);
+}
+
+.imm-rel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.imm-rel-btn {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-inset);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: all 0.14s ease;
+}
+
+.imm-rel-btn:hover {
+  border-color: var(--brand-border);
+  background: var(--brand-soft);
+}
+
+.imm-rel-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.imm-rel-kind {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.imm-rel-partner {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.imm-rel-verb {
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+}
+
+.imm-receptor-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.imm-rec-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+}
+
+.imm-rec-sym {
+  font-family: var(--font-mono-stack);
+  font-size: 12px;
+  color: var(--ink-primary);
+  margin-right: 6px;
+}
+
+.imm-rec-zh {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.imm-pathway-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--brand-border);
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 11.5px;
+  font-weight: 700;
+  transition: all 0.14s ease;
+}
+
+.imm-pathway-jump:hover {
+  background: var(--brand);
+  color: #ffffff;
+}
+
+.imm-edge-pair-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.imm-edge-verb-big {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.imm-iv-callout {
+  padding: 9px 11px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.imm-iv-callout.blocked {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.imm-iv-callout.boosted {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+}
+
+.imm-mol-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+}
+
+.imm-mol-pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.imm-mol-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 1024px) {
+  .imm-stage-viewport {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 8px 10px 10px;
+  }
+  .imm-scenario-steps {
+    grid-template-columns: 1fr;
+  }
+  .imm-atlas-grid {
+    grid-template-columns: 1fr;
+  }
+  .imm-svg-card {
+    min-height: 280px;
+    padding: 4px;
+  }
+}
