@@ -39,6 +39,7 @@ import {
   HematopoiesisTreeDiagram,
 } from "./ImmunologyDiagrams";
 import { Pdl1ReviewPanel } from "./Pdl1ReviewPanel";
+import { ImmuneSignalingPanel } from "./ImmuneSignalingPanel";
 import { ImmuneCellGlyph } from "./ImmuneCellIllustrations";
 
 interface ImmunologyWorkbenchProps {
@@ -47,7 +48,7 @@ interface ImmunologyWorkbenchProps {
   onOpenLegal?: (tab: LegalTab) => void;
 }
 
-type ImmuneCenterView = "network" | "atlas" | "therapy" | "pdl1";
+type ImmuneCenterView = "network" | "atlas" | "therapy" | "pdl1" | "signaling";
 
 const BRANCH_GROUPS: Array<{
   id: ImmuneBranch;
@@ -261,7 +262,7 @@ export function ImmunologyWorkbench({
             <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
               <ArrowLeft size={13} />
               <span>
-                {pick("切回通用細胞（27 胞內路徑）", "Back to Generic Cell (27 Pathways)")}
+                {pick("切回通用細胞（32 胞內路徑）", "Back to Generic Cell (32 Pathways)")}
               </span>
             </span>
           </button>
@@ -1284,6 +1285,15 @@ export function ImmunologyWorkbench({
           <Pdl1ReviewPanel
             onOpenIntracellularPathway={onOpenIntracellularPathway}
           />
+        )}
+
+        {/* ==================== VIEW E: IMMUNE INTRACELLULAR SIGNALING (DRIVE PDFs) ==================== */}
+        {centerView === "signaling" && (
+          <div className="imm-stage-viewport" style={{ overflowY: "auto" }}>
+            <ImmuneSignalingPanel
+              onOpenPathway={(id) => onOpenIntracellularPathway(id, "core")}
+            />
+          </div>
         )}
       </main>
 

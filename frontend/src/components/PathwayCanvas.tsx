@@ -22,6 +22,7 @@ import {
 } from "@/lib/types";
 import { BioPathwayNode, CompartmentZoneNode } from "./PathwayNode";
 import { useLanguage } from "@/lib/i18n";
+import { useTheme } from "@/lib/theme";
 
 interface PathwayCanvasProps {
   pathway: PathwayDefinition;
@@ -69,6 +70,8 @@ function CanvasInner({
   onSelectNode,
 }: PathwayCanvasProps) {
   const { locale, isEn, pick } = useLanguage();
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
   const { fitView } = useReactFlow();
 
   // Fit viewport smoothly whenever pathway, detailLevel, or viewMode changes
@@ -162,11 +165,19 @@ function CanvasInner({
 
       const strokeColor = isInhibition
         ? isActive
-          ? "#c2410c"
-          : "#c79a86"
+          ? isDark
+            ? "#fb923c"
+            : "#c2410c"
+          : isDark
+            ? "#7c5243"
+            : "#c79a86"
         : isActive
-          ? "#0f766e"
-          : "#8da39e";
+          ? isDark
+            ? "#2dd4bf"
+            : "#0f766e"
+          : isDark
+            ? "#4b6260"
+            : "#8da39e";
 
       const strokeWidth = isActive
         ? Math.min(3.4, 1.8 + absFlux * 0.9)
@@ -189,12 +200,22 @@ function CanvasInner({
         labelStyle: {
           fontSize: 10,
           fontWeight: 600,
-          fill: isInhibition ? "#9a3412" : "#0f766e",
+          fill: isInhibition
+            ? isDark
+              ? "#fdba74"
+              : "#9a3412"
+            : isDark
+              ? "#5eead4"
+              : "#0f766e",
         },
         labelBgStyle: {
           fill: isInhibition
-            ? "rgba(255, 245, 240, 0.94)"
-            : "rgba(255, 255, 255, 0.94)",
+            ? isDark
+              ? "rgba(42, 24, 18, 0.92)"
+              : "rgba(255, 245, 240, 0.94)"
+            : isDark
+              ? "rgba(18, 28, 36, 0.92)"
+              : "rgba(255, 255, 255, 0.94)",
           fillOpacity: 0.94,
         },
         labelBgPadding: [5, 2] as [number, number],
@@ -212,7 +233,7 @@ function CanvasInner({
         },
       };
     });
-  }, [pathway.edges, simulation.edge_flux, isEn]);
+  }, [pathway.edges, simulation.edge_flux, isEn, isDark]);
 
   const hasComparison = Boolean(comparison);
 
@@ -319,6 +340,7 @@ function CanvasInner({
 
       <div className="canvas-flow-wrap">
         <ReactFlow
+          className={resolvedTheme}
           nodes={nodes}
           edges={edges}
           nodeTypes={nodeTypes}

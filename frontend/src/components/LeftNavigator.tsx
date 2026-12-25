@@ -1,13 +1,15 @@
 "use client";
 
-import React from "react";
+import React, { useMemo, useState } from "react";
 import {
   ArrowLeft,
+  Brain,
   ChevronDown,
   ChevronUp,
   Database,
   Layers,
   RotateCcw,
+  Search,
   Shield,
   Sparkles,
   X,
@@ -23,7 +25,7 @@ import { LegalTab } from "./LegalModal";
 import { useLanguage } from "@/lib/i18n";
 
 interface LeftNavigatorProps {
-  centerMode: "cell" | "pathway" | "pool" | "immunology";
+  centerMode: "cell" | "pathway" | "pool" | "immunology" | "neuroscience";
   selectedOrganelle: OrganelleId | null;
   onSelectOrganelle: (id: OrganelleId) => void;
   entries: PoolEntryDef[];
@@ -31,6 +33,7 @@ interface LeftNavigatorProps {
   onOpenPathway: (id: string, detail?: DetailLevel) => void;
   onBackToCell: () => void;
   onOpenImmunology: () => void;
+  onOpenNeuroscience: () => void;
   onOpenPool: () => void;
   totalPoolProteins: number;
   // Pathway simulation controls (shown when centerMode === "pathway")
@@ -52,6 +55,89 @@ interface LeftNavigatorProps {
   onToggleMobile?: () => void;
   mobileSummary?: string;
 }
+
+type PathwayDomainId =
+  | "all"
+  | "core_rtk"
+  | "dev_fate"
+  | "death_repair"
+  | "metabolism_stress"
+  | "tme_structure"
+  | "nucleus_rna";
+
+const PATHWAY_DOMAINS: Array<{
+  id: Exclude<PathwayDomainId, "all">;
+  labelZh: string;
+  labelEn: string;
+  color: string;
+  pathwayIds: string[];
+}> = [
+  {
+    id: "core_rtk",
+    labelZh: "核心受體與生長",
+    labelEn: "Core Receptors",
+    color: "#0f766e",
+    pathwayIds: [
+      "tgfb_smad",
+      "egfr_mapk",
+      "pi3k_akt",
+      "jak_stat",
+      "nfkb",
+      "wnt_beta_catenin",
+      "gpcr_camp",
+      "lipid_phosphoinositide",
+    ],
+  },
+  {
+    id: "dev_fate",
+    labelZh: "發育與幹細胞",
+    labelEn: "Dev & Stemness",
+    color: "#0891b2",
+    pathwayIds: ["notch", "hippo_yap", "hedgehog", "pluripotency"],
+  },
+  {
+    id: "death_repair",
+    labelZh: "死亡、衰老與修復",
+    labelEn: "Death & DDR",
+    color: "#dc2626",
+    pathwayIds: ["apoptosis", "ferroptosis", "necroptosis", "senescence", "dna_damage"],
+  },
+  {
+    id: "metabolism_stress",
+    labelZh: "代謝、壓力與內質網",
+    labelEn: "Stress & Metab",
+    color: "#ea580c",
+    pathwayIds: ["ampk_autophagy", "er_stress_upr", "stress_mapk"],
+  },
+  {
+    id: "tme_structure",
+    labelZh: "腫瘤微環境與骨架",
+    labelEn: "TME & Matrix",
+    color: "#059669",
+    pathwayIds: [
+      "angiogenesis",
+      "emt",
+      "adherens_junction",
+      "integrin_fak",
+      "fibrosis",
+      "cytoskeleton",
+    ],
+  },
+  {
+    id: "nucleus_rna",
+    labelZh: "細胞核、RNA 與運輸",
+    labelEn: "Nucleus & RNA",
+    color: "#7c3aed",
+    pathwayIds: [
+      "cell_cycle",
+      "nuclear_receptor",
+      "epigenetics",
+      "translation_stress",
+      "rna_m6a",
+      "vesicle_trafficking",
+    ],
+  },
+];
 
 const ORGANELLE_ITEMS: Array<{
   id: OrganelleId;
@@ -94,6 +180,7 @@ export function LeftNavigator({
   onOpenPathway,
   onBackToCell,
   onOpenImmunology,
+  onOpenNeuroscience,
   onOpenPool,
   totalPoolProteins,
   activePathway,
@@ -110,9 +197,67 @@ export function LeftNavigator({
   mobileSummary,
 }: LeftNavigatorProps) {
   const { isEn, pick } = useLanguage();
+  const [pwQuery, setPwQuery] = useState("");
+  const [selectedDomain, setSelectedDomain] = useState<PathwayDomainId>("all");
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
+    core_rtk: true,
+    dev_fate: false,
+    death_repair: false,
+    metabolism_stress: false,
+    tme_structure: false,
+    nucleus_rna: false,
+  });
+
   const activeEntries = Object.entries(perturbations).filter(
     ([, val]) => Math.abs(val) > 0.01
   );
+
+  const groupedEntries = useMemo(() => {
+    const q = pwQuery.trim().toLowerCase();
+    const matches = (entry: PoolEntryDef) => {
+      if (!q) return true;
+      return (
+        entry.id.toLowerCase().includes(q) ||
+        entry.shortName.toLowerCase().includes(q) ||
+        (entry.shortNameEn ?? "").toLowerCase().includes(q) ||
+        entry.nameZh.toLowerCase().includes(q) ||
+        entry.nameEn.toLowerCase().includes(q) ||
+        (entry.tagline ?? "").toLowerCase().includes(q) ||
+        (entry.seedNodes ?? []).some((s) => s.toLowerCase().includes(q))
+      );
+    };
+
+    const used = new Set<string>();
+    const groups = PATHWAY_DOMAINS.filter(
+      (d) => selectedDomain === "all" || selectedDomain === d.id
+    )
+      .map((d) => {
+        const items = entries.filter((e) => {
+          if (!d.pathwayIds.includes(e.id)) return false;
+          used.add(e.id);
+          return matches(e);
+        });
+        return { ...d, items };
+      })
+      .filter((g) => g.items.length > 0);
+
+    // Catch any uncategorized pathways cleanly
+    if (selectedDomain === "all") {
+      const assignedIds = new Set(PATHWAY_DOMAINS.flatMap((d) => d.pathwayIds));
+      const extras = entries.filter((e) => !assignedIds.has(e.id) && matches(e));
+      if (extras.length > 0) {
+        groups.push({
+          id: "core_rtk",
+          labelZh: "其他路徑",
+          labelEn: "Other",
+          color: "#64748b",
+          pathwayIds: extras.map((e) => e.id),
+          items: extras,
+        });
+      }
+    }
+    return groups;
+  }, [entries, pwQuery, selectedDomain]);
 
   return (
     <aside
@@ -193,6 +338,32 @@ export function LeftNavigator({
         </div>
       </button>
 
+      {/* Neuroscience Branch Promo Switch */}
+      <button
+        id="left-open-neuroscience"
+        type="button"
+        className="neuro-branch-promo"
+        onClick={onOpenNeuroscience}
+      >
+        <div className="imm-branch-promo-top">
+          <span className="neuro-branch-promo-title">
+            <Brain size={14} />
+            <span>
+              {pick("神經研究支線 (AD/PD/LTP)", "Neuroscience Branch")}
+            </span>
+          </span>
+          <span className="imm-branch-promo-tag" style={{ background: "#6d28d9" }}>
+            NEW
+          </span>
+        </div>
+        <div className="imm-branch-promo-sub">
+          {pick(
+            "突觸後 LTP、阿茲海默／帕金森、小膠質細胞 TREM2 與神經膠質標記",
+            "Post-synaptic LTP, Alzheimer's, Parkinson's, TREM2 & neuronal markers"
+          )}
+        </div>
+      </button>
+
       {/* Section 1: Organelles (1:1 Color-Dot Pill Chips) */}
       <section className="rail-section">
         <div className="section-label">
@@ -223,32 +394,124 @@ export function LeftNavigator({
         </div>
       </section>
 
-      {/* Section 2: Signaling Pathways */}
+      {/* Section 2: Categorized & Searchable Signaling Pathways */}
       <section className="rail-section">
         <div className="section-label">
-          <span>{pick("訊息傳遞 (Signaling)", "Signaling Pathways")}</span>
-          <span>{pick("點即展開路徑", "Click to expand")}</span>
+          <span>
+            {pick(`訊息傳遞 (${entries.length} 條)`, `Signaling (${entries.length})`)}
+          </span>
+          <span>{pick("依領域摺疊", "By Domain")}</span>
         </div>
-        <div className="pill-chip-cloud">
-          {entries.map((entry) => {
-            const active =
-              centerMode === "pathway" && activePathwayId === entry.id;
+
+        <div className="pw-search-box">
+          <Search size={13} className="pw-search-icon" />
+          <input
+            id="left-pathway-search"
+            type="text"
+            className="pw-search-input"
+            value={pwQuery}
+            onChange={(e) => setPwQuery(e.target.value)}
+            placeholder={pick("搜尋路徑或基因 (如 TGF, m6A, Tau)...", "Search pathway or gene...")}
+          />
+          {pwQuery && (
+            <button
+              type="button"
+              className="pw-search-clear"
+              onClick={() => setPwQuery("")}
+              aria-label="Clear search"
+            >
+              <X size={12} />
+            </button>
+          )}
+        </div>
+
+        <div className="pw-domain-tabs" role="tablist" aria-label={pick("領域篩選", "Domain Filter")}>
+          <button
+            type="button"
+            className={`pw-domain-chip ${selectedDomain === "all" ? "active" : ""}`}
+            onClick={() => setSelectedDomain("all")}
+          >
+            {pick("全部", "All")}
+          </button>
+          {PATHWAY_DOMAINS.map((d) => (
+            <button
+              key={d.id}
+              type="button"
+              className={`pw-domain-chip ${selectedDomain === d.id ? "active" : ""}`}
+              onClick={() => setSelectedDomain(d.id)}
+            >
+              {pick(d.labelZh, d.labelEn)}
+            </button>
+          ))}
+        </div>
+
+        <div className="pw-group-list">
+          {groupedEntries.map((group) => {
+            const hasActive = group.items.some((e) => e.id === activePathwayId);
+            const isExpanded =
+              Boolean(pwQuery.trim()) ||
+              selectedDomain !== "all" ||
+              hasActive ||
+              Boolean(openGroups[group.id]);
             return (
-              <button
-                key={entry.id}
-                id={`left-pathway-${entry.id}`}
-                type="button"
-                className={`bio-pill-chip ${active ? "active" : ""}`}
-                onClick={() => onOpenPathway(entry.id, "core")}
-              >
-                <span
-                  className="bio-pill-dot"
-                  style={{ backgroundColor: entry.themeColor }}
-                />
-                <span>{isEn ? entry.shortNameEn ?? entry.shortName : entry.shortName}</span>
-              </button>
+              <div key={`${group.id}-${group.labelEn}`} className="pw-group-card">
+                <button
+                  type="button"
+                  className="pw-group-header"
+                  onClick={() =>
+                    setOpenGroups((prev) => ({
+                      ...prev,
+                      [group.id]: !isExpanded,
+                    }))
+                  }
+                >
+                  <span className="pw-group-title">
+                    <span
+                      className="pw-group-dot"
+                      style={{ backgroundColor: group.color }}
+                    />
+                    <span>{pick(group.labelZh, group.labelEn)}</span>
+                  </span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+                    <span className="pw-group-count">{group.items.length}</span>
+                    {isExpanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                  </span>
+                </button>
+                {isExpanded && (
+                  <div className="pw-group-body">
+                    <div className="pill-chip-cloud">
+                      {group.items.map((entry) => {
+                        const active =
+                          centerMode === "pathway" && activePathwayId === entry.id;
+                        return (
+                          <button
+                            key={entry.id}
+                            id={`left-pathway-${entry.id}`}
+                            type="button"
+                            className={`bio-pill-chip ${active ? "active" : ""}`}
+                            onClick={() => onOpenPathway(entry.id, "core")}
+                          >
+                            <span
+                              className="bio-pill-dot"
+                              style={{ backgroundColor: entry.themeColor }}
+                            />
+                            <span>
+                              {isEn ? entry.shortNameEn ?? entry.shortName : entry.shortName}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+              </div>
             );
           })}
+          {groupedEntries.length === 0 && (
+            <div style={{ fontSize: 12, color: "var(--ink-muted)", padding: "8px 4px" }}>
+              {pick("找不到符合的路徑或關鍵基因。", "No matching pathways found.")}
+            </div>
+          )}
         </div>
       </section>
 

@@ -4,6 +4,21 @@
 
 ---
 
+## 2026-12-25 — v6.0：全域黑底/白底/跟隨系統切換＋修復路徑黑底 Bug＋依領域分類摺疊欄＋免疫胞內訊號＋神經研究支線（32 條路徑 / 325 蛋白 / 490 交互作用）
+
+### 本次新增與變更
+- **修復路徑畫布在深色作業系統下自動變黑底的問題 ＋ 全域主題切換器**：
+  - 根因：React Flow (`@xyflow/react`) 內建 `color-scheme: light dark` 會跟隨作業系統自動套用 `#141414` 黑底，但本平台尚未定義深色 CSS 變數。
+  - 解法：新增 [`ThemeProvider`](../frontend/src/lib/theme.tsx) 支援 **`系統 (Auto)` / `白底 (Light)` / `黑底 (Dark)`** 三段式全域切換並寫入 `localStorage` + `data-theme`，於 [`PathwayCanvas.tsx`](../frontend/src/components/PathwayCanvas.tsx) 明確傳入 `colorMode={resolvedTheme}` 並同步全站深淺色變數與節點／連線配色。
+- **解決左側訊息傳遞欄位大爆炸（[`LeftNavigator.tsx`](../frontend/src/components/LeftNavigator.tsx)）**：
+  - 新增即時搜尋列（可搜尋路徑中英文名稱或關鍵基因）、**6 大科學領域篩選標籤** 與可摺疊群組（核心受體與生長、發育與幹細胞、死亡／衰老／修復、代謝與壓力、腫瘤微環境與骨架、細胞核／RNA 與運輸）。
+- **整合 Google Drive 新增之 74 份 PDF 教材**：
+  - 通用細胞新增 5 條路徑（27 → **32 條路徑 / 325 蛋白 / 490 交互作用**）：`stress_mapk` (p38/JNK)、`translation_stress` (eIF2/eIF4 & 壓力顆粒)、`rna_m6a` (RNA 週期與 m⁶A)、`vesicle_trafficking` (囊泡內吞／溶酶體／外泌體)、`lipid_phosphoinositide` (PIP2/IP3/Ca²⁺/SHIP1)。
+  - **免疫研究支線**新增第 5 分頁 **`免疫胞內訊號`（[`ImmuneSignalingPanel.tsx`](../frontend/src/components/ImmuneSignalingPanel.tsx)）**：涵蓋 TCR、BCR、TLR、cGAS-STING / RIG-I、免疫檢查點家族、CAR 設計網路與類風濕性關節炎 (RA)。
+  - 全新獨立頂部 **`神經支線`（[`NeuroscienceWorkbench.tsx`](../frontend/src/components/NeuroscienceWorkbench.tsx)）**：涵蓋突觸後 LTP／SNARE 囊泡、阿茲海默 (AD) / 帕金森 (PD) / 小膠質細胞 TREM2，以及神經元與膠質細胞標記對照表。
+
+---
+
 ## 2026-12-24 — v5.2：Google Drive 第三批（最終批）5 條核心路徑全數補齊（總計 27 條路徑 / 282 蛋白 / 429 交互作用）
 
 ### 本次新增與變更

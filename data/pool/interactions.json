@@ -6914,5 +6914,981 @@
     "tier": "core",
     "branch": "fate_out",
     "isFeedback": false
+  },
+  {
+    "id": "sm_tnf_tak1",
+    "source": "TNF",
+    "target": "MAP3K7",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "TNF activates TAK1",
+    "edgeTag": "活化 TAK1",
+    "edgeTagEn": "Activate TAK1",
+    "pathways": [
+      "stress_mapk"
+    ],
+    "tier": "core",
+    "branch": "p38_axis",
+    "isFeedback": false
+  },
+  {
+    "id": "sm_il1b_tak1",
+    "source": "IL1B",
+    "target": "MAP3K7",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "IL-1β activates TAK1",
+    "edgeTag": "活化 TAK1",
+    "edgeTagEn": "Activate TAK1",
+    "pathways": [
+      "stress_mapk"
+    ],
+    "tier": "core",
+    "branch": "p38_axis",
+    "isFeedback": false
+  },
+  {
+    "id": "sm_tak1_mkk3",
+    "source": "MAP3K7",
+    "target": "MAP2K3",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "TAK1 activates MKK3",
+    "edgeTag": "+P 活化 MKK3",
+    "edgeTagEn": "+P MKK3",
+    "pathways": [
+      "stress_mapk"
+    ],
+    "tier": "core",
+    "branch": "p38_axis",
+    "isFeedback": false
+  },
+  {
+    "id": "sm_mkk3_p38",
+    "source": "MAP2K3",
+    "target": "MAPK14",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "MKK3 phosphorylates p38",
+    "edgeTag": "+P T180/Y182 p38",
+    "edgeTagEn": "+P p38 MAPK",
+    "pathways": [
+      "stress_mapk"
+    ],
+    "tier": "core",
+    "branch": "p38_axis",
+    "isFeedback": false
+  },
+  {
+    "id": "sm_p38_mk2",
+    "source": "MAPK14",
+    "target": "MAPKAPK2",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "p38 activates MK2",
+    "edgeTag": "+P 活化 MK2",
+    "edgeTagEn": "+P MK2",
+    "pathways": [
+      "stress_mapk"
+    ],
+    "tier": "core",
+    "branch": "p38_axis",
+    "isFeedback": false
+  },
+  {
+    "id": "sm_mk2_hsp27",
+    "source": "MAPKAPK2",
+    "target": "HSPB1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "MK2 phosphorylates HSP27",
+    "edgeTag": "+P 保護 HSP27",
+    "edgeTagEn": "+P HSP27",
+    "pathways": [
+      "stress_mapk"
+    ],
+    "tier": "core",
+    "branch": "p38_axis",
+    "isFeedback": false
+  },
+  {
+    "id": "sm_mk2_ptgs2",
+    "source": "MAPKAPK2",
+    "target": "PTGS2",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "MK2 stabilizes COX-2 mRNA",
+    "edgeTag": "穩定 COX-2 mRNA",
+    "edgeTagEn": "Stabilize COX-2",
+    "pathways": [
+      "stress_mapk"
+    ],
+    "tier": "core",
+    "branch": "p38_axis",
+    "isFeedback": false
+  },
+  {
+    "id": "sm_tak1_mkk7",
+    "source": "MAP3K7",
+    "target": "MAP2K7",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "TAK1 activates MKK7",
+    "edgeTag": "+P 活化 MKK7",
+    "edgeTagEn": "+P MKK7",
+    "pathways": [
+      "stress_mapk"
+    ],
+    "tier": "core",
+    "branch": "jnk_axis",
+    "isFeedback": false
+  },
+  {
+    "id": "sm_mkk7_jnk",
+    "source": "MAP2K7",
+    "target": "MAPK8",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "MKK7 phosphorylates JNK",
+    "edgeTag": "+P T183/Y185 JNK",
+    "edgeTagEn": "+P JNK",
+    "pathways": [
+      "stress_mapk"
+    ],
+    "tier": "core",
+    "branch": "jnk_axis",
+    "isFeedback": false
+  },
+  {
+    "id": "sm_jnk_jun",
+    "source": "MAPK8",
+    "target": "JUN",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "JNK phosphorylates c-Jun",
+    "edgeTag": "+P S63/73 c-Jun",
+    "edgeTagEn": "+P c-Jun",
+    "pathways": [
+      "stress_mapk"
+    ],
+    "tier": "core",
+    "branch": "jnk_axis",
+    "isFeedback": false
+  },
+  {
+    "id": "sm_jnk_bcl2",
+    "source": "MAPK8",
+    "target": "BCL2",
+    "sign": -1,
+    "weight": 0.85,
+    "mechanism": "JNK inhibits anti-apoptotic BCL2",
+    "edgeTag": "⊣ +P 關閉 BCL2",
+    "edgeTagEn": "⊣ Inhibit BCL2",
+    "pathways": [
+      "stress_mapk"
+    ],
+    "tier": "core",
+    "branch": "jnk_axis",
+    "isFeedback": false
+  },
+  {
+    "id": "sm_p38_atf2",
+    "source": "MAPK14",
+    "target": "ATF2",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "p38 phosphorylates ATF2",
+    "edgeTag": "+P 活化 ATF2",
+    "edgeTagEn": "+P ATF2",
+    "pathways": [
+      "stress_mapk"
+    ],
+    "tier": "core",
+    "branch": "converge",
+    "isFeedback": false
+  },
+  {
+    "id": "sm_jnk_atf2",
+    "source": "MAPK8",
+    "target": "ATF2",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "JNK phosphorylates ATF2",
+    "edgeTag": "+P 活化 ATF2",
+    "edgeTagEn": "+P ATF2",
+    "pathways": [
+      "stress_mapk"
+    ],
+    "tier": "core",
+    "branch": "converge",
+    "isFeedback": false
+  },
+  {
+    "id": "sm_atf2_ddit3",
+    "source": "ATF2",
+    "target": "DDIT3",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "ATF2 induces CHOP",
+    "edgeTag": "誘導 CHOP",
+    "edgeTagEn": "Induce CHOP",
+    "pathways": [
+      "stress_mapk"
+    ],
+    "tier": "core",
+    "branch": "converge",
+    "isFeedback": false
+  },
+  {
+    "id": "sm_jun_ptgs2",
+    "source": "JUN",
+    "target": "PTGS2",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "AP-1 induces COX-2",
+    "edgeTag": "AP-1 → COX-2",
+    "edgeTagEn": "AP-1 → COX-2",
+    "pathways": [
+      "stress_mapk"
+    ],
+    "tier": "core",
+    "branch": "converge",
+    "isFeedback": false
+  },
+  {
+    "id": "sm_p38_tp53",
+    "source": "MAPK14",
+    "target": "TP53",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "p38 stabilizes p53",
+    "edgeTag": "+P 穩定 p53",
+    "edgeTagEn": "+P Stabilize p53",
+    "pathways": [
+      "stress_mapk"
+    ],
+    "tier": "core",
+    "branch": "converge",
+    "isFeedback": false
+  },
+  {
+    "id": "tr_perk_eif2",
+    "source": "EIF2AK3",
+    "target": "EIF2S1",
+    "sign": -1,
+    "weight": 0.9,
+    "mechanism": "PERK phosphorylates eIF2α halting global translation",
+    "edgeTag": "⊣ +P S51 煞停翻譯",
+    "edgeTagEn": "⊣ +P S51 Arrest",
+    "pathways": [
+      "translation_stress"
+    ],
+    "tier": "core",
+    "branch": "isr",
+    "isFeedback": false
+  },
+  {
+    "id": "tr_pkr_eif2",
+    "source": "EIF2AK2",
+    "target": "EIF2S1",
+    "sign": -1,
+    "weight": 0.9,
+    "mechanism": "PKR (dsRNA) phosphorylates eIF2α",
+    "edgeTag": "⊣ +P S51 抗病毒急煞",
+    "edgeTagEn": "⊣ +P Viral Arrest",
+    "pathways": [
+      "translation_stress"
+    ],
+    "tier": "core",
+    "branch": "isr",
+    "isFeedback": false
+  },
+  {
+    "id": "tr_gcn2_eif2",
+    "source": "EIF2AK4",
+    "target": "EIF2S1",
+    "sign": -1,
+    "weight": 0.9,
+    "mechanism": "GCN2 (starvation) phosphorylates eIF2α",
+    "edgeTag": "⊣ +P S51 飢餓急煞",
+    "edgeTagEn": "⊣ +P Starve Arrest",
+    "pathways": [
+      "translation_stress"
+    ],
+    "tier": "core",
+    "branch": "isr",
+    "isFeedback": false
+  },
+  {
+    "id": "tr_eif2_atf4",
+    "source": "EIF2S1",
+    "target": "ATF4",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "Low functional eIF2 selectively induces ATF4",
+    "edgeTag": "低活性反啟動 ATF4",
+    "edgeTagEn": "Selective ATF4 ↑",
+    "pathways": [
+      "translation_stress"
+    ],
+    "tier": "core",
+    "branch": "isr",
+    "isFeedback": false
+  },
+  {
+    "id": "tr_atf4_ddit3",
+    "source": "ATF4",
+    "target": "DDIT3",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "ATF4 transcribes CHOP",
+    "edgeTag": "誘導 CHOP",
+    "edgeTagEn": "Induce CHOP",
+    "pathways": [
+      "translation_stress"
+    ],
+    "tier": "core",
+    "branch": "isr",
+    "isFeedback": false
+  },
+  {
+    "id": "tr_eif2_g3bp1",
+    "source": "EIF2S1",
+    "target": "G3BP1",
+    "sign": -1,
+    "weight": 0.9,
+    "mechanism": "Translation arrest triggers G3BP1 stress granules",
+    "edgeTag": "停譯觸發相分離 SG",
+    "edgeTagEn": "Trigger SG LLPS",
+    "pathways": [
+      "translation_stress"
+    ],
+    "tier": "core",
+    "branch": "sg",
+    "isFeedback": false
+  },
+  {
+    "id": "tr_g3bp1_tia1",
+    "source": "G3BP1",
+    "target": "TIA1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "G3BP1 co-assembles TIA1 into stress granules",
+    "edgeTag": "共組壓力顆粒",
+    "edgeTagEn": "Co-assemble SG",
+    "pathways": [
+      "translation_stress"
+    ],
+    "tier": "core",
+    "branch": "sg",
+    "isFeedback": false
+  },
+  {
+    "id": "tr_mtor_4ebp1",
+    "source": "MTOR",
+    "target": "EIF4EBP1",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "mTORC1 phosphorylates/inactivates 4E-BP1",
+    "edgeTag": "⊣ +P 鬆開 4E-BP1",
+    "edgeTagEn": "⊣ +P Release 4E-BP1",
+    "pathways": [
+      "translation_stress"
+    ],
+    "tier": "core",
+    "branch": "eif4f",
+    "isFeedback": false
+  },
+  {
+    "id": "tr_4ebp1_eif4e",
+    "source": "EIF4EBP1",
+    "target": "EIF4E",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "4E-BP1 sequesters eIF4E",
+    "edgeTag": "⊣ 鎖住 eIF4E",
+    "edgeTagEn": "⊣ Sequester eIF4E",
+    "pathways": [
+      "translation_stress"
+    ],
+    "tier": "core",
+    "branch": "eif4f",
+    "isFeedback": false
+  },
+  {
+    "id": "tr_eif4e_eif4g1",
+    "source": "EIF4E",
+    "target": "EIF4G1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "eIF4E binds eIF4G1 scaffold",
+    "edgeTag": "組裝 eIF4F 複合體",
+    "edgeTagEn": "Form eIF4F",
+    "pathways": [
+      "translation_stress"
+    ],
+    "tier": "core",
+    "branch": "eif4f",
+    "isFeedback": false
+  },
+  {
+    "id": "tr_eif4g1_eif4a1",
+    "source": "EIF4G1",
+    "target": "EIF4A1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "eIF4G1 activates eIF4A1 helicase",
+    "edgeTag": "活化解旋酶 eIF4A1",
+    "edgeTagEn": "Activate eIF4A1",
+    "pathways": [
+      "translation_stress"
+    ],
+    "tier": "core",
+    "branch": "eif4f",
+    "isFeedback": false
+  },
+  {
+    "id": "tr_eif4a1_myc",
+    "source": "EIF4A1",
+    "target": "MYC",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "eIF4A1 unwinds structured MYC 5'-UTR",
+    "edgeTag": "轉譯產出 MYC",
+    "edgeTagEn": "Translate MYC",
+    "pathways": [
+      "translation_stress"
+    ],
+    "tier": "core",
+    "branch": "eif4f",
+    "isFeedback": false
+  },
+  {
+    "id": "tr_eif4a1_ccnd1",
+    "source": "EIF4A1",
+    "target": "CCND1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "eIF4A1 drives Cyclin D1 translation",
+    "edgeTag": "轉譯產出 CCND1",
+    "edgeTagEn": "Translate CCND1",
+    "pathways": [
+      "translation_stress"
+    ],
+    "tier": "core",
+    "branch": "eif4f",
+    "isFeedback": false
+  },
+  {
+    "id": "rn_mettl14_mettl3",
+    "source": "METTL14",
+    "target": "METTL3",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "METTL14 positions RNA for METTL3",
+    "edgeTag": "協同寫入 m6A",
+    "edgeTagEn": "Write m6A",
+    "pathways": [
+      "rna_m6a"
+    ],
+    "tier": "core",
+    "branch": "m6a",
+    "isFeedback": false
+  },
+  {
+    "id": "rn_mettl3_ythdf1",
+    "source": "METTL3",
+    "target": "YTHDF1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "m6A recruits YTHDF1 translation reader",
+    "edgeTag": "招募促轉譯閱讀",
+    "edgeTagEn": "Recruit YTHDF1",
+    "pathways": [
+      "rna_m6a"
+    ],
+    "tier": "core",
+    "branch": "m6a",
+    "isFeedback": false
+  },
+  {
+    "id": "rn_mettl3_ythdf2",
+    "source": "METTL3",
+    "target": "YTHDF2",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "m6A recruits YTHDF2 decay reader",
+    "edgeTag": "招募促降解閱讀",
+    "edgeTagEn": "Recruit YTHDF2",
+    "pathways": [
+      "rna_m6a"
+    ],
+    "tier": "core",
+    "branch": "m6a",
+    "isFeedback": false
+  },
+  {
+    "id": "rn_fto_ythdf1",
+    "source": "FTO",
+    "target": "YTHDF1",
+    "sign": -1,
+    "weight": 0.85,
+    "mechanism": "FTO erases m6A blocking YTHDF1",
+    "edgeTag": "⊣ 擦除 m6A",
+    "edgeTagEn": "⊣ Erase m6A",
+    "pathways": [
+      "rna_m6a"
+    ],
+    "tier": "core",
+    "branch": "m6a",
+    "isFeedback": false
+  },
+  {
+    "id": "rn_alkbh5_ythdf2",
+    "source": "ALKBH5",
+    "target": "YTHDF2",
+    "sign": -1,
+    "weight": 0.85,
+    "mechanism": "ALKBH5 erases m6A preventing YTHDF2 decay",
+    "edgeTag": "⊣ 擦除 m6A 延長",
+    "edgeTagEn": "⊣ Erase m6A",
+    "pathways": [
+      "rna_m6a"
+    ],
+    "tier": "core",
+    "branch": "m6a",
+    "isFeedback": false
+  },
+  {
+    "id": "rn_ythdf1_myc",
+    "source": "YTHDF1",
+    "target": "MYC",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "YTHDF1 boosts MYC mRNA translation",
+    "edgeTag": "加速 MYC 轉譯",
+    "edgeTagEn": "Boost MYC",
+    "pathways": [
+      "rna_m6a"
+    ],
+    "tier": "core",
+    "branch": "m6a",
+    "isFeedback": false
+  },
+  {
+    "id": "rn_ythdf2_xrn1",
+    "source": "YTHDF2",
+    "target": "XRN1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "YTHDF2 routes mRNA to XRN1 decay",
+    "edgeTag": "送交 XRN1 分解",
+    "edgeTagEn": "Route to XRN1",
+    "pathways": [
+      "rna_m6a"
+    ],
+    "tier": "core",
+    "branch": "decay",
+    "isFeedback": false
+  },
+  {
+    "id": "rn_drosha_dicer1",
+    "source": "DROSHA",
+    "target": "DICER1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "DROSHA pri-miRNA feeds DICER1",
+    "edgeTag": "pre-miRNA 出核",
+    "edgeTagEn": "Export pre-miRNA",
+    "pathways": [
+      "rna_m6a"
+    ],
+    "tier": "core",
+    "branch": "rnai",
+    "isFeedback": false
+  },
+  {
+    "id": "rn_dicer1_ago2",
+    "source": "DICER1",
+    "target": "AGO2",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "DICER1 loads duplex into AGO2 RISC",
+    "edgeTag": "裝載至 RISC",
+    "edgeTagEn": "Load RISC",
+    "pathways": [
+      "rna_m6a"
+    ],
+    "tier": "core",
+    "branch": "rnai",
+    "isFeedback": false
+  },
+  {
+    "id": "rn_ago2_xrn1",
+    "source": "AGO2",
+    "target": "XRN1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "AGO2 cleavage feeds XRN1 exoribonuclease",
+    "edgeTag": "切片送降解",
+    "edgeTagEn": "Cleavage → XRN1",
+    "pathways": [
+      "rna_m6a"
+    ],
+    "tier": "core",
+    "branch": "decay",
+    "isFeedback": false
+  },
+  {
+    "id": "vs_cltc_dnm1",
+    "source": "CLTC",
+    "target": "DNM1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "Clathrin-coated pits recruit Dynamin",
+    "edgeTag": "招募 Dynamin 剪斷",
+    "edgeTagEn": "Recruit Dynamin",
+    "pathways": [
+      "vesicle_trafficking"
+    ],
+    "tier": "core",
+    "branch": "endocytosis",
+    "isFeedback": false
+  },
+  {
+    "id": "vs_dnm1_rab5a",
+    "source": "DNM1",
+    "target": "RAB5A",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "Pinched vesicles enter Rab5 early endosomes",
+    "edgeTag": "釋放入早期內體",
+    "edgeTagEn": "Enter Early Endo.",
+    "pathways": [
+      "vesicle_trafficking"
+    ],
+    "tier": "core",
+    "branch": "endocytosis",
+    "isFeedback": false
+  },
+  {
+    "id": "vs_rab5a_eea1",
+    "source": "RAB5A",
+    "target": "EEA1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "Rab5 recruits EEA1 tether",
+    "edgeTag": "招募 EEA1 融合",
+    "edgeTagEn": "Recruit EEA1",
+    "pathways": [
+      "vesicle_trafficking"
+    ],
+    "tier": "core",
+    "branch": "endocytosis",
+    "isFeedback": false
+  },
+  {
+    "id": "vs_rab5a_rab11a",
+    "source": "RAB5A",
+    "target": "RAB11A",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "Sorting to Rab11 recycling endosome",
+    "edgeTag": "分流至回收內體",
+    "edgeTagEn": "Recycle Route",
+    "pathways": [
+      "vesicle_trafficking"
+    ],
+    "tier": "core",
+    "branch": "recycling",
+    "isFeedback": false
+  },
+  {
+    "id": "vs_rab5a_rab7a",
+    "source": "RAB5A",
+    "target": "RAB7A",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "Rab5-to-Rab7 endosomal conversion",
+    "edgeTag": "Rab5→7 成熟交棒",
+    "edgeTagEn": "Rab5→7 Switch",
+    "pathways": [
+      "vesicle_trafficking"
+    ],
+    "tier": "core",
+    "branch": "degradation",
+    "isFeedback": false
+  },
+  {
+    "id": "vs_pikfyve_rab7a",
+    "source": "PIKFYVE",
+    "target": "RAB7A",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "PIKfyve PI(3,5)P2 matures late endosomes",
+    "edgeTag": "PI(3,5)P2 成熟",
+    "edgeTagEn": "Mature Endosome",
+    "pathways": [
+      "vesicle_trafficking"
+    ],
+    "tier": "core",
+    "branch": "degradation",
+    "isFeedback": false
+  },
+  {
+    "id": "vs_rab7a_lamp1",
+    "source": "RAB7A",
+    "target": "LAMP1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "Late endosome fuses with LAMP1 lysosome",
+    "edgeTag": "融合溶酶體降解",
+    "edgeTagEn": "Fuse Lysosome",
+    "pathways": [
+      "vesicle_trafficking"
+    ],
+    "tier": "core",
+    "branch": "degradation",
+    "isFeedback": false
+  },
+  {
+    "id": "vs_rab7a_tsg101",
+    "source": "RAB7A",
+    "target": "TSG101",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "MVB sorting recruits ESCRT-I (TSG101)",
+    "edgeTag": "ESCRT 內芽成泡",
+    "edgeTagEn": "MVB ESCRT Sort",
+    "pathways": [
+      "vesicle_trafficking"
+    ],
+    "tier": "core",
+    "branch": "exosome",
+    "isFeedback": false
+  },
+  {
+    "id": "vs_tsg101_cd63",
+    "source": "TSG101",
+    "target": "CD63",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "TSG101 sorts CD63+ exosomes",
+    "edgeTag": "打包 CD63+ 外泌體",
+    "edgeTagEn": "Sort CD63+ Exo.",
+    "pathways": [
+      "vesicle_trafficking"
+    ],
+    "tier": "core",
+    "branch": "exosome",
+    "isFeedback": false
+  },
+  {
+    "id": "vs_sar1a_sec23a",
+    "source": "SAR1A",
+    "target": "SEC23A",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "Sar1 recruits Sec23A COPII coat",
+    "edgeTag": "ER→Golgi 出芽",
+    "edgeTagEn": "COPII ER Export",
+    "pathways": [
+      "vesicle_trafficking"
+    ],
+    "tier": "core",
+    "branch": "secretory",
+    "isFeedback": false
+  },
+  {
+    "id": "lp_pip5k_plcg1",
+    "source": "PIP5K1A",
+    "target": "PLCG1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "PIP5K1A supplies PIP2 to PLCγ1",
+    "edgeTag": "供應 PIP2",
+    "edgeTagEn": "Supply PIP2",
+    "pathways": [
+      "lipid_phosphoinositide"
+    ],
+    "tier": "core",
+    "branch": "plc_ca",
+    "isFeedback": false
+  },
+  {
+    "id": "lp_pip5k_plcb1",
+    "source": "PIP5K1A",
+    "target": "PLCB1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "PIP5K1A supplies PIP2 to PLCβ1",
+    "edgeTag": "供應 PIP2",
+    "edgeTagEn": "Supply PIP2",
+    "pathways": [
+      "lipid_phosphoinositide"
+    ],
+    "tier": "core",
+    "branch": "plc_ca",
+    "isFeedback": false
+  },
+  {
+    "id": "lp_pip5k_pik3ca",
+    "source": "PIP5K1A",
+    "target": "PIK3CA",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "PIP5K1A supplies PIP2 to PI3K",
+    "edgeTag": "供應 PIP2",
+    "edgeTagEn": "Supply PIP2",
+    "pathways": [
+      "lipid_phosphoinositide"
+    ],
+    "tier": "core",
+    "branch": "pi3k_axis",
+    "isFeedback": false
+  },
+  {
+    "id": "lp_plcg1_itpr1",
+    "source": "PLCG1",
+    "target": "ITPR1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "IP3 opens ER IP3R1 calcium channel",
+    "edgeTag": "IP3 開閘放鈣",
+    "edgeTagEn": "IP3 → Ca²⁺",
+    "pathways": [
+      "lipid_phosphoinositide"
+    ],
+    "tier": "core",
+    "branch": "plc_ca",
+    "isFeedback": false
+  },
+  {
+    "id": "lp_plcb1_itpr1",
+    "source": "PLCB1",
+    "target": "ITPR1",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "Gq-PLCβ1 IP3 opens IP3R1",
+    "edgeTag": "IP3 開閘放鈣",
+    "edgeTagEn": "IP3 → Ca²⁺",
+    "pathways": [
+      "lipid_phosphoinositide"
+    ],
+    "tier": "core",
+    "branch": "plc_ca",
+    "isFeedback": false
+  },
+  {
+    "id": "lp_itpr1_calm1",
+    "source": "ITPR1",
+    "target": "CALM1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "Cytosolic Ca²⁺ binds Calmodulin",
+    "edgeTag": "Ca²⁺ 結合鈣調蛋白",
+    "edgeTagEn": "Bind CaM",
+    "pathways": [
+      "lipid_phosphoinositide"
+    ],
+    "tier": "core",
+    "branch": "plc_ca",
+    "isFeedback": false
+  },
+  {
+    "id": "lp_plcg1_prkca",
+    "source": "PLCG1",
+    "target": "PRKCA",
+    "sign": 1,
+    "weight": 0.9,
+    "mechanism": "DAG activates PKCα",
+    "edgeTag": "DAG 活化 PKCα",
+    "edgeTagEn": "DAG → PKCα",
+    "pathways": [
+      "lipid_phosphoinositide"
+    ],
+    "tier": "core",
+    "branch": "plc_ca",
+    "isFeedback": false
+  },
+  {
+    "id": "lp_itpr1_prkca",
+    "source": "ITPR1",
+    "target": "PRKCA",
+    "sign": 1,
+    "weight": 0.85,
+    "mechanism": "Ca²⁺ co-activates PKCα",
+    "edgeTag": "Ca²⁺ 協同活化",
+    "edgeTagEn": "Ca²⁺ Co-activate",
+    "pathways": [
+      "lipid_phosphoinositide"
+    ],
+    "tier": "core",
+    "branch": "plc_ca",
+    "isFeedback": false
+  },
+  {
+    "id": "lp_pik3ca_pdpk1",
+    "source": "PIK3CA",
+    "target": "PDPK1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "PIP3 recruits PDK1",
+    "edgeTag": "PIP3 招募 PDK1",
+    "edgeTagEn": "PIP3 → PDK1",
+    "pathways": [
+      "lipid_phosphoinositide"
+    ],
+    "tier": "core",
+    "branch": "pi3k_axis",
+    "isFeedback": false
+  },
+  {
+    "id": "lp_pdpk1_akt1",
+    "source": "PDPK1",
+    "target": "AKT1",
+    "sign": 1,
+    "weight": 0.95,
+    "mechanism": "PDK1 activates AKT1",
+    "edgeTag": "+P T308 AKT1",
+    "edgeTagEn": "+P AKT1",
+    "pathways": [
+      "lipid_phosphoinositide"
+    ],
+    "tier": "core",
+    "branch": "pi3k_axis",
+    "isFeedback": false
+  },
+  {
+    "id": "lp_pten_pdpk1",
+    "source": "PTEN",
+    "target": "PDPK1",
+    "sign": -1,
+    "weight": 0.95,
+    "mechanism": "PTEN dephosphorylates PIP3 back to PIP2",
+    "edgeTag": "⊣ 水解 PIP3",
+    "edgeTagEn": "⊣ Clear PIP3",
+    "pathways": [
+      "lipid_phosphoinositide"
+    ],
+    "tier": "core",
+    "branch": "pi3k_axis",
+    "isFeedback": false
+  },
+  {
+    "id": "lp_inpp5d_pdpk1",
+    "source": "INPP5D",
+    "target": "PDPK1",
+    "sign": -1,
+    "weight": 0.9,
+    "mechanism": "SHIP1 converts PIP3 to PI(3,4)P2",
+    "edgeTag": "⊣ SHIP1 煞車",
+    "edgeTagEn": "⊣ SHIP1 Brake",
+    "pathways": [
+      "lipid_phosphoinositide"
+    ],
+    "tier": "core",
+    "branch": "pi3k_axis",
+    "isFeedback": false
   }
 ]

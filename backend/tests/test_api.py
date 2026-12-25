@@ -12,13 +12,13 @@ def test_health_and_unified_pool_stats():
     body = resp.json()
     assert body["status"] == "ok"
     assert body["architecture"] == "unified_knowledge_graph_pool_v2"
-    assert body["pathways_loaded"] == 27
-    assert body["pool"]["total_proteins"] >= 280
-    assert body["pool"]["shared_hub_proteins"] >= 55
+    assert body["pathways_loaded"] == 32
+    assert body["pool"]["total_proteins"] >= 320
+    assert body["pool"]["shared_hub_proteins"] >= 65
 
     stats_resp = client.get("/api/pool/stats")
     assert stats_resp.status_code == 200
-    assert stats_resp.json()["total_interactions"] >= 420
+    assert stats_resp.json()["total_interactions"] >= 480
 
 
 def test_tgfb_core_vs_full_non_smad_extraction_and_crosstalk():
@@ -317,6 +317,35 @@ def test_batch3_drive_pathways_v52():
     pl_diff = client.post("/api/simulate", json={"pathway_id": "pluripotency", "perturbations": {"POU5F1": -1.8, "FGF2": 1.6, "BMP4": -1.6}}).json()["nodes"]
     assert pl_diff["GATA6"]["predicted_activity"] > 0.4
     assert pl_diff["PAX6"]["predicted_activity"] > 0.5
+
+
+def test_batch4_drive_pathways_v60():
+    # 1. p38 / JNK Stress MAPK: TNF + IL1B elevates MK2 -> HSPB1 and c-Jun -> PTGS2 (COX-2)
+    sm = client.post("/api/simulate", json={"pathway_id": "stress_mapk", "perturbations": {"TNF": 1.8, "IL1B": 1.6}}).json()["nodes"]
+    assert sm["MAPKAPK2"]["predicted_activity"] > 0.4
+    assert sm["PTGS2"]["predicted_activity"] > 0.4
+
+    # 2. Translation & Stress Granules: PKR/GCN2 drives G3BP1/ATF4; mTOR drives MYC
+    tr_sg = client.post("/api/simulate", json={"pathway_id": "translation_stress", "perturbations": {"EIF2AK2": 1.8, "EIF2AK4": 1.5}}).json()["nodes"]
+    assert tr_sg["G3BP1"]["predicted_activity"] > 0.4
+    assert tr_sg["ATF4"]["predicted_activity"] > 0.4
+    tr_m = client.post("/api/simulate", json={"pathway_id": "translation_stress", "perturbations": {"MTOR": 1.8}}).json()["nodes"]
+    assert tr_m["MYC"]["predicted_activity"] > 0.35
+
+    # 3. RNA & m6A: METTL3 OE boosts YTHDF1 -> MYC; DROSHA -> AGO2 -> XRN1
+    rn = client.post("/api/simulate", json={"pathway_id": "rna_m6a", "perturbations": {"METTL3": 1.8, "METTL14": 1.5}}).json()["nodes"]
+    assert rn["YTHDF1"]["predicted_activity"] > 0.4
+    assert rn["MYC"]["predicted_activity"] > 0.35
+
+    # 4. Vesicle Trafficking: CLTC + RAB5A activates LAMP1 & CD63 exosomes
+    vs = client.post("/api/simulate", json={"pathway_id": "vesicle_trafficking", "perturbations": {"CLTC": 1.8, "RAB5A": 1.5}}).json()["nodes"]
+    assert vs["LAMP1"]["predicted_activity"] > 0.25
+    assert vs["CD63"]["predicted_activity"] > 0.25
+
+    # 5. Phosphoinositide & Ca2+: PTEN + SHIP1 loss surges AKT1; PLCG1 activates CALM1
+    lp = client.post("/api/simulate", json={"pathway_id": "lipid_phosphoinositide", "perturbations": {"PIK3CA": 1.4, "PTEN": -1.8, "INPP5D": -1.8}}).json()["nodes"]
+    assert lp["AKT1"]["predicted_activity"] > 0.6
+
 
 
 

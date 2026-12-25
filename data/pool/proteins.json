@@ -94,7 +94,8 @@
       "integrin_fak",
       "angiogenesis",
       "emt",
-      "fibrosis"
+      "fibrosis",
+      "lipid_phosphoinositide"
     ],
     "roleZh": "整條路徑的「中央總控樞紐」，同時透過抑制三個下游煞車（GSK3B、TSC2、FOXO1）來協調代謝與生長。",
     "roleEn": "Central signaling hub that inhibits GSK3B, TSC2, and FOXO1 to drive glycogen storage, growth, and glucose suppression.",
@@ -142,7 +143,8 @@
     "category": "tf",
     "compartment": "nucleus",
     "pathways": [
-      "er_stress_upr"
+      "er_stress_upr",
+      "translation_stress"
     ],
     "roleZh": "PERK-eIF2α 下游的雙面刃轉錄因子：短期壓力時幫忙補充胺基酸與抗氧化，但壓力太久就會開啟 CHOP (DDIT3) 執行自殺！",
     "roleEn": "Master transcriptional effector of the PERK/eIF2α arm that drives adaptive recovery or pro-apoptotic CHOP.",
@@ -243,7 +245,8 @@
       "apoptosis",
       "hedgehog",
       "er_stress_upr",
-      "senescence"
+      "senescence",
+      "stress_mapk"
     ],
     "roleZh": "守住粒線體防止細胞走向程式性死亡的關鍵存活蛋白，解釋為何發炎訊號常讓腫瘤細胞更抗死。",
     "roleEn": "Anti-apoptotic survival gene induced by NF-κB to protect cells from TNF-induced apoptosis.",
@@ -362,7 +365,8 @@
       "notch",
       "hedgehog",
       "cell_cycle",
-      "nuclear_receptor"
+      "nuclear_receptor",
+      "translation_stress"
     ],
     "roleZh": "推動細胞跨過 G1/S 檢查點開始複製 DNA 的最終執行蛋白。",
     "roleEn": "Core G1/S cell cycle progression target of β-Catenin/TCF.",
@@ -498,7 +502,9 @@
     "category": "effector",
     "compartment": "nucleus",
     "pathways": [
-      "er_stress_upr"
+      "er_stress_upr",
+      "stress_mapk",
+      "translation_stress"
     ],
     "roleZh": "內質網壓力「救不回來、宣告處決」的著名指標基因！它會直接壓低抗凋亡的 **BCL-2** 並開啟 **PUMA (BBC3)**，把訊號交棒給粒線體凋亡路徑！",
     "roleEn": "Pro-apoptotic UPR transcription factor induced by ATF4 that represses BCL2 and activates PUMA (BBC3) to commit cells to apoptosis.",
@@ -597,7 +603,8 @@
     "category": "kinase",
     "compartment": "membrane",
     "pathways": [
-      "er_stress_upr"
+      "er_stress_upr",
+      "translation_stress"
     ],
     "roleZh": "內質網塞車時的「交通管制警察」：磷酸化 eIF2α 先暫停全身大部分新蛋白合成減輕負擔，但同時開啟 ATF4 → CHOP 決定要不要啟動自殺！",
     "roleEn": "ER stress kinase that phosphorylates eIF2α to attenuate global translation while inducing ATF4 and CHOP.",
@@ -613,7 +620,8 @@
     "category": "adaptor",
     "compartment": "cytoplasm",
     "pathways": [
-      "er_stress_upr"
+      "er_stress_upr",
+      "translation_stress"
     ],
     "roleZh": "實驗室 Western Blot 測整合壓力反應（ISR）的經典指標（p-eIF2α Ser51）！磷酸化後會暫停一般翻譯，卻反而讓 ATF4 優先被翻譯出來。",
     "roleEn": "Translation initiation factor whose Ser51 phosphorylation halts global cap-dependent translation while selectively translating ATF4.",
@@ -1286,7 +1294,8 @@
     "compartment": "cytoplasm",
     "pathways": [
       "tgfb_smad",
-      "tnf_nfkb"
+      "tnf_nfkb",
+      "stress_mapk"
     ],
     "roleZh": "名副其實的「TGF-β 活化激酶-1」，是 Non-SMAD 支線的總開關，同時點燃 p38、JNK 與 IKKβ/NF-κB！",
     "roleEn": "Central Non-SMAD MAPKKK activated by TRAF6 to phosphorylate MKK3/6-p38, MKK4/7-JNK, and IKKβ.",
@@ -1324,7 +1333,8 @@
     "compartment": "cytoplasm",
     "pathways": [
       "tgfb_smad",
-      "senescence"
+      "senescence",
+      "stress_mapk"
     ],
     "roleZh": "Non-SMAD 路徑核心壓力激酶，協同 SMAD 推動 EMT、細胞遷移與發炎激素表現。",
     "roleEn": "Stress-activated MAPK (p38α) downstream of TAK1 driving TGF-β-induced EMT and apoptosis.",
@@ -1340,7 +1350,8 @@
     "category": "kinase",
     "compartment": "cytoplasm",
     "pathways": [
-      "tgfb_smad"
+      "tgfb_smad",
+      "stress_mapk"
     ],
     "roleZh": "TAK1 下游的 JNK 激酶，活化 AP-1 (c-JUN) 並磷酸化 SMAD 連接區微調纖維化與凋亡。",
     "roleEn": "c-Jun N-terminal kinase activated via TRAF6-TAK1 to drive AP-1 and modulate SMAD signaling.",
@@ -1376,7 +1387,8 @@
     "pathways": [
       "pi3k_akt",
       "tgfb_smad",
-      "ampk_autophagy"
+      "ampk_autophagy",
+      "translation_stress"
     ],
     "roleZh": "營養與生長總開關，促進蛋白質與脂質合成；同時會經由 S6K1 回頭抑制 IRS1，形成經典負回饋迴路。",
     "roleEn": "Master anabolic kinase driving protein/lipid synthesis while triggering S6K1-mediated negative feedback onto IRS1.",
@@ -1399,7 +1411,9 @@
       "hedgehog",
       "nuclear_receptor",
       "epigenetics",
-      "pluripotency"
+      "pluripotency",
+      "translation_stress",
+      "rna_m6a"
     ],
     "roleZh": "Wnt 路徑驅動細胞快速分裂與大腸腫瘤生成最關鍵的下游致癌基因之一。",
     "roleEn": "Major oncogenic transcriptional target of Wnt/β-Catenin driving proliferation.",
@@ -1565,7 +1579,8 @@
     "compartment": "cytoplasm",
     "pathways": [
       "pi3k_akt",
-      "tgfb_smad"
+      "tgfb_smad",
+      "lipid_phosphoinositide"
     ],
     "roleZh": "直接負責點燃 AKT1 開關的上游主激酶。",
     "roleEn": "Master kinase recruited by PIP3 that phosphorylates and activates AKT1 at Thr308.",
@@ -1585,7 +1600,8 @@
       "tgfb_smad",
       "integrin_fak",
       "angiogenesis",
-      "fibrosis"
+      "fibrosis",
+      "lipid_phosphoinositide"
     ],
     "roleZh": "脂質激酶，將細胞膜上的 PIP2 磷酸化成 PIP3，替下游激酶搭建啟動平台。",
     "roleEn": "Class I PI3K catalytic subunit that converts membrane PIP2 into the second messenger PIP3.",
@@ -1683,7 +1699,8 @@
     "category": "inhibitor",
     "compartment": "membrane",
     "pathways": [
-      "pi3k_akt"
+      "pi3k_akt",
+      "lipid_phosphoinositide"
     ],
     "roleZh": "PI3K 路徑最重要的「煞車蛋白」（也是經典抑癌基因），負責把活化的 PIP3 還原回 PIP2。",
     "roleEn": "Key lipid phosphatase brake and tumor suppressor that dephosphorylates PIP3 back to PIP2.",
@@ -2286,7 +2303,8 @@
     "pathways": [
       "tnf_nfkb",
       "necroptosis",
-      "senescence"
+      "senescence",
+      "stress_mapk"
     ],
     "roleZh": "最強效的促發炎細胞激素之一，負責在感染或組織損傷時瞬間拉響細胞警報。",
     "roleEn": "Key pro-inflammatory cytokine ligand triggering canonical NF-κB activation.",
@@ -2338,7 +2356,8 @@
       "apoptosis",
       "senescence",
       "dna_damage",
-      "cell_cycle"
+      "cell_cycle",
+      "stress_mapk"
     ],
     "roleZh": "全人類癌症突變率最高（>50%）的抑癌基因！偵測 DNA 損傷後先開 p21 暫停分裂，修不好就開 PUMA/BAX 啟動自殺保護全身！",
     "roleEn": "Guardian of the genome; arrests the cell cycle via p21 (CDKN1A) or triggers mitochondrial apoptosis via PUMA/BAX upon DNA damage.",
@@ -2839,7 +2858,8 @@
     "category": "ligand",
     "compartment": "extracellular",
     "pathways": [
-      "necroptosis"
+      "necroptosis",
+      "stress_mapk"
     ],
     "roleZh": "焦亡後透過 GSDMD 孔道釋放的強效促發炎激素，召喚嗜中性球與放大全身發炎反應。",
     "roleEn": "Potent pro-inflammatory cytokine matured by Caspase-1 and released through GSDMD pores to amplify innate immunity.",
@@ -3171,7 +3191,8 @@
     "category": "enzyme",
     "compartment": "cytoplasm",
     "pathways": [
-      "angiogenesis"
+      "angiogenesis",
+      "lipid_phosphoinositide"
     ],
     "roleZh": "VEGFR2 下游關鍵分支酵素，透過 IP3/Ca²⁺ 與 DAG/PKC 活化 ERK1/2 推動內皮細胞增殖。",
     "roleEn": "Key VEGFR2 effector enzyme hydrolyzing PIP2 to IP3/DAG, driving PKC→ERK1/2 endothelial proliferation.",
@@ -4658,5 +4679,694 @@
     "mechanismZh": "啟動神經前驅細胞轉錄程式。",
     "upEffectZh": "幹細胞走向神經外胚層與大腦前驅分化。",
     "downEffectZh": "阻斷神經預設分化，維持多能狀態。"
+  },
+  {
+    "id": "MAP2K3",
+    "symbol": "MAP2K3",
+    "nameZh": "激酶 MKK3 (MAP2K3)",
+    "nameEn": "Dual Specificity MAP2K3 (MKK3)",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "stress_mapk"
+    ],
+    "roleZh": "TAK1 下游專職磷酸化活化 p38 MAPK (MAPK14) 的壓力激酶。",
+    "roleEn": "MAPKK directly phosphorylating and activating p38 MAPK (MAPK14) in response to cytokines and stress.",
+    "mechanismZh": "於 Thr180/Tyr182 雙磷酸化 p38α。",
+    "upEffectZh": "強烈開啟 p38 發炎與細胞壓力反應。",
+    "downEffectZh": "阻斷上游壓力訊號進入 p38。"
+  },
+  {
+    "id": "MAP2K7",
+    "symbol": "MAP2K7",
+    "nameZh": "激酶 MKK7 (MAP2K7)",
+    "nameEn": "Dual Specificity MAP2K7 (MKK7)",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "stress_mapk"
+    ],
+    "roleZh": "專職活化 SAPK/JNK (MAPK8) 的雙特異性激酶，傳遞 TNF/發炎/UV 壓力。",
+    "roleEn": "MAPKK selectively activating JNK (MAPK8) downstream of TNF, IL-1, and cellular stress.",
+    "mechanismZh": "磷酸化 JNK Thr183/Tyr185。",
+    "upEffectZh": "啟動 JNK → c-Jun 凋亡與發炎程式。",
+    "downEffectZh": "保護細胞免於過度 JNK 壓力凋亡。"
+  },
+  {
+    "id": "MAPKAPK2",
+    "symbol": "MAPKAPK2",
+    "nameZh": "p38 下游激酶 MK2 (MAPKAPK2)",
+    "nameEn": "MAPK-Activated Protein Kinase 2 (MK2)",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "stress_mapk"
+    ],
+    "roleZh": "p38 最經典的下游效應激酶：穩定發炎細胞激素 mRNA（TNF/IL-6）並磷酸化熱休克蛋白 HSP27。",
+    "roleEn": "Primary p38 effector stabilizing pro-inflammatory cytokine mRNAs and phosphorylating HSP27 (HSPB1).",
+    "mechanismZh": "抑制 TTP 降解發炎 mRNA 並重塑肌動蛋白保護細胞。",
+    "upEffectZh": "放大發炎激素分泌與抗熱休克保護。",
+    "downEffectZh": "有效壓低發炎風暴且副作用較直接抑制 p38 小。"
+  },
+  {
+    "id": "HSPB1",
+    "symbol": "HSPB1",
+    "nameZh": "小熱休克蛋白 HSP27 (HSPB1)",
+    "nameEn": "Heat Shock Protein Beta-1 (HSP27)",
+    "category": "target",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "stress_mapk"
+    ],
+    "roleZh": "受 MK2 磷酸化活化的抗壓力伴護蛋白，保護細胞骨架與防止蛋白錯誤摺疊聚集。",
+    "roleEn": "Small heat-shock chaperone phosphorylated by MK2 to stabilize actin and prevent stress-induced protein aggregation.",
+    "mechanismZh": "Ser82 磷酸化後重組為小寡聚體發揮保護功能。",
+    "upEffectZh": "提升細胞耐受氧化與熱壓力的生存力。",
+    "downEffectZh": "壓力下易發生蛋白聚集與凋亡。"
+  },
+  {
+    "id": "JUN",
+    "symbol": "JUN",
+    "nameZh": "AP-1 轉錄因子 c-Jun (JUN)",
+    "nameEn": "Transcription Factor AP-1 (c-Jun)",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "stress_mapk"
+    ],
+    "roleZh": "JNK 最經典的下游核內受質，磷酸化後與 c-Fos 組成 AP-1，推動發炎（COX-2/PTGS2）與壓力凋亡。",
+    "roleEn": "Canonical JNK nuclear substrate forming the AP-1 complex to transcribe inflammatory (PTGS2) and stress-response genes.",
+    "mechanismZh": "Ser63/73 磷酸化大幅增強 AP-1 轉錄活性。",
+    "upEffectZh": "發炎激素、MMP 與壓力凋亡基因同步升高。",
+    "downEffectZh": "減緩 AP-1 驅動的發炎與細胞重塑。"
+  },
+  {
+    "id": "ATF2",
+    "symbol": "ATF2",
+    "nameZh": "活化轉錄因子 ATF2",
+    "nameEn": "Activating Transcription Factor 2",
+    "category": "tf",
+    "compartment": "nucleus",
+    "pathways": [
+      "stress_mapk"
+    ],
+    "roleZh": "p38 與 JNK 雙重匯流點！誘導 CHOP (DDIT3) 與 COX-2 等壓力與發炎基因。",
+    "roleEn": "Shared nuclear convergence target of both p38 and JNK driving DDIT3 (CHOP) and inflammatory transcription.",
+    "mechanismZh": "Thr69/71 磷酸化後結合 CRE/AP-1 啟動子。",
+    "upEffectZh": "強化壓力誘導之細胞死亡與發炎轉錄。",
+    "downEffectZh": "降低雙重壓力 MAPK 輸出。"
+  },
+  {
+    "id": "PTGS2",
+    "symbol": "PTGS2",
+    "nameZh": "環氧合酶-2 COX-2 (PTGS2)",
+    "nameEn": "Prostaglandin-Endoperoxide Synthase 2 (COX-2)",
+    "category": "target",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "stress_mapk"
+    ],
+    "roleZh": "催化前列腺素 PGE2 生成的發炎關鍵酵素（NSAIDs / Celecoxib 標靶），由 p38/JNK/AP-1 強力誘導。",
+    "roleEn": "Inducible rate-limiting enzyme for PGE2 synthesis (Celecoxib target), strongly induced by p38/JNK/AP-1.",
+    "mechanismZh": "轉化花生四烯酸為發炎疼痛與免疫抑制介質 PGE2。",
+    "upEffectZh": "局部發炎、腫痛與腫瘤免疫逃脫上升。",
+    "downEffectZh": "有效緩解發炎與 PGE2 介導之抑制環境。"
+  },
+  {
+    "id": "EIF2AK2",
+    "symbol": "EIF2AK2",
+    "nameZh": "雙股 RNA 壓力激酶 PKR (EIF2AK2)",
+    "nameEn": "Protein Kinase R (PKR / EIF2AK2)",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "translation_stress"
+    ],
+    "roleZh": "整合壓力反應（ISR）四大感測激酶之一：偵測病毒 dsRNA 後磷酸化 eIF2α 立即暫停宿主蛋白翻譯並組裝壓力顆粒。",
+    "roleEn": "ISR kinase activated by viral dsRNA to phosphorylate eIF2α, arrest global translation, and nucleate stress granules.",
+    "mechanismZh": "自磷酸化後專一磷酸化 eIF2α Ser51。",
+    "upEffectZh": "全面急煞一般蛋白合成，防禦病毒複製。",
+    "downEffectZh": "維持正常蛋白翻譯但抗病毒翻譯封鎖減弱。"
+  },
+  {
+    "id": "EIF2AK4",
+    "symbol": "EIF2AK4",
+    "nameZh": "胺基酸飢餓激酶 GCN2 (EIF2AK4)",
+    "nameEn": "General Control Nonderepressible 2 (GCN2)",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "translation_stress"
+    ],
+    "roleZh": "偵測未負載 tRNA（胺基酸不足）的 ISR 激酶，磷酸化 eIF2α 啟動 ATF4 代謝適應程式。",
+    "roleEn": "Amino-acid starvation sensor detecting uncharged tRNA to activate eIF2α-ATF4 integrated stress adaptation.",
+    "mechanismZh": "磷酸化 eIF2α Ser51 壓低耗能翻譯。",
+    "upEffectZh": "誘導 ATF4 幫助腫瘤在營養匱乏下存活。",
+    "downEffectZh": "削弱腫瘤耐受胺基酸剝奪的能力。"
+  },
+  {
+    "id": "G3BP1",
+    "symbol": "G3BP1",
+    "nameZh": "壓力顆粒核心骨架 G3BP1",
+    "nameEn": "Ras-GTPase-Activating Protein SH3-Domain-Binding Protein 1",
+    "category": "adaptor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "translation_stress"
+    ],
+    "roleZh": "驅動液-液相分離（LLPS）組裝壓力顆粒（Stress Granules）的總開關！將暫停翻譯的 mRNA 安全封存保護。",
+    "roleEn": "Core liquid-liquid phase separation (LLPS) scaffold driving Stress Granule assembly to store stalled mRNPs.",
+    "mechanismZh": "在 p-eIF2α 引發之翻譯急煞下迅速聚集 mRNP。",
+    "upEffectZh": "形成大型保護性壓力顆粒，協助度過氧化與化療壓力。",
+    "downEffectZh": "無法組裝壓力顆粒，細胞對急性壓力更敏感。"
+  },
+  {
+    "id": "TIA1",
+    "symbol": "TIA1",
+    "nameZh": "壓力顆粒 RNA 結合蛋白 TIA-1",
+    "nameEn": "Cytotoxic Granule-Associated RNA Binding Protein TIA1",
+    "category": "adaptor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "translation_stress"
+    ],
+    "roleZh": "含普利昂樣結構域的壓力顆粒核心標記蛋白，與 G3BP1 協同將停滯 mRNA 打包進相分離顆粒。",
+    "roleEn": "Prion-like RNA-binding protein cooperating with G3BP1 to nucleate stress granules and silence mRNAs.",
+    "mechanismZh": "多聚化交聯 stalled 48S 翻譯起始複合體。",
+    "upEffectZh": "促進壓力顆粒穩定成型（病理突變則易致 ALS 聚集）。",
+    "downEffectZh": "減少壓力顆粒形成。"
+  },
+  {
+    "id": "EIF4EBP1",
+    "symbol": "EIF4EBP1",
+    "nameZh": "翻譯抑制蛋白 4E-BP1 (EIF4EBP1)",
+    "nameEn": "eIF4E-Binding Protein 1 (4E-BP1)",
+    "category": "inhibitor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "translation_stress"
+    ],
+    "roleZh": "死死抱住 eIF4E 的翻譯煞車！只有在被 mTORC1 磷酸化後才會鬆手，讓細胞開始合成 MYC 與 Cyclin D1。",
+    "roleEn": "Translational repressor sequestering eIF4E until phosphorylated and released by mTORC1.",
+    "mechanismZh": "競爭性阻斷 eIF4E-eIF4G 結合，阻礙帽依賴性翻譯。",
+    "upEffectZh": "壓制帽依賴性蛋白合成與癌細胞生長。",
+    "downEffectZh": "釋放 eIF4E 大量翻譯 MYC/CCND1 等促生長蛋白。"
+  },
+  {
+    "id": "EIF4E",
+    "symbol": "EIF4E",
+    "nameZh": "mRNA 5' 帽結合蛋白 eIF4E",
+    "nameEn": "Eukaryotic Translation Initiation Factor 4E",
+    "category": "adaptor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "translation_stress"
+    ],
+    "roleZh": "專職辨識 mRNA 5' 端 m7G 帽的限速起始因子，組裝 eIF4F 複合體推動高效翻譯。",
+    "roleEn": "Rate-limiting 5' m7G cap-binding initiation factor assembling the eIF4F complex for MYC/CCND1 translation.",
+    "mechanismZh": "脫離 4E-BP1 後招募 eIF4G 與解旋酶 eIF4A1。",
+    "upEffectZh": "強力推升促癌蛋白（MYC、Cyclin D1）的翻譯產量。",
+    "downEffectZh": "選擇性壓制高耗能癌基因蛋白翻譯。"
+  },
+  {
+    "id": "EIF4G1",
+    "symbol": "EIF4G1",
+    "nameZh": "翻譯支架蛋白 eIF4G1",
+    "nameEn": "Eukaryotic Translation Initiation Factor 4 Gamma 1",
+    "category": "adaptor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "translation_stress"
+    ],
+    "roleZh": "eIF4F 核心平台蛋白，橋接 eIF4E、eIF4A1 與 40S 核糖體完成翻譯起始。",
+    "roleEn": "Central eIF4F scaffold bridging cap-bound eIF4E, helicase eIF4A1, and the 40S ribosomal subunit.",
+    "mechanismZh": "穩定環化 mRNA 加速核糖體重複啟動。",
+    "upEffectZh": "全面提升帽依賴性翻譯效率。",
+    "downEffectZh": "eIF4F 複合體瓦解，翻譯起始停擺。"
+  },
+  {
+    "id": "EIF4A1",
+    "symbol": "EIF4A1",
+    "nameZh": "RNA 解旋酶 eIF4A1",
+    "nameEn": "Eukaryotic Initiation Factor 4A-I (RNA Helicase)",
+    "category": "enzyme",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "translation_stress"
+    ],
+    "roleZh": "解開 MYC、CCND1 等複雜 5'-UTR 二級結構的 ATP 依賴解旋酶，是 mRNA 翻譯抗癌藥物熱門標靶。",
+    "roleEn": "ATP-dependent RNA helicase unwinding structured 5'-UTRs on MYC and CCND1 transcripts for ribosome scanning.",
+    "mechanismZh": "於 eIF4F 内消耗 ATP 拉直 mRNA 前導區。",
+    "upEffectZh": "高效釋放複雜結構癌基因的蛋白轉譯。",
+    "downEffectZh": "精準卡死 MYC/CCND1 蛋白製造（Zotatifin 機制）。"
+  },
+  {
+    "id": "METTL3",
+    "symbol": "METTL3",
+    "nameZh": "m6A 甲基轉移酶 METTL3 (Writer)",
+    "nameEn": "N6-Adenosine-Methyltransferase METTL3",
+    "category": "enzyme",
+    "compartment": "nucleus",
+    "pathways": [
+      "rna_m6a"
+    ],
+    "roleZh": "mRNA 最豐富化學修飾「m6A」的核心催化寫入酶（STM2457 抑制劑標靶），調控剪接、穩定度、出核與轉譯。",
+    "roleEn": "Catalytic core of the m6A RNA methyltransferase writer complex (STM2457 target) controlling mRNA fate.",
+    "mechanismZh": "與 METTL14/WTAP 組成複合體在 DRACH 基序寫入 m6A。",
+    "upEffectZh": "全轉錄體 m6A 上升，重塑 MYC 等腫瘤 mRNA 壽命。",
+    "downEffectZh": "清除 m6A 寫入，抑制多種白血病與實體瘤生長。"
+  },
+  {
+    "id": "METTL14",
+    "symbol": "METTL14",
+    "nameZh": "m6A RNA 辨識支架 METTL14",
+    "nameEn": "N6-Adenosine-Methyltransferase Subunit METTL14",
+    "category": "adaptor",
+    "compartment": "nucleus",
+    "pathways": [
+      "rna_m6a"
+    ],
+    "roleZh": "與 METTL3 形成穩定異二聚體，負責精準抓握 RNA 受質並放大甲基化催化活性。",
+    "roleEn": "Structural RNA-binding partner of METTL3 required to position mRNA substrates for m6A deposition.",
+    "mechanismZh": "穩定 METTL3 構象並提供正電 RNA 結合凹槽。",
+    "upEffectZh": "提升 m6A 寫入複合體效率。",
+    "downEffectZh": "m6A 寫入複合體失活。"
+  },
+  {
+    "id": "FTO",
+    "symbol": "FTO",
+    "nameZh": "m6A 去甲基擦除酶 FTO (Eraser)",
+    "nameEn": "Alpha-Ketoglutarate-Dependent Dioxygenase FTO",
+    "category": "enzyme",
+    "compartment": "nucleus",
+    "pathways": [
+      "rna_m6a"
+    ],
+    "roleZh": "首個被發現的 RNA m6A 擦除酶，亦與肥胖代謝（BMI 相關 SNP）與多種癌症進展高度相關。",
+    "roleEn": "Primary RNA m6A demethylase (eraser) linking RNA epitranscriptomics to metabolism and cancer.",
+    "mechanismZh": "依賴 α-KG 與 Fe²⁺ 移除 mRNA 上之 m6A 修飾。",
+    "upEffectZh": "擦除 m6A，改變 YTHDF 閱讀蛋白結合與 mRNA 穩定度。",
+    "downEffectZh": "m6A 修飾保留增加，加速部分目標 mRNA 降解。"
+  },
+  {
+    "id": "ALKBH5",
+    "symbol": "ALKBH5",
+    "nameZh": "m6A 去甲基擦除酶 ALKBH5",
+    "nameEn": "RNA Demethylase ALKBH5",
+    "category": "enzyme",
+    "compartment": "nucleus",
+    "pathways": [
+      "rna_m6a"
+    ],
+    "roleZh": "高度專一的核內 m6A 去甲基酶，常受缺氧誘導並調控 mRNA 出核與腫瘤幹性。",
+    "roleEn": "Specific nuclear m6A eraser regulating mRNA nuclear export and hypoxia-induced tumor stemness.",
+    "mechanismZh": "直接將 m6A 還原為未修飾腺苷（A）。",
+    "upEffectZh": "減少 m6A 標記並延長部分腫瘤幹性轉錄本壽命。",
+    "downEffectZh": "提升 m6A 水準，干擾 mRNA 出核節奏。"
+  },
+  {
+    "id": "YTHDF1",
+    "symbol": "YTHDF1",
+    "nameZh": "m6A 促轉譯閱讀蛋白 YTHDF1 (Reader)",
+    "nameEn": "YTH Domain-Containing Family Protein 1",
+    "category": "adaptor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "rna_m6a"
+    ],
+    "roleZh": "閱讀 m6A 後主動招募翻譯起始因子與核糖體，幫帶標記的 mRNA 加速製造蛋白質。",
+    "roleEn": "Cytoplasmic m6A reader promoting translation initiation efficiency of methylated transcripts.",
+    "mechanismZh": "結合 m6A 並與 eIF3 互動推進蛋白合成。",
+    "upEffectZh": "放大 m6A 目標 mRNA 的蛋白產出（如 MYC）。",
+    "downEffectZh": "削弱 m6A 依賴之快速轉譯。"
+  },
+  {
+    "id": "YTHDF2",
+    "symbol": "YTHDF2",
+    "nameZh": "m6A 促降解閱讀蛋白 YTHDF2 (Reader)",
+    "nameEn": "YTH Domain-Containing Family Protein 2",
+    "category": "inhibitor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "rna_m6a"
+    ],
+    "roleZh": "mRNA 壽命調度員：抓著 m6A 標記的 mRNA 送進 P-body 與 XRN1/去腺苷酸化複合體加速分解回收。",
+    "roleEn": "Cytoplasmic m6A reader routing methylated mRNAs to CCR4-NOT / XRN1 decay machinery in P-bodies.",
+    "mechanismZh": "招募去腺苷酸化酶加速 mRNA 週轉更新。",
+    "upEffectZh": "迅速清除舊 mRNA，加速細胞狀態切換。",
+    "downEffectZh": "目標 mRNA 異常延長堆積。"
+  },
+  {
+    "id": "DROSHA",
+    "symbol": "DROSHA",
+    "nameZh": "miRNA 核內裁剪酶 DROSHA",
+    "nameEn": "Ribonuclease 3 (Drosha)",
+    "category": "enzyme",
+    "compartment": "nucleus",
+    "pathways": [
+      "rna_m6a"
+    ],
+    "roleZh": "Microprocessor 核心酵素，於細胞核內將 pri-miRNA 裁剪為 pre-miRNA。",
+    "roleEn": "Nuclear RNase III cropping pri-miRNA hairpins into pre-miRNA for export to the cytoplasm.",
+    "mechanismZh": "與 DGCR8 辨識髮夾結構精準切割。",
+    "upEffectZh": "加快成熟 miRNA 生成上游供應。",
+    "downEffectZh": "全細胞 miRNA 生成受阻。"
+  },
+  {
+    "id": "DICER1",
+    "symbol": "DICER1",
+    "nameZh": "miRNA/siRNA 胞質切割酶 DICER1",
+    "nameEn": "Endoribonuclease Dicer (DICER1)",
+    "category": "enzyme",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "rna_m6a"
+    ],
+    "roleZh": "在細胞質把 pre-miRNA 或 dsRNA 切成約 22 nt 雙股小 RNA，交給 RISC (AGO2) 沉默標的。",
+    "roleEn": "Cytoplasmic RNase III dicing pre-miRNA into ~22 nt duplexes loaded into AGO2/RISC.",
+    "mechanismZh": "量尺般精準裁剪小 RNA 雙股片段。",
+    "upEffectZh": "維持正常 RNAi / miRNA 基因微調網。",
+    "downEffectZh": "成熟 miRNA 銳減，抑癌微調失靈。"
+  },
+  {
+    "id": "AGO2",
+    "symbol": "AGO2",
+    "nameZh": "RISC 核心沉默蛋白 Argonaute-2",
+    "nameEn": "Protein Argonaute-2 (AGO2)",
+    "category": "inhibitor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "rna_m6a"
+    ],
+    "roleZh": "RNA 干擾（siRNA/miRNA）的執行心臟！裝載小 RNA 後精準鎖定互補 mRNA 進行切割或轉譯抑制。",
+    "roleEn": "Catalytic slicer subunit of RISC executing siRNA/miRNA-guided mRNA cleavage and translational repression.",
+    "mechanismZh": "引導股定位靶 mRNA，交由 XRN1 等降解。",
+    "upEffectZh": "強化 miRNA/siRNA 基因沉默效率。",
+    "downEffectZh": "siRNA 與 miRNA 沉默效應失效。"
+  },
+  {
+    "id": "XRN1",
+    "symbol": "XRN1",
+    "nameZh": "5'→3' 外切核糖核酸酶 XRN1",
+    "nameEn": "5'-3' Exoribonuclease 1 (XRN1)",
+    "category": "enzyme",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "rna_m6a"
+    ],
+    "roleZh": "細胞質 P-body 中的 mRNA 碎紙機，專門消化脫帽後的 mRNA 完成 RNA 生命週期回收。",
+    "roleEn": "Major cytoplasmic 5'-3' exoribonuclease executing final mRNA decay in P-bodies downstream of YTHDF2 and AGO2.",
+    "mechanismZh": "沿去帽後之 mRNA 5' 端高速分解為單核苷酸。",
+    "upEffectZh": "加速老化或異常 mRNA 清除。",
+    "downEffectZh": "未降解 mRNA 片段堆積，擾亂轉錄體平衡。"
+  },
+  {
+    "id": "CLTC",
+    "symbol": "CLTC",
+    "nameZh": "網格蛋白重鏈 Clathrin (CLTC)",
+    "nameEn": "Clathrin Heavy Chain 1",
+    "category": "adaptor",
+    "compartment": "membrane",
+    "pathways": [
+      "vesicle_trafficking"
+    ],
+    "roleZh": "編織正二十面體足球籠狀外殼以進行「網格蛋白介導內吞（CME）」的主角蛋白（例如受體內吞與突觸囊泡回收）。",
+    "roleEn": "Triskelion coat protein forming polyhedral cages for clathrin-mediated endocytosis of membrane receptors.",
+    "mechanismZh": "經 AP2 接頭停靠質膜，彎曲內陷形成包被小窩。",
+    "upEffectZh": "高效內吞回收膜上受體與胞外配體。",
+    "downEffectZh": "阻斷網格蛋白內吞，受體滯留膜表。"
+  },
+  {
+    "id": "DNM1",
+    "symbol": "DNM1",
+    "nameZh": "剪斷馬達蛋白 Dynamin-1 (DNM1)",
+    "nameEn": "Dynamin-1",
+    "category": "gtpase",
+    "compartment": "membrane",
+    "pathways": [
+      "vesicle_trafficking"
+    ],
+    "roleZh": "環繞在內吞囊泡頸部的 GTPase「剪刀環」，水解 GTP 收縮剪斷膜頸釋放游離囊泡。",
+    "roleEn": "Helical GTPase pinching off budding clathrin-coated vesicles from the plasma membrane.",
+    "mechanismZh": "於囊泡頸部螺旋組裝，GTP 水解產生機械剪斷力。",
+    "upEffectZh": "加速內吞囊泡脫離細胞膜。",
+    "downEffectZh": "囊泡卡死在膜邊無法脫落（Dynasore 機制）。"
+  },
+  {
+    "id": "RAB5A",
+    "symbol": "RAB5A",
+    "nameZh": "早期內體標記 GTPase Rab5",
+    "nameEn": "Ras-Related Protein Rab-5A",
+    "category": "gtpase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "vesicle_trafficking"
+    ],
+    "roleZh": "早期內體（Early Endosome）的身分證！招募 EEA1 執行剛內吞囊泡的融合與貨物分選。",
+    "roleEn": "Signature GTPase defining Early Endosomes, recruiting EEA1 to fuse newly internalized vesicles.",
+    "mechanismZh": "於早期內體膜產生 PI(3)P 並結合 EEA1。",
+    "upEffectZh": "加速早期內體融合與受體內化分選。",
+    "downEffectZh": "內吞貨物流在早期階段受阻。"
+  },
+  {
+    "id": "EEA1",
+    "symbol": "EEA1",
+    "nameZh": "早期內體繫繩蛋白 EEA1",
+    "nameEn": "Early Endosome Antigen 1",
+    "category": "adaptor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "vesicle_trafficking"
+    ],
+    "roleZh": "實驗室免疫螢光最經典的早期內體標記，專職拉住 Rab5 囊泡完成融合。",
+    "roleEn": "Classic early-endosome tethering effector recruited by Rab5 and PI(3)P for homotypic fusion.",
+    "mechanismZh": "FYVE 結構域結合 PI(3)P 錨定早期內體。",
+    "upEffectZh": "強化早期內體貨物流通。",
+    "downEffectZh": "內吞囊泡難以融合分選。"
+  },
+  {
+    "id": "RAB7A",
+    "symbol": "RAB7A",
+    "nameZh": "晚期內體標記 GTPase Rab7",
+    "nameEn": "Ras-Related Protein Rab-7a",
+    "category": "gtpase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "vesicle_trafficking"
+    ],
+    "roleZh": "從早期內體切換至「晚期內體／多泡體（MVB）→ 溶酶體降解」的物流交棒手（Rab5→Rab7 Conversion）。",
+    "roleEn": "Late endosome GTPase mediating Rab5-to-Rab7 conversion and fusion with lysosomes (LAMP1+) for cargo degradation.",
+    "mechanismZh": "推動晚期內體沿微管運向核周溶酶體。",
+    "upEffectZh": "加速貨物與自噬體送入溶酶體降解清除。",
+    "downEffectZh": "晚期內體堆積、溶酶體降解障礙。"
+  },
+  {
+    "id": "RAB11A",
+    "symbol": "RAB11A",
+    "nameZh": "回收內體標記 GTPase Rab11",
+    "nameEn": "Ras-Related Protein Rab-11A",
+    "category": "gtpase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "vesicle_trafficking"
+    ],
+    "roleZh": "掌管「循環再回收（Recycling Endosome）」路線：把沒要降解的受體（如整合素、轉鐵蛋白受體）送回細胞膜重複使用。",
+    "roleEn": "Recycling endosome GTPase returning internalized receptors and lipids back to the plasma membrane.",
+    "mechanismZh": "由早期內體分流貨物至循環再吐泡路線。",
+    "upEffectZh": "維持細胞膜受體高敏感度與快速再循環。",
+    "downEffectZh": "受體無法回收再利用，膜表表現下滑。"
+  },
+  {
+    "id": "LAMP1",
+    "symbol": "LAMP1",
+    "nameZh": "溶酶體膜糖蛋白 LAMP1",
+    "nameEn": "Lysosome-Associated Membrane Glycoprotein 1",
+    "category": "target",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "vesicle_trafficking"
+    ],
+    "roleZh": "溶酶體（Lysosome）最權威的結構標記蛋白（同時也是 CTL/NK 脫顆粒 CD107a 指標），保護溶酶體膜不被內部水解酶消化。",
+    "roleEn": "Canonical lysosomal membrane marker (CD107a) shielding the membrane from acid hydrolases.",
+    "mechanismZh": "高度糖基化形成保護內襯，標誌終端降解終點。",
+    "upEffectZh": "反映溶酶體融合降解與自噬清除活絡。",
+    "downEffectZh": "溶酶體穩定性下降或降解終點受阻。"
+  },
+  {
+    "id": "TSG101",
+    "symbol": "TSG101",
+    "nameZh": "ESCRT-I 核心次單元 TSG101",
+    "nameEn": "Tumor Susceptibility Gene 101 (ESCRT-I)",
+    "category": "adaptor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "vesicle_trafficking"
+    ],
+    "roleZh": "負責辨識泛素化膜蛋白並往內凹芽形成多泡體腔內小泡（ILVs），是外泌體（Exosome）生合成必備核心。",
+    "roleEn": "ESCRT-I subunit sorting ubiquitinated cargo into intraluminal vesicles (ILVs) of MVBs for exosome biogenesis.",
+    "mechanismZh": "結合泛素標記並招募 ESCRT-III 完成內芽。",
+    "upEffectZh": "促進多泡體與外泌體貨物裝載。",
+    "downEffectZh": "顯著降低經典外泌體分泌。"
+  },
+  {
+    "id": "CD63",
+    "symbol": "CD63",
+    "nameZh": "外泌體四跨膜標記 CD63",
+    "nameEn": "CD63 Antigen (Tetraspanin-30)",
+    "category": "target",
+    "compartment": "membrane",
+    "pathways": [
+      "vesicle_trafficking"
+    ],
+    "roleZh": "鑑定胞外囊泡／外泌體（Exosome，含 exoPD-L1）最經典的黃金表面標記蛋白。",
+    "roleEn": "Gold-standard tetraspanin marker on multivesicular bodies (MVBs) and secreted exosomes.",
+    "mechanismZh": "高度富集於 ILV 膜面並隨 MVB 融合釋放至胞外。",
+    "upEffectZh": "標誌外泌體生成與胞間囊泡通訊上升。",
+    "downEffectZh": "減少外泌體裝載釋放。"
+  },
+  {
+    "id": "SAR1A",
+    "symbol": "SAR1A",
+    "nameZh": "COPII 出芽開關 Sar1 (SAR1A)",
+    "nameEn": "Small COPII Coat GTPase SAR1A",
+    "category": "gtpase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "vesicle_trafficking"
+    ],
+    "roleZh": "啟動「內質網 → 高基氏體（ER-to-Golgi）」順向分泌物流的 COPII 囊泡發動機。",
+    "roleEn": "GTPase initiating COPII-coated vesicle budding from the ER for anterograde secretory trafficking to the Golgi.",
+    "mechanismZh": "招募 SEC23A/SEC24 形成分泌囊泡外殼。",
+    "upEffectZh": "順暢將新合成蛋白由 ER 送往高基氏體加工。",
+    "downEffectZh": "分泌蛋白塞車於內質網並誘發 ER 壓力。"
+  },
+  {
+    "id": "SEC23A",
+    "symbol": "SEC23A",
+    "nameZh": "COPII 內殼蛋白 SEC23A",
+    "nameEn": "Protein Transport Protein Sec23A",
+    "category": "target",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "vesicle_trafficking"
+    ],
+    "roleZh": "構成 ER 輸出分泌囊泡內層外殼的核心成員，協助將成熟分泌蛋白與膜蛋白運送至高基氏體。",
+    "roleEn": "Inner COPII coat component packaging secretory cargo for ER-to-Golgi export.",
+    "mechanismZh": "由 SAR1A 招募組裝 COPII 包被。",
+    "upEffectZh": "高效執行順向分泌運輸。",
+    "downEffectZh": "ER 出口阻塞，影響膠原蛋白與抗體分泌。"
+  },
+  {
+    "id": "PLCB1",
+    "symbol": "PLCB1",
+    "nameZh": "磷脂酶 C-β1 (PLCβ1)",
+    "nameEn": "1-Phosphatidylinositol 4,5-Bisphosphate Phosphodiesterase Beta-1",
+    "category": "enzyme",
+    "compartment": "membrane",
+    "pathways": [
+      "lipid_phosphoinositide"
+    ],
+    "roleZh": "GPCR (Gq) 專屬磷脂酶：切開膜上 PIP2 同時產生第二信使 IP3（放鈣）與 DAG（開 PKC）。",
+    "roleEn": "Gq-coupled phospholipase C cleaving membrane PI(4,5)P2 into IP3 (Ca²⁺ release) and DAG (PKC activation).",
+    "mechanismZh": "受 Gαq 活化水解 PIP2 雙分支放大訊號。",
+    "upEffectZh": "迅速拉高胞內鈣離子與 PKC 活性。",
+    "downEffectZh": "切斷 Gq-GPCR 下游脂質鈣訊號。"
+  },
+  {
+    "id": "PIP5K1A",
+    "symbol": "PIP5K1A",
+    "nameZh": "PIP5K1α 脂質激酶",
+    "nameEn": "Phosphatidylinositol 4-Phosphate 5-Kinase Type-1 Alpha",
+    "category": "kinase",
+    "compartment": "membrane",
+    "pathways": [
+      "lipid_phosphoinositide"
+    ],
+    "roleZh": "專職製造質膜最關鍵母體脂質 **PI(4,5)P2 (PIP2)** 的核心激酶，同時供應 PLC 與 PI3K 兩大路徑。",
+    "roleEn": "Master lipid kinase generating plasma-membrane PI(4,5)P2, the essential precursor for both PLC (IP3/DAG) and PI3K (PIP3).",
+    "mechanismZh": "磷酸化 PI4P 第 5 位置生成 PIP2。",
+    "upEffectZh": "充沛補給質膜 PIP2 資源池。",
+    "downEffectZh": "導致 PI3K/AKT 與鈣訊號原料枯竭。"
+  },
+  {
+    "id": "INPP5D",
+    "symbol": "INPP5D",
+    "nameZh": "脂質磷酸酶 SHIP1 (INPP5D)",
+    "nameEn": "Phosphatidylinositol 3,4,5-Trisphosphate 5-Phosphatase 1 (SHIP1)",
+    "category": "inhibitor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "lipid_phosphoinositide"
+    ],
+    "roleZh": "與 PTEN 並列的造血／免疫細胞關鍵脂質煞車：將 PIP3 去磷酸化降級為 PI(3,4)P2 以熄滅 AKT 與過度免疫活化。",
+    "roleEn": "Key lipid phosphatase brake (alongside PTEN) converting PIP3 to PI(3,4)P2 to restrain AKT and immune hyperactivation.",
+    "mechanismZh": "移除 PIP3 第 5 位磷酸基，阻止 PDK1/AKT 停靠。",
+    "upEffectZh": "迅速關閉 PI3K-AKT 生存與發炎信號。",
+    "downEffectZh": "PIP3 失控堆積，免疫與腫瘤細胞異常活化。"
+  },
+  {
+    "id": "ITPR1",
+    "symbol": "ITPR1",
+    "nameZh": "IP3 受體鈣通道 IP3R1 (ITPR1)",
+    "nameEn": "Inositol 1,4,5-Trisphosphate Receptor Type 1",
+    "category": "receptor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "lipid_phosphoinositide"
+    ],
+    "roleZh": "鑲嵌在內質網（ER）膜上的鈣離子閘門！一接到 PLC 產生的 IP3 就瞬間開閘把 ER 鈣倉傾倒至胞質。",
+    "roleEn": "ER-resident Ca²⁺ release channel opened by PLC-generated IP3 to trigger rapid cytosolic Ca²⁺ spikes.",
+    "mechanismZh": "IP3 結合四聚體通道，釋放 ER 內儲存之 Ca²⁺。",
+    "upEffectZh": "激發胞內鈣波，活化 CaM/CaMK 與 PKC。",
+    "downEffectZh": "抑制內質網鈣釋放與下游鈣訊號。"
+  },
+  {
+    "id": "CALM1",
+    "symbol": "CALM1",
+    "nameZh": "鈣調蛋白 Calmodulin (CALM1)",
+    "nameEn": "Calmodulin-1 (CaM)",
+    "category": "adaptor",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "lipid_phosphoinositide"
+    ],
+    "roleZh": "細胞內最核心的鈣離子翻譯官：結合 4 顆 Ca²⁺ 後變形啟動 CaMKII、Calcineurin (NFAT) 與 eNOS。",
+    "roleEn": "Universal intracellular Ca²⁺ sensor binding 4 Ca²⁺ ions to activate CaMKs, calcineurin/NFAT, and eNOS.",
+    "mechanismZh": "Ca²⁺ 結合暴露疏水口袋，活化數十種鈣依賴酵素。",
+    "upEffectZh": "將瞬時鈣波轉化為長期記憶、分泌與免疫轉錄。",
+    "downEffectZh": "切斷鈣離子下游效應解讀。"
+  },
+  {
+    "id": "PRKCA",
+    "symbol": "PRKCA",
+    "nameZh": "蛋白激酶 C-α (PKCα)",
+    "nameEn": "Protein Kinase C Alpha Type",
+    "category": "kinase",
+    "compartment": "membrane",
+    "pathways": [
+      "lipid_phosphoinositide"
+    ],
+    "roleZh": "經典雙重門控激酶：必須同時接收到 **DAG 與 Ca²⁺** 才會貼到質膜全面活化，推動增殖、分泌與骨架重塑。",
+    "roleEn": "Conventional PKC requiring both DAG and Ca²⁺ to dock at the membrane and drive proliferation and secretion.",
+    "mechanismZh": "C1 結合 DAG、C2 結合 Ca²⁺，釋放激酶活性區。",
+    "upEffectZh": "放大細胞生長、轉運與發炎反應。",
+    "downEffectZh": "壓制 DAG/Ca²⁺ 依賴性激酶訊號。"
+  },
+  {
+    "id": "PIKFYVE",
+    "symbol": "PIKFYVE",
+    "nameZh": "內體脂質激酶 PIKfyve",
+    "nameEn": "1-Phosphatidylinositol 3-Phosphate 5-Kinase (PIKfyve)",
+    "category": "kinase",
+    "compartment": "cytoplasm",
+    "pathways": [
+      "lipid_phosphoinositide",
+      "vesicle_trafficking"
+    ],
+    "roleZh": "專職在早期／晚期內體合成 PI(3,5)P2 的稀有脂質激酶（Apilimod 標靶），負責內體成熟與溶酶體酸化融合。",
+    "roleEn": "Endosomal lipid kinase generating PI(3,5)P2 (Apilimod target) essential for endosome-to-lysosome maturation.",
+    "mechanismZh": "磷酸化內體膜 PI3P 產出 PI(3,5)P2。",
+    "upEffectZh": "維持內體與溶酶體正常尺寸及降解流通。",
+    "downEffectZh": "造成內體大幅空泡化膨脹，阻斷溶酶體融合。"
   }
 ]

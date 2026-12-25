@@ -1,15 +1,30 @@
 "use client";
 
 import React from "react";
-import { Activity, Database, Dna, Globe, RotateCcw, Scale, Server, Shield } from "lucide-react";
+import {
+  Activity,
+  Brain,
+  Database,
+  Dna,
+  Globe,
+  Monitor,
+  Moon,
+  RotateCcw,
+  Scale,
+  Server,
+  Shield,
+  Sun,
+} from "lucide-react";
 import { BackendHealth } from "@/lib/types";
 import { useLanguage } from "@/lib/i18n";
+import { useTheme } from "@/lib/theme";
 
 interface HeaderProps {
-  centerMode: "cell" | "pathway" | "pool" | "immunology";
+  centerMode: "cell" | "pathway" | "pool" | "immunology" | "neuroscience";
   contextBreadcrumb: string;
   onGoCell: () => void;
   onGoImmunology: () => void;
+  onGoNeuroscience: () => void;
   onGoPool: () => void;
   totalPoolProteins: number;
   backendHealth: BackendHealth | null;
@@ -25,6 +40,7 @@ export function Header({
   contextBreadcrumb,
   onGoCell,
   onGoImmunology,
+  onGoNeuroscience,
   onGoPool,
   totalPoolProteins,
   backendHealth,
@@ -35,6 +51,7 @@ export function Header({
   onResetPerturbations,
 }: HeaderProps) {
   const { isEn, toggleLocale, pick } = useLanguage();
+  const { mode: themeMode, cycleMode: cycleTheme } = useTheme();
   const isRemote = Boolean(backendHealth && engineUrl);
   const isGenericMode = centerMode === "cell" || centerMode === "pathway";
 
@@ -101,6 +118,25 @@ export function Header({
         </button>
 
         <button
+          id="nav-neuroscience-branch"
+          type="button"
+          className={`organ-tab organ-tab-neuro hover-reveal-btn ${centerMode === "neuroscience" ? "active" : ""}`}
+          onClick={onGoNeuroscience}
+          title={pick(
+            "開啟神經系統研究支線：突觸 LTP、AD/PD/TREM2 與神經膠質標記",
+            "Neuroscience Branch — Post-Synaptic LTP, AD/PD/TREM2 & Markers"
+          )}
+        >
+          <Brain size={14} />
+          <span className="reveal-label-wrap">
+            <span className="reveal-short">{pick("神經支線", "Neuro")}</span>
+            <span className="reveal-full">
+              {pick("神經研究支線 (AD/PD/LTP)", "Neuroscience Branch")}
+            </span>
+          </span>
+        </button>
+
+        <button
           id="nav-protein-pool"
           type="button"
           className={`organ-tab hover-reveal-btn ${centerMode === "pool" ? "active" : ""}`}
@@ -145,6 +181,36 @@ export function Header({
             {centerMode === "immunology"
               ? pick("細胞", "Cell")
               : pick("免疫", "Immune")}
+          </span>
+        </button>
+
+        {/* Global Theme Switch: System / Light / Dark */}
+        <button
+          id="btn-theme-toggle"
+          type="button"
+          className="btn btn-sm theme-toggle-btn"
+          onClick={cycleTheme}
+          title={pick(
+            `切換顯示主題（目前：${
+              themeMode === "system" ? "跟隨系統" : themeMode === "light" ? "淺色白底" : "深色黑底"
+            }）— 點擊循環切換：跟隨系統 → 淺色 → 深色`,
+            `Theme: ${themeMode} (click to cycle System → Light → Dark)`
+          )}
+          aria-label="Toggle global color theme"
+        >
+          {themeMode === "system" ? (
+            <Monitor size={13} />
+          ) : themeMode === "light" ? (
+            <Sun size={13} />
+          ) : (
+            <Moon size={13} />
+          )}
+          <span>
+            {themeMode === "system"
+              ? pick("系統", "Auto")
+              : themeMode === "light"
+                ? pick("白底", "Light")
+                : pick("黑底", "Dark")}
           </span>
         </button>
 

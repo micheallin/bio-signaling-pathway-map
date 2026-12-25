@@ -2546,5 +2546,381 @@
     "hasExtended": false,
     "referenceUrl": "https://www.genome.jp/pathway/hsa04550",
     "referenceLabel": "KEGG Pluripotency of stem cells (hsa04550) / CST ESC"
+  },
+  {
+    "id": "stress_mapk",
+    "legacyId": "stress_mapk",
+    "shortName": "壓力激酶 p38 / JNK",
+    "shortNameEn": "p38 / JNK Stress MAPK",
+    "nameZh": "壓力活化激酶：p38 MAPK 與 SAPK/JNK 雙軸反應",
+    "nameEn": "Stress-Activated MAPK: p38 & SAPK/JNK Signaling",
+    "themeColor": "#dc2626",
+    "summaryZh": "專職應對發炎激素（TNF/IL-1β）、氧化壓力、UV 與滲透壓的雙線 MAPK！p38→MK2 負責穩定發炎 mRNA（COX-2）與 HSP27 保護；JNK→c-Jun (AP-1) 與 ATF2 則驅動發炎及抑制 BCL2 觸發壓力凋亡。",
+    "summaryEn": "Cytokines and stress activate TAK1→MKK3→p38→MK2 (HSP27, COX-2 mRNA stability) and TAK1→MKK7→JNK→c-Jun/AP-1 (⊣ BCL2), converging on ATF2→CHOP.",
+    "source": "CST MAPK p38 & SAPK/JNK",
+    "organ": "發炎／壓力反應細胞",
+    "readouts": [
+      {
+        "id": "sm_inflam",
+        "labelZh": "發炎介質合成 (COX-2 / PTGS2)",
+        "labelEn": "Inflammation (COX-2 / PTGS2)",
+        "genes": [
+          "PTGS2"
+        ]
+      },
+      {
+        "id": "sm_stress",
+        "labelZh": "細胞保護與壓力轉錄 (HSP27 / CHOP)",
+        "labelEn": "Chaperone & Stress (HSPB1 / DDIT3)",
+        "genes": [
+          "HSPB1",
+          "DDIT3"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "sm_cytokine",
+        "nameZh": "TNF-α + IL-1β 急性發炎壓力風暴",
+        "nameEn": "TNF-α + IL-1β Inflammatory Stress",
+        "descriptionZh": "同步啟動 p38→MK2→COX-2/HSP27 與 JNK→c-Jun/AP-1，壓低抗凋亡 BCL2。",
+        "descriptionEn": "Co-activates p38/MK2 and JNK/c-Jun to elevate COX-2/HSP27 and suppress BCL2.",
+        "perturbations": {
+          "TNF": 1.8,
+          "IL1B": 1.6
+        }
+      },
+      {
+        "id": "sm_mk2_inhib",
+        "nameZh": "MK2 抑制劑（精準降發炎保細胞）",
+        "nameEn": "MK2 Inhibition (Anti-Inflammatory)",
+        "descriptionZh": "在 p38 上游活化時精準抑制 MK2，顯著拉低 COX-2 發炎輸出。",
+        "descriptionEn": "Selectively blocks MK2 downstream of p38 to dampen PTGS2/COX-2.",
+        "perturbations": {
+          "TNF": 1.5,
+          "MAPKAPK2": -1.8
+        }
+      }
+    ],
+    "seedNodes": [
+      "TNF",
+      "MAP3K7",
+      "MAPK14",
+      "MAPK8",
+      "MAPKAPK2",
+      "JUN",
+      "PTGS2"
+    ],
+    "ligand": "TNF-α / IL-1β / UV / ROS",
+    "receptor": "TAK1 → MKK3 / MKK7",
+    "cascadeLine1": "TAK1 → MKK3 → p38 → MK2 → HSP27 · COX-2 mRNA",
+    "cascadeLine2": "TAK1 → MKK7 → JNK → c-Jun (AP-1) · ⊣ BCL2 ｜ p38/JNK → ATF2 → CHOP",
+    "brakeSummary": "MK2 與 JNK 抑制劑可精準阻斷發炎或壓力凋亡",
+    "outcomeSummary": "發炎放大（COX-2）、熱休克保護 vs. 壓力凋亡",
+    "tagline": "p38/MK2 發炎保護 × JNK/c-Jun 壓力凋亡",
+    "hasExtended": false,
+    "referenceUrl": "https://www.genome.jp/pathway/hsa04010",
+    "referenceLabel": "CST MAPK p38 & SAPK/JNK / KEGG hsa04010"
+  },
+  {
+    "id": "translation_stress",
+    "legacyId": "translation_stress",
+    "shortName": "翻譯調控與壓力顆粒 (eIF2/eIF4)",
+    "shortNameEn": "Translation & Stress Granules",
+    "nameZh": "mRNA 翻譯控制（eIF2 / eIF4F）與相分離壓力顆粒",
+    "nameEn": "mRNA Translation (eIF2/eIF4F) & Stress Granules",
+    "themeColor": "#ea580c",
+    "summaryZh": "整合細胞「省電急煞（ISR: PERK/PKR/GCN2 ⊣ eIF2α → G3BP1/TIA1 壓力顆粒 + ATF4）」與「油門狂飆（mTOR ⊣ 4E-BP1 ⊣ eIF4E-eIF4G1-eIF4A1 → MYC/CCND1）」兩大蛋白製造控制系統。",
+    "summaryEn": "Balances Integrated Stress Response braking (PERK/PKR/GCN2 ⊣ eIF2α → ATF4 & G3BP1/TIA1 stress granules) against mTOR-driven cap-dependent translation (mTOR ⊣ 4E-BP1 ⊣ eIF4F → MYC/CCND1).",
+    "source": "CST Translation eIF2/eIF4 & Stress Granules",
+    "organ": "細胞質 / 核糖體 / 壓力顆粒",
+    "readouts": [
+      {
+        "id": "tr_onco",
+        "labelZh": "帽依賴促生長蛋白 (MYC / CCND1)",
+        "labelEn": "Cap-Dependent Output (MYC / CCND1)",
+        "genes": [
+          "MYC",
+          "CCND1"
+        ]
+      },
+      {
+        "id": "tr_sg",
+        "labelZh": "壓力顆粒與 ISR (G3BP1 / TIA1 / ATF4)",
+        "labelEn": "Stress Granules & ISR (G3BP1 / ATF4)",
+        "genes": [
+          "G3BP1",
+          "TIA1",
+          "ATF4"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "tr_viral_isr",
+        "nameZh": "病毒入侵 / 飢餓 ISR 急煞＋壓力顆粒組裝",
+        "nameEn": "Viral PKR / Starvation ISR & Stress Granules",
+        "descriptionZh": "PKR 與 GCN2 煞停 eIF2α 觸發 G3BP1/TIA1 壓力顆粒並反啟動 ATF4 適應。",
+        "descriptionEn": "PKR/GCN2 arrest eIF2α, driving G3BP1/TIA1 stress granules and selective ATF4.",
+        "perturbations": {
+          "EIF2AK2": 1.8,
+          "EIF2AK4": 1.5
+        }
+      },
+      {
+        "id": "tr_mtor_drive",
+        "nameZh": "mTORC1 解除 4E-BP1 狂飆翻譯 MYC / CCND1",
+        "nameEn": "mTORC1-Driven eIF4F Hyper-Translation",
+        "descriptionZh": "mTOR 磷酸化釋放 4E-BP1 啟動 eIF4E-eIF4G1-eIF4A1 瘋狂製造癌蛋白。",
+        "descriptionEn": "mTORC1 inactivates 4E-BP1 to unleash eIF4F translation of MYC and CCND1.",
+        "perturbations": {
+          "MTOR": 1.8
+        }
+      }
+    ],
+    "seedNodes": [
+      "EIF2AK2",
+      "EIF2S1",
+      "G3BP1",
+      "MTOR",
+      "EIF4EBP1",
+      "EIF4E",
+      "EIF4A1"
+    ],
+    "ligand": "ER Stress / dsRNA / Amino-Acid Starvation / Growth",
+    "receptor": "PERK · PKR · GCN2 · mTORC1",
+    "cascadeLine1": "PERK / PKR / GCN2 ⊣ eIF2α → G3BP1 / TIA1 (SG) ＋ ATF4 → CHOP",
+    "cascadeLine2": "mTORC1 ⊣ 4E-BP1 ⊣ eIF4E → eIF4G1 → eIF4A1 → MYC / CCND1",
+    "brakeSummary": "eIF2α 急煞與 4E-BP1 鎖住 eIF4E 是全細胞省電雙閘門",
+    "outcomeSummary": "相分離壓力顆粒保護 vs. 癌蛋白高速轉譯",
+    "tagline": "ISR 壓力顆粒急煞 × mTOR/eIF4F 油門",
+    "hasExtended": false,
+    "referenceUrl": "https://www.cellsignal.com/pathways/by-research-area",
+    "referenceLabel": "CST Translation & Stress Granules"
+  },
+  {
+    "id": "rna_m6a",
+    "legacyId": "rna_m6a",
+    "shortName": "RNA 週期與 m⁶A 修飾",
+    "shortNameEn": "RNA Lifecycle & m⁶A",
+    "nameZh": "RNA 生命週期、miRNA 沉默與 m⁶A 表觀轉錄組",
+    "nameEn": "RNA Lifecycle, miRNA & m⁶A Epitranscriptomics",
+    "themeColor": "#0d9488",
+    "summaryZh": "決定 mRNA「要翻成蛋白還是送去分解」的雙軌調控！m⁶A 寫入（METTL3/14）、擦除（FTO/ALKBH5）與閱讀（YTHDF1 促轉譯 vs. YTHDF2 促降解），結合 miRNA 沉默軸（DROSHA→DICER1→AGO2→XRN1）。",
+    "summaryEn": "Balances m⁶A writing (METTL3/14), erasing (FTO/ALKBH5), and reading (YTHDF1 translation vs. YTHDF2 decay) alongside miRNA/RISC processing (DROSHA→DICER1→AGO2→XRN1).",
+    "source": "CST m⁶A RNA & RNA Lifecycle",
+    "organ": "細胞核 / P-body",
+    "readouts": [
+      {
+        "id": "rn_myc",
+        "labelZh": "m⁶A 轉譯輸出 (MYC)",
+        "labelEn": "m⁶A Translation (MYC)",
+        "genes": [
+          "MYC"
+        ]
+      },
+      {
+        "id": "rn_decay",
+        "labelZh": "RNA 分解清除 (XRN1)",
+        "labelEn": "RNA Decay (XRN1)",
+        "genes": [
+          "XRN1"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "rn_mettl3_on",
+        "nameZh": "METTL3 寫入狂飆（m⁶A↑ 雙軌活躍）",
+        "nameEn": "METTL3 Hyperactivity (m⁶A Surge)",
+        "descriptionZh": "METTL3/14 寫入 m⁶A 同步推升 YTHDF1→MYC 與 YTHDF2→XRN1 週轉。",
+        "descriptionEn": "High METTL3/14 boosts YTHDF1→MYC and YTHDF2→XRN1 RNA turnover.",
+        "perturbations": {
+          "METTL3": 1.8,
+          "METTL14": 1.5
+        }
+      },
+      {
+        "id": "rn_stm2457",
+        "nameZh": "METTL3 抑制劑（STM2457 抗癌阻斷）",
+        "nameEn": "METTL3 Inhibitor (STM2457)",
+        "descriptionZh": "抑制 m⁶A 寫入酵素顯著壓低 YTHDF1 依賴之 MYC 癌蛋白轉譯。",
+        "descriptionEn": "Pharmacologic METTL3 blockade suppresses YTHDF1-driven MYC.",
+        "perturbations": {
+          "METTL3": -1.9
+        }
+      }
+    ],
+    "seedNodes": [
+      "METTL3",
+      "FTO",
+      "YTHDF1",
+      "YTHDF2",
+      "DROSHA",
+      "DICER1",
+      "AGO2",
+      "XRN1"
+    ],
+    "ligand": "mRNA DRACH Motif / pri-miRNA",
+    "receptor": "METTL3/14 · FTO · ALKBH5 · RISC",
+    "cascadeLine1": "METTL14/METTL3 (vs. FTO/ALKBH5) → YTHDF1 → MYC ｜ YTHDF2 → XRN1",
+    "cascadeLine2": "DROSHA → DICER1 → AGO2 (RISC) → XRN1 降解",
+    "brakeSummary": "FTO/ALKBH5 擦除 m⁶A；AGO2/XRN1 負責精準清除",
+    "outcomeSummary": "轉譯體速度重塑與 mRNA 壽命切換",
+    "tagline": "m⁶A Write/Erase/Read × miRNA/RISC",
+    "hasExtended": false,
+    "referenceUrl": "https://www.cellsignal.com/pathways/by-research-area",
+    "referenceLabel": "CST m⁶A RNA & RNA Lifecycle"
+  },
+  {
+    "id": "vesicle_trafficking",
+    "legacyId": "vesicle_trafficking",
+    "shortName": "囊泡運輸與外泌體 (Vesicle)",
+    "shortNameEn": "Vesicle & Exosome Trafficking",
+    "nameZh": "胞內囊泡運輸：內吞、回收、溶酶體與外泌體分泌",
+    "nameEn": "Vesicle Trafficking: Endocytosis, Recycling, Lysosome & Exosomes",
+    "themeColor": "#2563eb",
+    "summaryZh": "細胞物流高速公路全圖！網格蛋白內吞（Clathrin→Dynamin→Rab5/EEA1）分流三條路線：① Rab11 回收回膜 ② Rab7/PIKfyve 送 LAMP1 溶酶體降解 ③ TSG101(ESCRT-I) 打包 CD63+ 外泌體分泌，另含 ER→Golgi 的 Sar1/Sec23A (COPII)。",
+    "summaryEn": "Maps Clathrin→Dynamin→Rab5/EEA1 endocytosis branching to Rab11 recycling, Rab7/PIKfyve→LAMP1 lysosomal decay, and TSG101→CD63+ exosomes, plus ER-to-Golgi COPII (SAR1A/SEC23A).",
+    "source": "CST Vesicle Trafficking",
+    "organ": "質膜 / 內體 / 溶酶體 / 高基氏體",
+    "readouts": [
+      {
+        "id": "vs_lyso",
+        "labelZh": "溶酶體降解終點 (LAMP1)",
+        "labelEn": "Lysosomal Fusion (LAMP1)",
+        "genes": [
+          "LAMP1"
+        ]
+      },
+      {
+        "id": "vs_exo",
+        "labelZh": "外泌體分泌標記 (CD63)",
+        "labelEn": "Exosome Biogenesis (CD63)",
+        "genes": [
+          "CD63"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "vs_endocytosis_flux",
+        "nameZh": "高速內吞 → 溶酶體 ＋ 外泌體雙線暢通",
+        "nameEn": "Active Endocytic & Exosome Flux",
+        "descriptionZh": "啟動 Clathrin→Dynamin→Rab5 內吞並同步推動 Rab7→LAMP1 與 TSG101→CD63 外泌體。",
+        "descriptionEn": "Drives endocytic entry into both LAMP1 lysosomal degradation and CD63+ exosome release.",
+        "perturbations": {
+          "CLTC": 1.8,
+          "RAB5A": 1.5
+        }
+      },
+      {
+        "id": "vs_pikfyve_block",
+        "nameZh": "PIKfyve 抑制劑（Apilimod 內體阻塞）",
+        "nameEn": "PIKfyve Blockade (Endosomal Arrest)",
+        "descriptionZh": "阻斷 PI(3,5)P2 生成使 Rab7 晚期內體成熟受阻、LAMP1 溶酶體融合下降。",
+        "descriptionEn": "Halts late-endosome maturation reducing Rab7→LAMP1 lysosomal clearance.",
+        "perturbations": {
+          "PIKFYVE": -1.9
+        }
+      }
+    ],
+    "seedNodes": [
+      "CLTC",
+      "DNM1",
+      "RAB5A",
+      "RAB7A",
+      "RAB11A",
+      "LAMP1",
+      "TSG101",
+      "CD63"
+    ],
+    "ligand": "Membrane Receptors / Secretory Cargo",
+    "receptor": "Clathrin / Dynamin / Rab GTPases / COPII",
+    "cascadeLine1": "CLTC→DNM1→Rab5/EEA1 → Rab11 (回收) ｜ Rab7+PIKfyve→LAMP1 (降解)",
+    "cascadeLine2": "Rab7 → TSG101 → CD63+ 外泌體 ｜ SAR1A → SEC23A (ER→Golgi COPII)",
+    "brakeSummary": "Dynamin 或 PIKfyve 抑制可精準卡住內吞／溶酶體物流",
+    "outcomeSummary": "膜受體回收平衡、降解清除與外泌體遠距通訊",
+    "tagline": "Rab5/7/11 分流 × 外泌體 CD63 × COPII",
+    "hasExtended": false,
+    "referenceUrl": "https://www.genome.jp/pathway/hsa04144",
+    "referenceLabel": "KEGG Endocytosis (hsa04144) / CST Vesicle"
+  },
+  {
+    "id": "lipid_phosphoinositide",
+    "legacyId": "lipid_phosphoinositide",
+    "shortName": "磷脂肌醇與鈣訊號 (PIP2/PLC)",
+    "shortNameEn": "Phosphoinositide & Ca²⁺",
+    "nameZh": "磷脂肌醇、磷脂酶 PLC 與鈣離子雙分支訊號",
+    "nameEn": "Phosphoinositide, Phospholipase (PLC) & Ca²⁺ Signaling",
+    "themeColor": "#0284c7",
+    "summaryZh": "膜上脂質決定生與動！PIP5K1α 製造的 PIP2 分為兩大戰線：① PLCγ/β 切出 IP3（開內質網 IP3R1 釋放 Ca²⁺→鈣調蛋白 Calmodulin）＋ DAG（開 PKCα）；② PI3K 升級為 PIP3→PDK1→AKT1（受 PTEN 與免疫煞車 SHIP1 雙重把關）。",
+    "summaryEn": "PIP5K1A supplies membrane PI(4,5)P2 for PLCγ/β (IP3→IP3R1→Ca²⁺/Calmodulin & DAG→PKCα) and PI3K (PIP3→PDK1→AKT1, antagonized by PTEN and SHIP1/INPP5D).",
+    "source": "CST Phosphoinositide & Phospholipase",
+    "organ": "質膜 / 內質網鈣倉",
+    "readouts": [
+      {
+        "id": "lp_ca",
+        "labelZh": "鈣波與 PKCα 活化 (CALM1 / PRKCA)",
+        "labelEn": "Ca²⁺ / PKCα Output",
+        "genes": [
+          "CALM1",
+          "PRKCA"
+        ]
+      },
+      {
+        "id": "lp_akt",
+        "labelZh": "PIP3-AKT 生存輸出 (AKT1)",
+        "labelEn": "PIP3-AKT Output (AKT1)",
+        "genes": [
+          "AKT1"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "lp_ca_burst",
+        "nameZh": "受體活化 IP3 鈣離子風暴＋PKCα",
+        "nameEn": "PLC → IP3 Ca²⁺ Burst & PKCα",
+        "descriptionZh": "PIP2 經 PLCγ1/β1 切出 IP3 打開 ER 鈣倉並同步點燃 CaM 與 PKCα。",
+        "descriptionEn": "PLCγ1/β1 cleave PIP2 to trigger IP3R1 Ca²⁺ release, Calmodulin, and PKCα.",
+        "perturbations": {
+          "PLCG1": 1.8,
+          "PLCB1": 1.4
+        }
+      },
+      {
+        "id": "lp_pten_ship1",
+        "nameZh": "PTEN + SHIP1 雙重脂質煞車缺失",
+        "nameEn": "PTEN + SHIP1 Dual Loss",
+        "descriptionZh": "同時拿掉 PTEN 與 SHIP1 脂質磷酸酶，PIP3→PDK1→AKT1 失控飆升。",
+        "descriptionEn": "Co-loss of PTEN and SHIP1 unleashes unchecked PIP3→PDK1→AKT1 signaling.",
+        "perturbations": {
+          "PIK3CA": 1.4,
+          "PTEN": -1.8,
+          "INPP5D": -1.8
+        }
+      }
+    ],
+    "seedNodes": [
+      "PIP5K1A",
+      "PLCG1",
+      "ITPR1",
+      "CALM1",
+      "PRKCA",
+      "PIK3CA",
+      "PTEN",
+      "INPP5D"
+    ],
+    "ligand": "RTK / Gq-GPCR Lipid Second Messengers",
+    "receptor": "PIP5K1A → PIP2 (PLC / PI3K 雙向分流)",
+    "cascadeLine1": "PIP2 → PLCγ/β → IP3 → IP3R1 (ER Ca²⁺) → Calmodulin ＋ DAG → PKCα",
+    "cascadeLine2": "PIP2 → PI3K → PIP3 → PDK1 → AKT1（⊣ PTEN & SHIP1/INPP5D）",
+    "brakeSummary": "PTEN 與 SHIP1 (INPP5D) 為熄滅 PIP3 的雙重脂質煞車",
+    "outcomeSummary": "瞬時鈣波、PKC 活化與 AKT 生存訊號",
+    "tagline": "PIP2 → IP3/Ca²⁺/PKC × PIP3/AKT 雙軸",
+    "hasExtended": false,
+    "referenceUrl": "https://www.genome.jp/pathway/hsa04070",
+    "referenceLabel": "KEGG Phosphatidylinositol (hsa04070) / CST"
   }
 ]

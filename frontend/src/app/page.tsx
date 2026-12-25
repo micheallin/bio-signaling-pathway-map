@@ -40,9 +40,10 @@ import { PathwayCanvas } from "@/components/PathwayCanvas";
 import { InspectorPanel, InspectorTab } from "@/components/InspectorPanel";
 import { LegalModal, LegalTab } from "@/components/LegalModal";
 import { ImmunologyWorkbench } from "@/components/ImmunologyWorkbench";
+import { NeuroscienceWorkbench } from "@/components/NeuroscienceWorkbench";
 import { useLanguage } from "@/lib/i18n";
 
-type CenterMode = "cell" | "pathway" | "pool" | "immunology";
+type CenterMode = "cell" | "pathway" | "pool" | "immunology" | "neuroscience";
 
 type SubgraphQuery =
   | { kind: "pathway"; pathwayId: string; detailLevel: DetailLevel }
@@ -487,6 +488,11 @@ export default function HomePage() {
           setMobileTopOpen(false);
           setMobileBottomOpen(false);
         }}
+        onGoNeuroscience={() => {
+          setCenterMode("neuroscience");
+          setMobileTopOpen(false);
+          setMobileBottomOpen(false);
+        }}
         onGoPool={() => {
           setCenterMode("pool");
           setMobileTopOpen(false);
@@ -495,7 +501,7 @@ export default function HomePage() {
         backendHealth={backendHealth}
         engineUrl={engineUrl}
         onOpenEngineTab={() => {
-          if (centerMode === "immunology") {
+          if (centerMode === "immunology" || centerMode === "neuroscience") {
             setCenterMode("cell");
           }
           setActiveTab("engine");
@@ -518,6 +524,19 @@ export default function HomePage() {
           }
           onOpenLegal={handleOpenLegal}
         />
+      ) : centerMode === "neuroscience" ? (
+        <NeuroscienceWorkbench
+          onBackToCell={() => {
+            setCenterMode("cell");
+            setMobileTopOpen(false);
+          }}
+          onOpenImmunology={() => {
+            setCenterMode("immunology");
+            setMobileTopOpen(false);
+            setMobileBottomOpen(false);
+          }}
+          onOpenPathway={(pid) => handleOpenPathway(pid, "core")}
+        />
       ) : (
         <div className={centerMode === "pool" ? "workbench-pool" : "workbench"}>
           <LeftNavigator
@@ -533,6 +552,11 @@ export default function HomePage() {
             }}
             onOpenImmunology={() => {
               setCenterMode("immunology");
+              setMobileTopOpen(false);
+              setMobileBottomOpen(false);
+            }}
+            onOpenNeuroscience={() => {
+              setCenterMode("neuroscience");
               setMobileTopOpen(false);
               setMobileBottomOpen(false);
             }}

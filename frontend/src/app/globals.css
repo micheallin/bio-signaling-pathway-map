@@ -4154,3 +4154,440 @@ button {
     padding: 4px;
   }
 }
+
+/* ==================== v6.0: Global Theme (System / Light / Dark) ==================== */
+
+html[data-theme="light"] .react-flow,
+html[data-theme="light"] .canvas-flow-wrap {
+  color-scheme: light;
+  background: var(--bg-canvas);
+  --xy-background-color-default: transparent;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #0b1117;
+  --bg-surface: #131c26;
+  --bg-subtle: #1a2634;
+  --bg-inset: #0f1720;
+
+  --border-subtle: #253445;
+  --border-strong: #354a61;
+
+  --ink-primary: #e6edf3;
+  --ink-secondary: #a9b8c7;
+  --ink-muted: #768899;
+
+  --brand: #2dd4bf;
+  --brand-hover: #5eead4;
+  --brand-soft: rgba(45, 212, 191, 0.14);
+  --brand-border: rgba(45, 212, 191, 0.35);
+
+  --up-ink: #fb923c;
+  --up-bar: #f97316;
+  --up-soft: rgba(249, 115, 22, 0.14);
+  --up-border: rgba(249, 115, 22, 0.38);
+
+  --down-ink: #60a5fa;
+  --down-bar: #3b82f6;
+  --down-soft: rgba(59, 130, 246, 0.15);
+  --down-border: rgba(59, 130, 246, 0.38);
+
+  --concordant-ink: #2dd4bf;
+  --concordant-soft: rgba(45, 212, 191, 0.14);
+  --discordant-ink: #fbbf24;
+  --discordant-soft: rgba(251, 191, 36, 0.14);
+  --discordant-border: rgba(251, 191, 36, 0.38);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+html[data-theme="dark"] .react-flow,
+html[data-theme="dark"] .canvas-flow-wrap {
+  color-scheme: dark;
+  background: var(--bg-canvas);
+  --xy-background-color-default: #0b1117;
+}
+
+html[data-theme="dark"] .bio-node {
+  background: #17222e;
+  border-color: #2d4054;
+  color: var(--ink-primary);
+}
+
+html[data-theme="dark"] .compartment-zone.extracellular {
+  background: rgba(14, 116, 144, 0.08);
+  border-color: rgba(56, 189, 248, 0.25);
+}
+html[data-theme="dark"] .compartment-zone.membrane {
+  background: rgba(202, 138, 4, 0.08);
+  border-color: rgba(250, 204, 21, 0.25);
+}
+html[data-theme="dark"] .compartment-zone.cytoplasm {
+  background: rgba(15, 118, 110, 0.08);
+  border-color: rgba(45, 212, 191, 0.22);
+}
+html[data-theme="dark"] .compartment-zone.nucleus {
+  background: rgba(99, 102, 241, 0.1);
+  border-color: rgba(129, 140, 248, 0.28);
+}
+
+html[data-theme="dark"] .compartment-tag {
+  background: rgba(19, 28, 38, 0.92);
+  color: var(--ink-secondary);
+  border-color: var(--border-subtle);
+}
+
+html[data-theme="dark"] .legend-bar,
+html[data-theme="dark"] .hud-pill-group,
+html[data-theme="dark"] .imm-footer-bar,
+html[data-theme="dark"] .cell-hud-bar {
+  background: rgba(19, 28, 38, 0.94);
+  border-color: var(--border-subtle);
+}
+
+html[data-theme="dark"] .imm-svg-card,
+html[data-theme="dark"] .pdl1-diagram-card,
+html[data-theme="dark"] .imm-diag-card {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+html[data-theme="dark"] .react-flow__controls button {
+  background: #17222e;
+  border-color: #2d4054;
+  color: #e6edf3;
+}
+html[data-theme="dark"] .react-flow__controls button:hover {
+  background: #223244;
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+/* ==================== v6.0: Categorized Pathway Navigator ==================== */
+
+.pw-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.pw-search-input {
+  width: 100%;
+  padding: 6px 26px 6px 28px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-inset);
+  color: var(--ink-primary);
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.pw-search-input:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 2px var(--brand-soft);
+}
+
+.pw-search-icon {
+  position: absolute;
+  left: 9px;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.pw-search-clear {
+  position: absolute;
+  right: 6px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 4px;
+}
+
+.pw-domain-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.pw-domain-chip {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 3px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  transition: all 0.15s ease;
+}
+
+.pw-domain-chip:hover {
+  border-color: var(--brand-border);
+  color: var(--ink-primary);
+}
+
+.pw-domain-chip.active {
+  background: var(--brand-soft);
+  border-color: var(--brand-border);
+  color: var(--brand);
+}
+
+.pw-group-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pw-group-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-inset);
+  overflow: hidden;
+}
+
+.pw-group-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 10px;
+  border: none;
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: left;
+  transition: background 0.15s ease;
+}
+
+.pw-group-header:hover {
+  background: var(--bg-subtle);
+}
+
+.pw-group-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pw-group-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.pw-group-count {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+}
+
+.pw-group-body {
+  padding: 7px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* ==================== v6.0: Neuroscience & Immune Signaling Branches ==================== */
+
+.organ-tab-neuro.active {
+  background: rgba(124, 58, 237, 0.12);
+  border-color: rgba(124, 58, 237, 0.4);
+  color: #6d28d9;
+}
+
+html[data-theme="dark"] .organ-tab-neuro.active {
+  background: rgba(167, 139, 250, 0.18);
+  border-color: rgba(167, 139, 250, 0.45);
+  color: #c4b5fd;
+}
+
+.neuro-branch-promo {
+  width: 100%;
+  text-align: left;
+  border: 1px solid rgba(124, 58, 237, 0.28);
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.08), rgba(14, 165, 233, 0.06));
+  border-radius: 10px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.neuro-branch-promo:hover {
+  border-color: rgba(124, 58, 237, 0.55);
+  transform: translateY(-1px);
+}
+
+.neuro-branch-promo-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #6d28d9;
+}
+
+html[data-theme="dark"] .neuro-branch-promo-title {
+  color: #c4b5fd;
+}
+
+.neuro-shell {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--bg-canvas);
+  padding: 16px 20px 28px;
+}
+
+.neuro-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.neuro-hero {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow-xs);
+}
+
+.neuro-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.neuro-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.neuro-tab.active {
+  background: #6d28d9;
+  border-color: #6d28d9;
+  color: #ffffff;
+}
+
+.neuro-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 12px;
+}
+
+.neuro-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 14px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: var(--shadow-xs);
+}
+
+.neuro-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.neuro-card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.neuro-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.neuro-cascade {
+  font-family: var(--font-mono-stack);
+  font-size: 11.2px;
+  line-height: 1.5;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-primary);
+}
+
+.neuro-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.neuro-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--brand-border);
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.imm-sig-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 12px;
+  padding: 4px 2px 16px;
+}
+
+@media (max-width: 768px) {
+  .neuro-shell {
+    padding: 10px 10px 24px;
+  }
+  .neuro-grid,
+  .imm-sig-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
