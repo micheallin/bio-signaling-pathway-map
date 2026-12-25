@@ -42,6 +42,7 @@ import { LegalModal, LegalTab } from "@/components/LegalModal";
 import { ImmunologyWorkbench } from "@/components/ImmunologyWorkbench";
 import { NeuroscienceWorkbench } from "@/components/NeuroscienceWorkbench";
 import { GuidedWalkthrough } from "@/components/GuidedWalkthrough";
+import { CstOverviewModal } from "@/components/CstOverviewModal";
 import { useLanguage } from "@/lib/i18n";
 
 type CenterMode = "cell" | "pathway" | "pool" | "immunology" | "neuroscience";
@@ -114,6 +115,7 @@ export default function HomePage() {
   const [activeTab, setActiveTab] = useState<InspectorTab>("gene");
   const [viewMode, setViewMode] = useState<CanvasViewMode>("simulation");
   const [walkthroughOpen, setWalkthroughOpen] = useState<boolean>(false);
+  const [cstOpen, setCstOpen] = useState<boolean>(false);
 
   const [experimentOverlay, setExperimentOverlay] =
     useState<ExperimentOverlayPayload | null>(null);
@@ -512,6 +514,7 @@ export default function HomePage() {
         }}
         onOpenLegal={() => handleOpenLegal("sources")}
         onOpenWalkthrough={() => setWalkthroughOpen((prev) => !prev)}
+        onOpenCstOverview={() => setCstOpen(true)}
         activePerturbationCount={Object.keys(perturbations).length}
         onResetPerturbations={handleResetPerturbations}
       />
@@ -627,6 +630,7 @@ export default function HomePage() {
                 setMobileTopOpen(false);
                 setMobileBottomOpen(true);
               }}
+              onOpenCstOverview={() => setCstOpen(true)}
             />
           )}
 
@@ -711,6 +715,14 @@ export default function HomePage() {
           setMobileTopOpen(false);
           setMobileBottomOpen(false);
         }}
+      />
+
+      <CstOverviewModal
+        open={cstOpen}
+        onClose={() => setCstOpen(false)}
+        activePathway={pathway}
+        simulation={simulation}
+        onSelectPathway={(pid) => handleOpenPathway(pid, "core")}
       />
     </div>
   );

@@ -24,6 +24,16 @@ interface InteractiveCellStageProps {
   selectedProteinSymbol: string | null;
 }
 
+type ReceptorShape =
+  | "tgfbr"
+  | "rtk"
+  | "cytokine"
+  | "gpcr"
+  | "pore"
+  | "death"
+  | "integrin"
+  | "wnt_7tm";
+
 interface ReceptorAnchor {
   pathwayId: string;
   angleDeg: number;
@@ -32,6 +42,7 @@ interface ReceptorAnchor {
   receptorText: string;
   color: string;
   ligand: string;
+  shape: ReceptorShape;
   proteinSymbols: string[];
 }
 
@@ -44,6 +55,7 @@ const RECEPTOR_ANCHORS: ReceptorAnchor[] = [
     receptorText: "TGFBR2 / 1",
     color: "#0d9488",
     ligand: "TGF-β1",
+    shape: "tgfbr",
     proteinSymbols: ["TGFBR2", "TGFBR1", "TGFBR3", "BAMBI", "SMURF2", "TRAF6", "SHC1"],
   },
   {
@@ -53,6 +65,7 @@ const RECEPTOR_ANCHORS: ReceptorAnchor[] = [
     receptorText: "EGFR (RTK)",
     color: "#c2410c",
     ligand: "EGF",
+    shape: "rtk",
     proteinSymbols: ["EGFR", "GRB2", "SOS1", "KRAS", "NF1"],
   },
   {
@@ -62,6 +75,7 @@ const RECEPTOR_ANCHORS: ReceptorAnchor[] = [
     receptorText: "INSR / PI3K",
     color: "#0f766e",
     ligand: "Insulin",
+    shape: "rtk",
     proteinSymbols: ["INSR", "IRS1", "PIK3CA", "PTEN"],
   },
   {
@@ -71,6 +85,7 @@ const RECEPTOR_ANCHORS: ReceptorAnchor[] = [
     receptorText: "IFNGR / JAK",
     color: "#2563eb",
     ligand: "IFN-γ",
+    shape: "cytokine",
     proteinSymbols: ["IFNGR1", "JAK1", "JAK2"],
   },
   {
@@ -80,6 +95,7 @@ const RECEPTOR_ANCHORS: ReceptorAnchor[] = [
     receptorText: "TNFR1 / TRAF2",
     color: "#d97706",
     ligand: "TNF-α",
+    shape: "death",
     proteinSymbols: ["TNFRSF1A", "TRAF2"],
   },
   {
@@ -89,6 +105,7 @@ const RECEPTOR_ANCHORS: ReceptorAnchor[] = [
     receptorText: "ADRB2 / Gαs",
     color: "#db2777",
     ligand: "Glucagon / Epinephrine",
+    shape: "gpcr",
     proteinSymbols: ["ADRB2", "GNAS", "ADCY6", "ARRB2"],
   },
   {
@@ -99,6 +116,7 @@ const RECEPTOR_ANCHORS: ReceptorAnchor[] = [
     receptorText: "ADIPOR1 / AMPK",
     color: "#16a34a",
     ligand: "Adiponectin / Low ATP",
+    shape: "pore",
     proteinSymbols: ["ADIPOR1", "STK11", "PRKAA1", "ULK1"],
   },
   {
@@ -109,6 +127,7 @@ const RECEPTOR_ANCHORS: ReceptorAnchor[] = [
     receptorText: "FAS / BAX",
     color: "#e11d48",
     ligand: "FasL / DNA Damage",
+    shape: "death",
     proteinSymbols: ["FAS", "CASP8", "TP53", "BAX", "BCL2"],
   },
   {
@@ -118,6 +137,7 @@ const RECEPTOR_ANCHORS: ReceptorAnchor[] = [
     receptorText: "ITGB1 / PTK2",
     color: "#ea580c",
     ligand: "Fibronectin",
+    shape: "integrin",
     proteinSymbols: ["ITGB1", "ITGAV", "PTK2", "SRC", "PXN"],
   },
   {
@@ -127,6 +147,7 @@ const RECEPTOR_ANCHORS: ReceptorAnchor[] = [
     receptorText: "NF2 / Merlin",
     color: "#059669",
     ligand: "FAT4 / Matrix Stiffness",
+    shape: "cytokine",
     proteinSymbols: ["NF2", "STK4", "LATS1", "YAP1"],
   },
   {
@@ -136,6 +157,7 @@ const RECEPTOR_ANCHORS: ReceptorAnchor[] = [
     receptorText: "PTCH1 ⊣ SMO",
     color: "#8b5cf6",
     ligand: "SHH",
+    shape: "pore",
     proteinSymbols: ["PTCH1", "SMO", "SUFU", "GLI1"],
   },
   {
@@ -145,11 +167,12 @@ const RECEPTOR_ANCHORS: ReceptorAnchor[] = [
     receptorText: "FZD1 / LRP6",
     color: "#0284c7",
     ligand: "Wnt3a",
+    shape: "wnt_7tm",
     proteinSymbols: ["FZD1", "LRP6"],
   },
 ];
 
-// Additional membrane/organelle pathways shown in the Membrane Expansion Drawer (all 14 accessible!)
+// Additional membrane/organelle pathways shown in the Membrane Expansion Drawer
 const EXTRA_MEMBRANE_GROUPS: ReceptorAnchor[] = [
   {
     pathwayId: "notch",
@@ -159,6 +182,7 @@ const EXTRA_MEMBRANE_GROUPS: ReceptorAnchor[] = [
     receptorText: "NOTCH1 / PSEN1",
     color: "#7c3aed",
     ligand: "DLL1",
+    shape: "cytokine",
     proteinSymbols: ["NOTCH1", "ADAM10", "PSEN1", "NUMB"],
   },
   {
@@ -169,9 +193,204 @@ const EXTRA_MEMBRANE_GROUPS: ReceptorAnchor[] = [
     receptorText: "BiP ⊣ IRE1α / PERK / ATF6",
     color: "#d97706",
     ligand: "Unfolded Proteins",
+    shape: "rtk",
     proteinSymbols: ["HSPA5", "ERN1", "EIF2AK3", "ATF6"],
   },
 ];
+
+/**
+ * NIH NIAID BioArt-inspired transmembrane receptor family glyphs:
+ * bold dark-ink outline (#1e293b), inner lumen/highlight shading, and distinct biological architecture per class.
+ */
+function BioArtReceptorGlyph({ shape, color }: { shape: ReceptorShape; color: string }) {
+  const ink = "#1e293b";
+  switch (shape) {
+    case "rtk":
+      // Classic RTK dimer (EGFR / INSR): flared extracellular Y-cup + stalk + twin kinase lobes
+      return (
+        <g>
+          {/* Left monomer */}
+          <path
+            d="M -13 -21 C -14 -13 -8 -10 -7 -5 L -7 14 C -11 16 -12 22 -7 24 C -2 24 -1 18 -3 14 L -3 -5 C -3 -11 -7 -15 -8 -21 Z"
+            fill={color}
+            stroke={ink}
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+          />
+          {/* Right monomer */}
+          <path
+            d="M 13 -21 C 14 -13 8 -10 7 -5 L 7 14 C 11 16 12 22 7 24 C 2 24 1 18 3 14 L 3 -5 C 3 -11 7 -15 8 -21 Z"
+            fill={color}
+            stroke={ink}
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+          />
+          {/* Specular highlight */}
+          <line x1="-5" y1="-4" x2="-5" y2="11" stroke="#ffffff" strokeWidth="1.2" opacity="0.55" strokeLinecap="round" />
+          <line x1="5" y1="-4" x2="5" y2="11" stroke="#ffffff" strokeWidth="1.2" opacity="0.55" strokeLinecap="round" />
+          {/* Docked growth factor ligand */}
+          <circle cx="0" cy="-21" r="5.5" fill="#fef3c7" stroke={ink} strokeWidth="1.5" />
+          <circle cx="-1.5" cy="-22.5" r="1.5" fill="#ffffff" opacity="0.8" />
+        </g>
+      );
+    case "tgfbr":
+      // TGFBR2 (tall) + TGFBR1 (GS-domain notched) heterodimer + butterfly TGF-β dimer
+      return (
+        <g>
+          <path
+            d="M -11 -18 C -11 -22 -4 -22 -4 -18 L -4 17 C -4 21 -11 21 -11 17 Z"
+            fill={color}
+            stroke={ink}
+            strokeWidth="1.6"
+          />
+          <path
+            d="M 3 -15 C 3 -19 10 -19 10 -15 L 10 19 C 10 23 3 23 3 19 Z"
+            fill="#14b8a6"
+            stroke={ink}
+            strokeWidth="1.6"
+          />
+          {/* GS-domain phospho badge */}
+          <circle cx="6.5" cy="14" r="3" fill="#fde047" stroke={ink} strokeWidth="1.1" />
+          {/* TGF-β butterfly dimer ligand */}
+          <ellipse cx="-4" cy="-24" rx="4.2" ry="3.2" fill="#ccfbf1" stroke={ink} strokeWidth="1.4" />
+          <ellipse cx="4" cy="-24" rx="4.2" ry="3.2" fill="#99f6e4" stroke={ink} strokeWidth="1.4" />
+        </g>
+      );
+    case "cytokine":
+      // Classic BioArt IFNAR I/II paired rods with bulbous heads (BIOART-000853 style)
+      return (
+        <g>
+          <path
+            d="M -9 -19 C -10 -24 -3 -24 -4 -19 L -4 19 C -4 22 -9 22 -9 19 Z"
+            fill={color}
+            stroke={ink}
+            strokeWidth="1.5"
+          />
+          <path
+            d="M 4 -19 C 3 -24 10 -24 9 -19 L 9 19 C 9 22 4 22 4 19 Z"
+            fill={color}
+            stroke={ink}
+            strokeWidth="1.5"
+            opacity="0.85"
+          />
+          {/* Intracellular JAK kinase beads */}
+          <circle cx="-8" cy="14" r="3.6" fill="#e0f2fe" stroke={ink} strokeWidth="1.2" />
+          <circle cx="8" cy="14" r="3.6" fill="#e0f2fe" stroke={ink} strokeWidth="1.2" />
+          {/* Cytokine dimer */}
+          <ellipse cx="0" cy="-25" rx="6.5" ry="4" fill="#dbeafe" stroke={ink} strokeWidth="1.4" />
+        </g>
+      );
+    case "gpcr":
+      // 7-Transmembrane serpentine GPCR barrel + intracellular Gαβγ trimer
+      return (
+        <g>
+          {[-12, -8, -4, 0, 4, 8, 12].map((hx, i) => (
+            <rect
+              key={i}
+              x={hx - 2.1}
+              y={i % 2 === 0 ? -15 : -13}
+              width="4.2"
+              height={i % 2 === 0 ? 29 : 26}
+              rx="2.1"
+              fill={color}
+              stroke={ink}
+              strokeWidth="1.2"
+            />
+          ))}
+          {/* Extracellular loops */}
+          <path d="M -12 -15 Q -6 -21 0 -15 Q 6 -21 12 -15" fill="none" stroke={ink} strokeWidth="1.5" />
+          {/* Intracellular G-protein trimer */}
+          <circle cx="-4" cy="19" r="4.5" fill="#fbcfe8" stroke={ink} strokeWidth="1.3" />
+          <circle cx="5" cy="19" r="3.5" fill="#f9a8d4" stroke={ink} strokeWidth="1.3" />
+          {/* Small-molecule/peptide ligand */}
+          <circle cx="0" cy="-22" r="4.5" fill="#fdf2f8" stroke={ink} strokeWidth="1.4" />
+        </g>
+      );
+    case "wnt_7tm":
+      // Frizzled 7-TM + LRP6 single-pass co-receptor
+      return (
+        <g>
+          {[-13, -9, -5, -1, 3].map((hx, i) => (
+            <rect
+              key={i}
+              x={hx - 1.9}
+              y="-14"
+              width="3.8"
+              height="28"
+              rx="1.9"
+              fill={color}
+              stroke={ink}
+              strokeWidth="1.2"
+            />
+          ))}
+          {/* LRP6 co-receptor stalk */}
+          <rect x="8.5" y="-19" width="5" height="36" rx="2.5" fill="#38bdf8" stroke={ink} strokeWidth="1.4" />
+          {/* Wnt3a lipid-modified ligand bridging FZD & LRP6 */}
+          <ellipse cx="2" cy="-22" rx="7.5" ry="4.5" fill="#bae6fd" stroke={ink} strokeWidth="1.4" />
+        </g>
+      );
+    case "pore":
+      // BioArt hourglass membrane pore / channel (BIOART-000888 / BIOART-000885 style!)
+      return (
+        <g>
+          {/* Central channel lumen */}
+          <rect x="-5" y="-15" width="10" height="30" rx="3" fill="#cbd5e1" stroke={ink} strokeWidth="1.3" />
+          {/* Left contoured wall */}
+          <path
+            d="M -13 -15 C -16 -10 -12 -4 -10 0 C -12 4 -16 10 -13 15 L -4 15 C -6 8 -6 -8 -4 -15 Z"
+            fill={color}
+            stroke={ink}
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+          />
+          {/* Right contoured wall */}
+          <path
+            d="M 13 -15 C 16 -10 12 -4 10 0 C 12 4 16 10 13 15 L 4 15 C 6 8 6 -8 4 -15 Z"
+            fill={color}
+            stroke={ink}
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+          />
+          {/* Highlight & ligand */}
+          <circle cx="0" cy="-22" r="5" fill="#dcfce7" stroke={ink} strokeWidth="1.4" />
+        </g>
+      );
+    case "death":
+      // Trimeric Death Receptor (TNFR1 / FAS) with intracellular Death Domain
+      return (
+        <g>
+          {[-9, 0, 9].map((dx, i) => (
+            <g key={i}>
+              <rect x={dx - 2.6} y="-17" width="5.2" height="32" rx="2.6" fill={color} stroke={ink} strokeWidth="1.4" />
+              <circle cx={dx} cy="17" r="3.2" fill="#fee2e2" stroke={ink} strokeWidth="1.2" />
+            </g>
+          ))}
+          {/* Trimeric TNF / FasL ligand */}
+          <polygon points="0,-29 -7,-20 7,-20" fill="#fef08a" stroke={ink} strokeWidth="1.4" strokeLinejoin="round" />
+        </g>
+      );
+    case "integrin":
+      // Integrin α/β bent heterodimer gripping extracellular Fibronectin fiber
+      return (
+        <g>
+          <path
+            d="M -11 -17 C -14 -24 -3 -25 -2 -17 L -3 17 C -3 21 -9 21 -9 17 Z"
+            fill={color}
+            stroke={ink}
+            strokeWidth="1.6"
+          />
+          <path
+            d="M 11 -17 C 14 -24 3 -25 2 -17 L 3 17 C 3 21 9 21 9 17 Z"
+            fill="#f59e0b"
+            stroke={ink}
+            strokeWidth="1.6"
+          />
+          {/* Extracellular ECM Fibronectin strand */}
+          <path d="M -16 -24 Q 0 -29 16 -24" fill="none" stroke="#92400e" strokeWidth="2.6" strokeLinecap="round" />
+        </g>
+      );
+  }
+}
 
 const ORGANELLE_META: Record<
   OrganelleId,
@@ -777,30 +996,9 @@ export function InteractiveCellStage({
                   onOpenPathway(r.pathwayId, "core");
                 }}
               >
-                {/* Transmembrane channel capsule */}
+                {/* Distinct BioArt-style transmembrane receptor family glyph */}
                 <g transform={`translate(${rx}, ${ry}) rotate(${r.angleDeg + 90})`}>
-                  <rect
-                    x="-11"
-                    y="-17"
-                    width="9"
-                    height="34"
-                    rx="4.5"
-                    fill={r.color}
-                    stroke="#ffffff"
-                    strokeWidth="1.6"
-                  />
-                  <rect
-                    x="2"
-                    y="-17"
-                    width="9"
-                    height="34"
-                    rx="4.5"
-                    fill={r.color}
-                    stroke="#ffffff"
-                    strokeWidth="1.6"
-                  />
-                  {/* Docked extracellular ligand bead */}
-                  <circle cx="0" cy="-24" r="6" fill="#ffffff" stroke={r.color} strokeWidth="2.4" />
+                  <BioArtReceptorGlyph shape={r.shape} color={r.color} />
                 </g>
 
                 {showLabels && (

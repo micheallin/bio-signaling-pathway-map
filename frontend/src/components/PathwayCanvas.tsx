@@ -34,6 +34,7 @@ interface PathwayCanvasProps {
   detailLevel: DetailLevel;
   onChangeDetailLevel: (level: DetailLevel) => void;
   onSelectNode: (nodeId: string) => void;
+  onOpenCstOverview?: () => void;
 }
 
 const COMPARTMENT_META: Record<
@@ -68,6 +69,7 @@ function CanvasInner({
   detailLevel,
   onChangeDetailLevel,
   onSelectNode,
+  onOpenCstOverview,
 }: PathwayCanvasProps) {
   const { locale, isEn, pick } = useLanguage();
   const { resolvedTheme } = useTheme();
@@ -316,6 +318,22 @@ function CanvasInner({
               {pick("實測 log2FC", "Obs log2FC")}
             </button>
           </div>
+
+          {onOpenCstOverview && (
+            <button
+              id="canvas-open-cst"
+              type="button"
+              className="btn btn-sm"
+              style={{ height: 30, fontSize: 11.5 }}
+              onClick={onOpenCstOverview}
+              title={pick(
+                "彈出 CST 風格整體訊息總覽或另開獨立視窗並排對照",
+                "Open CST-style Master Overview / Pop-Out window"
+              )}
+            >
+              <span>{pick("↗ CST 整體總覽 / 彈出對照", "↗ CST Poster / Pop-Out")}</span>
+            </button>
+          )}
         </div>
 
         <div className="legend-bar">
