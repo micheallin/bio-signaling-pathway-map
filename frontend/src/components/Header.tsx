@@ -190,21 +190,21 @@ export function Header({
           </span>
         </button>
 
-        {/* CST-Style Master Poster & Pop-Out Comparison */}
+        {/* Whole-Cell Overview Schematic & Pop-Out Comparison */}
         <button
           id="btn-open-cst"
           type="button"
           className="btn btn-sm hover-reveal-btn"
           onClick={onOpenCstOverview}
           title={pick(
-            "彈出 CST 風格全細胞整體訊息圖（支援另開獨立視窗與動態路線並排比對）",
-            "Open CST-Style Master Signaling Poster (supports Pop-Out window)"
+            "彈出全細胞路徑簡圖（支援另開獨立視窗與動態路線並排比對）",
+            "Open Whole-Cell Overview Schematic (supports Pop-Out window)"
           )}
         >
           <MapIcon size={13} />
           <span className="reveal-label-wrap">
-            <span className="reveal-short">{pick("總覽圖", "CST")}</span>
-            <span className="reveal-full">{pick("CST 整體總覽對照", "CST Master Map")}</span>
+            <span className="reveal-short">{pick("簡圖", "Map")}</span>
+            <span className="reveal-full">{pick("全景簡圖對照", "Overview Map")}</span>
           </span>
         </button>
 

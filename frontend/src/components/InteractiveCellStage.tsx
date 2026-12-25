@@ -691,17 +691,14 @@ export function InteractiveCellStage({
             }}
           />
 
-          {/* Cytoskeleton Filaments (Radiating Microtubules) */}
+          {/* BioArt Cytoskeleton Filaments & Orthogonal Centrosome Barrels */}
           <g
             id="organelle-cytoskeleton"
             className="cell-hit-part"
-            stroke={selectedOrganelle === "cytoskeleton" ? "#15803d" : "#6ea88b"}
-            strokeWidth={selectedOrganelle === "cytoskeleton" ? 2.6 : 1.5}
-            opacity={selectedOrganelle === "cytoskeleton" ? 0.95 : 0.55}
             onMouseEnter={() =>
               setHoverTip({
-                text: pick("細胞骨架 Cytoskeleton", "Cytoskeleton"),
-                sub: pick("RhoA → ROCK1 重組與 EMT", "RhoA → ROCK1 remodeling & EMT"),
+                text: pick("細胞骨架與中心體 Cytoskeleton", "Cytoskeleton & Centrosome"),
+                sub: pick("微管軌道 (Kinesin/Dynein) 與 RhoA/ROCK1 肌動蛋白重組", "Microtubule tracks & RhoA/ROCK1 actin remodeling"),
                 x: 515,
                 y: 170,
               })
@@ -712,26 +709,42 @@ export function InteractiveCellStage({
               onSelectOrganelle("cytoskeleton");
             }}
           >
-            <path d="M 465 186 Q 530 155 615 190" fill="none" />
-            <path d="M 465 186 Q 555 210 640 278" fill="none" />
-            <path d="M 465 186 Q 490 295 575 395" fill="none" />
-            <path d="M 465 186 Q 370 152 248 188" fill="none" />
-            <path d="M 465 186 Q 335 230 220 328" fill="none" />
-            <path d="M 465 186 Q 445 310 412 440" fill="none" />
-            {/* Centrosome pair */}
-            <rect x="454" y="176" width="10" height="20" rx="3" fill="#0ea5e9" stroke="none" />
-            <rect x="466" y="182" width="18" height="9" rx="3" fill="#0284c7" stroke="none" />
+            <g
+              stroke={selectedOrganelle === "cytoskeleton" ? "#15803d" : "#4d8b70"}
+              strokeWidth={selectedOrganelle === "cytoskeleton" ? 2.6 : 1.7}
+              opacity={selectedOrganelle === "cytoskeleton" ? 0.95 : 0.6}
+              strokeLinecap="round"
+            >
+              <path d="M 465 186 Q 530 155 615 190" fill="none" />
+              <path d="M 465 186 Q 555 210 640 278" fill="none" />
+              <path d="M 465 186 Q 490 295 575 395" fill="none" />
+              <path d="M 465 186 Q 370 152 248 188" fill="none" />
+              <path d="M 465 186 Q 335 230 220 328" fill="none" />
+              <path d="M 465 186 Q 445 310 412 440" fill="none" />
+            </g>
+            {/* BioArt Pericentriolar halo + orthogonal centriole barrels */}
+            <circle cx="466" cy="186" r="19" fill="#e0f2fe" opacity="0.55" />
+            <g filter="url(#orgDepth)">
+              {/* Vertical centriole barrel */}
+              <rect x="453" y="173" width="12" height="24" rx="3.5" fill="#38bdf8" stroke="#1e293b" strokeWidth="1.6" />
+              <line x1="457" y1="175" x2="457" y2="195" stroke="#0369a1" strokeWidth="1.2" />
+              <line x1="461" y1="175" x2="461" y2="195" stroke="#0369a1" strokeWidth="1.2" />
+              {/* Horizontal centriole barrel */}
+              <rect x="466" y="182" width="22" height="11" rx="3.5" fill="#0284c7" stroke="#1e293b" strokeWidth="1.6" />
+              <line x1="468" y1="186" x2="486" y2="186" stroke="#bae6fd" strokeWidth="1.2" />
+              <line x1="468" y1="190" x2="486" y2="190" stroke="#bae6fd" strokeWidth="1.2" />
+            </g>
           </g>
 
-          {/* Rough ER Folded Ribbons wrapping near Nucleus (Clickable ER Stress / UPR!) */}
+          {/* BioArt Rough ER Folded Cisternae wrapping Nucleus (Bold Dark Ink Outlines + Ribosomes) */}
           <g
             id="organelle-er"
             className="cell-hit-part"
-            opacity={selectedOrganelle === "er" ? 1 : 0.85}
+            filter="url(#orgDepth)"
             onMouseEnter={() =>
               setHoverTip({
-                text: pick("內質網 Endoplasmic Reticulum", "Endoplasmic Reticulum (ER)"),
-                sub: pick("ER Stress / UPR：BiP 釋放 IRE1α / PERK / ATF6", "ER Stress / UPR: BiP releases IRE1α / PERK / ATF6"),
+                text: pick("粗糙內質網 Rough ER", "Rough Endoplasmic Reticulum"),
+                sub: pick("蛋白質摺疊與 ER Stress / UPR (IRE1α / PERK / ATF6)", "Protein folding & ER Stress / UPR"),
                 x: 292,
                 y: 342,
               })
@@ -742,47 +755,70 @@ export function InteractiveCellStage({
               onSelectOrganelle("er");
             }}
           >
+            {/* Outer dark-ink outline layer for sculpted BioArt cisternal folds */}
             <path
-              d="M 275 232 C 252 260 255 315 282 350 C 304 378 345 385 376 376"
+              d="M 284 220 C 254 252 252 316 282 354 C 306 384 352 392 384 380"
+              fill="none"
+              stroke={selectedOrganelle === "er" ? "#1d4ed8" : "#1e293b"}
+              strokeWidth={selectedOrganelle === "er" ? "21" : "18.5"}
+              strokeLinecap="round"
+            />
+            <path
+              d="M 284 220 C 254 252 252 316 282 354 C 306 384 352 392 384 380"
               fill="none"
               stroke="url(#erRibbonGrad)"
-              strokeWidth={selectedOrganelle === "er" ? "15" : "13"}
+              strokeWidth="14.5"
               strokeLinecap="round"
-              filter="url(#orgDepth)"
             />
             <path
-              d="M 275 232 C 252 260 255 315 282 350 C 304 378 345 385 376 376"
+              d="M 284 220 C 254 252 252 316 282 354 C 306 384 352 392 384 380"
               fill="none"
-              stroke="#bfdbfe"
-              strokeWidth="4.5"
+              stroke="#dbeafe"
+              strokeWidth="5"
               strokeLinecap="round"
-              opacity="0.72"
+              opacity="0.8"
+            />
+            {/* Second concentric ER cisterna */}
+            <path
+              d="M 262 246 C 234 282 238 338 270 374 C 296 402 344 410 374 402"
+              fill="none"
+              stroke={selectedOrganelle === "er" ? "#1d4ed8" : "#1e293b"}
+              strokeWidth={selectedOrganelle === "er" ? "16.5" : "14.5"}
+              strokeLinecap="round"
             />
             <path
-              d="M 258 250 C 236 284 242 332 272 366 C 296 392 338 400 368 394"
+              d="M 262 246 C 234 282 238 338 270 374 C 296 402 344 410 374 402"
               fill="none"
-              stroke="url(#erRibbonGrad)"
-              strokeWidth={selectedOrganelle === "er" ? "12" : "10"}
+              stroke="#60a5fa"
+              strokeWidth="10.5"
               strokeLinecap="round"
             />
-            {/* Rough ER Ribosomes */}
+            <path
+              d="M 262 246 C 234 282 238 338 270 374 C 296 402 344 410 374 402"
+              fill="none"
+              stroke="#eff6ff"
+              strokeWidth="3.2"
+              strokeLinecap="round"
+              opacity="0.7"
+            />
+            {/* Distinct BioArt Ribosome beads studded along outer ER rims */}
             {[
-              [265, 244], [254, 272], [256, 304], [268, 336], [292, 366], [326, 382], [358, 382],
-              [246, 268], [242, 302], [254, 344], [282, 378], [320, 396],
+              [274, 224], [262, 246], [254, 274], [254, 304], [264, 334], [282, 360], [312, 378], [346, 386], [376, 382],
+              [250, 260], [238, 290], [238, 322], [252, 354], [276, 382], [310, 400], [348, 406],
             ].map(([rx, ry], i) => (
-              <circle key={i} cx={rx} cy={ry} r="2.1" fill="#1e3a8a" stroke="#dbeafe" strokeWidth="0.6" />
+              <circle key={i} cx={rx} cy={ry} r="2.7" fill="#1e3a8a" stroke="#1e293b" strokeWidth="0.9" />
             ))}
           </g>
 
-          {/* Golgi / Endosomes & Vesicles (SARA / Receptor Trafficking) */}
+          {/* BioArt Golgi Apparatus + Multi-Vesicular Body (MVB / Exosome) & Lysosome */}
           <g
             id="organelle-endosome"
             className="cell-hit-part"
             filter="url(#orgDepth)"
             onMouseEnter={() =>
               setHoverTip({
-                text: pick("內體與囊泡 Endosome", "Endosomes & Vesicles"),
-                sub: pick("SARA (ZFYVE9) 遞送 SMAD2/3", "SARA (ZFYVE9) delivers SMAD2/3"),
+                text: pick("高基氏體、內體與溶酶體", "Golgi, Endosomes & Lysosome"),
+                sub: pick("Rab5/7/11 囊泡運輸、外泌體 CD63 與 LAMP1 溶酶體", "Rab5/7/11 trafficking, CD63+ exosomes & LAMP1 lysosome"),
                 x: 545,
                 y: 270,
               })
@@ -793,24 +829,45 @@ export function InteractiveCellStage({
               onSelectOrganelle("endosome");
             }}
           >
-            <g transform="translate(505, 224)">
-              <path d="M 8 10 Q 34 2 58 14" stroke="url(#golgiGrad)" strokeWidth="11" strokeLinecap="round" fill="none" />
-              <path d="M 11 8 Q 34 2 54 12" stroke="#fbcfe8" strokeWidth="2.2" strokeLinecap="round" fill="none" opacity="0.7" />
-              <path d="M 2 26 Q 34 18 64 30" stroke="url(#golgiGrad)" strokeWidth="11" strokeLinecap="round" fill="none" />
-              <path d="M 6 24 Q 34 18 60 28" stroke="#fbcfe8" strokeWidth="2" strokeLinecap="round" fill="none" opacity="0.65" />
-              <path d="M 6 42 Q 34 36 60 46" stroke="url(#golgiGrad)" strokeWidth="10" strokeLinecap="round" fill="none" />
-              <path d="M 14 58 Q 34 54 54 62" stroke="#f472b6" strokeWidth="9" strokeLinecap="round" fill="none" />
-              <circle cx="72" cy="14" r="7" fill="url(#golgiGrad)" stroke="#ffffff" strokeWidth="1.5" />
-              <circle cx="70" cy="12" r="2" fill="#ffffff" opacity="0.65" />
-              <circle cx="76" cy="36" r="5.5" fill="#fbcfe8" stroke="#db2777" strokeWidth="1.2" />
-              <circle cx="-6" cy="46" r="6" fill="url(#golgiGrad)" stroke="#ffffff" strokeWidth="1.5" />
+            <g transform="translate(502, 218)">
+              {/* Cis-to-Trans Golgi stacked cisternae with bold BioArt dark outlines */}
+              {[
+                { d: "M 10 10 Q 38 0 64 13", w: 12.5, fill: "#ec4899" },
+                { d: "M 3 26 Q 38 16 70 29", w: 13, fill: "#f472b6" },
+                { d: "M 6 42 Q 38 33 66 46", w: 12, fill: "#ec4899" },
+                { d: "M 15 57 Q 38 51 58 60", w: 10.5, fill: "#f9a8d4" },
+              ].map((s, idx) => (
+                <g key={idx}>
+                  <path d={s.d} stroke="#1e293b" strokeWidth={s.w + 3.2} strokeLinecap="round" fill="none" />
+                  <path d={s.d} stroke={s.fill} strokeWidth={s.w} strokeLinecap="round" fill="none" />
+                  <path d={s.d} stroke="#fdf2f8" strokeWidth="2.4" strokeLinecap="round" fill="none" opacity="0.65" />
+                </g>
+              ))}
+              {/* Budding secretory vesicles */}
+              <circle cx="78" cy="14" r="6.5" fill="#f472b6" stroke="#1e293b" strokeWidth="1.6" />
+              <circle cx="76" cy="12" r="1.8" fill="#ffffff" opacity="0.7" />
+              <circle cx="82" cy="36" r="5" fill="#fbcfe8" stroke="#1e293b" strokeWidth="1.4" />
+              {/* Multi-Vesicular Body (MVB with inner exosome ILVs) */}
+              <g transform="translate(5, 76)">
+                <circle cx="0" cy="0" r="13" fill="#fde68a" stroke="#1e293b" strokeWidth="1.8" />
+                <circle cx="-4" cy="-3" r="3" fill="#f59e0b" stroke="#1e293b" strokeWidth="1" />
+                <circle cx="4" cy="-2" r="2.8" fill="#fbbf24" stroke="#1e293b" strokeWidth="1" />
+                <circle cx="0" cy="4.5" r="3" fill="#f59e0b" stroke="#1e293b" strokeWidth="1" />
+              </g>
+              {/* Acidic Lysosome (LAMP1+) */}
+              <g transform="translate(46, 82)">
+                <circle cx="0" cy="0" r="11" fill="#fb7185" stroke="#1e293b" strokeWidth="1.8" />
+                <circle cx="-3" cy="-3" r="2.5" fill="#fff1f2" opacity="0.7" />
+                <circle cx="3" cy="3" r="1.8" fill="#9f1239" />
+                <circle cx="-3" cy="4" r="1.5" fill="#9f1239" />
+              </g>
               {selectedOrganelle === "endosome" && (
-                <ellipse cx="36" cy="36" rx="52" ry="44" fill="none" stroke="#db2777" strokeWidth="2.5" strokeDasharray="5 4" />
+                <ellipse cx="38" cy="48" rx="58" ry="54" fill="none" stroke="#db2777" strokeWidth="2.5" strokeDasharray="5 4" />
               )}
             </g>
           </g>
 
-          {/* Mitochondria (x3 organic bean cross-sections with BioArt cristae — BCL2 survival) */}
+          {/* BioArt Mitochondria (x3 bold-ink cutaway beans with sculpted cristae & matrix granules) */}
           <g
             id="organelle-mitochondria"
             className="cell-hit-part"
@@ -818,7 +875,7 @@ export function InteractiveCellStage({
             onMouseEnter={() =>
               setHoverTip({
                 text: pick("粒線體 Mitochondria", "Mitochondria"),
-                sub: pick("ATP 供能與 BCL2 抗凋亡守門", "ATP production & BCL2/BAX apoptosis gate"),
+                sub: pick("ATP 供能、BCL2/BAX 凋亡開關與鐵死亡代謝中心", "ATP bioenergetics, BCL2/BAX apoptosis & ferroptosis"),
                 x: 565,
                 y: 365,
               })
@@ -830,34 +887,51 @@ export function InteractiveCellStage({
             }}
           >
             {[
-              { x: 425, y: 128, rot: 12 },
-              { x: 582, y: 342, rot: -32 },
-              { x: 256, y: 378, rot: 38 },
+              { x: 422, y: 128, rot: 12 },
+              { x: 586, y: 356, rot: -30 },
+              { x: 256, y: 382, rot: 36 },
             ].map((m, idx) => (
               <g key={idx} transform={`translate(${m.x}, ${m.y}) rotate(${m.rot})`}>
-                <rect x="-35" y="-17.5" width="70" height="35" rx="17.5" fill="url(#mitoGrad)" stroke="#9a3412" strokeWidth={selectedOrganelle === "mitochondria" ? 2.8 : 1.4} />
-                <rect x="-28" y="-12" width="56" height="24" rx="12" fill="#ffedd5" />
+                {/* Outer membrane with BioArt dark ink border */}
+                <rect
+                  x="-36"
+                  y="-18"
+                  width="72"
+                  height="36"
+                  rx="18"
+                  fill="url(#mitoGrad)"
+                  stroke={selectedOrganelle === "mitochondria" ? "#b91c1c" : "#1e293b"}
+                  strokeWidth={selectedOrganelle === "mitochondria" ? 3 : 2}
+                />
+                {/* Intermembrane space + sculpted inner cristae folds */}
+                <rect x="-30" y="-12.5" width="60" height="25" rx="12.5" fill="#fed7aa" stroke="#9a3412" strokeWidth="1.2" />
                 <path
-                  d="M -22 0 Q -16 -9 -11 0 Q -6 9 -1 0 Q 4 -9 9 0 Q 14 9 20 0"
+                  d="M -25 0 C -25 -8 -18 -9 -16 -3 C -14 3 -12 8 -9 8 C -6 8 -5 -7 -2 -7 C 1 -7 2 8 6 8 C 9 8 11 -7 14 -7 C 17 -7 18 4 21 4 C 24 4 25 -2 25 0"
                   fill="none"
                   stroke="#c2410c"
-                  strokeWidth="2.5"
+                  strokeWidth="3"
                   strokeLinecap="round"
+                  strokeLinejoin="round"
                 />
-                {/* BioArt glossy top highlight */}
-                <path d="M -22 -13.5 Q 0 -16 22 -13.5" fill="none" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" opacity="0.55" />
+                {/* Matrix granules / mtDNA dots */}
+                <circle cx="-12" cy="-5" r="1.4" fill="#9a3412" />
+                <circle cx="4" cy="-3" r="1.4" fill="#9a3412" />
+                <circle cx="16" cy="5" r="1.4" fill="#9a3412" />
+                {/* Specular sheen */}
+                <path d="M -22 -14 Q 0 -16.5 22 -14" fill="none" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" opacity="0.6" />
               </g>
             ))}
           </g>
 
-          {/* Nucleus & Nucleolus (Central Transcription Hub) */}
+          {/* BioArt Nucleus: Double Envelope + 12 Nuclear Pore Complexes + Chromatin + Nucleolus */}
           <g
             id="organelle-nucleus"
             className="cell-hit-part"
+            filter="url(#orgDepth)"
             onMouseEnter={() =>
               setHoverTip({
                 text: pick("細胞核 Nucleus", "Nucleus"),
-                sub: pick("轉錄因子入核開啟目標基因", "Transcription factors activate target genes"),
+                sub: pick("核孔複合體 (NPC)、染色質表觀遺傳與轉錄調控中心", "Nuclear pores (NPC), chromatin epigenetics & transcription"),
                 x: 370,
                 y: 295,
               })
@@ -868,27 +942,52 @@ export function InteractiveCellStage({
               onSelectOrganelle("nucleus");
             }}
           >
+            {/* Outer nuclear membrane */}
             <circle
               cx="372"
               cy="296"
-              r="78"
-              fill="url(#nucleusFill)"
-              stroke={selectedOrganelle === "nucleus" ? "#4338ca" : "#6d59c9"}
-              strokeWidth={selectedOrganelle === "nucleus" ? 4.5 : 3}
-              strokeDasharray="10 5"
+              r="80"
+              fill="#7c3aed"
+              stroke={selectedOrganelle === "nucleus" ? "#312e81" : "#1e293b"}
+              strokeWidth={selectedOrganelle === "nucleus" ? 3.5 : 2.2}
             />
+            {/* Inner nucleoplasm */}
+            <circle cx="372" cy="296" r="73" fill="url(#nucleusFill)" stroke="#4c1d95" strokeWidth="1.3" />
+            {/* Heterochromatin inner rim patches */}
+            <ellipse cx="332" cy="252" rx="18" ry="8" transform="rotate(-38 332 252)" fill="#7c3aed" opacity="0.22" />
+            <ellipse cx="420" cy="264" rx="16" ry="7" transform="rotate(42 420 264)" fill="#7c3aed" opacity="0.22" />
+            <ellipse cx="326" cy="336" rx="18" ry="8" transform="rotate(36 326 336)" fill="#7c3aed" opacity="0.2" />
+            {/* 12 Nuclear Pore Complexes (NPCs) evenly spaced around nuclear envelope */}
+            {Array.from({ length: 12 }).map((_, i) => {
+              const a = (i * 30 * Math.PI) / 180;
+              const px = 372 + Math.cos(a) * 76.5;
+              const py = 296 + Math.sin(a) * 76.5;
+              return (
+                <circle
+                  key={i}
+                  cx={px}
+                  cy={py}
+                  r="4.2"
+                  fill="#ede9fe"
+                  stroke="#1e293b"
+                  strokeWidth="1.4"
+                />
+              );
+            })}
             {/* Chromatin threads */}
             <path
               d="M 326 276 C 344 248 394 248 416 272 C 434 294 416 336 382 344 C 348 352 322 326 334 302 C 346 280 392 284 402 310"
               fill="none"
-              stroke="#5b3ea8"
-              strokeWidth="3.2"
+              stroke="#4c1d95"
+              strokeWidth="2.8"
               strokeLinecap="round"
               opacity="0.55"
             />
-            <circle cx="364" cy="292" r="24" fill="url(#nucleolusFill)" />
+            {/* BioArt Nucleolus with dark outline & specular shine */}
+            <circle cx="364" cy="292" r="24" fill="url(#nucleolusFill)" stroke="#1e293b" strokeWidth="1.8" />
+            <circle cx="356" cy="283" r="6" fill="#ffffff" opacity="0.28" />
             {showLabels && (
-              <text x="372" y="346" textAnchor="middle" fontSize="12" fontWeight="700" fill="#31206b">
+              <text x="372" y="352" textAnchor="middle" fontSize="11.5" fontWeight="800" fill="#1e1b4b">
                 {pick("細胞核 Nucleus", "Nucleus")}
               </text>
             )}

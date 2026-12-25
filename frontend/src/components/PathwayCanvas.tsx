@@ -327,11 +327,11 @@ function CanvasInner({
               style={{ height: 30, fontSize: 11.5 }}
               onClick={onOpenCstOverview}
               title={pick(
-                "彈出 CST 風格整體訊息總覽或另開獨立視窗並排對照",
-                "Open CST-style Master Overview / Pop-Out window"
+                "彈出全細胞與單一路徑簡圖，或另開獨立視窗並排對照",
+                "Open Whole-Cell / Pathway Schematic or Pop-Out window"
               )}
             >
-              <span>{pick("↗ CST 整體總覽 / 彈出對照", "↗ CST Poster / Pop-Out")}</span>
+              <span>{pick("↗ 路徑簡圖 / 彈出對照", "↗ Schematic / Pop-Out")}</span>
             </button>
           )}
         </div>

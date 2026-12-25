@@ -131,11 +131,11 @@ export function CstOverviewModal({
     const svgMarkup = new XMLSerializer().serializeToString(svgEl);
     const title =
       tab === "master"
-        ? "SignalingMap — Whole-Cell CST-Style Overview Poster (32 Pathways)"
-        : `SignalingMap — ${activePathway.nameEn} (CST Schematic)`;
+        ? "SignalingMap — 全細胞訊息傳遞簡圖總覽 (32 Pathways Overview)"
+        : `SignalingMap — ${activePathway.nameZh} (${activePathway.nameEn}) 路徑簡圖`;
     const win = window.open(
       "",
-      "SignalingMapCSTPoster",
+      "SignalingMapSchematic",
       "width=1280,height=860,resizable=yes,scrollbars=yes"
     );
     if (!win) return;
@@ -171,7 +171,7 @@ export function CstOverviewModal({
       className="legal-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label={pick("CST 風格整體訊息總覽對照視窗", "CST-Style Master Signaling Overview")}
+      aria-label={pick("全細胞路徑簡圖對照視窗", "Signaling Pathway Overview Schematic")}
       onClick={onClose}
     >
       <div
@@ -183,12 +183,12 @@ export function CstOverviewModal({
             <MapIcon size={18} style={{ color: "var(--brand)" }} />
             <div>
               <h2 style={{ fontSize: 15.5, fontWeight: 800, color: "var(--ink-primary)", margin: 0 }}>
-                {pick("CST 風格整體訊息圖總覽 × 動態路線對照視窗", "CST-Style Master Overview × Live Route Comparator")}
+                {pick("全細胞路徑簡圖 × 動態調控對照視窗", "Overview Schematic × Live Route Comparator")}
               </h2>
               <p style={{ fontSize: 11.5, color: "var(--ink-secondary)", margin: 0 }}>
                 {pick(
                   "先鳥瞰全細胞 32 條路徑關係（點擊任一區塊即切入動態模擬），或點「另開獨立視窗」並排對照！",
-                  "Bird's-eye overview of all 32 pathways (click any block to simulate), or Pop-Out into a separate window to compare side-by-side."
+                  "Bird's-eye schematic of all 32 pathways (click any block to simulate), or Pop-Out into a separate window to compare side-by-side."
                 )}
               </p>
             </div>
@@ -244,7 +244,7 @@ export function CstOverviewModal({
             onClick={() => setTab("master")}
           >
             <Maximize2 size={13} />
-            <span>{pick("全細胞 CST 風格總覽海報 (32 路徑)", "Whole-Cell CST Poster (32 Pathways)")}</span>
+            <span>{pick("全細胞全景簡圖 (32 路徑)", "Whole-Cell Overview Map (32 Pathways)")}</span>
           </button>
           <button
             id="cst-tab-current"
@@ -255,7 +255,7 @@ export function CstOverviewModal({
             <Layers size={13} />
             <span>
               {pick(
-                `當前路徑靜態總覽：${activePathway.shortName}`,
+                `當前路徑靜態簡圖：${activePathway.shortName}`,
                 `Current Pathway Schematic: ${activePathway.shortNameEn ?? activePathway.shortName}`
               )}
             </span>
