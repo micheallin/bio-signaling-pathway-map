@@ -4866,5 +4866,32 @@ html[data-theme="dark"] .neuro-branch-promo-title {
   background: var(--bg-canvas);
 }
 
+/* ==================== v6.4: Textbook-Style Pathway Schematic View ==================== */
+
+.schematic-stage {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-canvas);
+}
+
+.schematic-hud-bar {
+  position: relative !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  z-index: 5;
+}
+
+.schematic-scroll-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px 18px 28px;
+}
+
+
 
 

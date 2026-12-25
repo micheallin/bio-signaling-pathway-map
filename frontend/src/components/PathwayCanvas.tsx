@@ -35,6 +35,7 @@ interface PathwayCanvasProps {
   onChangeDetailLevel: (level: DetailLevel) => void;
   onSelectNode: (nodeId: string) => void;
   onOpenCstOverview?: () => void;
+  onSwitchToSchematic?: () => void;
 }
 
 const COMPARTMENT_META: Record<
@@ -70,6 +71,7 @@ function CanvasInner({
   onChangeDetailLevel,
   onSelectNode,
   onOpenCstOverview,
+  onSwitchToSchematic,
 }: PathwayCanvasProps) {
   const { locale, isEn, pick } = useLanguage();
   const { resolvedTheme } = useTheme();
@@ -246,6 +248,26 @@ function CanvasInner({
     >
       <div className="canvas-hud-top">
         <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+          {onSwitchToSchematic && (
+            <div className="hud-pill-group" role="tablist">
+              <button
+                id="canvas-switch-schematic"
+                type="button"
+                className="mode-btn"
+                onClick={onSwitchToSchematic}
+                title={pick("切換回乾淨的教科書級路徑簡圖（可另開獨立視窗對照）", "Switch back to clean Pathway Schematic")}
+              >
+                {pick("路徑簡圖", "Schematic")}
+              </button>
+              <button
+                type="button"
+                className="mode-btn active"
+              >
+                {pick("詳細動態調控", "Interactive Sim")}
+              </button>
+            </div>
+          )}
+
           {pathway.hasExtended && (
             <div
               className="hud-pill-group"

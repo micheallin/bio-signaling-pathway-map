@@ -37,6 +37,7 @@ import {
 } from "@/components/InteractiveCellStage";
 import { ProteinPoolExplorer } from "@/components/ProteinPoolExplorer";
 import { PathwayCanvas } from "@/components/PathwayCanvas";
+import { PathwaySchematicView } from "@/components/PathwaySchematicView";
 import { InspectorPanel, InspectorTab } from "@/components/InspectorPanel";
 import { LegalModal, LegalTab } from "@/components/LegalModal";
 import { ImmunologyWorkbench } from "@/components/ImmunologyWorkbench";
@@ -116,6 +117,9 @@ export default function HomePage() {
   const [viewMode, setViewMode] = useState<CanvasViewMode>("simulation");
   const [walkthroughOpen, setWalkthroughOpen] = useState<boolean>(false);
   const [cstOpen, setCstOpen] = useState<boolean>(false);
+  const [pathwayDisplayMode, setPathwayDisplayMode] = useState<
+    "schematic" | "interactive"
+  >("schematic");
 
   const [experimentOverlay, setExperimentOverlay] =
     useState<ExperimentOverlayPayload | null>(null);
@@ -272,6 +276,7 @@ export default function HomePage() {
     const extracted = extractPathwaySubgraph(pid, detail);
     setQuery({ kind: "pathway", pathwayId: pid, detailLevel: detail });
     setCenterMode("pathway");
+    setPathwayDisplayMode("schematic");
     const defaultPreset = extracted.presets[0];
     setPerturbations(defaultPreset ? { ...defaultPreset.perturbations } : {});
     setActivePresetId(defaultPreset?.id ?? null);
@@ -292,6 +297,7 @@ export default function HomePage() {
     const clean = symbol.trim().toUpperCase();
     setQuery({ kind: "protein", symbol: clean, detailLevel: "full" });
     setCenterMode("pathway");
+    setPathwayDisplayMode("interactive");
     setPerturbations({ [clean]: 1.8 });
     setActivePresetId(`${clean.toLowerCase()}_oe`);
     setSelectedNodeId(clean);
@@ -614,7 +620,25 @@ export default function HomePage() {
             />
           )}
 
-          {centerMode === "pathway" && (
+          {centerMode === "pathway" && pathwayDisplayMode === "schematic" && (
+            <PathwaySchematicView
+              pathway={pathway}
+              simulation={simulation}
+              selectedNodeId={selectedNode?.id ?? null}
+              detailLevel={query.detailLevel}
+              onChangeDetailLevel={handleChangeDetailLevel}
+              onSelectNode={(nid) => {
+                setSelectedNodeId(nid);
+                setActiveTab("gene");
+                setMobileTopOpen(false);
+                setMobileBottomOpen(true);
+              }}
+              onSwitchToInteractive={() => setPathwayDisplayMode("interactive")}
+              onOpenWholeCellMap={() => setCstOpen(true)}
+            />
+          )}
+
+          {centerMode === "pathway" && pathwayDisplayMode === "interactive" && (
             <PathwayCanvas
               pathway={pathway}
               simulation={simulation}
@@ -631,6 +655,7 @@ export default function HomePage() {
                 setMobileBottomOpen(true);
               }}
               onOpenCstOverview={() => setCstOpen(true)}
+              onSwitchToSchematic={() => setPathwayDisplayMode("schematic")}
             />
           )}
 
