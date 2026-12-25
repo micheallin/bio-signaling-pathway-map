@@ -4243,9 +4243,53 @@ html[data-theme="dark"] .compartment-tag {
 html[data-theme="dark"] .legend-bar,
 html[data-theme="dark"] .hud-pill-group,
 html[data-theme="dark"] .imm-footer-bar,
-html[data-theme="dark"] .cell-hud-bar {
-  background: rgba(19, 28, 38, 0.94);
+html[data-theme="dark"] .cell-hud-bar,
+html[data-theme="dark"] .imm-stage-toolbar,
+html[data-theme="dark"] .imm-scenario-compact,
+html[data-theme="dark"] .imm-scenario-banner,
+html[data-theme="dark"] .imm-atlas-header,
+html[data-theme="dark"] .imm-atlas-card,
+html[data-theme="dark"] .imm-therapy-card,
+html[data-theme="dark"] .imm-therapy-summary-card,
+html[data-theme="dark"] .imm-matrix-card,
+html[data-theme="dark"] .imm-diag-header,
+html[data-theme="dark"] .pdl1-section-card {
+  background: var(--bg-surface) !important;
+  border-color: var(--border-subtle) !important;
+  color: var(--ink-primary) !important;
+}
+
+html[data-theme="dark"] .imm-step-chip {
+  background: var(--bg-subtle) !important;
+  border-color: var(--border-strong) !important;
+  color: var(--ink-primary) !important;
+}
+
+html[data-theme="dark"] .imm-scenario-compact-title,
+html[data-theme="dark"] .imm-scenario-summary,
+html[data-theme="dark"] .imm-atlas-title,
+html[data-theme="dark"] .imm-atlas-sub,
+html[data-theme="dark"] .imm-atlas-card-name,
+html[data-theme="dark"] .imm-atlas-desc,
+html[data-theme="dark"] .imm-view-tab {
+  color: var(--ink-primary);
+}
+
+html[data-theme="dark"] .imm-view-tab:not(.active) {
+  background: var(--bg-inset);
   border-color: var(--border-subtle);
+  color: var(--ink-secondary);
+}
+
+html[data-theme="dark"] .imm-atlas-analogy,
+html[data-theme="dark"] .imm-analogy-box,
+html[data-theme="dark"] .imm-procon-box,
+html[data-theme="dark"] .imm-procon-box.con,
+html[data-theme="dark"] .imm-procon-box.pro,
+html[data-theme="dark"] .imm-therapy-box {
+  background: var(--bg-subtle) !important;
+  border-color: var(--border-strong) !important;
+  color: var(--ink-primary) !important;
 }
 
 html[data-theme="dark"] .imm-svg-card,

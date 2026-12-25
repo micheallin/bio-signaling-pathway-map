@@ -3,6 +3,11 @@
 import React, { useState } from "react";
 import { ArrowLeft, ArrowRight, Brain, Microscope, ShieldAlert, Zap } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
+import {
+  NeuroCellsDiagram,
+  NeuroDiseaseDiagram,
+  SynapseLtpDiagram,
+} from "./NeuroscienceDiagrams";
 
 interface NeuroscienceWorkbenchProps {
   onBackToCell: () => void;
@@ -228,77 +233,85 @@ export function NeuroscienceWorkbench({
         </nav>
 
         {tab === "synapse" && (
-          <div className="neuro-grid">
-            {SYNAPSE_CARDS.map((card) => (
-              <article key={card.id} className="neuro-card">
-                <div className="neuro-card-head">
-                  <div className="neuro-card-title">{pick(card.titleZh, card.titleEn)}</div>
-                  <span
-                    className="neuro-badge"
-                    style={{ background: `${card.color}1c`, color: card.color }}
-                  >
-                    {pick(card.badgeZh, card.badgeEn)}
-                  </span>
-                </div>
-                <div className="neuro-cascade">{card.cascade}</div>
-                <p style={{ fontSize: 12.5, color: "var(--ink-secondary)", lineHeight: 1.55 }}>
-                  {pick(card.summaryZh, card.summaryEn)}
-                </p>
-                <div className="neuro-link-row">
-                  {card.links.map((lk) => (
-                    <button
-                      key={lk.id}
-                      type="button"
-                      className="neuro-link-btn"
-                      onClick={() => onOpenPathway(lk.id)}
+          <>
+            <SynapseLtpDiagram onOpenPathway={onOpenPathway} />
+            <div className="neuro-grid">
+              {SYNAPSE_CARDS.map((card) => (
+                <article key={card.id} className="neuro-card">
+                  <div className="neuro-card-head">
+                    <div className="neuro-card-title">{pick(card.titleZh, card.titleEn)}</div>
+                    <span
+                      className="neuro-badge"
+                      style={{ background: `${card.color}1c`, color: card.color }}
                     >
-                      <span>{pick(lk.zh, lk.en)}</span>
-                      <ArrowRight size={11} />
-                    </button>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
+                      {pick(card.badgeZh, card.badgeEn)}
+                    </span>
+                  </div>
+                  <div className="neuro-cascade">{card.cascade}</div>
+                  <p style={{ fontSize: 12.5, color: "var(--ink-secondary)", lineHeight: 1.55 }}>
+                    {pick(card.summaryZh, card.summaryEn)}
+                  </p>
+                  <div className="neuro-link-row">
+                    {card.links.map((lk) => (
+                      <button
+                        key={lk.id}
+                        type="button"
+                        className="neuro-link-btn"
+                        onClick={() => onOpenPathway(lk.id)}
+                      >
+                        <span>{pick(lk.zh, lk.en)}</span>
+                        <ArrowRight size={11} />
+                      </button>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </>
         )}
 
         {tab === "disease" && (
-          <div className="neuro-grid">
-            {DISEASE_CARDS.map((card) => (
-              <article key={card.id} className="neuro-card">
-                <div className="neuro-card-head">
-                  <div className="neuro-card-title">{pick(card.titleZh, card.titleEn)}</div>
-                  <span
-                    className="neuro-badge"
-                    style={{ background: `${card.color}1c`, color: card.color }}
-                  >
-                    {pick(card.badgeZh, card.badgeEn)}
-                  </span>
-                </div>
-                <div className="neuro-cascade">{card.cascade}</div>
-                <p style={{ fontSize: 12.5, color: "var(--ink-secondary)", lineHeight: 1.55 }}>
-                  {pick(card.summaryZh, card.summaryEn)}
-                </p>
-                <div className="neuro-link-row">
-                  {card.links.map((lk) => (
-                    <button
-                      key={lk.id}
-                      type="button"
-                      className="neuro-link-btn"
-                      onClick={() => onOpenPathway(lk.id)}
+          <>
+            <NeuroDiseaseDiagram onOpenPathway={onOpenPathway} />
+            <div className="neuro-grid">
+              {DISEASE_CARDS.map((card) => (
+                <article key={card.id} className="neuro-card">
+                  <div className="neuro-card-head">
+                    <div className="neuro-card-title">{pick(card.titleZh, card.titleEn)}</div>
+                    <span
+                      className="neuro-badge"
+                      style={{ background: `${card.color}1c`, color: card.color }}
                     >
-                      <span>{pick(lk.zh, lk.en)}</span>
-                      <ArrowRight size={11} />
-                    </button>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
+                      {pick(card.badgeZh, card.badgeEn)}
+                    </span>
+                  </div>
+                  <div className="neuro-cascade">{card.cascade}</div>
+                  <p style={{ fontSize: 12.5, color: "var(--ink-secondary)", lineHeight: 1.55 }}>
+                    {pick(card.summaryZh, card.summaryEn)}
+                  </p>
+                  <div className="neuro-link-row">
+                    {card.links.map((lk) => (
+                      <button
+                        key={lk.id}
+                        type="button"
+                        className="neuro-link-btn"
+                        onClick={() => onOpenPathway(lk.id)}
+                      >
+                        <span>{pick(lk.zh, lk.en)}</span>
+                        <ArrowRight size={11} />
+                      </button>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </>
         )}
 
         {tab === "markers" && (
-          <div className="neuro-grid">
+          <>
+            <NeuroCellsDiagram />
+            <div className="neuro-grid">
             {MARKER_GROUPS.map((g) => (
               <article key={g.roleEn} className="neuro-card">
                 <div className="neuro-card-head">
@@ -333,7 +346,8 @@ export function NeuroscienceWorkbench({
                 </p>
               </article>
             ))}
-          </div>
+            </div>
+          </>
         )}
       </div>
     </main>
