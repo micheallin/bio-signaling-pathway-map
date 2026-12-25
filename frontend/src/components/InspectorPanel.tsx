@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertTriangle,
   Bookmark,
@@ -13,7 +13,9 @@ import {
   FileSpreadsheet,
   FlaskConical,
   Loader2,
+  Network,
   Server,
+  TestTube2,
   Trash2,
   Upload,
 } from "lucide-react";
@@ -37,6 +39,8 @@ import {
 import { isFirebaseSparkConfigured } from "@/lib/storage";
 
 import { getEntryShortName, POOL_ENTRIES, PoolProtein } from "@/lib/graphPool";
+import { simulateWholeCellClient } from "@/lib/simulator";
+import { LAB_VALIDATION_MAP } from "@/data/labValidation";
 import { DetailLevel } from "@/lib/types";
 import { useLanguage } from "@/lib/i18n";
 
@@ -540,6 +544,22 @@ export function InspectorPanel({
                     </span>
                   </button>
                 </div>
+
+                {/* P0: Whole-Cell 32-Pathway Cross-Pathway Propagation Leaderboard */}
+                {!isCellMode && (
+                  <WholeCellImpactCard
+                    perturbations={perturbations}
+                    selectedSymbol={selectedNode.symbol}
+                    currentPathwayId={pathway.id}
+                    onChangePerturbation={onChangePerturbation}
+                    onOpenPathway={onOpenPathway}
+                  />
+                )}
+
+                {/* P1: Western Blot / qPCR Lab Validation Checklist */}
+                {!isCellMode && LAB_VALIDATION_MAP[pathway.id] && (
+                  <LabValidationCard pathwayId={pathway.id} />
+                )}
 
             <div className="inspector-card tinted">
               <div className="bio-explain-block">
@@ -1257,3 +1277,210 @@ export function InspectorPanel({
     </aside>
   );
 }
+
+function WholeCellImpactCard({
+  perturbations,
+  selectedSymbol,
+  currentPathwayId,
+  onChangePerturbation,
+  onOpenPathway,
+}: {
+  perturbations: Record<string, number>;
+  selectedSymbol: string;
+  currentPathwayId: string;
+  onChangePerturbation: (geneId: string, value: number) => void;
+  onOpenPathway?: (pathwayId: string, detail?: DetailLevel) => void;
+}) {
+  const { isEn, pick } = useLanguage();
+  const [expanded, setExpanded] = useState(true);
+
+  const wholeCell = useMemo(
+    () => simulateWholeCellClient(perturbations),
+    [perturbations]
+  );
+
+  const hasPerts = Object.values(perturbations).some((v) => Math.abs(v) > 0.01);
+
+  return (
+    <div className="inspector-card whole-cell-card">
+      <button
+        type="button"
+        className="card-collapse-head"
+        onClick={() => setExpanded((e) => !e)}
+      >
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+          <Network size={14} style={{ color: "var(--brand)" }} />
+          <span>
+            {pick("全細胞 32 路徑連動排行", "Whole-Cell 32-Pathway Ripple")}
+          </span>
+        </span>
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+          {hasPerts && (
+            <span className="pw-group-count">
+              {wholeCell.totalPathwaysImpacted} {pick("條波及", "hit")}
+            </span>
+          )}
+          {expanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+        </span>
+      </button>
+
+      {expanded && (
+        <div style={{ marginTop: 8 }}>
+          {!hasPerts ? (
+            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+              <p style={{ fontSize: 11.5, color: "var(--ink-secondary)", lineHeight: 1.45 }}>
+                {pick(
+                  `目前尚未設定擾動。點下方按鈕立即模擬 ${selectedSymbol} 擾動如何跨路徑波及全細胞 32 條路徑（325 個蛋白）：`,
+                  `No active perturbation. Test how perturbing ${selectedSymbol} ripples across all 32 pathways (325 proteins):`
+                )}
+              </p>
+              <div style={{ display: "flex", gap: 6 }}>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  style={{ flex: 1, justifyContent: "center" }}
+                  onClick={() => onChangePerturbation(selectedSymbol, 1.8)}
+                >
+                  {selectedSymbol} OE (+1.8)
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  style={{ flex: 1, justifyContent: "center" }}
+                  onClick={() => onChangePerturbation(selectedSymbol, -1.8)}
+                >
+                  {selectedSymbol} KO (-1.8)
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+              <div style={{ fontSize: 11.2, color: "var(--ink-muted)" }}>
+                {pick(
+                  `共影響全池 ${wholeCell.totalAffectedProteins} 個蛋白、波及 ${wholeCell.totalPathwaysImpacted} 條路徑（點任一路徑直接跳轉檢視）：`,
+                  `Impacts ${wholeCell.totalAffectedProteins} proteins across ${wholeCell.totalPathwaysImpacted} pathways (click to inspect):`
+                )}
+              </div>
+              <div className="wc-rank-list">
+                {wholeCell.pathwayRanking.slice(0, 7).map((item, idx) => {
+                  const isCurrent = item.pathwayId === currentPathwayId;
+                  return (
+                    <button
+                      key={item.pathwayId}
+                      type="button"
+                      className={`wc-rank-row ${isCurrent ? "current" : ""}`}
+                      onClick={() => onOpenPathway?.(item.pathwayId, "core")}
+                    >
+                      <div className="wc-rank-top">
+                        <span className="wc-rank-name">
+                          <span className="wc-rank-num">{idx + 1}</span>
+                          <span
+                            className="bio-pill-dot"
+                            style={{ backgroundColor: item.themeColor }}
+                          />
+                          <span>{isEn ? item.shortNameEn : item.shortName}</span>
+                        </span>
+                        <span className={`wc-dir-badge ${item.direction}`}>
+                          {item.meanActivity >= 0 ? "+" : ""}
+                          {item.meanActivity.toFixed(2)}
+                        </span>
+                      </div>
+                      <div className="wc-rank-genes">
+                        {item.topGenes.map((g) => (
+                          <span key={g.symbol} className="wc-gene-chip">
+                            {g.symbol} {g.activity >= 0 ? "↑" : "↓"}
+                          </span>
+                        ))}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function LabValidationCard({ pathwayId }: { pathwayId: string }) {
+  const { pick } = useLanguage();
+  const [expanded, setExpanded] = useState(false);
+  const guide = LAB_VALIDATION_MAP[pathwayId];
+  if (!guide) return null;
+
+  return (
+    <div className="inspector-card lab-val-card">
+      <button
+        type="button"
+        className="card-collapse-head"
+        onClick={() => setExpanded((e) => !e)}
+      >
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+          <TestTube2 size={14} style={{ color: "#d97706" }} />
+          <span>
+            {pick("WB / qPCR 實驗室驗收清單", "WB / qPCR Lab Validation")}
+          </span>
+        </span>
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+          <span className="pw-group-count">
+            {guide.wbAntibodies.length} WB · {guide.qpcrGenes.length} qPCR
+          </span>
+          {expanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+        </span>
+      </button>
+
+      {expanded && (
+        <div style={{ marginTop: 8, display: "flex", flexDirection: "column", gap: 8 }}>
+          <div>
+            <div className="field-label">
+              {pick("建議 Western Blot 抗體", "Recommended WB Antibodies")}
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
+              {guide.wbAntibodies.map((ab) => (
+                <div key={ab.target} className="lab-ab-item">
+                  <div style={{ display: "flex", justifyContent: "space-between", gap: 6 }}>
+                    <strong style={{ fontSize: 11.8 }}>{ab.target}</strong>
+                    {ab.mw && (
+                      <span style={{ fontSize: 10.5, color: "var(--ink-muted)" }}>
+                        {ab.mw}
+                      </span>
+                    )}
+                  </div>
+                  <div style={{ fontSize: 11.2, color: "var(--ink-secondary)" }}>
+                    {pick(ab.noteZh, ab.noteEn)}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <div className="field-label">
+              {pick("qPCR 正對照基因", "qPCR Positive-Control Genes")}
+            </div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
+              {guide.qpcrGenes.map((g) => (
+                <span key={g} className="wc-gene-chip">
+                  {g}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div style={{ fontSize: 11.3, color: "var(--ink-secondary)", lineHeight: 1.5 }}>
+            <strong>{pick("陽性／抑制對照：", "Positive / Block Controls: ")}</strong>
+            {pick(guide.positiveControlZh, guide.positiveControlEn)}
+          </div>
+
+          <div className="lab-tip-box">
+            <strong>{pick("濕實驗避坑提醒：", "Bench Tip: ")}</strong>
+            {pick(guide.tipZh, guide.tipEn)}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+

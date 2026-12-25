@@ -41,6 +41,7 @@ import { InspectorPanel, InspectorTab } from "@/components/InspectorPanel";
 import { LegalModal, LegalTab } from "@/components/LegalModal";
 import { ImmunologyWorkbench } from "@/components/ImmunologyWorkbench";
 import { NeuroscienceWorkbench } from "@/components/NeuroscienceWorkbench";
+import { GuidedWalkthrough } from "@/components/GuidedWalkthrough";
 import { useLanguage } from "@/lib/i18n";
 
 type CenterMode = "cell" | "pathway" | "pool" | "immunology" | "neuroscience";
@@ -112,6 +113,7 @@ export default function HomePage() {
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>("TGFBR1");
   const [activeTab, setActiveTab] = useState<InspectorTab>("gene");
   const [viewMode, setViewMode] = useState<CanvasViewMode>("simulation");
+  const [walkthroughOpen, setWalkthroughOpen] = useState<boolean>(false);
 
   const [experimentOverlay, setExperimentOverlay] =
     useState<ExperimentOverlayPayload | null>(null);
@@ -509,6 +511,7 @@ export default function HomePage() {
           setMobileBottomOpen(true);
         }}
         onOpenLegal={() => handleOpenLegal("sources")}
+        onOpenWalkthrough={() => setWalkthroughOpen((prev) => !prev)}
         activePerturbationCount={Object.keys(perturbations).length}
         onResetPerturbations={handleResetPerturbations}
       />
@@ -688,6 +691,26 @@ export default function HomePage() {
         activeTab={legalTab}
         onChangeTab={setLegalTab}
         onClose={() => setLegalOpen(false)}
+      />
+
+      <GuidedWalkthrough
+        open={walkthroughOpen}
+        onClose={() => setWalkthroughOpen(false)}
+        onGoCell={() => setCenterMode("cell")}
+        onOpenPathwayWithPerts={(pathwayId, perts, detail = "core", selectGene) => {
+          setQuery({ kind: "pathway", pathwayId, detailLevel: detail });
+          setPerturbations(perts);
+          setActivePresetId(null);
+          if (selectGene) setSelectedNodeId(selectGene);
+          setActiveTab("gene");
+          setCenterMode("pathway");
+          setMobileTopOpen(false);
+        }}
+        onOpenImmunology={() => {
+          setCenterMode("immunology");
+          setMobileTopOpen(false);
+          setMobileBottomOpen(false);
+        }}
       />
     </div>
   );

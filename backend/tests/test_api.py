@@ -347,5 +347,19 @@ def test_batch4_drive_pathways_v60():
     assert lp["AKT1"]["predicted_activity"] > 0.6
 
 
+def test_whole_cell_cross_pathway_simulation():
+    resp = client.post(
+        "/api/simulate/whole-cell",
+        json={"perturbations": {"AKT1": 1.8}},
+    )
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["totalAffectedProteins"] >= 10
+    assert body["totalPathwaysImpacted"] >= 5
+    ranked_ids = [r["pathwayId"] for r in body["pathwayRanking"]]
+    assert "pi3k_akt" in ranked_ids
+
+
+
 
 

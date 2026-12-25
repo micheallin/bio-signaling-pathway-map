@@ -4,6 +4,7 @@ import React from "react";
 import {
   Activity,
   Brain,
+  Compass,
   Database,
   Dna,
   Globe,
@@ -31,6 +32,7 @@ interface HeaderProps {
   engineUrl: string;
   onOpenEngineTab: () => void;
   onOpenLegal: () => void;
+  onOpenWalkthrough: () => void;
   activePerturbationCount: number;
   onResetPerturbations: () => void;
 }
@@ -47,6 +49,7 @@ export function Header({
   engineUrl,
   onOpenEngineTab,
   onOpenLegal,
+  onOpenWalkthrough,
   activePerturbationCount,
   onResetPerturbations,
 }: HeaderProps) {
@@ -181,6 +184,21 @@ export function Header({
             {centerMode === "immunology"
               ? pick("細胞", "Cell")
               : pick("免疫", "Immune")}
+          </span>
+        </button>
+
+        {/* 3-Min Guided Walkthrough for Lab Newcomers */}
+        <button
+          id="btn-open-walkthrough"
+          type="button"
+          className="btn btn-sm hover-reveal-btn"
+          onClick={onOpenWalkthrough}
+          title={pick("開啟 3 分鐘新手互動教學任務（KRAS 抗藥 / 雙重負調控）", "Launch 3-Minute Interactive Lab Walkthrough")}
+        >
+          <Compass size={13} />
+          <span className="reveal-label-wrap">
+            <span className="reveal-short">{pick("導覽", "Tour")}</span>
+            <span className="reveal-full">{pick("新手互動任務", "3-Min Tour")}</span>
           </span>
         </button>
 

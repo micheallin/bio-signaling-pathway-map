@@ -387,26 +387,43 @@ export function InteractiveCellStage({
           aria-label="互動式動物細胞剖面，包含細胞膜受體、細胞質、細胞核、粒線體、內體與細胞骨架"
         >
           <defs>
-            <radialGradient id="cytoFill" cx="48%" cy="46%" r="55%">
-              <stop offset="0%" stopColor="#e4f5f3" />
-              <stop offset="68%" stopColor="#cdebe7" />
-              <stop offset="100%" stopColor="#b2dfd9" />
+            <radialGradient id="cytoFill" cx="42%" cy="38%" r="62%">
+              <stop offset="0%" stopColor="#f0fdfa" />
+              <stop offset="52%" stopColor="#d1f2ec" />
+              <stop offset="86%" stopColor="#a7e2d9" />
+              <stop offset="100%" stopColor="#84cfc4" />
             </radialGradient>
-            <radialGradient id="nucleusFill" cx="42%" cy="38%" r="60%">
-              <stop offset="0%" stopColor="#dcd6fa" />
-              <stop offset="70%" stopColor="#b5a8f0" />
-              <stop offset="100%" stopColor="#8d7be0" />
+            <radialGradient id="nucleusFill" cx="38%" cy="32%" r="65%">
+              <stop offset="0%" stopColor="#ede9fe" />
+              <stop offset="48%" stopColor="#c4b5fd" />
+              <stop offset="85%" stopColor="#8b5cf6" />
+              <stop offset="100%" stopColor="#6d28d9" />
             </radialGradient>
-            <radialGradient id="nucleolusFill" cx="35%" cy="35%" r="65%">
-              <stop offset="0%" stopColor="#7c5cc4" />
-              <stop offset="100%" stopColor="#4c2f91" />
+            <radialGradient id="nucleolusFill" cx="32%" cy="30%" r="68%">
+              <stop offset="0%" stopColor="#a78bfa" />
+              <stop offset="55%" stopColor="#6d28d9" />
+              <stop offset="100%" stopColor="#3b0764" />
             </radialGradient>
-            <linearGradient id="mitoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#fb923c" />
-              <stop offset="100%" stopColor="#ea580c" />
+            <linearGradient id="mitoGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#fdba74" />
+              <stop offset="45%" stopColor="#f97316" />
+              <stop offset="100%" stopColor="#c2410c" />
+            </linearGradient>
+            <linearGradient id="erRibbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#60a5fa" />
+              <stop offset="55%" stopColor="#2563eb" />
+              <stop offset="100%" stopColor="#1e40af" />
+            </linearGradient>
+            <linearGradient id="golgiGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#f472b6" />
+              <stop offset="50%" stopColor="#ec4899" />
+              <stop offset="100%" stopColor="#be185d" />
             </linearGradient>
             <filter id="softDrop" x="-15%" y="-15%" width="130%" height="130%">
-              <feDropShadow dx="0" dy="4" stdDeviation="6" floodColor="#0f3d3e" floodOpacity="0.12" />
+              <feDropShadow dx="0" dy="5" stdDeviation="7" floodColor="#0f3d3e" floodOpacity="0.16" />
+            </filter>
+            <filter id="orgDepth" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="2.5" stdDeviation="2.5" floodColor="#0f172a" floodOpacity="0.18" />
             </filter>
           </defs>
 
@@ -509,23 +526,40 @@ export function InteractiveCellStage({
             <path
               d="M 275 232 C 252 260 255 315 282 350 C 304 378 345 385 376 376"
               fill="none"
-              stroke={selectedOrganelle === "er" ? "#1d4ed8" : "#3b82f6"}
-              strokeWidth={selectedOrganelle === "er" ? "14" : "12"}
+              stroke="url(#erRibbonGrad)"
+              strokeWidth={selectedOrganelle === "er" ? "15" : "13"}
               strokeLinecap="round"
+              filter="url(#orgDepth)"
+            />
+            <path
+              d="M 275 232 C 252 260 255 315 282 350 C 304 378 345 385 376 376"
+              fill="none"
+              stroke="#bfdbfe"
+              strokeWidth="4.5"
+              strokeLinecap="round"
+              opacity="0.72"
             />
             <path
               d="M 258 250 C 236 284 242 332 272 366 C 296 392 338 400 368 394"
               fill="none"
-              stroke={selectedOrganelle === "er" ? "#1e40af" : "#2563eb"}
-              strokeWidth={selectedOrganelle === "er" ? "11" : "9"}
+              stroke="url(#erRibbonGrad)"
+              strokeWidth={selectedOrganelle === "er" ? "12" : "10"}
               strokeLinecap="round"
             />
+            {/* Rough ER Ribosomes */}
+            {[
+              [265, 244], [254, 272], [256, 304], [268, 336], [292, 366], [326, 382], [358, 382],
+              [246, 268], [242, 302], [254, 344], [282, 378], [320, 396],
+            ].map(([rx, ry], i) => (
+              <circle key={i} cx={rx} cy={ry} r="2.1" fill="#1e3a8a" stroke="#dbeafe" strokeWidth="0.6" />
+            ))}
           </g>
 
           {/* Golgi / Endosomes & Vesicles (SARA / Receptor Trafficking) */}
           <g
             id="organelle-endosome"
             className="cell-hit-part"
+            filter="url(#orgDepth)"
             onMouseEnter={() =>
               setHoverTip({
                 text: pick("內體與囊泡 Endosome", "Endosomes & Vesicles"),
@@ -541,23 +575,27 @@ export function InteractiveCellStage({
             }}
           >
             <g transform="translate(505, 224)">
-              <path d="M 8 10 Q 34 2 58 14" stroke="#ec4899" strokeWidth="11" strokeLinecap="round" fill="none" />
-              <path d="M 2 26 Q 34 18 64 30" stroke="#f472b6" strokeWidth="11" strokeLinecap="round" fill="none" />
-              <path d="M 6 42 Q 34 36 60 46" stroke="#ec4899" strokeWidth="10" strokeLinecap="round" fill="none" />
-              <path d="M 14 58 Q 34 54 54 62" stroke="#f9a8d4" strokeWidth="9" strokeLinecap="round" fill="none" />
-              <circle cx="72" cy="14" r="7" fill="#f472b6" stroke="#ffffff" strokeWidth="1.5" />
+              <path d="M 8 10 Q 34 2 58 14" stroke="url(#golgiGrad)" strokeWidth="11" strokeLinecap="round" fill="none" />
+              <path d="M 11 8 Q 34 2 54 12" stroke="#fbcfe8" strokeWidth="2.2" strokeLinecap="round" fill="none" opacity="0.7" />
+              <path d="M 2 26 Q 34 18 64 30" stroke="url(#golgiGrad)" strokeWidth="11" strokeLinecap="round" fill="none" />
+              <path d="M 6 24 Q 34 18 60 28" stroke="#fbcfe8" strokeWidth="2" strokeLinecap="round" fill="none" opacity="0.65" />
+              <path d="M 6 42 Q 34 36 60 46" stroke="url(#golgiGrad)" strokeWidth="10" strokeLinecap="round" fill="none" />
+              <path d="M 14 58 Q 34 54 54 62" stroke="#f472b6" strokeWidth="9" strokeLinecap="round" fill="none" />
+              <circle cx="72" cy="14" r="7" fill="url(#golgiGrad)" stroke="#ffffff" strokeWidth="1.5" />
+              <circle cx="70" cy="12" r="2" fill="#ffffff" opacity="0.65" />
               <circle cx="76" cy="36" r="5.5" fill="#fbcfe8" stroke="#db2777" strokeWidth="1.2" />
-              <circle cx="-6" cy="46" r="6" fill="#f472b6" stroke="#ffffff" strokeWidth="1.5" />
+              <circle cx="-6" cy="46" r="6" fill="url(#golgiGrad)" stroke="#ffffff" strokeWidth="1.5" />
               {selectedOrganelle === "endosome" && (
                 <ellipse cx="36" cy="36" rx="52" ry="44" fill="none" stroke="#db2777" strokeWidth="2.5" strokeDasharray="5 4" />
               )}
             </g>
           </g>
 
-          {/* Mitochondria (x3 organic bean cross-sections with cristae — BCL2 survival) */}
+          {/* Mitochondria (x3 organic bean cross-sections with BioArt cristae — BCL2 survival) */}
           <g
             id="organelle-mitochondria"
             className="cell-hit-part"
+            filter="url(#orgDepth)"
             onMouseEnter={() =>
               setHoverTip({
                 text: pick("粒線體 Mitochondria", "Mitochondria"),
@@ -578,15 +616,17 @@ export function InteractiveCellStage({
               { x: 256, y: 378, rot: 38 },
             ].map((m, idx) => (
               <g key={idx} transform={`translate(${m.x}, ${m.y}) rotate(${m.rot})`}>
-                <rect x="-34" y="-17" width="68" height="34" rx="17" fill="url(#mitoGrad)" stroke="#c2410c" strokeWidth={selectedOrganelle === "mitochondria" ? 2.8 : 1.5} />
-                <rect x="-28" y="-12" width="56" height="24" rx="12" fill="#fed7aa" />
+                <rect x="-35" y="-17.5" width="70" height="35" rx="17.5" fill="url(#mitoGrad)" stroke="#9a3412" strokeWidth={selectedOrganelle === "mitochondria" ? 2.8 : 1.4} />
+                <rect x="-28" y="-12" width="56" height="24" rx="12" fill="#ffedd5" />
                 <path
                   d="M -22 0 Q -16 -9 -11 0 Q -6 9 -1 0 Q 4 -9 9 0 Q 14 9 20 0"
                   fill="none"
                   stroke="#c2410c"
-                  strokeWidth="2.4"
+                  strokeWidth="2.5"
                   strokeLinecap="round"
                 />
+                {/* BioArt glossy top highlight */}
+                <path d="M -22 -13.5 Q 0 -16 22 -13.5" fill="none" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" opacity="0.55" />
               </g>
             ))}
           </g>

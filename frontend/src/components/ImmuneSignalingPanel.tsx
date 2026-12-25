@@ -45,7 +45,7 @@ const IMMUNE_MODULES: ImmuneModule[] = [
     drugsEn: "Cyclosporine / Tacrolimus (Calcineurin/NFAT), Dasatinib (LCK)",
     linkedPathways: [
       { id: "lipid_phosphoinositide", labelZh: "PIP2 / IP3 鈣波", labelEn: "PIP2 / Ca²⁺" },
-      { id: "nfkb", labelZh: "NF-κB 活化", labelEn: "NF-κB" },
+      { id: "tnf_nfkb", labelZh: "NF-κB 活化", labelEn: "NF-κB" },
       { id: "egfr_mapk", labelZh: "RAS / ERK", labelEn: "RAS / ERK" },
     ],
   },
@@ -69,7 +69,7 @@ const IMMUNE_MODULES: ImmuneModule[] = [
     linkedPathways: [
       { id: "lipid_phosphoinositide", labelZh: "SHIP1 / PIP3", labelEn: "SHIP1 / PIP3" },
       { id: "pi3k_akt", labelZh: "PI3K / AKT", labelEn: "PI3K / AKT" },
-      { id: "nfkb", labelZh: "NF-κB", labelEn: "NF-κB" },
+      { id: "tnf_nfkb", labelZh: "NF-κB", labelEn: "NF-κB" },
     ],
   },
   {
@@ -90,7 +90,7 @@ const IMMUNE_MODULES: ImmuneModule[] = [
     drugsZh: "R848/Imiquimod (TLR7/8 佐劑)、CpG-ODN (TLR9 疫苗佐劑)",
     drugsEn: "Imiquimod/R848 (TLR7/8 agonist), CpG-ODN (TLR9 adjuvant)",
     linkedPathways: [
-      { id: "nfkb", labelZh: "NF-κB 發炎", labelEn: "NF-κB" },
+      { id: "tnf_nfkb", labelZh: "NF-κB 發炎", labelEn: "NF-κB" },
       { id: "stress_mapk", labelZh: "p38 / JNK", labelEn: "p38 / JNK" },
       { id: "necroptosis", labelZh: "NLRP3 焦亡", labelEn: "NLRP3" },
     ],
@@ -180,7 +180,7 @@ const IMMUNE_MODULES: ImmuneModule[] = [
     drugsZh: "Adalimumab (TNF)、Tocilizumab (IL-6R)、Tofacitinib (JAKi)",
     drugsEn: "Adalimumab (anti-TNF), Tocilizumab (IL-6R), Tofacitinib (JAKi)",
     linkedPathways: [
-      { id: "nfkb", labelZh: "TNF / NF-κB", labelEn: "TNF / NF-κB" },
+      { id: "tnf_nfkb", labelZh: "TNF / NF-κB", labelEn: "TNF / NF-κB" },
       { id: "jak_stat", labelZh: "IL-6 / JAK-STAT", labelEn: "IL-6 / JAK" },
       { id: "stress_mapk", labelZh: "p38 / COX-2", labelEn: "p38 / COX-2" },
     ],

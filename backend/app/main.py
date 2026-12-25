@@ -149,6 +149,71 @@ def simulate(req: SimulationRequest) -> Dict[str, Any]:
     return result.model_dump()
 
 
+@app.post("/api/simulate/whole-cell")
+def simulate_whole_cell(payload: Dict[str, Any]) -> Dict[str, Any]:
+    """Run signed relaxation across the entire unified protein pool and rank all pathways by impact."""
+    raw_perts = payload.get("perturbations", {})
+    iterations = int(payload.get("iterations", 24))
+    all_proteins = (
+        list(graph_pool.proteins.values())
+        if isinstance(graph_pool.proteins, dict)
+        else list(graph_pool.proteins)
+    )
+    all_entries = (
+        list(graph_pool.entries.values())
+        if isinstance(graph_pool.entries, dict)
+        else list(graph_pool.entries)
+    )
+    full_graph = {
+        "id": "whole_cell_pool",
+        "nodes": [{"id": p["id"], "symbol": p["symbol"]} for p in all_proteins],
+        "edges": graph_pool.interactions,
+        "readouts": [],
+    }
+    sim = simulate_pathway(full_graph, raw_perts, iterations=iterations)
+    activities = {nid: n.predicted_activity for nid, n in sim.nodes.items()}
+
+    ranking = []
+    for entry in all_entries:
+        eid = entry["id"]
+        members = [p for p in all_proteins if eid in p.get("pathways", [])]
+        scored = [
+            {"symbol": m["symbol"], "activity": round(activities.get(m["id"], 0.0), 3)}
+            for m in members
+        ]
+        affected = [s for s in scored if abs(s["activity"]) >= 0.12]
+        if not affected:
+            continue
+        mean_act = round(sum(s["activity"] for s in affected) / len(affected), 3)
+        max_abs = round(max(abs(s["activity"]) for s in affected), 3)
+        top_genes = sorted(affected, key=lambda x: abs(x["activity"]), reverse=True)[:4]
+        direction = "up" if mean_act >= 0.1 else "down" if mean_act <= -0.1 else "neutral"
+        ranking.append(
+            {
+                "pathwayId": eid,
+                "shortName": entry["shortName"],
+                "shortNameEn": entry.get("shortNameEn", entry["shortName"]),
+                "themeColor": entry.get("themeColor", "#0f766e"),
+                "meanActivity": mean_act,
+                "maxAbsActivity": max_abs,
+                "affectedCount": len(affected),
+                "totalCount": len(members),
+                "direction": direction,
+                "topGenes": top_genes,
+            }
+        )
+
+    ranking.sort(
+        key=lambda x: x["maxAbsActivity"] * 0.6 + abs(x["meanActivity"]) * 0.4,
+        reverse=True,
+    )
+    return {
+        "totalAffectedProteins": sum(1 for v in activities.values() if abs(v) >= 0.12),
+        "totalPathwaysImpacted": len(ranking),
+        "pathwayRanking": ranking,
+    }
+
+
 @app.post("/api/compare/overlay")
 def compare_overlay(req: CompareOverlayRequest) -> Dict[str, Any]:
     try:

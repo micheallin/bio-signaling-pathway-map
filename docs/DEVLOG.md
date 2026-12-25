@@ -4,6 +4,21 @@
 
 ---
 
+## 2026-12-25 — v6.1：P0 / P1 大改版全數達陣（全細胞 32 路徑連動排行 ＋ 3 分鐘新手任務 ＋ 32 路徑 WB/qPCR 驗收清單 ＋ 2D BioArt 胞器升級）
+
+### 本次新增與變更
+- **跨路徑「全細胞擾動連動」模式**：
+  - 於 [`simulator.ts`](../frontend/src/lib/simulator.ts) 實作 `simulateWholeCellClient` 並於 [`main.py`](../backend/app/main.py) 新增 `POST /api/simulate/whole-cell`，針對全池 **325 蛋白 × 490 交互作用** 同步鬆弛運算，於 [`InspectorPanel.tsx`](../frontend/src/components/InspectorPanel.tsx) 即時回報全細胞 32 路徑受波及排行榜與代表基因，支援一鍵跳轉檢視。
+- **Western Blot / qPCR 實驗室驗收清單（[`labValidation.ts`](../frontend/src/data/labValidation.ts)）**：
+  - 完整涵蓋全部 **32 條路徑**，每條皆提供精準磷酸化／切割抗體（含分子量 kDa）、qPCR 正對照基因、陽性與抑制對照試劑，以及實戰濕實驗避坑提醒。
+- **3 分鐘新手互動教學導覽（[`GuidedWalkthrough.tsx`](../frontend/src/components/GuidedWalkthrough.tsx)）**：
+  - 於頂部工具列新增「導覽 / 3-Min Tour」入口，內建 4 大一鍵示範任務（TGF-β 核心 vs. Non-SMAD、KRAS 突變為何讓 EGFR 標靶藥失效、胰島素雙重負調控、免疫 12 細胞戰場）。
+- **2D 通用細胞 BioArt 質感升級與來源致謝**：
+  - 升級 [`InteractiveCellStage.tsx`](../frontend/src/components/InteractiveCellStage.tsx) 胞器光影、粗糙內質網核糖體與立體高光，並於 [`LegalModal.tsx`](../frontend/src/components/LegalModal.tsx) 補齊 NIH NIAID BioArt 正式致謝與第 4 批 5 條路徑來源（總計 32 條）。
+- **自動化測試**：`pytest` 擴充至 **13/13 全數通過**（含 `test_whole_cell_cross_pathway_simulation`）。
+
+---
+
 ## 2026-12-25 — v6.0：全域黑底/白底/跟隨系統切換＋修復路徑黑底 Bug＋依領域分類摺疊欄＋免疫胞內訊號＋神經研究支線（32 條路徑 / 325 蛋白 / 490 交互作用）
 
 ### 本次新增與變更

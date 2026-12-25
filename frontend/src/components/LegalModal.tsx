@@ -177,9 +177,39 @@ const PATHWAY_REFERENCES: Array<{
     primaryRef: "KEGG Signaling pathways regulating pluripotency of stem cells (hsa04550)",
     url: "https://www.genome.jp/pathway/hsa04550",
   },
+  {
+    pathway: "壓力激酶 p38 / SAPK-JNK",
+    primaryRef: "KEGG MAPK signaling (hsa04010) / CST p38 & SAPK/JNK",
+    url: "https://www.genome.jp/pathway/hsa04010",
+  },
+  {
+    pathway: "mRNA 翻譯控制與壓力顆粒 (eIF2/eIF4F)",
+    primaryRef: "CST Translation eIF2 / eIF4 & Stress Granules",
+    url: "https://www.cellsignal.com/pathways/by-research-area",
+  },
+  {
+    pathway: "RNA 生命週期與 m⁶A 表觀轉錄組",
+    primaryRef: "CST m⁶A RNA & RNA Lifecycle",
+    url: "https://www.cellsignal.com/pathways/by-research-area",
+  },
+  {
+    pathway: "囊泡運輸、內吞與外泌體 (Vesicle Trafficking)",
+    primaryRef: "KEGG Endocytosis (hsa04144) / CST Vesicle Trafficking",
+    url: "https://www.genome.jp/pathway/hsa04144",
+  },
+  {
+    pathway: "磷脂肌醇、PLC 與鈣離子訊號 (PIP2/Ca²⁺)",
+    primaryRef: "KEGG Phosphatidylinositol signaling (hsa04070)",
+    url: "https://www.genome.jp/pathway/hsa04070",
+  },
 ];
 
 const INFRA_REFERENCES = [
+  {
+    name: "NIH NIAID BioArt Source (Public Domain)",
+    desc: "美國國衛院 NIAID 公領域生醫插畫設計規範與視覺美學參考（12 種免疫細胞與 2D 有機細胞胞器皆採 BioArt 多層漸層質感原創向量重繪）",
+    url: "https://bioart.niaid.nih.gov/discover?bioartCategory=500047",
+  },
   {
     name: "OmniPath",
     desc: "有向正負號蛋白交互作用知識庫與結構設計標準",
@@ -330,7 +360,7 @@ export function LegalModal({
                 </strong>
                 <p>
                   {pick(
-                    "本平台內建之 2D 有機細胞插圖、免疫細胞圖與 27 條動態訊號路徑圖，均由本專案程式碼以向量 SVG 與 React Flow 即時動態生成，未直接複製、擷取或散佈任何受著作權保護之 KEGG 原始靜態圖檔或資料庫打包檔。下表為整理各路徑生物學拓撲、磷酸化與調控關係時參考之公開同行評審文獻與標準生物資料庫頁面。",
+                    "本平台內建之 2D 有機細胞插圖、免疫細胞圖與 32 條動態訊號路徑圖，均由本專案程式碼以向量 SVG 與 React Flow 即時動態生成，未直接複製、擷取或散佈任何受著作權保護之 KEGG 原始靜態圖檔或資料庫打包檔。下表為整理各路徑生物學拓撲、磷酸化與調控關係時參考之公開同行評審文獻與標準生物資料庫頁面。",
                     "All 2D cell illustrations, immune cell glyphs, and dynamic pathway diagrams are programmatically rendered via original SVG and React Flow code—no copyrighted KEGG static images or bundled proprietary databases are copied or redistributed. External references below are linked for academic attribution."
                   )}
                 </p>
@@ -338,7 +368,7 @@ export function LegalModal({
 
               <div>
                 <h3 className="legal-h3">
-                  {pick("一、27 條訊號路徑參考來源", "1. Canonical Pathway References (27 Pathways)")}
+                  {pick("一、32 條訊號路徑參考來源", "1. Canonical Pathway References (27 Pathways)")}
                 </h3>
                 <div className="legal-ref-list">
                   {PATHWAY_REFERENCES.map((ref) => (
@@ -453,7 +483,7 @@ export function LegalModal({
                 <h3 className="legal-h3">1. 模型簡化與生物學限制</h3>
                 <ul>
                   <li>
-                    內建的 2D 有機細胞與 27 條路徑為「通用真核細胞教學模型」，未依真實奈米尺度繪製，亦尚未完整納入不同器官組織之特異性表現量、異構體（Isoforms）、翻譯後修飾動力學與表觀遺傳調控。
+                    內建的 2D 有機細胞與 32 條路徑為「通用真核細胞教學模型」，未依真實奈米尺度繪製，亦尚未完整納入不同器官組織之特異性表現量、異構體（Isoforms）、翻譯後修飾動力學與表觀遺傳調控。
                   </li>
                   <li>
                     擾動模擬採用有向正負號網路之阻尼鬆弛近似演算法，旨在建立上下游因果與雙重負調控之定性直覺，無法取代定量動力學 ODE 模型或真實濕實驗驗證（如 Western Blot、qPCR、RNA-seq、CRISPR 驗證）。

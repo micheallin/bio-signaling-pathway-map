@@ -17,20 +17,19 @@
 
 ---
 
-## 近期優先（P0 / P1 — 下個大改版重點）
+## 近期優先（P0 / P1 — 已於 v5.0–v6.1 全數完成 ✅）
 
-- [ ] **視覺大改版：導入 NIH NIAID BioArt 公領域生醫向量插畫（下個大改版核心）**  
-  參考來源：[NIH NIAID BioArt — Immunology & Cells (`bioartCategory=500047`)](https://bioart.niaid.nih.gov/discover?bioartCategory=500047)（美國國衛院 NIAID 釋出的公領域生醫插畫資源，無商用／學術版權疑慮）。  
-  規劃將目前的手繪幾何 SVG 全面升級為接近期刊級（BioRender 風格）的高質感生醫向量圖：
-  - **12 種免疫細胞圖示**：巨噬細胞、樹突細胞、嗜中性球、單核球、肥大細胞、NK、CD4+/CD8+ T、B/漿細胞、Treg、MDSC、腫瘤細胞。
-  - **2D 通用細胞與胞器／受體**：雙層磷脂膜、內質網、粒線體、高基氏體、細胞核、各型跨膜受體（RTK / GPCR / Integrin / Notch / TGFBR）。
-  - 同步在「來源與聲明」彈窗中正式標註 NIH NIAID BioArt 來源致謝。
-- [ ] **跨路徑「全細胞擾動連動」模式**  
-  目前擾動是在單一抽出的路徑子圖內計算；下一步可支援「全池模擬模式」，點一顆交會樞紐（如 `AKT1` 或 `RHOA`）同時回報全細胞 14 條路徑受影響程度排行榜。
-- [ ] **新手互動教學導覽（Guided Walkthrough）**  
-  加入 3 分鐘新手任務模式（例如「試著找出為何 KRAS 突變讓 EGFR 標靶藥失效」），幫助剛學完生化的大學生快速上手。
-- [ ] **Western Blot / qPCR 實驗驗收對照提示**  
-  在每條路徑右側新增「實驗室驗收清單」（建議跑哪支磷酸化抗體如 `p-SMAD2 (Ser465/467)`、`p-ERK1/2`、`Cleaved PARP`，以及 qPCR 正對照基因）。
+- [x] **視覺大改版：導入 NIH NIAID BioArt 公領域生醫向量插畫風格（v5.0 & v6.1）**  
+  參考來源：[NIH NIAID BioArt — Immunology & Cells (`bioartCategory=500047`)](https://bioart.niaid.nih.gov/discover?bioartCategory=500047)。已完成：
+  - **12 種免疫細胞圖示**：全面升級為多層徑向漸層 BioArt 風格向量圖（`ImmuneCellIllustrations.tsx`）。
+  - **2D 通用細胞與胞器**：升級粗糙內質網（核糖體顆粒與內腔高光）、高基氏體／內體、粒線體脊立體高光與細胞核漸層（`InteractiveCellStage.tsx`）。
+  - 於「來源與聲明」彈窗（`LegalModal.tsx`）正式標註 NIH NIAID BioArt 來源致謝。
+- [x] **跨路徑「全細胞擾動連動」模式（v6.1）**  
+  已完成全池 325 蛋白 × 490 交互作用同步運算（`simulateWholeCellClient` ＋ FastAPI `POST /api/simulate/whole-cell`），於右側面板即時呈現 **全細胞 32 路徑影響排行榜** 並支援一鍵跳轉檢視受波及路徑。
+- [x] **新手互動教學導覽（Guided Walkthrough，v6.1）**  
+  新增 3 分鐘 **4 大新手互動任務**（TGF-β 核心 vs. Non-SMAD、KRAS 突變繞過 EGFR 標靶藥、胰島素雙重負調控、免疫 12 細胞戰場），支援一鍵執行示範與進度追蹤（`GuidedWalkthrough.tsx`）。
+- [x] **Western Blot / qPCR 實驗驗收對照提示（v6.1）**  
+  為全部 **32 條路徑** 建立實驗室驗收清單（`labValidation.ts`），涵蓋精準磷酸化／切割抗體（含分子量 kDa）、qPCR 正對照基因、陽性／抑制對照試劑與濕實驗避坑提醒。
 
 ---
 
