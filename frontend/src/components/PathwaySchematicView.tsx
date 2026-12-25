@@ -10,6 +10,7 @@ import {
   ZoomOut,
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
+import { useTheme } from "@/lib/theme";
 import { DetailLevel, PathwayDefinition, SimulationResult } from "@/lib/types";
 
 interface PathwaySchematicViewProps {
@@ -49,6 +50,8 @@ export function PathwaySchematicView({
   onOpenWholeCellMap,
 }: PathwaySchematicViewProps) {
   const { isEn, pick } = useLanguage();
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
   const [zoom, setZoom] = useState(1);
   const svgWrapRef = useRef<HTMLDivElement | null>(null);
 
@@ -135,13 +138,13 @@ export function PathwaySchematicView({
 <meta charset="utf-8" />
 <title>${title}</title>
 <style>
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif; background: #4c4276; color: #f8fafc; }
-  .bar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 18px; background: #2d2552; border-bottom: 1px solid rgba(255,255,255,0.16); }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif; background: ${isDark ? "#0b1117" : "#f5f7f4"}; color: ${isDark ? "#e6edf3" : "#14202b"}; }
+  .bar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 18px; background: ${isDark ? "#131c26" : "#ffffff"}; border-bottom: 1px solid ${isDark ? "#253445" : "#dfe6e1"}; }
   .bar h1 { font-size: 14px; margin: 0; font-weight: 700; }
-  .bar span { font-size: 11.5px; opacity: 0.82; }
-  .bar button { padding: 6px 12px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.3); background: #0f766e; color: #fff; font-weight: 700; cursor: pointer; }
+  .bar span { font-size: 11.5px; opacity: 0.78; }
+  .bar button { padding: 6px 12px; border-radius: 7px; border: 1px solid #0f766e; background: #0f766e; color: #fff; font-weight: 700; cursor: pointer; }
   .stage { padding: 16px; display: flex; justify-content: center; }
-  svg { max-width: 100%; height: auto; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.28); }
+  svg { max-width: 100%; height: auto; border-radius: 14px; box-shadow: 0 8px 28px rgba(15,23,42,0.12); }
 </style>
 </head>
 <body>
@@ -253,7 +256,7 @@ export function PathwaySchematicView({
         </div>
       </div>
 
-      {/* Textbook-Style Schematic Poster Stage */}
+      {/* Clean Lab-Notebook / BioArt Schematic Poster Stage */}
       <div className="schematic-scroll-wrap" ref={svgWrapRef}>
         <svg
           viewBox={`0 0 ${layout.W} ${layout.totalH}`}
@@ -264,20 +267,23 @@ export function PathwaySchematicView({
             display: "block",
             margin: "0 auto",
             borderRadius: 16,
-            boxShadow: "0 12px 32px rgba(15, 23, 42, 0.14)",
+            border: `1px solid ${isDark ? "#253445" : "#d5e0da"}`,
+            boxShadow: isDark
+              ? "0 12px 32px rgba(0, 0, 0, 0.45)"
+              : "0 10px 28px rgba(15, 23, 42, 0.08)",
           }}
           role="img"
           aria-label={isEn ? pathway.nameEn : pathway.nameZh}
         >
           <defs>
             <linearGradient id="schBgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#6c6396" />
-              <stop offset="20%" stopColor="#7a71a6" />
-              <stop offset="100%" stopColor="#584f82" />
+              <stop offset="0%" stopColor={isDark ? "#0f1720" : "#f0f9ff"} />
+              <stop offset="18%" stopColor={isDark ? "#131c26" : "#ffffff"} />
+              <stop offset="100%" stopColor={isDark ? "#0f1720" : "#f8faf9"} />
             </linearGradient>
             <linearGradient id="schBannerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#3c3168" />
-              <stop offset="100%" stopColor="#524585" />
+              <stop offset="0%" stopColor={isDark ? "#115e59" : "#0f766e"} />
+              <stop offset="100%" stopColor={isDark ? "#0f766e" : "#0d9488"} />
             </linearGradient>
             <marker
               id="schArrow"
@@ -288,7 +294,7 @@ export function PathwaySchematicView({
               markerHeight="6.5"
               orient="auto"
             >
-              <path d="M 0 1 L 9 5 L 0 9 z" fill="#ffffff" />
+              <path d="M 0 1 L 9 5 L 0 9 z" fill={isDark ? "#5eead4" : "#0f766e"} />
             </marker>
             <marker
               id="schTbar"
@@ -299,59 +305,59 @@ export function PathwaySchematicView({
               markerHeight="7"
               orient="auto"
             >
-              <line x1="8" y1="1" x2="8" y2="9" stroke="#fca5a5" strokeWidth="2.6" />
+              <line x1="8" y1="1" x2="8" y2="9" stroke={isDark ? "#fb923c" : "#dc2626"} strokeWidth="2.6" />
             </marker>
           </defs>
 
-          {/* Rich Serene Scientific Background (Inspired by user's textbook reference) */}
+          {/* Clean Adaptive Canvas Background (White in Light Mode, Deep Slate in Dark Mode) */}
           <rect x="0" y="0" width={layout.W} height={layout.totalH} rx="16" fill="url(#schBgGrad)" />
 
-          {/* Header Banner */}
+          {/* SignalingMap Brand Teal Header Banner */}
           <rect x="0" y="0" width={layout.W} height="44" rx="16" fill="url(#schBannerGrad)" />
           <rect x="0" y="24" width={layout.W} height="20" fill="url(#schBannerGrad)" />
           <text x="22" y="28" fontSize="16" fontWeight="800" fill="#ffffff">
             {isEn ? pathway.nameEn : `${pathway.nameZh} (${pathway.shortNameEn ?? pathway.shortName})`}
           </text>
-          <text x={layout.W - 22} y="27" textAnchor="end" fontSize="11" fontWeight="600" fill="#d8b4fe">
+          <text x={layout.W - 22} y="27" textAnchor="end" fontSize="11" fontWeight="600" fill="#ccfbf1">
             {pick("點任一蛋白看右側詳解 · 可另開獨立視窗對照", "Click any protein for details · Pop-Out to compare")}
           </text>
 
-          {/* Curved Phospholipid Bilayer Arc */}
+          {/* Curved Golden Phospholipid Bilayer Arc */}
           <g opacity="0.92">
             {layout.beads.map((b, idx) => (
               <g key={idx}>
-                <line x1={b.x} y1={b.y - 8} x2={b.x} y2={b.y + 8} stroke="#e2e8f0" strokeWidth="1.2" opacity="0.6" />
-                <circle cx={b.x} cy={b.y - 9} r="4.2" fill="#f1f5f9" stroke="#64748b" strokeWidth="0.9" />
-                <circle cx={b.x} cy={b.y + 9} r="4.2" fill="#e2e8f0" stroke="#64748b" strokeWidth="0.9" />
+                <line x1={b.x} y1={b.y - 8} x2={b.x} y2={b.y + 8} stroke="#d49b35" strokeWidth="1.3" opacity="0.7" />
+                <circle cx={b.x} cy={b.y - 9} r="4.2" fill="#eab308" stroke="#a16207" strokeWidth="0.9" />
+                <circle cx={b.x} cy={b.y + 9} r="4.2" fill="#facc15" stroke="#a16207" strokeWidth="0.9" />
               </g>
             ))}
           </g>
 
           {/* Subtle Compartment Labels */}
-          <text x="20" y="64" fontSize="10.5" fontWeight="700" fill="rgba(255,255,255,0.75)">
+          <text x="20" y="64" fontSize="10.5" fontWeight="700" fill={isDark ? "#7dd3fc" : "#0369a1"}>
             {pick("胞外液 EXTRACELLULAR", "EXTRACELLULAR")}
           </text>
-          <text x="20" y="212" fontSize="10.5" fontWeight="700" fill="rgba(255,255,255,0.75)">
+          <text x="20" y="212" fontSize="10.5" fontWeight="700" fill={isDark ? "#5eead4" : "#0f766e"}>
             {pick("細胞質 CYTOPLASM", "CYTOPLASM")}
           </text>
 
-          {/* Dashed Nucleus / Transcriptional Box */}
+          {/* Clean Dashed Nucleus / Transcriptional Box */}
           <rect
             x="26"
             y={layout.nucTopY}
             width={layout.W - 52}
             height={layout.nucHeight}
             rx="22"
-            fill="rgba(45, 37, 82, 0.34)"
-            stroke="rgba(255, 255, 255, 0.45)"
+            fill={isDark ? "rgba(30, 41, 59, 0.55)" : "#f1f5f9"}
+            stroke={isDark ? "#475569" : "#94a3b8"}
             strokeWidth="1.8"
             strokeDasharray="8 6"
           />
-          <text x="44" y={layout.nucTopY + 22} fontSize="11" fontWeight="700" fill="#e9d5ff">
+          <text x="44" y={layout.nucTopY + 22} fontSize="11" fontWeight="700" fill={isDark ? "#cbd5e1" : "#334155"}>
             {pick("細胞核 NUCLEUS — 轉錄調控與目標基因", "NUCLEUS — Transcriptional Control")}
           </text>
 
-          {/* Directed Edges (Crisp white arrows for activation + rose T-bars for inhibition + 'P' badge) */}
+          {/* Directed Edges (Teal arrows for activation + Crimson T-bars for inhibition + 'P' badge) */}
           {pathway.edges.map((e) => {
             const s = layout.pos.get(e.source);
             const t = layout.pos.get(e.target);
@@ -375,7 +381,7 @@ export function PathwaySchematicView({
                 <path
                   d={`M ${x1} ${y1} Q ${mx + (dy > 0 ? 0 : 28)} ${my} ${x2} ${y2}`}
                   fill="none"
-                  stroke={isInh ? "#fca5a5" : "#ffffff"}
+                  stroke={isInh ? (isDark ? "#fb923c" : "#dc2626") : (isDark ? "#5eead4" : "#0f766e")}
                   strokeWidth="2.1"
                   strokeDasharray={isInh || e.isFeedback ? "6 4" : undefined}
                   opacity="0.88"
